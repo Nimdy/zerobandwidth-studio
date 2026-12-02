@@ -1,0 +1,64 @@
+name: Installation problem
+description: An installer stage, model download, service start or first run fails.
+title: "[Install]: "
+labels: ["installation", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please run the read-only checks first: the stage's `--plan` / `--check` / `--verify`, `node scripts/doctor.mjs --fast`, and `curl http://127.0.0.1:3000/api/health`. Remove tokens and private paths from the output.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options:
+        - NVIDIA DGX Spark (Ubuntu 24.04 aarch64)
+        - NVIDIA RTX 5090 (Windows + WSL2, Ubuntu 24.04 x86_64)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options:
+        - Prerequisites (OS, driver, Python, Node)
+        - "--comfy (ComfyUI environment)"
+        - "--qa (audio/QA environment)"
+        - "--app (dependencies, configuration, database)"
+        - "--ai (Director models)"
+        - "--models (model weights)"
+        - "--build"
+        - "--services / startup"
+        - Forensics tools
+        - Optional component
+        - First run in the browser
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `uname -m`, `nvidia-smi` (first lines), `python3.12 --version`, `node --version`, `npm --version`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact command you ran and its full output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

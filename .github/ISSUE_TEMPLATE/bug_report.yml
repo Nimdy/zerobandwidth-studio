@@ -1,0 +1,76 @@
+name: Bug report
+description: Something in ZeroBandwidth Studio does not work as it should.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A **security** problem goes to the private process in SECURITY.md, never here. Remove tokens, passwords and private paths from anything you paste.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release (or commit) you are running.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options:
+        - NVIDIA DGX Spark
+        - NVIDIA RTX 5090 (WSL2)
+        - Other NVIDIA GPU
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Projects / Studio (brief, board, still, motion)
+        - Editor and export
+        - AI Director / Director Brain
+        - Generation Lab
+        - Forensics Lab
+        - Riemann Lab
+        - Signal Lab
+        - Models and installation
+        - Jobs, queue and resource guardian
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error text
+      description: The message shown, and the relevant lines from the server log or `node scripts/doctor.mjs --fast`.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and discussions.
+          required: true
+        - label: I removed tokens, passwords and private paths from this report.
+          required: true

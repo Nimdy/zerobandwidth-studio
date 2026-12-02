@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and support
+    url: https://github.com/Nimdy/zerobandwidth-studio/discussions
+    about: Ask how to do something, or get help with your setup.
+  - name: Ideas and research
+    url: https://github.com/Nimdy/zerobandwidth-studio/discussions
+    about: Open-ended ideas, R&D and scientific research discussions.
+  - name: Report a security vulnerability
+    url: https://github.com/Nimdy/zerobandwidth-studio/security/advisories/new
+    about: Please report security problems privately, never in a public issue.

@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a new capability or an improvement.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For an open-ended idea, consider starting in Discussions → Ideas and Feature Requests. Check the roadmap (ROADMAP.md) first.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Projects / Studio
+        - Editor and export
+        - AI Director / Director Brain
+        - Generation Lab
+        - Forensics Lab
+        - Riemann Lab
+        - Signal Lab
+        - Models and installation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How it could work, from your side of the screen.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host it matters for
+      multiple: true
+      options:
+        - NVIDIA DGX Spark
+        - NVIDIA RTX 5090 (WSL2)
+        - Any host
