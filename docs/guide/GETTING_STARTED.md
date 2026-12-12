@@ -1,6 +1,6 @@
 # Getting started: your first Film
 
-You make films, visual pieces and music videos on your own GPU, from an idea to an exported cut. Every still and clip
+You make films, visual pieces and music videos on your own DGX Spark, from an idea to an exported cut. Every still and clip
 is a **Run** with a **receipt** recording what made it. Nothing is generated until you press a button that says so:
 **Run**, **Draft**, **Draw**, or a render button that names its GPU work.
 
@@ -8,7 +8,8 @@ The in-app guide (**Tools → Guide**, `/docs`) covers every screen. This page t
 
 ## 1. Open the Studio
 
-Open `http://127.0.0.1:3001` through your SSH tunnel ([INSTALL.md §6](../INSTALL.md#6-first-start-and-verification)).
+Open `http://127.0.0.1:3000` on the DGX's own desktop, or `http://127.0.0.1:3001` through your SSH tunnel from another
+computer ([INSTALL.md §6](../INSTALL.md#6-first-start-and-verification)).
 A fresh install opens on **Your studio** with "Nothing here yet". Check **Tools → System** first: it says whether the
 machine is ready, which services run, and why a stopped one is stopped.
 
@@ -54,8 +55,9 @@ verdict on the master.
   trains on its own. The **Director Brain** (`/director`) shows what each turn read and did.
 - **Quality varies by shot.** Video models follow a direction more reliably than an exact amount. Read the motion
   words before rendering, and keep several takes.
-- **Some features are DGX Spark only:** slow motion, the bridge to the next shot, cut to the song, a shot speaking a
-  line, the Creative Lab clip effects, and training. They say so in their names.
+- **This release runs on the NVIDIA DGX Spark only** ([HARDWARE.md](HARDWARE.md)). Some features are scoped to it by
+  host policy and say so in their names: slow motion, the bridge to the next shot, cut to the song, a shot speaking a
+  line, the Creative Lab clip effects, and training (which also needs its optional install step).
   See [CAPABILITIES.md](CAPABILITIES.md).
 
 ## Next

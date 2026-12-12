@@ -1,12 +1,12 @@
 name: Installation problem
-description: An installer stage, model download, service start or first run fails.
+description: A readiness check, installer stage, model download, service start, upgrade or first run fails.
 title: "[Install]: "
 labels: ["installation", "needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Please run the read-only checks first: the stage's `--plan` / `--check` / `--verify`, `node scripts/doctor.mjs --fast`, and `curl http://127.0.0.1:3000/api/health`. Remove tokens and private paths from the output.
+        Please run the read-only checks first, on the DGX from `~/work/zb-studio/zerobandwidth-studio`: `bash scripts/zb-ready.sh --check`, the stage's `--plan` / `--check` / `--verify`, `bash scripts/spark/up-studio.sh --check` and `curl http://127.0.0.1:3000/api/health`. Remove tokens and private paths from the output.
   - type: input
     id: version
     attributes:
@@ -19,8 +19,7 @@ body:
     attributes:
       label: Host
       options:
-        - NVIDIA DGX Spark (Ubuntu 24.04 aarch64)
-        - NVIDIA RTX 5090 (Windows + WSL2, Ubuntu 24.04 x86_64)
+        - NVIDIA DGX Spark (NVIDIA DGX OS, aarch64)
         - Other
     validations:
       required: true
@@ -30,15 +29,23 @@ body:
       label: Stage
       options:
         - Prerequisites (OS, driver, Python, Node)
+        - Getting the source (clone or bundle)
+        - Readiness check (zb-ready.sh)
         - "--comfy (ComfyUI environment)"
+        - Hugging Face login or model terms
         - "--qa (audio/QA environment)"
         - "--app (dependencies, configuration, database)"
-        - "--ai (Director models)"
+        - "--ai (Director models and planner build)"
         - "--models (model weights)"
+        - "--trainers (subject training)"
         - "--build"
-        - "--services / startup"
+        - "--services"
+        - First start (up-studio.sh)
+        - Logout, reboot or shutdown
         - Forensics tools
         - Optional component
+        - Upgrade or rollback
+        - Uninstall
         - First run in the browser
     validations:
       required: true
@@ -46,7 +53,7 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Output of `uname -m`, `nvidia-smi` (first lines), `python3.12 --version`, `node --version`, `npm --version`.
+      description: Output of `bash scripts/zb-ready.sh --check`, `uname -m`, `nvidia-smi` (first lines), `python3.12 --version`, `node --version`, `npm --version`.
       render: text
     validations:
       required: true
