@@ -1,0 +1,252 @@
+{
+  "schema": "zerobandwidth-public-release-scrub/v1",
+  "recordedAt": "2026-11-23",
+  "about": "Content rules for a public release candidate, applied by scripts/release-scrub.mjs to every byte the candidate would publish (scripts/build-public-candidate.mjs) and, for the machine-identity rules, to published documentation in tests/public-script-safety.test.mjs. Private names are recorded only as SHA-256 digests of the lowercase word. Allowlist entries are exact: path, 1-based line, rule and the SHA-256 of the whole file; an entry lapses when the file changes. Dispositions: false-positive (not private), owner-approved (the owner chose to publish it; none yet), pending-owner (a line that cannot change here: hash-pinned or recorded evidence, or a guard that must name what it guards; exempt from the documentation guard, but it blocks a release until the owner decides).",
+  "placeholderUsers": [
+    "alice",
+    "u",
+    "x",
+    "user",
+    "username",
+    "you",
+    "me",
+    "private",
+    "private-user",
+    "private-host",
+    "project-home",
+    "models",
+    "example",
+    "someone",
+    "name",
+    "public",
+    "default"
+  ],
+  "rules": [
+    {
+      "id": "home-folder-path",
+      "severity": "block",
+      "why": "An absolute home folder names a login and a machine layout; use ~ or a configured path.",
+      "pattern": "(?<![A-Za-z0-9._~-])/home/([A-Za-z0-9._-]+)",
+      "placeholderGroup": 1
+    },
+    {
+      "id": "windows-user-folder",
+      "severity": "block",
+      "why": "A Windows or WSL user folder names the workstation login.",
+      "pattern": "(?<![A-Za-z0-9._-])(?:/mnt/[a-zA-Z]/Users/|[A-Za-z]:(?:\\\\\\\\|\\\\)Users(?:\\\\\\\\|\\\\))([A-Za-z0-9._-]+)",
+      "placeholderGroup": 1
+    },
+    {
+      "id": "private-word",
+      "severity": "block",
+      "why": "A login name of the owner's machines, in any context: path, ssh target, sudoers line or default value.",
+      "privateWords": [
+        {
+          "label": "DGX Spark login name",
+          "sha256": "3f92b284a5bdb1e4eab2c25911a817a6074b0b0b4b6645b69e53b1e00ff28c57"
+        },
+        {
+          "label": "development workstation login name",
+          "sha256": "37bd45d638c2d11c49c641d2e9c4f49f406caf3ee282743e0c800aa1ed68e2ee"
+        }
+      ]
+    },
+    {
+      "id": "private-lan-address",
+      "severity": "block",
+      "why": "A private (RFC1918) address names a host on the owner's network.",
+      "residue": "RFC1918 LAN address"
+    },
+    {
+      "id": "ssh-host-key-bypass",
+      "severity": "block",
+      "why": "Disabling host-key checking belongs to one machine's setup, never to shipped instructions.",
+      "residue": "disabled SSH host-key verification"
+    },
+    {
+      "id": "ssh-known-hosts-discard",
+      "severity": "block",
+      "why": "Discarding known hosts belongs to one machine's setup, never to shipped instructions.",
+      "residue": "discarded SSH known-hosts database"
+    },
+    {
+      "id": "ssh-identity-path",
+      "severity": "block",
+      "why": "A named SSH key file is one machine's credential layout.",
+      "residue": "machine-specific SSH identity path"
+    },
+    {
+      "id": "remote-login-target",
+      "severity": "block",
+      "why": "A hard-coded user@host target is one machine's login.",
+      "residue": "hard-coded remote login target"
+    },
+    {
+      "id": "credential-token",
+      "severity": "block",
+      "why": "Access tokens and keys never ship, real or not; fixtures that need one are allowlisted line by line.",
+      "pattern": "(?<![A-Za-z0-9_])(?:hf_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-(?:ant-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|xox[abposr]-[A-Za-z0-9-]{10,})"
+    },
+    {
+      "id": "private-key-block",
+      "severity": "block",
+      "why": "A private key block never ships.",
+      "pattern": "-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
+    },
+    {
+      "id": "email-address",
+      "severity": "block",
+      "why": "No contact address is published without the owner (GitHub issues are the contact channel); reserved example domains are fine.",
+      "pattern": "(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?!example\\.)(?:[A-Za-z0-9-]+\\.)+(?:com|net|org|io|dev|ai|co|me|app|edu|gov|info|biz|us|uk|de|fr|ca|au|in|xyz|tech|cloud|email|mail)(?![A-Za-z0-9-])"
+    },
+    {
+      "id": "owner-quote-profanity",
+      "severity": "block",
+      "why": "Owner decision D6 (2026-12-06): owner quotes are paraphrased before they ship, so a public candidate carries none of these words; a new one fails the build. Each word is spelled with a one-letter class so this file never matches its own rule: an exemption for it could never hold, because it would pin the SHA-256 of the file that records it.",
+      "pattern": "\\b(?:f[u]ck\\w*|motherf[u]ck\\w*|sh[i]t\\w*|bullsh[i]t\\w*|w[t]f)\\b",
+      "flags": "i"
+    },
+    {
+      "id": "ssh-alias",
+      "severity": "report",
+      "why": "The default ssh alias of the owner's Spark; configurable (ZB_DGX_SSH) and not secret, listed for review.",
+      "pattern": "\\bspark-dgx\\b"
+    },
+    {
+      "id": "private-repository-link",
+      "severity": "block",
+      "why": "A link into one of the owner's private repositories (the development repository, the engineering repository it was imported from) opens nothing for a public reader; cite the issue or pull request number as text. Added 2026-12-12 (final distribution audit).",
+      "pattern": "https?://(?:www\\.)?github\\.com/Nimdy/(?:zerobandwidth-studio-de[v]|ai-cockpi[t])(?![A-Za-z0-9_.-])",
+      "flags": "i"
+    },
+    {
+      "id": "private-repository-name",
+      "severity": "report",
+      "why": "Names the private development repository: historical records (plans, roadmaps, acceptance records) cite it; not secret, listed for review on every build. Added 2026-12-12 (final distribution audit).",
+      "pattern": "\\bzerobandwidth-studio-de[v]\\b",
+      "flags": "i"
+    }
+  ],
+  "allowlist": [
+    {
+      "path": ".env.example",
+      "line": 87,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Placeholder value (hf_ followed by x's) that shows the variable's shape; not a credential.",
+      "sha256": "f93a5df72fdd21f2c39da586ff9f2cf6b5b9614351b7a0c0955ee25b35b70207"
+    },
+    {
+      "path": ".env.example",
+      "line": 110,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Placeholder value (hf_ followed by x's) that shows the variable's shape; not a credential.",
+      "sha256": "f93a5df72fdd21f2c39da586ff9f2cf6b5b9614351b7a0c0955ee25b35b70207"
+    },
+    {
+      "path": "forensics-server/spatial-tool-lock.json",
+      "line": 488,
+      "rule": "private-lan-address",
+      "disposition": "false-positive",
+      "reason": "The nvidia-curand package version in a lock record (a four-part version number), not an address.",
+      "sha256": "8a8afa8d675c9ff2929965841b9486aed1a9e0c09f02173495053537d39be853"
+    },
+    {
+      "path": "tests/dsh-ai-studio-plugin.test.mjs",
+      "line": 8,
+      "rule": "private-lan-address",
+      "disposition": "false-positive",
+      "reason": "Synthetic LAN URL the test proves the plugin refuses (loopback only).",
+      "sha256": "87f23b9d2c713bbbed98c19f18d6b7eca3b035d4b317216878714072d4f0a2cb"
+    },
+    {
+      "path": "tests/huggingface-download-credentials.test.mjs",
+      "line": 16,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Synthetic tokens the credential tests feed the downloader; not credentials.",
+      "sha256": "3a010fbe9aab1d54a8dae0139e550c98212d76db8d9073f4b9a13857b15bcd42"
+    },
+    {
+      "path": "tests/huggingface-download-credentials.test.mjs",
+      "line": 17,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Synthetic tokens the credential tests feed the downloader; not credentials.",
+      "sha256": "3a010fbe9aab1d54a8dae0139e550c98212d76db8d9073f4b9a13857b15bcd42"
+    },
+    {
+      "path": "tests/huggingface-download-credentials.test.mjs",
+      "line": 18,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Synthetic tokens the credential tests feed the downloader; not credentials.",
+      "sha256": "3a010fbe9aab1d54a8dae0139e550c98212d76db8d9073f4b9a13857b15bcd42"
+    },
+    {
+      "path": "tests/huggingface-download-credentials.test.mjs",
+      "line": 19,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Synthetic tokens the credential tests feed the downloader; not credentials.",
+      "sha256": "3a010fbe9aab1d54a8dae0139e550c98212d76db8d9073f4b9a13857b15bcd42"
+    },
+    {
+      "path": "tests/huggingface-download-credentials.test.mjs",
+      "line": 20,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Synthetic tokens the credential tests feed the downloader; not credentials.",
+      "sha256": "3a010fbe9aab1d54a8dae0139e550c98212d76db8d9073f4b9a13857b15bcd42"
+    },
+    {
+      "path": "tests/huggingface-download-credentials.test.mjs",
+      "line": 21,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Synthetic tokens the credential tests feed the downloader; not credentials.",
+      "sha256": "3a010fbe9aab1d54a8dae0139e550c98212d76db8d9073f4b9a13857b15bcd42"
+    },
+    {
+      "path": "tests/huggingface-download-credentials.test.mjs",
+      "line": 63,
+      "rule": "credential-token",
+      "disposition": "false-positive",
+      "reason": "Synthetic tokens the credential tests feed the downloader; not credentials.",
+      "sha256": "3a010fbe9aab1d54a8dae0139e550c98212d76db8d9073f4b9a13857b15bcd42"
+    },
+    {
+      "path": "tests/python/spark_clean_install_cases.py",
+      "line": 138,
+      "rule": "private-lan-address",
+      "disposition": "false-positive",
+      "reason": "Synthetic LAN URL the test proves the installer refuses (loopback only).",
+      "sha256": "f37df42b0a1fe4860fe9d60d8123d894cd8fc8e932874fbab7c6eeae568a6bba"
+    },
+    {
+      "path": "third-party-licenses/LTX-2.x-Community-License.txt",
+      "line": 121,
+      "rule": "email-address",
+      "disposition": "false-positive",
+      "reason": "The upstream licensor's published licensing contact, inside the licence text, which is kept byte for byte as Lightricks publishes it; not private.",
+      "sha256": "f0a06b1bf9228b2964477f0964e83ab1fd4f0c69807350fd1914de86c2543961"
+    },
+    {
+      "path": "tests/official-release-prepare.test.mjs",
+      "line": 15,
+      "rule": "email-address",
+      "disposition": "false-positive",
+      "reason": "A synthetic GitHub no-reply author (account id 1) for the release-step test; no person's address.",
+      "sha256": "743175248aa0b8fdc2b5dd18a87a11d16b83420005e85c1f214fad112849d8f4"
+    },
+    {
+      "path": "scripts/riemann/dependency-lock.json",
+      "line": 520,
+      "rule": "email-address",
+      "disposition": "false-positive",
+      "reason": "The PARI/GP maintainer's public OpenPGP user id on the pari-2.19.1 release signature, recorded so the download's signature check names its signer; the PARI project publishes the key and its user id. Not private.",
+      "sha256": "fe4057ea374ac291e345bd6cbabd823406ccb82f7fdd96769910c38c091ba7d8"
+    }
+  ]
+}

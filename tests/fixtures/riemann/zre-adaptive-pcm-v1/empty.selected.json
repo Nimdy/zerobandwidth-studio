@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "empty.selected",
+  "recipe": "empty",
+  "description": "zero bytes",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    0,
+    0,
+    null,
+    null,
+    null
+  ],
+  "source_bytes": 0,
+  "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "candidate_index": 0,
+  "candidate_name": "zstd",
+  "sampled_bytes": 0,
+  "adapter_mode": null,
+  "stream_bytes": 6,
+  "stream_sha256": "36c159d76b52e03e496363607c5940227f62f4e048df344b050159bc97bba3d7",
+  "file_bytes": 715,
+  "file_sha256": "95c53ab5244f40e8b3705df70c940374e965f5d5f86c547d648ccf7d1ada4387"
+}

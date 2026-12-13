@@ -1,0 +1,81 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# generated language/tool caches
+__pycache__/
+*.py[cod]
+/dist-newstyle/
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# cockpit runtime data
+/data
+
+# keep the example env (real .env*.local stay ignored)
+!.env.example
+.claude/
+# The radio shelf is a local runtime catalog, and it is TRACKED (owner, 2026-09-23:
+# "allow it in git"). It has to be: `scripts/studio-dgx.sh --sync` builds its rsync
+# list from `git ls-files`, so an ignored track is invisible to the DGX Spark and a
+# song dropped into this folder never reaches the machine that serves the studio.
+# 24 tracks were already tracked; the ignore only ever blocked new ones.
+# WAV stays out — the lossless masters are large and the shelf plays MP3.
+/public/ZeroBandwidth_Radio/*.wav
+
+# Local media the app reads at runtime — never push 100MB+ stems to GitHub.
+# Audio-layer sources live here; the Signal Lab picker browses this folder.
+public/ZeroBandwidth_Signal/
+
+# Run/setup logs from brain/*.sh (runtime artifacts, not source)
+brain/*.out
+brain/*.log
+
+# Scratch state left by the retired producer-session/full-production rehearsal
+# scripts (removed 2026-12-02); kept ignored so an old local copy is never committed.
+.producer-session/
+
+# The evidence database snapshot directory is deliberately NOT tracked (it lives
+# under /data, already ignored above) — this entry exists so the intent is stated:
+# cockpit.db holds the entire receipt chain, `migrate()` rewrites it destructively
+# at process start, and a git revert cannot restore a dropped table. Snapshot it
+# with `VACUUM INTO` before any schema-adjacent change. See CANVAS_V2_DESIGN.md §10.
+
+# P14/P16-T05: native sample kernel build output (built on the host, pinned by SHA-256, never committed)
+/native/riemann/build/

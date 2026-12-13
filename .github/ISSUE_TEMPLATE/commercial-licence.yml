@@ -1,0 +1,42 @@
+name: Commercial licence
+description: Ask about a commercial licence for ZeroBandwidth Studio's own code, instead of its open-source licence.
+title: "Commercial licence: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not post confidential details, prices, contracts or personal contact information. Describe what you need in general terms; the project owner replies here and arranges a private conversation if one is needed. There is no licensing email address.
+
+        A commercial licence can cover only code its copyright holder can license; COMMERCIAL-LICENSING.md says what it covers. It cannot cover third-party code that keeps its own licence (THIRD_PARTY_NOTICES.md), any model or its weights, or the ZeroBandwidth names, logos and the Zero and Bandwidth characters (TRADEMARKS.md).
+  - type: input
+    id: who
+    attributes:
+      label: Who is asking
+      description: A person or organisation name you are happy to make public.
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What you want to do
+      description: The product or service, in general terms, and which obligations of the open-source licence you need a different arrangement for.
+    validations:
+      required: true
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: How it would reach other people
+      options:
+        - Used only inside my organisation
+        - Offered to others as a hosted service
+        - Shipped inside a product we distribute
+        - Not sure yet
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you submit
+      options:
+        - label: I understand this issue is public and I have left out confidential details.
+          required: true

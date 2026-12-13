@@ -1,0 +1,24 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-s16-stereo-correlated.forced-0",
+  "recipe": "wav-s16-stereo-correlated",
+  "description": "s16 stereo, 5,000 frames (two modular blocks): a triangle tone, right channel = left + small noise",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "forced",
+  "estimates": null,
+  "source_bytes": 20044,
+  "source_sha256": "9211a05c9fbaa0343c9e0d5dbd638ff67b2c1ccf38625d72bb19209f1d74006d",
+  "candidate_index": 0,
+  "candidate_name": "zstd",
+  "sampled_bytes": 20044,
+  "adapter_mode": null,
+  "stream_bytes": 20050,
+  "stream_sha256": "7dc1dfe8e4a5353fa0fd462dfaf53f57e2ee53d76339f55e57d6174bd8f7aa3d",
+  "file_bytes": 7729,
+  "file_sha256": "fe40d69df6000a909d8b48310c04d2be8a08c37c2be6e0c86bebb79d4410d88c"
+}

@@ -1,0 +1,13 @@
+.notice { flex: none; display: flex; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--line, #2a4352); border-left: 3px solid #6fb7d6; background: #0f2633; color: #cfe3ee; font-size: 13px; padding: 10px 18px; }
+.notice[data-artifact-identity=unavailable] { border-left-color: #e3a25a; background: #2a1f12; color: #f3d9b8; }
+.body { flex: 1; min-width: 0; }
+.body > strong { display: block; font-size: 13px; margin-bottom: 4px; }
+.body p { margin: 4px 0; overflow-wrap: anywhere; }
+.identity { display: grid; grid-template-columns: minmax(120px, 160px) minmax(0, 1fr); gap: 2px 12px; margin: 6px 0; }
+.identity dt { color: #8eb0c2; }
+.identity dd { margin: 0; overflow-wrap: anywhere; }
+.identity code, .body code { font: 11px/1.5 ui-monospace, monospace; user-select: all; }
+.body a { display: inline-block; margin-top: 4px; border: 1px solid #3f6478; border-radius: 4px; padding: 4px 9px; color: #cfe8f3; text-decoration: none; }
+.body a:hover, .body a:focus-visible { background: #18384a; }
+.notice > button { flex: none; border: 0; background: none; color: inherit; font-size: 16px; cursor: pointer; }
+.region { flex: none; }

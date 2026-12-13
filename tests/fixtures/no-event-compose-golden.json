@@ -1,0 +1,23 @@
+{
+  "$comment": "Composed by HEAD 70ea0686 (before set pieces) from tests/fixtures/director-design-fixtures.mjs: each case is a plan with no event. tests/director-set-piece-shots.test.mjs holds today's composers to these bytes.",
+  "empty-push": {
+    "sketchPrompt": "A wide shot of the empty forecourt under the flickering canopy, the pumps standing in a row. The place is a roadside forecourt at night under a flickering canopy, sodium lamps throwing amber pools on the asphalt, the pumps in a row and the payphone under its hood.",
+    "motionText": "Dust hangs in the air. The view pushes slowly in toward the pumps.",
+    "stillText": "A wide shot of the empty forecourt under the flickering canopy, the pumps standing in a row. The place is a roadside forecourt at night under a flickering canopy, sodium lamps throwing amber pools on the asphalt, the pumps in a row and the payphone under its hood. Soft graphite on warm paper, quiet and matte."
+  },
+  "empty-pull": {
+    "sketchPrompt": "A wide shot of the payphone under its hood at the edge of the forecourt. The place is a roadside forecourt at night under a flickering canopy, sodium lamps throwing amber pools on the asphalt, the pumps in a row and the payphone under its hood.",
+    "motionText": "The view pulls slowly back from the canopy.",
+    "stillText": "A wide shot of the payphone under its hood at the edge of the forecourt. The place is a roadside forecourt at night under a flickering canopy, sodium lamps throwing amber pools on the asphalt, the pumps in a row and the payphone under its hood. Soft graphite on warm paper, quiet and matte."
+  },
+  "anonymous-turn": {
+    "sketchPrompt": "The lone figure in a long coat is at the left third of the frame, in three-quarter view facing the right of the frame, their eyes on the payphone. A lone figure in a long coat stands at the left third of the forecourt, turned toward the payphone. The place is a roadside forecourt at night under a flickering canopy, sodium lamps throwing amber pools on the asphalt, the pumps in a row and the payphone under its hood.",
+    "motionText": "The figure turns toward the payphone. The canopy light flickers. The view pushes slowly in toward the payphone.",
+    "stillText": "The lone figure in a long coat is at the left third of the frame, in three-quarter view facing the right of the frame, their eyes on the payphone. A lone figure in a long coat stands at the left third of the forecourt, turned toward the payphone. The place is a roadside forecourt at night under a flickering canopy, sodium lamps throwing amber pools on the asphalt, the pumps in a row and the payphone under its hood. Soft graphite on warm paper, quiet and matte. A thin edge of light runs along their shoulder and arm, the place behind them in clear view."
+  },
+  "bridge-no-event": {
+    "sketchPrompt": "A wide shot of the empty forecourt under the flickering canopy, the pumps standing in a row. The place is a roadside forecourt at night under a flickering canopy, sodium lamps throwing amber pools on the asphalt, the pumps in a row and the payphone under its hood.",
+    "motionText": "Dust hangs in the air.",
+    "stillText": "A wide shot of the empty forecourt under the flickering canopy, the pumps standing in a row. The place is a roadside forecourt at night under a flickering canopy, sodium lamps throwing amber pools on the asphalt, the pumps in a row and the payphone under its hood. Soft graphite on warm paper, quiet and matte."
+  }
+}

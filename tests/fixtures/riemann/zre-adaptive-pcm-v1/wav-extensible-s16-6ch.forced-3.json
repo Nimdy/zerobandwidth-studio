@@ -1,0 +1,24 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-extensible-s16-6ch.forced-3",
+  "recipe": "wav-extensible-s16-6ch",
+  "description": "WAVE_FORMAT_EXTENSIBLE, PCM sub-format, s16, 6 channels, 600 frames",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "forced",
+  "estimates": null,
+  "source_bytes": 7268,
+  "source_sha256": "4d1521d3ec007d8dc48a2cf2c5ea5f6f13c4b8252a202dcf46bcb5222d088889",
+  "candidate_index": 3,
+  "candidate_name": "lifting",
+  "sampled_bytes": 7268,
+  "adapter_mode": "adapted",
+  "stream_bytes": 7287,
+  "stream_sha256": "3bb407c56e4e539453e2e10c89decf034a6898fe804915157a44645c668f8fa9",
+  "file_bytes": 1708,
+  "file_sha256": "f74514386ae94ef57b3dd8e9bf4ea1cbe7fd89202e9781a069ff7e7ee17d04e3"
+}

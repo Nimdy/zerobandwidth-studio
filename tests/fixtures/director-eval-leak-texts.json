@@ -1,0 +1,849 @@
+{
+ "_source": "The Director evaluation of 2026-11-23 (project 5cb4c5b2, 'Director evaluation 2026-11-23 (agent test)') and what its leak check read, all read by GET from the Spark on 2026-11-23 and copied as they are: the library (GET /api/locations and GET /api/characters: the name, description and worldLook that libraryWordTexts reads), the storyboard panels' sketch prompts of Bandwidth: Four Seasons takes 4 (dcc99095) and 5 (4e372351) (GET /api/projects: the texts otherProjectLeakSources reads), the evaluation project's own words (treatment and brief, which ownWordTexts reads), and version 1 of its Film look and of its three Film places (GET /api/projects/5cb4c5b2-bedf-428c-be29-5e8e48476d2a/planning/film-look and film-design-place?key=<place>), with the findings each stored.",
+ "library": {
+  "locations": [
+   {
+    "id": "4920289c-885c-4718-b7b4-5605092963ae",
+    "name": "maple-forest-and-bridge",
+    "description": "Autumn daytime filters through a dense canopy of crimson and burnt orange maple leaves, casting a thin golden glow across the forest floor. A clear, running stream cuts through the damp earth, its surface rippling over a pebbled bed. An old stone bridge spans the waterway, its weathered blocks fitted with iron brackets that secure the simple wooden railings along the crossing. A stone bench rests near the path, offering a pause before the bridge. Solar lanterns hang from low branches, their glass panes catching the daylight. Moss patches the lower masonry, blending with the damp earth that surrounds the foundation. The structure stands as a permanent fixture, fully intact and weathered by time. Leaves drift across the pebbled bed, marking the seasonal passage.",
+    "worldLook": null
+   },
+   {
+    "id": "a743e73c-860e-4ec4-9fe4-9956884878fe",
+    "name": "wheat-and-lake",
+    "description": "Vast fields of tall golden wheat stretch toward the horizon, their stalks bending in the warm evening air. The terrain transitions from dry soil to wet marsh edges before meeting the calm water of the lake shore. A wooden jetty extends over the glassy surface, anchored firmly to the bank. Along the shoreline and near the wheat field entrance, glass lanterns cast a soft, steady glow against the fading light. The landscape presents three concrete destinations: the wheat field, the lake shore, and the wooden jetty. The lake shore reflects the amber sky, while the wheat field remains dense and textured. Clear paths wind between the lake shore and the wheat field, leading toward the wooden jetty and the distant tree line. The atmosphere maintains a quiet stillness, marked by the smooth surface of the water and the subtle shift of dusk light across the landscape.",
+    "worldLook": null
+   },
+   {
+    "id": "3753fbf2-bf3e-4627-bd1a-9667235b7c14",
+    "name": "Snowy Hill Cabin",
+    "description": "The evening sky rests above a white valley, holding the hill where a small wooden cabin sits. The foot of the snowy path climbs upward, bordered by a wooden railing, and leads to a set of stone steps. At the top of the steps stands a wooden door, flanked by a stone bench and a lantern. The glowing window casts a warm honey light across the frost-covered planks and the ground. Ice clings to the wooden railing, and the dry earth beneath the steps meets the wet snow at the edge of the slope. The scene holds still under the quiet dark, framed by the pale hills and the steady glow from the cabin.",
+    "worldLook": null
+   },
+   {
+    "id": "13fc8fa6-1f24-4a76-99bd-540eef453ab6",
+    "name": "Maple Forest Path",
+    "description": "A winding dirt track stretches beneath a canopy of red and orange foliage, its surface packed firm by seasonal passage. Loose soil and fine gravel press together along the edges. Patches of damp earth collect near the banks where moisture seeps from the surrounding trees. A weathered wooden gate marks the entry point, leading directly onto the dirt track. The path curves gently past a sturdy stone bridge that spans a shallow stream. Fallen leaves scatter across the damp ground, creating soft mounds near a carved wooden bench. A glowing lantern stands beside the track, guiding the way toward the exit. The forest floor shows subtle grooves and gentle undulations, following the natural contour of the land. Dappled sunlight filters through the dense branches, illuminating the rich autumn tones above.",
+    "worldLook": null
+   },
+   {
+    "id": "d58e5951-4955-40e1-8b4a-1995e429d357",
+    "name": "Golden Wheat Field",
+    "description": "The sun warms the dry earth as tall golden wheat stalks sway in the afternoon breeze. A foot of a dirt path marks the entry, passing a wooden fence post and leading between dense rows of stalks toward a weathered wooden jetty at the edge of a still lake. A low stone bench sits near the water’s edge, beside a rusted metal gate. A single hanging lantern rests on a post near the jetty. The ground is dry and hard-packed, with shallow water pooling in the lake basin. The horizon stretches wide under a clear sky, capturing the quiet persistence of the landscape.",
+    "worldLook": null
+   },
+   {
+    "id": "0793d82d-14d6-4605-a226-0b7d065e493d",
+    "name": "Stone Farmhouse",
+    "description": "A low profile of weathered stone blocks rises from a meadow of wildflowers beneath blooming trees. Dawn light spills across the damp earth, catching on scattered cherry blossom petals that carpet the ground. A wooden gate marks the entry point, flanked by mossy posts, leading to a straight stone path that runs between a weathered stone step and a heavy wooden door at the rear wall. A single iron lantern hangs beside the entrance, casting a cool glow against the cream-colored mortar. The structure sits quietly under an open sky, its rough-hewn corners softened by creeping vines. A wooden bench rests near the far corner. The ground remains wet with morning dew, reflecting the pale sky above. A low stone wall curves around the side, guiding movement toward the gate. The space feels held in stillness, defined by the quiet geometry of the masonry and the soft gradient of early morning.",
+    "worldLook": null
+   },
+   {
+    "id": "a2f1bfa9-b90e-4f3c-b180-985d94add64e",
+    "name": "blossom-meadow",
+    "description": "A wide open field stretches beneath a pale spring sky, dominated by a line of mature cherry trees in full bloom. Their branches arch inward, dropping layers of soft pink petals onto the ground. The terrain is a mix of dry grass and damp soil where wildflowers cluster near the base of the trunks. A weathered wooden bench sits angled toward the meadow clearing, facing the wildflower path that cuts through the center. sunlight filters through the canopy, casting long, soft shadows across the uneven ground. The air feels still, holding the quiet presence of the season.",
+    "worldLook": null
+   },
+   {
+    "id": "c1c49da2-abec-4714-8b9e-bcbc4977488b",
+    "name": "snowy-hill-and-cabin",
+    "description": "A steep, snow-dusted hill rises toward a winter evening sky, its ascent traced by a faint white line. At the summit sits a small cabin with a weathered wooden door and a single lit window casting a steady glow. Below the slope, a frozen stream ice sheets over the bedrock, reflecting the cool tones of the dusk. A wooden jetty planks extends partially into the ice, worn smooth by seasonal tides. The practicalLights along the cabin eaves cast a soft, amber warmth, contrasting the surrounding white and ice blue atmosphere. A stone pathway leads from the tree line to the cabin steps, flanked by dormant shrubs and scattered frost. The air carries a quiet stillness, marked by drifting snowflakes and the silent weight of the season. A simple wooden furniture sits on the cabin porch, weathered by cold winds.",
+    "worldLook": null
+   },
+   {
+    "id": "0ca55158-fa3b-4380-ae7a-d4a005735cb6",
+    "name": "stone-farmhouse",
+    "description": "A small weathered stone structure marks the start of the path, its rough masonry catching the pale spring morning light. A wooden bench sits beside the doorway, its slats weathered to a soft gray, while a stone trough rests near the corner, holding clear water from last night's rain. A stone lantern stands guard at the gate, its warm glow spilling across the threshold, matching the steady window glow from within. The dirt path winds through the stone courtyard, flanked by an old stone archway that frames the rising sun. A wooden gate opens toward the path, paved with flat river stones. Overhanging branches extend from a nearby tree, their dark twigs heavy with clusters of pale pink blooms. Petals drift slowly downward, catching the golden light as they settle on the dry ground. The foliage creates a delicate canopy, filtering the morning sun into soft patterns on the stone and earth.",
+    "worldLook": null
+   },
+   {
+    "id": "e28b8b7b-2e7c-4031-b350-05b17f466614",
+    "name": "Circuit Vault",
+    "description": "sealed concrete room, mirrored walls, floating binary glyphs, dead terminal array, cracked console screen, static field hum",
+    "worldLook": null
+   },
+   {
+    "id": "7037cdff-7fda-4718-b6da-943dabdc75f3",
+    "name": "Matrix Underworld",
+    "description": "Matrix underworld; neon rain; glitching data streams; broken server towers; cyberpunk streets; reflective puddles; flickering holograms; concrete ruins; low-angle view; cyberpunk atmosphere; monochrome with red and blue highlights",
+    "worldLook": "neon rain, flickering holograms, broken server towers, reflective puddles, monochrome with red and blue highlights, cold concrete glow, low-angle view"
+   },
+   {
+    "id": "84e56d06-4f58-4ceb-8b56-9c7615f05ef5",
+    "name": "Neon Gutter Nook",
+    "description": "curved pipe niche, dripping red neon, rusted cable nest, static spark residue, folded data sheet, damp concrete wall",
+    "worldLook": null
+   },
+   {
+    "id": "05ef9cb5-028b-4c34-8cea-aed123bb85c8",
+    "name": "Data Marsh Plaza",
+    "description": "open concrete square, overlapping server slabs, drifting blue streams, shattered mirror tiles, vertical data leaks, flickering interface fog",
+    "worldLook": null
+   },
+   {
+    "id": "37f65b3d-c86e-45a7-a44d-73e888e347fd",
+    "name": "Glitch Vault Corner",
+    "description": "angled recess behind wall, flickering server panel, looping error code, bent conduit arm, floating corrupted tile, dead fan whine",
+    "worldLook": null
+   },
+   {
+    "id": "a989c59a-4e31-4c6b-9f98-ea2636a948b2",
+    "name": "Skybridge Spine",
+    "description": "suspended server spine, fractured glass panels, pulsing red data veins, wind-lashed cable loops, vertical coolant vents, ghosted circuit patterns",
+    "worldLook": null
+   },
+   {
+    "id": "e3615ee1-7ac4-4657-9393-ff9c88671ff5",
+    "name": "Deep Core Chamber",
+    "description": "tunnel vault, humming coolant pipes, stacked data crates, magnetic levitation rail, corroded wiring mesh, blinking red override lights",
+    "worldLook": null
+   }
+  ],
+  "characters": [
+   {
+    "id": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+    "name": "Bandwidth",
+    "description": "mid 30s woman, olive skin, black hair"
+   }
+  ]
+ },
+ "boards": [
+  {
+   "projectId": "dcc99095-4688-45d2-b1da-7babb9f09c75",
+   "name": "Bandwidth: Four Seasons (take 4)",
+   "sketchPrompts": [
+    "She stands at the heavy wooden door in the cream plaster wall, flanked by iron lanterns. The weathered stone blocks form a low profile that rises directly from the meadow floor. Mortar lines show age and exposure, while the cream-colored joints contrast with the darker rock faces. The entrance sits flush against the front plane, framed by the wooden gate and flanked by mossy posts that anchor the threshold. Above, the open sky meets the roofline beneath a canopy of blooming cherry trees, allowing pale morning light to wash over the entire facade. The straight stone path cuts a clear line from the gate toward the rear wall, where a weathered stone step precedes a heavy wooden door. A low stone wall curves along the side boundary, directing sightlines and foot traffic toward the front entrance.",
+    "She walks past the wooden bench that stands against the low wall to the right of the straight stone path. The weathered stone blocks form a low profile that rises directly from the meadow floor. Mortar lines show age and exposure, while the cream-colored joints contrast with the darker rock faces. The entrance sits flush against the front plane, framed by the wooden gate and flanked by mossy posts that anchor the threshold. Above, the open sky meets the roofline beneath a canopy of blooming cherry trees, allowing pale morning light to wash over the entire facade. The straight stone path cuts a clear line from the gate toward the rear wall, where a weathered stone step precedes a heavy wooden door. A low stone wall curves along the side boundary, directing sightlines and foot traffic toward the front entrance.",
+    "The woman is seen from behind. The gentle slope opens to the open sky, carpeted in fallen cherry petals. The heavy wooden door and the weathered stone step stand nearby. The ground rises in a gentle incline, entirely covered by a thick layer of fallen cherry petals and early wildflowers. The petals rest in overlapping layers, creating a textured surface that catches the low morning sun. Small clusters of wildflowers push through the floral mat, adding subtle variations in height and color. The slope holds the accumulated blooms from the season, preserving their soft forms against the earth.",
+    "The mossy wooden bench sits on the gentle slope. The gentle slope opens to the open sky, carpeted in fallen cherry petals and early wildflowers. The path enters at the foot of a path and leaves at the near end of a dirt road. Between them stands a mossy wooden bench, a scattered cluster of fallen branches, a smooth river stone, and a low iron gate. Morning light filters through the canopy, casting soft shadows across the dry earth and wet soil. A practical lantern rests on a low rock, its warm glow steady against the cool dawn air. The landscape breathes in quiet tones of forest green and dusty rose, framed by the stillness of the early day.",
+    "She walks slowly over the fallen cherry petals that cover the ground in a thick layer. The ground rises in a gentle incline, entirely covered by a thick layer of fallen cherry petals and early wildflowers. The petals rest in overlapping layers, creating a textured surface that catches the low morning sun. Small clusters of wildflowers push through the floral mat, adding subtle variations in height and color. The slope holds the accumulated blooms from the season, preserving their soft forms against the earth.",
+    "The mossy wooden bench rests beneath the cherry canopy. The gentle slope opens to the open sky, carpeted in fallen cherry petals and early wildflowers. The path enters at the foot of a path and leaves at the near end of a dirt road. Between them stands a mossy wooden bench, a scattered cluster of fallen branches, a smooth river stone, and a low iron gate. Morning light filters through the canopy, casting soft shadows across the dry earth and wet soil. A practical lantern rests on a low rock, its warm glow steady against the cool dawn air. The landscape breathes in quiet tones of forest green and dusty rose, framed by the stillness of the early day.",
+    "The woman is at the left third of the frame. The near end of a dirt road stretches ahead into the open meadow. The gentle slope opens to the open sky, carpeted in fallen cherry petals and early wildflowers. The path enters at the foot of a path and leaves at the near end of a dirt road. Between them stands a mossy wooden bench, a scattered cluster of fallen branches, a smooth river stone, and a low iron gate. Morning light filters through the canopy, casting soft shadows across the dry earth and wet soil. A practical lantern rests on a low rock, its warm glow steady against the cool dawn air. The landscape breathes in quiet tones of forest green and dusty rose, framed by the stillness of the early day.",
+    "She walks out past the near end of a dirt road and leaves the frame, passing the mossy wooden bench. The ground rises in a gentle incline, entirely covered by a thick layer of fallen cherry petals and early wildflowers. The petals rest in overlapping layers, creating a textured surface that catches the low morning sun. Small clusters of wildflowers push through the floral mat, adding subtle variations in height and color. The slope holds the accumulated blooms from the season, preserving their soft forms against the earth.",
+    "A vast expanse of golden stalks sways in the afternoon breeze under a clear sky. She enters through the weathered gate, stepping onto the dirt path. A narrow track of packed earth winds through the crop, its surface pale and dusty from foot traffic. The path curves gently around the base of the far tree line, disappearing into the taller grain on either side. Small stones and dried leaves scatter along its edges, marking the steady passage through the summer landscape.",
+    "She walks along the dirt path, tall golden wheat stalks brushing against her ankles. The wooden fence post stands at the northern boundary as she proceeds. A vast expanse of golden stalks stretches toward the horizon under a clear afternoon sky. Sunlight bathes the endless rows, casting long shadows across the dry earth. A dirt path cuts through the center, bordered by tall wheat that brushes against the ankles. Visitors enter through a weathered gate at the southern edge and walk along the dirt path toward a wooden fence post at the northern boundary. Between them, the swaying grain forms a natural corridor leading to the far tree line. The air holds the quiet heat of summer, and the wind folds the stalks into a rolling, unbroken wave.",
+    "The woman is seen from behind. She reaches the wooden fence post at the northern boundary, the vast golden stalks towering against the clear sky. A vast expanse of golden stalks stretches toward the horizon under a clear afternoon sky. Sunlight bathes the endless rows, casting long shadows across the dry earth. A dirt path cuts through the center, bordered by tall wheat that brushes against the ankles. Visitors enter through a weathered gate at the southern edge and walk along the dirt path toward a wooden fence post at the northern boundary. Between them, the swaying grain forms a natural corridor leading to the far tree line. The air holds the quiet heat of summer, and the wind folds the stalks into a rolling, unbroken wave.",
+    "The woman is seen from behind. She walks toward the far tree line, exiting the field as the golden wheat gives way to the open horizon beyond the dirt path. A narrow track of packed earth winds through the crop, its surface pale and dusty from foot traffic. The path curves gently around the base of the far tree line, disappearing into the taller grain on either side. Small stones and dried leaves scatter along its edges, marking the steady passage through the summer landscape.",
+    "The woman is at the right third of the frame. The weathered wooden platform extends over still, reflective water mirroring the sinking sun. She arrives at the shoreward end of the platform, the splintered plank waiting ahead. The foundation consists of thick, water-logged timber pilings driven deep into the lakebed, their surfaces carved by decades of waterline staining. Above the water, the walking deck is formed by broad wooden planks that have silvered and greyed under the sun and rain. Gaps between the boards reveal glimpses of the dark water below, while rusted bolts and iron brackets secure the structure to the crossbeams. The handrail runs along both sides, its top smoothed by years of weather and touch, ending abruptly at the open edge. The wood grain is deeply pronounced, catching the low-angle dusk light and casting long, parallel shadows across the deck.",
+    "She walks from the shoreward end of the platform onto the splintered plank, her pace slowing as the cool damp wood meets her soles. Overhanging willow branches dip toward the water nearby. Dusk settles over the lake as the fading sunlight paints the glassy water in long strokes of gold and straw. The place is a weathered wooden platform extending out over the still, reflective surface. At the shoreward end of the platform, a narrow dirt path meets the first splintered plank. The path runs between the row of iron mooring rings bolted to the side and the low railings that frame the open view. The far wooden pilings anchor the structure into the darkening shallows. Overhanging willow branches dip toward the water, their leaves brushing the surface. In the distance, a cabin window glows against the twilight. The air is cool and still, holding the last warmth of the day against the damp wood.",
+    "She moves from the splintered plank toward the low railings, the gold-painted water reflecting the fading day. Overhanging willow branches dip toward the water nearby. Dusk settles over the lake as the fading sunlight paints the glassy water in long strokes of gold and straw. The place is a weathered wooden platform extending out over the still, reflective surface. At the shoreward end of the platform, a narrow dirt path meets the first splintered plank. The path runs between the row of iron mooring rings bolted to the side and the low railings that frame the open view. The far wooden pilings anchor the structure into the darkening shallows. Overhanging willow branches dip toward the water, their leaves brushing the surface. In the distance, a cabin window glows against the twilight. The air is cool and still, holding the last warmth of the day against the damp wood.",
+    "The woman is at the right third of the frame. She steps from the low railings toward the far wooden pilings, the twilight lake stretching out around her. The splintered plank trails behind her. The foundation consists of thick, water-logged timber pilings driven deep into the lakebed, their surfaces carved by decades of waterline staining. Above the water, the walking deck is formed by broad wooden planks that have silvered and greyed under the sun and rain. Gaps between the boards reveal glimpses of the dark water below, while rusted bolts and iron brackets secure the structure to the crossbeams. The handrail runs along both sides, its top smoothed by years of weather and touch, ending abruptly at the open edge. The wood grain is deeply pronounced, catching the low-angle dusk light and casting long, parallel shadows across the deck.",
+    "The woman is seen from behind. Overcast light filters through a dense canopy of crimson maples, illuminating the thick carpet of fallen leaves at the foot of the trail. The forest floor is blanketed in a thick carpet of fallen leaves, their rust and brown hues blending into the damp soil. A narrow dirt path cuts through the center, flanked by a moss-covered boulder and a rusted trail marker. A fallen log lies across a small dip, leading the eye toward a wooden bench where a lantern hangs from a bracket on a nearby post.",
+    "She walks steadily along the foot of the trail, a thick carpet of fallen leaves surrounding the path as she looks ahead. Overcast skies diffuse the light through a dense canopy of crimson and orange maples. The ground is dry and covered in a thick carpet of fallen leaves. A narrow dirt path winds through the trees, beginning at the foot of the trail and ending at the far end of the path. Along the route stand a moss-covered boulder, a rusted trail marker, a fallen log, and a wooden bench. A lantern hangs from a rusted bracket on a weathered post. The air feels still, carrying the scent of damp earth and woodsmoke drifting from a distant chimney.",
+    "She passes a moss-covered boulder and a rusted trail marker, walking toward a wooden bench as she looks ahead. Overcast skies diffuse the light through a dense canopy of crimson and orange maples. The ground is dry and covered in a thick carpet of fallen leaves. A narrow dirt path winds through the trees, beginning at the foot of the trail and ending at the far end of the path. Along the route stand a moss-covered boulder, a rusted trail marker, a fallen log, and a wooden bench. A lantern hangs from a rusted bracket on a weathered post. The air feels still, carrying the scent of damp earth and woodsmoke drifting from a distant chimney.",
+    "The woman is seen from behind. She reaches the far end of the path, the dense canopy opening slightly as she looks toward the distant stream. The forest floor is blanketed in a thick carpet of fallen leaves, their rust and brown hues blending into the damp soil. A narrow dirt path cuts through the center, flanked by a moss-covered boulder and a rusted trail marker. A fallen log lies across a small dip, leading the eye toward a wooden bench where a lantern hangs from a bracket on a nearby post.",
+    "She stands at the stone steps, the arched masonry crossing spanning the shallow, leaf-strewn stream beneath a late afternoon sky, wet stones gleaming near the central archway. Weathered blocks of masonry curve upward to form the central archway, their surfaces textured by years of exposure. The stone steps anchor the approach, each tread worn smooth by passing footsteps. Mortar fills the gaps between blocks, binding the structure firmly to the earth. The wooden handrail runs parallel to the steps, its grain darkened by moisture. Sunlight catches the rust tones on the weathered surfaces, while charcoal shadows pool in the recesses of the arch.",
+    "She steps onto the stone steps, her hands hovering near the wooden handrail as she begins to cross the arch. The arched masonry crossing spans a shallow, leaf-strewn stream beneath a late afternoon sky. The stone steps rise from the near bank, leading alongside a wooden handrail toward the central archway. Fallen leaves carpet the dry ground, while the wet stones gleam near the waterline. A flickering lantern hangs from the masonry, casting a steady glow over the path. The stream bed shifts between shallow pools and exposed gravel, connecting the near bank to the far bank. Sunlight filters through the canopy, painting the rust and charcoal tones across the landscape.",
+    "The woman is seen from behind. Her boots move carefully over wet stones, fallen leaves swirling around her ankles near the stream bed. The arched masonry crossing spans a shallow, leaf-strewn stream beneath a late afternoon sky. The stone steps rise from the near bank, leading alongside a wooden handrail toward the central archway. Fallen leaves carpet the dry ground, while the wet stones gleam near the waterline. A flickering lantern hangs from the masonry, casting a steady glow over the path. The stream bed shifts between shallow pools and exposed gravel, connecting the near bank to the far bank. Sunlight filters through the canopy, painting the rust and charcoal tones across the landscape.",
+    "She reaches the far bank, pausing to look back at the bridge and the forest behind her, the view opening toward winter. Weathered blocks of masonry curve upward to form the central archway, their surfaces textured by years of exposure. The stone steps anchor the approach, each tread worn smooth by passing footsteps. Mortar fills the gaps between blocks, binding the structure firmly to the earth. The wooden handrail runs parallel to the steps, its grain darkened by moisture. Sunlight catches the rust tones on the weathered surfaces, while charcoal shadows pool in the recesses of the arch.",
+    "The woman is seen from behind. A wide static shot frames the steep incline blanketed in deep, undisturbed white snow. She stands at the foot of the dirt road, looking up toward the door. A narrow track winds from the lower ground, its edges defined by ridges of displaced snow. The surface bears the faint imprint of previous passage, a subtle guide that leads the eye toward the rising ground. The path disappears into the white near the base of the hill, merging with the slope to form a seamless ascent toward the illuminated shelter.",
+    "The woman is seen from behind. A medium shot follows her climbing the path, trampling the fresh snow with steady, deliberate steps. She moves up the steep incline from the foot of the dirt road toward the door. A narrow track winds from the lower ground, its edges defined by ridges of displaced snow. The surface bears the faint imprint of previous passage, a subtle guide that leads the eye toward the rising ground. The path disappears into the white near the base of the hill, merging with the slope to form a seamless ascent toward the illuminated shelter.",
+    "The woman is seen from behind. A close shot looks up at the lit window against the darkening sky, promising warmth and shelter. She stands at the door, gazing up at the lit window. A steep incline rises from the foot of the dirt road, its surface blanketed in deep, undisturbed snow that catches the fading evening light. At the crest, a small cabin anchors the horizon, its walls glowing with the amber warmth of a flickering cabin fire visible through the glass. A single lit window marks the shelter against the cool white valley, while the silent slope connects the lower path to the door.",
+    "The woman is at the right third of the frame, seen from behind. A wide shot captures her cresting the hill with the cabin fully visible on the horizon. She stands at the door, the vast white valley stretching behind her. A narrow track winds from the lower ground, its edges defined by ridges of displaced snow. The surface bears the faint imprint of previous passage, a subtle guide that leads the eye toward the rising ground. The path disappears into the white near the base of the hill, merging with the slope to form a seamless ascent toward the illuminated shelter.",
+    "The woman is at the right third of the frame, seen from behind. A wide static shot frames the isolated shelter glowing warmly against the night, contrasting cool exterior with interior light. She stands at the wooden door, the amber light spilling from the window onto the snow below. Amber light spills from the window onto the snow, creating a sharp boundary between the warm interior glow and the cool white landscape. The light illuminates the texture of the trampled path and the rough grain of the timber planks near the door. The glow extends across the stone foundation, highlighting the contrast between the heated shelter and the surrounding winter environment.",
+    "The woman is seen from behind. A medium shot follows her walking the trampled snow path toward the wooden door, guided by packed snow. A small wooden shelter stands on a snowy incline. The structure features a pitched roof heavy with undisturbed white drifts. A stone chimney rises from the ridge. The walls are dark timber planks. A single window glows with amber light, casting a warm spill onto the snow below. The light reveals a stone foundation. A wooden door is set into the timber wall. A path of trampled snow leads to the door. The shelter is isolated against the dark sky.",
+    "The woman is seen from behind. A close shot focuses on her turning back to look over the white valley, then facing the door to acknowledge the year's passage. A small wooden shelter stands on a snowy incline. The structure features a pitched roof heavy with undisturbed white drifts. A stone chimney rises from the ridge. The walls are dark timber planks. A single window glows with amber light, casting a warm spill onto the snow below. The light reveals a stone foundation. A wooden door is set into the timber wall. A path of trampled snow leads to the door. The shelter is isolated against the dark sky.",
+    "The woman is at the right third of the frame, seen from behind. A wide shot shows her stepping inside as the wooden door closes, framing the warm interior light near the window. She steps through the wooden door, sealing the amber glow inside. Amber light spills from the window onto the snow, creating a sharp boundary between the warm interior glow and the cool white landscape. The light illuminates the texture of the trampled path and the rough grain of the timber planks near the door. The glow extends across the stone foundation, highlighting the contrast between the heated shelter and the surrounding winter environment."
+   ]
+  },
+  {
+   "projectId": "4e372351-0600-4c26-b1ac-73ede9f89665",
+   "name": "Bandwidth: Four Seasons (take 5)",
+   "sketchPrompts": [
+    "The woman is seen from behind. Dawn light spills across the damp earth, catching on the wooden gate and the single iron lantern beside it. A wooden gate marks the entry point, flanked by mossy posts that guide movement inward. A straight stone path runs between a weathered stone step and a heavy wooden door at the rear wall. A single iron lantern hangs beside the entrance, casting a cool, steady glow against the mortar. The layout defines a clear passage, framed by the low stone wall and the open sky above.",
+    "She moves from the heavy timber entrance toward the wooden gate. Dawn light spills across a meadow of wildflowers, catching on damp earth scattered with cherry blossom petals. A low profile of weathered stone blocks rises under an open sky, its rough-hewn corners softened by creeping vines. A wooden gate marks the entry point, flanked by mossy posts, leading to a straight stone path that runs between a weathered stone step and a heavy wooden door at the rear wall. A single iron lantern hangs beside the entrance, casting a cool glow against cream-colored mortar. A wooden bench rests near the far corner. The ground remains wet with morning dew, reflecting the pale sky. A low stone wall curves around the side, guiding movement toward the gate. The space holds stillness, defined by quiet masonry geometry and a soft gradient of early morning.",
+    "The place opens at a mossy gate where the earth meets the sky. Beyond it lies a damp stone path cutting through a field of swaying wildflowers. Pink petals separate from the upper branches and float downward in slow arcs. They catch the morning sun, turning translucent as they cross the light. Some land on the damp stone path, settling into the shallow grooves. Others rest on the wet soil near the swaying wildflowers, creating scattered patterns against the green stems. The movement is steady, driven by the gentle push of the air.",
+    "A medium view of her walking along the damp stone path. The swaying wildflowers bend under the gentle breeze. The place opens at a mossy gate where the earth meets the sky. Beyond it lies a damp stone path that cuts through an open field. Swaying wildflowers fill the meadow, their stems bending under a light breeze. Above, a canopy of pink petals drifts downward, catching the cool morning air. A morning sun filters through the branches, casting soft shadows across the terrain. The path leads to a wooden fence that marks the far edge, separating the wild grass from the dry soil. The ground holds patches of wet soil near the entrance and dry grass further out.",
+    "She pauses near the damp stone path, looking down at the swaying wildflowers. The place opens at a mossy gate where the earth meets the sky. Beyond it lies a damp stone path that cuts through an open field. Swaying wildflowers fill the meadow, their stems bending under a light breeze. Above, a canopy of pink petals drifts downward, catching the cool morning air. A morning sun filters through the branches, casting soft shadows across the terrain. The path leads to a wooden fence that marks the far edge, separating the wild grass from the dry soil. The ground holds patches of wet soil near the entrance and dry grass further out.",
+    "She stands at the damp stone path, looking up at the canopy as pink petals drift downward through the cool morning air. The morning sun filters through the branches, casting soft shadows across the terrain. Pink petals separate from the upper branches and float downward in slow arcs. They catch the morning sun, turning translucent as they cross the light. Some land on the damp stone path, settling into the shallow grooves. Others rest on the wet soil near the swaying wildflowers, creating scattered patterns against the green stems. The movement is steady, driven by the gentle push of the air.",
+    "The woman is at the left third of the frame. She walks along the damp stone path, the swaying wildflowers rising beside her. The path leads toward the wooden fence at the meadow's edge, where dry grass patches catch the morning sun. The place opens at a mossy gate where the earth meets the sky. Beyond it lies a damp stone path that cuts through an open field. Swaying wildflowers fill the meadow, their stems bending under a light breeze. Above, a canopy of pink petals drifts downward, catching the cool morning air. A morning sun filters through the branches, casting soft shadows across the terrain. The path leads to a wooden fence that marks the far edge, separating the wild grass from the dry soil. The ground holds patches of wet soil near the entrance and dry grass further out.",
+    "She stands at the damp stone path, the swaying wildflowers swaying in the breeze behind her. The morning sun casts long soft shadows across the terrain as she looks toward the far edge. Pink petals separate from the upper branches and float downward in slow arcs. They catch the morning sun, turning translucent as they cross the light. Some land on the damp stone path, settling into the shallow grooves. Others rest on the wet soil near the swaying wildflowers, creating scattered patterns against the green stems. The movement is steady, driven by the gentle push of the air.",
+    "The damp stone path stretches through the open field, bordered by the swaying wildflowers and leading toward the wooden fence that marks the far edge. Dry grass patches catch the morning light as the path continues into the distance. Pink petals separate from the upper branches and float downward in slow arcs. They catch the morning sun, turning translucent as they cross the light. Some land on the damp stone path, settling into the shallow grooves. Others rest on the wet soil near the swaying wildflowers, creating scattered patterns against the green stems. The movement is steady, driven by the gentle push of the air.",
+    "The woman is seen from behind. Endless stalks of golden wheat sway under a vast, clear sky at midday. The dry earth holds a worn track beginning at the foot of a path that cuts straight through the center. She stands at the foot of a path, looking toward the far stone marker. The worn track exposes compacted earth where the topsoil has been compressed over time. An iron lantern stands firmly at the edge of the cleared ground, its vertical form breaking the horizontal sweep of the crop. A weathered wooden post rises from the dry earth, showing vertical grain and faded surface texture. Beside it rests a stone cairn constructed from flat, layered rocks that catch the direct overhead light. The contrast between the manufactured metal and wood against the natural stone anchors the open space, providing fixed reference points against the shifting plant life.",
+    "The woman is seen from behind. She walks along the worn track, her pace steady against the backdrop of swaying wheat. A weathered wooden post rises from the dry earth beside her, showing vertical grain and faded surface texture. The worn track exposes compacted earth where the topsoil has been compressed over time. An iron lantern stands firmly at the edge of the cleared ground, its vertical form breaking the horizontal sweep of the crop. A weathered wooden post rises from the dry earth, showing vertical grain and faded surface texture. Beside it rests a stone cairn constructed from flat, layered rocks that catch the direct overhead light. The contrast between the manufactured metal and wood against the natural stone anchors the open space, providing fixed reference points against the shifting plant life.",
+    "The dry earth shows a network of fine cracks, broken occasionally by sparse patches of hardened clay. An iron lantern stands firmly at the edge of the cleared ground, its dark metal contrasting with the pale straw. Endless stalks of golden wheat sway under a vast, clear sky at midday. The dry earth holds a worn track beginning at the foot of a path that cuts straight through the center, leading to the far stone marker. Along the route stands an iron lantern on a cast base, its dark metal contrasting with the pale straw. Further down, a weathered wooden post marks the boundary, next to a low stone cairn piled with local rock. Above, direct sunlight washes the scene in bright gold, while scattered amber glow reflects off the bent stalks, creating a continuous ripple of warm tones across the undulating terrain.",
+    "The woman is at the right third of the frame. A weathered wooden post rises from the dry earth, showing vertical grain and faded surface texture. Beside it rests a stone cairn constructed from flat, layered rocks that catch the direct overhead light. She approaches the far stone marker, its position marking the end of the track. The worn track exposes compacted earth where the topsoil has been compressed over time. An iron lantern stands firmly at the edge of the cleared ground, its vertical form breaking the horizontal sweep of the crop. A weathered wooden post rises from the dry earth, showing vertical grain and faded surface texture. Beside it rests a stone cairn constructed from flat, layered rocks that catch the direct overhead light. The contrast between the manufactured metal and wood against the natural stone anchors the open space, providing fixed reference points against the shifting plant life.",
+    "The woman is seen from behind. Weathered wooden planks stretch across the dusk expanse, anchored to the shoreline path by rusted iron mooring cleats. The structure rests on submerged pilings that meet the calm water surface, leading toward a pair of vertical railing posts that frame the horizon line. She stands at the shoreline path, looking toward the dock edge. The weathered wooden planks form a continuous walkway, their grain highlighted by the low angle of the sun. Rusted iron mooring cleats bolt into the deck at regular intervals, providing fixed anchor points along the length. Vertical railing posts rise at the far end, creating a repeating silhouette against the darkening sky. The dock edge curves slightly where the platform meets the open water, guiding the eye toward the distant hills.",
+    "The woman is seen from behind. A woman stands at the shoreline path, looking toward the weathered wooden planks. The weathered wooden planks reflect the dusk sky. The weathered wooden planks form a continuous walkway, their grain highlighted by the low angle of the sun. Rusted iron mooring cleats bolt into the deck at regular intervals, providing fixed anchor points along the length. Vertical railing posts rise at the far end, creating a repeating silhouette against the darkening sky. The dock edge curves slightly where the platform meets the open water, guiding the eye toward the distant hills.",
+    "The weathered wooden planks stretch across the frame, their damp surface mirroring the amber sky above. The iron mooring cleats anchor the timber to the water. Weathered wooden planks stretch across the dusk expanse, anchored to the shoreline path by rusted iron mooring cleats. The structure rests on submerged pilings that meet the calm water surface, leading toward a pair of vertical railing posts that frame the horizon line. A dusk lantern mounted on the near shore wall casts a steady amber glow onto the damp timber, reflecting against the wet lake surface. The gold-tinted sky mirrors the polished deck boards, while the water laps gently against the dock edge. The entire platform sits under the open sky, tracking the quiet transition from late afternoon to evening.",
+    "The woman is at the left third of the frame. A woman stands at the railing posts, looking back toward the shoreline path. The weathered wooden planks stretch behind her. Weathered wooden planks stretch across the dusk expanse, anchored to the shoreline path by rusted iron mooring cleats. The structure rests on submerged pilings that meet the calm water surface, leading toward a pair of vertical railing posts that frame the horizon line. A dusk lantern mounted on the near shore wall casts a steady amber glow onto the damp timber, reflecting against the wet lake surface. The gold-tinted sky mirrors the polished deck boards, while the water laps gently against the dock edge. The entire platform sits under the open sky, tracking the quiet transition from late afternoon to evening.",
+    "The woman is at the right third of the frame. A woman stands at the dock edge, looking toward the open water. The weathered wooden planks stretch behind her toward the shoreline path. The weathered wooden planks form a continuous walkway, their grain highlighted by the low angle of the sun. Rusted iron mooring cleats bolt into the deck at regular intervals, providing fixed anchor points along the length. Vertical railing posts rise at the far end, creating a repeating silhouette against the darkening sky. The dock edge curves slightly where the platform meets the open water, guiding the eye toward the distant hills.",
+    "She stands at the wooden stile as sunlight filters through the dense canopy of red and orange maple leaves, casting long shadows across the narrow dirt path. A worn trail of packed earth winds through the trees, its surface covered in a mosaic of fallen leaves. The path narrows between the mossy root and the fallen trunk, creating a natural corridor that guides the eye toward the clearing. Footprints are faintly visible in the soft dirt, marking a quiet route through the dense woods.",
+    "She stands at the wooden stile, her gaze fixed on the narrow dirt path ahead. Sunlight filters through a dense canopy of tall trees ablaze with red and orange leaves, casting long shadows across a narrow dirt path. A weathered wooden stile marks the entrance, leading past a mossy root and a fallen trunk to a small clearing beside a clear stream. The ground is dry, covered in a thick layer of crisp foliage. A rusted iron lantern hangs from a low branch, its glass empty but catching the afternoon glow.",
+    "The crisp autumn air fills her lungs as she pauses at the wooden stile, her breath visible in the cool light. A worn trail of packed earth winds through the trees, its surface covered in a mosaic of fallen leaves. The path narrows between the mossy root and the fallen trunk, creating a natural corridor that guides the eye toward the clearing. Footprints are faintly visible in the soft dirt, marking a quiet route through the dense woods.",
+    "Fallen leaves in brick red and lime drift past her shoulders, carried by the breeze toward the clearing. The wooden stile stands in the foreground. A worn trail of packed earth winds through the trees, its surface covered in a mosaic of fallen leaves. The path narrows between the mossy root and the fallen trunk, creating a natural corridor that guides the eye toward the clearing. Footprints are faintly visible in the soft dirt, marking a quiet route through the dense woods.",
+    "The woman is at the left third of the frame. An old stone span stretches across a clear stream, its worn steps leading from the near end of the path to the far stone arch. Worn stone steps rise beside a central wooden plank, bordered by an iron railing that catches the afternoon sun. The near end of the path meets the first worn stone steps, which curve gently upward toward the central wooden plank. An iron railing runs along the span, guiding the line toward the far stone arch. A stone lantern stands on the outer parapet, its glass panels catching the fading light. The structure frames the water below, creating a continuous line of texture from bank to bank.",
+    "The woman is at the left third of the frame. She stands at the near end of the path, looking toward the central wooden plank as the iron railing catches the afternoon light. The near end of the path meets the first worn stone steps, which curve gently upward toward the central wooden plank. An iron railing runs along the span, guiding the line toward the far stone arch. A stone lantern stands on the outer parapet, its glass panels catching the fading light. The structure frames the water below, creating a continuous line of texture from bank to bank.",
+    "The iron railing and central wooden plank frame the view downward to the wet stream flowing steadily beneath the damp masonry. An old stone span stretches across a clear stream, its worn steps leading from the near end of the path to the far stone arch. Worn stone steps rise beside a central wooden plank, bordered by an iron railing that catches the afternoon sun. A stone lantern sits quietly on the parapet, casting a soft glow over the damp masonry. Fallen leaves in brick red and lime drift across the dry surface, while the wet stream flows steadily beneath the span. The structure stands intact, framing the water and the surrounding forest canopy.",
+    "She stands at the central wooden plank, looking toward the far stone arch. An old stone span stretches across a clear stream, its worn steps leading from the near end of the path to the far stone arch. Worn stone steps rise beside a central wooden plank, bordered by an iron railing that catches the afternoon sun. A stone lantern sits quietly on the parapet, casting a soft glow over the damp masonry. Fallen leaves in brick red and lime drift across the dry surface, while the wet stream flows steadily beneath the span. The structure stands intact, framing the water and the surrounding forest canopy.",
+    "The woman is at the right third of the frame, seen from behind. She stands at the far stone arch, looking toward the stone lantern. An old stone span stretches across a clear stream, its worn steps leading from the near end of the path to the far stone arch. Worn stone steps rise beside a central wooden plank, bordered by an iron railing that catches the afternoon sun. A stone lantern sits quietly on the parapet, casting a soft glow over the damp masonry. Fallen leaves in brick red and lime drift across the dry surface, while the wet stream flows steadily beneath the span. The structure stands intact, framing the water and the surrounding forest canopy.",
+    "The steep incline rises, blanketed in undisturbed fresh snow. She stands at the cabin, looking out over the white valley. The structure sits at the summit, a dark shape against the bright expanse. The path widens slightly at the threshold, where the snow deepens around the foundation and the warm light spills onto the ground.",
+    "She climbs toward the cabin, breath visible in the cold late afternoon light. A steep incline rises from a snow-covered dirt road, leading past a weathered stone bridge buried under fresh drifts. The path winds upward toward a small cabin nestled on the ridge, its single lit window casting a warm glow against the white valley. Shadows stretch across the undisturbed snow as the late afternoon light fades over the distant charcoal hills.",
+    "Shadows stretch across the undisturbed snow as she walks toward the cabin. The structure sits at the summit, a dark shape against the bright expanse. The path widens slightly at the threshold, where the snow deepens around the foundation and the warm light spills onto the ground.",
+    "She reaches the timber structure, the warm light glowing against the darkening sky. A steep incline rises from a snow-covered dirt road, leading past a weathered stone bridge buried under fresh drifts. The path winds upward toward a small cabin nestled on the ridge, its single lit window casting a warm glow against the white valley. Shadows stretch across the undisturbed snow as the late afternoon light fades over the distant charcoal hills.",
+    "A small timber structure rests on the snowy hilltop at twilight. A short path of packed snow leads to the entrance at the top of the incline. She stands at the short path, looking toward the entrance. Frost clings to the eaves. A short path of packed snow ends at the wooden door, flanked by low snowdrifts. The timber planks of the cabin wall run vertically, darkened by age and moisture. The single window sits centered above the entrance, its glass clear and glowing. Warm illumination spills outward, illuminating the rough-hewn step and the surrounding frost.",
+    "The woman is at the left third of the frame, seen from behind, her eyes on the wooden door. She walks the short packed snow path, looking ahead toward the wooden door. A small timber cabin rests on the snowy hilltop at twilight, its single window glowing against the white valley. A short path of packed snow leads to the wooden door at the top of the incline. The exterior walls are lined with weathered planks, and frost clings to the eaves. The lit window casts a warm pool of light onto the snowdrifts near the threshold. The sky fades into charcoal tones above the distant tree line, while the cold air holds the landscape in stillness.",
+    "The woman is at the left third of the frame, her eyes resting on the snowy hilltop. She pauses at the short path, looking out over the snowy hilltop. A small timber cabin rests on the snowy hilltop at twilight, its single window glowing against the white valley. A short path of packed snow leads to the wooden door at the top of the incline. The exterior walls are lined with weathered planks, and frost clings to the eaves. The lit window casts a warm pool of light onto the snowdrifts near the threshold. The sky fades into charcoal tones above the distant tree line, while the cold air holds the landscape in stillness.",
+    "The woman is seen from behind. She turns at the short path and walks toward the wooden door, stepping inside. A short path of packed snow ends at the wooden door, flanked by low snowdrifts. The timber planks of the cabin wall run vertically, darkened by age and moisture. The single window sits centered above the entrance, its glass clear and glowing. Warm illumination spills outward, illuminating the rough-hewn step and the surrounding frost.",
+    "Warm light from the single window welcomes her as she waits near the wooden door. A small timber cabin rests on the snowy hilltop at twilight, its single window glowing against the white valley. A short path of packed snow leads to the wooden door at the top of the incline. The exterior walls are lined with weathered planks, and frost clings to the eaves. The lit window casts a warm pool of light onto the snowdrifts near the threshold. The sky fades into charcoal tones above the distant tree line, while the cold air holds the landscape in stillness."
+   ]
+  }
+ ],
+ "evaluation": {
+  "projectId": "5cb4c5b2-bedf-428c-be29-5e8e48476d2a",
+  "name": "Director evaluation 2026-11-23 (agent test)",
+  "treatment": "Bandwidth leaves the Stone Farmhouse at dawn, her footsteps soft on the stone path. She walks slowly through the Golden Wheat Field, the wind rustling the tall golden stalks. She stops at the jetty at the lake, where the water is still and mirror-like. She stares into it, her face quiet, her breath shallow. The wind moves the wheat, but the water remains motionless, reflecting the sky and the distant hills. She does not move, does not speak, only watches. The silence is deep, unbroken. The sun rises higher, the light stretching across the field and the water. She stays at the jetty and does not walk back to the farmhouse.",
+  "brief": "",
+  "look": {
+   "id": "a85e25f1-3814-4db0-b3d8-35f8b5d2154e",
+   "kind": "film.look",
+   "key": "",
+   "version": 1,
+   "passVersion": "film-look@6#request-guidance@1",
+   "status": "rejected",
+   "createdAt": "2026-11-23T11:57:34.070Z",
+   "content": {
+    "chosen": null,
+    "pitches": [
+     {
+      "anchors": [
+       "stone path",
+       "iron lantern",
+       "golden wheat stalks",
+       "mirror water"
+      ],
+      "capture": null,
+      "cast": [
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "form": "a woman",
+        "why": "adopted library character"
+       }
+      ],
+      "castForm": "human",
+      "idea": "A restrained documentary style focusing on texture and natural light as the sun rises.",
+      "keyFrames": [
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "stone-farmhouse",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "medium",
+        "title": "Gate Exit",
+        "words": "A figure steps through the wooden gate onto the weathered stone path."
+       },
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "golden-wheat-field",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "wide",
+        "title": "Wheat Path",
+        "words": "Tall golden stalks sway gently around a narrow dirt track."
+       },
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "lake-jetty",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "close",
+        "title": "Lake Reflection",
+        "words": "Still blue water mirrors the pale sky above the wooden jetty."
+       }
+      ],
+      "letter": "A",
+      "logline": "Bandwidth walks from the farmhouse through the wheat field to the lake, captured in a quiet photographic sequence.",
+      "medium": {
+       "family": "photographic",
+       "phrase": "matte surface, soft focus"
+      },
+      "palette": [
+       {
+        "group": "palette-1",
+        "hex": "#2F5234",
+        "name": "forest green",
+        "role": "foliage and moss"
+       },
+       {
+        "group": "palette-1",
+        "hex": "#7F7F7F",
+        "name": "grey",
+        "role": "stone and sky"
+       },
+       {
+        "group": "palette-2",
+        "hex": "#86BFE3",
+        "name": "sky blue",
+        "role": "dawn atmosphere"
+       },
+       {
+        "group": "palette-2",
+        "hex": "#BFE3EE",
+        "name": "ice blue",
+        "role": "water surface"
+       }
+      ],
+      "places": [
+       {
+        "id": "stone-farmhouse",
+        "kind": "built",
+        "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+        "name": "Stone Farmhouse",
+        "oneLine": "A quiet structure with stone walls",
+        "paletteGroup": "palette-1",
+        "scale": "close",
+        "timeOfDay": "dawn"
+       },
+       {
+        "id": "golden-wheat-field",
+        "kind": "natural",
+        "locationId": "d58e5951-4955-40e1-8b4a-1995e429d357",
+        "name": "Golden Wheat Field",
+        "oneLine": "A vast field of tall golden stalks",
+        "paletteGroup": "palette-1",
+        "scale": "vast",
+        "timeOfDay": "dawn"
+       },
+       {
+        "id": "lake-jetty",
+        "kind": "built",
+        "name": "Lake Jetty",
+        "oneLine": "A weathered wooden platform at the water's edge",
+        "paletteGroup": "palette-2",
+        "scale": "close",
+        "timeOfDay": "dawn"
+       }
+      ],
+      "risks": [
+       {
+        "axis": "exposure consistency",
+        "what": "Natural light changes rapidly at dawn"
+       }
+      ],
+      "story": [
+       {
+        "intention": "Follow her slow walk and final stillness at the water's edge",
+        "placeIds": [
+         "stone-farmhouse",
+         "golden-wheat-field",
+         "lake-jetty"
+        ],
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1"
+       }
+      ],
+      "styleId": null,
+      "styleName": null,
+      "title": "Morning Stillness",
+      "visualLaw": "Light reveals form; shadow holds space.",
+      "worldSentence": "The dawn air holds the weight of quiet footsteps and rustling grain."
+     },
+     {
+      "anchors": [
+       "dirt track",
+       "woven wheat",
+       "rusted gate",
+       "glass water"
+      ],
+      "capture": null,
+      "cast": [
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "form": "a woman",
+        "why": "adopted library character"
+       }
+      ],
+      "castForm": "human",
+      "idea": "Focus on material texture and the quiet persistence of the landscape as Bandwidth moves through it.",
+      "keyFrames": [
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "stone-farmhouse",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "medium",
+        "title": "Morning Gate",
+        "words": "A quiet doorway framed by mossy posts and rough stone steps."
+       },
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "golden-wheat-field",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "wide",
+        "title": "Golden Stalks",
+        "words": "Dense rows of wheat bend under a pale morning sky."
+       },
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "lake-jetty",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "close",
+        "title": "Jetty Stillness",
+        "words": "A wooden pier extends into perfectly calm water."
+       }
+      ],
+      "letter": "B",
+      "logline": "A tactile photographic approach emphasizing the contrast between the rough field and the smooth lake surface.",
+      "medium": {
+       "family": "photographic",
+       "phrase": "matte finish, high contrast"
+      },
+      "palette": [
+       {
+        "group": "palette-1",
+        "hex": "#7A5A3A",
+        "name": "raw umber",
+        "role": "earth and wood"
+       },
+       {
+        "group": "palette-1",
+        "hex": "#8C6A3A",
+        "name": "bronze",
+        "role": "wheat and metal"
+       },
+       {
+        "group": "palette-2",
+        "hex": "#B3CDE3",
+        "name": "powder blue",
+        "role": "dawn sky"
+       },
+       {
+        "group": "palette-2",
+        "hex": "#D8D2C4",
+        "name": "oyster",
+        "role": "water surface"
+       }
+      ],
+      "places": [
+       {
+        "id": "stone-farmhouse",
+        "kind": "built",
+        "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+        "name": "Stone Farmhouse",
+        "oneLine": "A quiet structure with stone walls",
+        "paletteGroup": "palette-1",
+        "scale": "close",
+        "timeOfDay": "dawn"
+       },
+       {
+        "id": "golden-wheat-field",
+        "kind": "natural",
+        "locationId": "d58e5951-4955-40e1-8b4a-1995e429d357",
+        "name": "Golden Wheat Field",
+        "oneLine": "A vast field of tall golden stalks",
+        "paletteGroup": "palette-1",
+        "scale": "vast",
+        "timeOfDay": "dawn"
+       },
+       {
+        "id": "lake-jetty",
+        "kind": "built",
+        "name": "Lake Jetty",
+        "oneLine": "A weathered wooden platform at the water's edge",
+        "paletteGroup": "palette-2",
+        "scale": "close",
+        "timeOfDay": "dawn"
+       }
+      ],
+      "risks": [
+       {
+        "axis": "staging consistency",
+        "what": "Wind movement varies across the field"
+       }
+      ],
+      "story": [
+       {
+        "intention": "Highlight the journey's physical weight and eventual pause",
+        "placeIds": [
+         "stone-farmhouse",
+         "golden-wheat-field",
+         "lake-jetty"
+        ],
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1"
+       }
+      ],
+      "styleId": null,
+      "styleName": null,
+      "title": "Grain and Glass",
+      "visualLaw": "Texture defines the path; reflection holds the gaze.",
+      "worldSentence": "The wind shapes the field while the water holds its breath."
+     },
+     {
+      "anchors": [
+       "stone wall",
+       "tall grain",
+       "weathered jetty",
+       "flat water"
+      ],
+      "capture": null,
+      "cast": [
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "form": "a woman",
+        "why": "adopted library character"
+       }
+      ],
+      "castForm": "human",
+      "idea": "Emphasize the vastness of the environment and the character's quiet observation as the sun rises.",
+      "keyFrames": [
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "stone-farmhouse",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "wide",
+        "title": "Path Start",
+        "words": "A low stone wall curves into an open meadow."
+       },
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "golden-wheat-field",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "medium",
+        "title": "Field Walk",
+        "words": "A narrow dirt path cuts through swaying grain."
+       },
+       {
+        "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+        "placeId": "lake-jetty",
+        "presence": "cast",
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1",
+        "size": "close",
+        "title": "Water Watch",
+        "words": "The wooden edge meets the bright sky in the water."
+       }
+      ],
+      "letter": "C",
+      "logline": "A minimalist photographic composition focusing on scale and light stretching across the landscape.",
+      "medium": {
+       "family": "photographic",
+       "phrase": "smooth tonal gradation"
+      },
+      "palette": [
+       {
+        "group": "palette-1",
+        "hex": "#5B6770",
+        "name": "slate",
+        "role": "stone and path"
+       },
+       {
+        "group": "palette-1",
+        "hex": "#EDEBE4",
+        "name": "chalk",
+        "role": "dawn light"
+       },
+       {
+        "group": "palette-2",
+        "hex": "#3D8FD6",
+        "name": "azure",
+        "role": "clear sky"
+       },
+       {
+        "group": "palette-2",
+        "hex": "#2A7AB9",
+        "name": "cerulean",
+        "role": "deep water"
+       }
+      ],
+      "places": [
+       {
+        "id": "stone-farmhouse",
+        "kind": "built",
+        "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+        "name": "Stone Farmhouse",
+        "oneLine": "A quiet structure with stone walls",
+        "paletteGroup": "palette-1",
+        "scale": "close",
+        "timeOfDay": "dawn"
+       },
+       {
+        "id": "golden-wheat-field",
+        "kind": "natural",
+        "locationId": "d58e5951-4955-40e1-8b4a-1995e429d357",
+        "name": "Golden Wheat Field",
+        "oneLine": "A vast field of tall golden stalks",
+        "paletteGroup": "palette-1",
+        "scale": "vast",
+        "timeOfDay": "dawn"
+       },
+       {
+        "id": "lake-jetty",
+        "kind": "built",
+        "name": "Lake Jetty",
+        "oneLine": "A weathered wooden platform at the water's edge",
+        "paletteGroup": "palette-2",
+        "scale": "close",
+        "timeOfDay": "dawn"
+       }
+      ],
+      "risks": [
+       {
+        "axis": "lighting direction",
+        "what": "Sun position shifts quickly"
+       }
+      ],
+      "story": [
+       {
+        "intention": "Frame the journey as a slow transition from earth to water",
+        "placeIds": [
+         "stone-farmhouse",
+         "golden-wheat-field",
+         "lake-jetty"
+        ],
+        "sceneId": "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1"
+       }
+      ],
+      "styleId": null,
+      "styleName": null,
+      "title": "Dawn Horizon",
+      "visualLaw": "Space breathes; light guides the eye.",
+      "worldSentence": "Silence stretches across the land as the sun climbs."
+     }
+    ],
+    "version": 1
+   },
+   "findings": [
+    {
+     "code": "SURFACE-PHOTO",
+     "message": "A planner-authored photograph uses its medium and colours; its invented surface line was dropped.",
+     "path": "pitches[1].capture",
+     "severity": "report"
+    },
+    {
+     "code": "LIBRARY-PALETTE",
+     "message": "Pitch A's colours for Golden Wheat Field (forest green, grey) share no name with the colours measured in its picture (bronze, raw umber, sky blue, ice blue, powder blue, walnut, silver, oyster).",
+     "path": "pitches[0].places[1].paletteGroup",
+     "severity": "report"
+    },
+    {
+     "code": "LIBRARY-PALETTE",
+     "message": "Pitch B's colours for Stone Farmhouse (raw umber, bronze) share no name with the colours measured in its picture (forest green, grey, slate, soot, graphite, charcoal, chalk, white).",
+     "path": "pitches[1].places[0].paletteGroup",
+     "severity": "report"
+    },
+    {
+     "code": "LIBRARY-PALETTE",
+     "message": "Pitch C's colours for Golden Wheat Field (slate, chalk) share no name with the colours measured in its picture (bronze, raw umber, sky blue, ice blue, powder blue, walnut, silver, oyster).",
+     "path": "pitches[2].places[1].paletteGroup",
+     "severity": "report"
+    },
+    {
+     "code": "W22",
+     "match": "Bandwidth",
+     "measuredRef": "design §8.1 W22, R3; a named person scored identity 0.218 against a 0.343 stranger floor; decdcc9d names Zero in 23 of 51 prompts, pending H20",
+     "message": "\"pitches[0].logline\" names Bandwidth. Identity comes from the reference image, and a name in render text is drawn as a stranger or as a logotype. Use the form and pronoun (\"the man ... he\").",
+     "path": "pitches[0].logline",
+     "severity": "report"
+    },
+    {
+     "code": "W22",
+     "match": "Bandwidth",
+     "measuredRef": "design §8.1 W22, R3; a named person scored identity 0.218 against a 0.343 stranger floor; decdcc9d names Zero in 23 of 51 prompts, pending H20",
+     "message": "\"pitches[1].idea\" names Bandwidth. Identity comes from the reference image, and a name in render text is drawn as a stranger or as a logotype. Use the form and pronoun (\"the man ... he\").",
+     "path": "pitches[1].idea",
+     "severity": "report"
+    },
+    {
+     "code": "LEAK-PROJECT",
+     "match": "narrow dirt path cuts through",
+     "measuredRef": "design §4.7 B4 (exemplar leak), extended across pieces (owner, NO BLEED, 2026-09-24)",
+     "message": "\"pitches[2].keyFrames[1].words\" repeats words from project \"Bandwidth: Four Seasons (take 4)\" (dcc99095) storyboard panels (\"narrow dirt path cuts through\"). Nothing from another piece may reach this one.",
+     "path": "pitches[2].keyFrames[1].words",
+     "retakeNote": "this field repeats a run of words from another piece on this install. Rewrite it in this piece's own words.",
+     "severity": "gate",
+     "source": "project \"Bandwidth: Four Seasons (take 4)\" (dcc99095) storyboard panels"
+    }
+   ]
+  },
+  "places": {
+   "golden-wheat-field": {
+    "id": "99d7db73-f5f7-4c80-b4d6-981606e316bb",
+    "kind": "film.design.place",
+    "key": "golden-wheat-field",
+    "version": 1,
+    "passVersion": "film-design-place@7#request-guidance@1",
+    "status": "draft",
+    "createdAt": "2026-11-23T12:35:56.040Z",
+    "content": {
+     "allowedSceneIds": [
+      "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1"
+     ],
+     "facets": [
+      {
+       "id": "facet-wheat-light",
+       "paragraph": "Sunlight filters through the tall golden wheat stalks, casting long soft shadows across the dry ground. The wind moves the grain in slow waves, bending the stalks toward the water. The still lake surface reflects the clear sky above, mirroring the pale horizon line. Shallow water pools around the base of the wooden dock, catching the daylight. The scene holds a steady visual rhythm, defined by natural texture and quiet atmospheric presence.",
+       "subject": "wheat and water"
+      }
+     ],
+     "furniture": [
+      "path",
+      "wooden dock",
+      "lamp post"
+     ],
+     "id": "golden-wheat-field",
+     "kind": "natural",
+     "locationId": "d58e5951-4955-40e1-8b4a-1995e429d357",
+     "name": "Golden Wheat Field",
+     "paletteGroupId": "palette-1",
+     "paragraph": "The sun warms the dry earth as tall golden wheat stalks sway in the afternoon breeze. A foot of a dirt path marks the entry, passing a wooden fence post and leading between dense rows of stalks toward a weathered wooden dock at the edge of a still lake. A lamp post stands midway through the field, beside a low stone bench. A single hanging lantern rests on the lamp post. The ground is dry and hard-packed, with shallow water pooling in the lake basin. The horizon stretches wide under a clear sky.",
+     "practicalLights": [
+      "hanging lantern"
+     ],
+     "setting": "exterior",
+     "surfaces": [
+      "dry",
+      "water"
+     ],
+     "timeOfDay": "day"
+    },
+    "findings": [
+     {
+      "code": "LIBRARY-PLACE-LINK",
+      "message": "Linked to your library place Golden Wheat Field, which the chosen pitch staged here. Review it and accept, or select another location.",
+      "path": "locationId",
+      "severity": "report"
+     },
+     {
+      "code": "HANDS",
+      "match": "holds a",
+      "measuredRef": "AGENTS.md 'Check the hands'; vb_pitch.md pitch C 'leans against a turning brass valve' (2026-09-24)",
+      "message": "\"facets[0].paragraph\" puts a hand on something (holds a). Hands on objects are drawn large, doubled and with the wrong fingers; give the hands nothing to do, or frame above them.",
+      "path": "facets[0].paragraph",
+      "severity": "gate"
+     }
+    ]
+   },
+   "lake-jetty": {
+    "id": "ab37a90c-a02c-42ab-86f5-173674d4269a",
+    "kind": "film.design.place",
+    "key": "lake-jetty",
+    "version": 1,
+    "passVersion": "film-design-place@7#request-guidance@1",
+    "status": "draft",
+    "createdAt": "2026-11-23T12:54:58.508Z",
+    "content": {
+     "allowedSceneIds": [
+      "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1"
+     ],
+     "facets": [
+      {
+       "id": "platform-structure",
+       "paragraph": "The weathered wooden platform shows years of exposure, with grain patterns running lengthwise along each board. Moss collects in the grooves near the shore, softening the transition between land and structure. The planks show slight warping from moisture cycles, creating subtle ridges that catch the low light. Rusted nails peek through the surface at regular intervals, securing the framework to the underlying supports. The wood absorbs the cool morning tones, appearing almost silver-grey where the dawn light hits directly.",
+       "subject": "wooden platform and shore interface"
+      },
+      {
+       "id": "water-interface",
+       "paragraph": "The lake surface lies completely flat, acting as a smooth plane that captures the pale sky and distant shoreline. Ripples barely disturb the mirror water near the platform edge, where the damp wood meets the shallow depth. Small aquatic plants cluster around the submerged posts, their dark silhouettes contrasting with the ice blue tones. The water reflects the structural lines of the platform, doubling the visual weight of the wooden ladder and iron cleat. Gentle vapor rises from the cooler surface, blurring the boundary between lake and atmosphere.",
+       "subject": "lake surface and reflections"
+      },
+      {
+       "id": "dawn-lighting",
+       "paragraph": "Dawn illumination wraps the scene in a low-contrast wash, eliminating harsh edges and pooling in the crevices of the wood. The practical lantern emits a steady, warm point of light that contrasts with the surrounding sky blue and ice blue gradients. Shadows remain soft and graduated, stretching long across the walkway as the sun climbs. The atmosphere holds a quiet stillness, with moisture settling on every surface and fading slowly into the brightening sky. Light reveals the texture of the wood while shadow holds the deeper recesses of the structure.",
+       "subject": "atmospheric illumination and shadow"
+      }
+     ],
+     "furniture": [
+      "wooden gate",
+      "weathered plank walkway",
+      "iron cleat",
+      "stone bollard",
+      "wooden ladder"
+     ],
+     "id": "lake-jetty",
+     "kind": "built",
+     "name": "Lake Jetty",
+     "paletteGroupId": "palette-2",
+     "paragraph": "Dawn light washes over the weathered wooden platform extending into the still lake. A wooden gate marks the entry point, opening onto a weathered plank walkway that stretches toward the water. Along the center, an iron cleat sits beside a stone bollard, while a wooden ladder rests against the far edge for exit. A dim practical lantern hangs from a rusted bracket, casting a soft amber glow against the pale sky. The morning air hangs calm, catching the first light as it settles on the damp wood and glassy surface.",
+     "practicalLights": [
+      "practical lantern"
+     ],
+     "setting": "exterior",
+     "surfaces": [
+      "wet",
+      "water"
+     ],
+     "timeOfDay": "dawn"
+    },
+    "findings": [
+     {
+      "code": "LEAK-PROJECT",
+      "match": "weathered wooden platform extending still",
+      "measuredRef": "design §4.7 B4 (exemplar leak), extended across pieces (owner, NO BLEED, 2026-09-24)",
+      "message": "\"paragraph\" repeats words from project \"Bandwidth: Four Seasons (take 4)\" (dcc99095) storyboard panels (\"weathered wooden platform extending still\"). Nothing from another piece may reach this one.",
+      "path": "paragraph",
+      "retakeNote": "this field repeats a run of words from another piece on this install. Rewrite it in this piece's own words.",
+      "severity": "gate",
+      "source": "project \"Bandwidth: Four Seasons (take 4)\" (dcc99095) storyboard panels"
+     }
+    ]
+   },
+   "stone-farmhouse": {
+    "id": "31d25b19-230c-41f5-9528-681c4cc3d397",
+    "kind": "film.design.place",
+    "key": "stone-farmhouse",
+    "version": 1,
+    "passVersion": "film-design-place@7#request-guidance@1",
+    "status": "draft",
+    "createdAt": "2026-11-23T13:35:29.873Z",
+    "content": {
+     "allowedSceneIds": [
+      "scene-fa9045a2f72ecfa2261ee7e3e9188a2cff3ee17174d2dec95ce67b8c9237d735-1"
+     ],
+     "facets": [
+      {
+       "id": "mossy-entrance",
+       "paragraph": "The wooden gate in the centre stands flanked by mossy posts that rise from the damp earth. Scattered cherry blossom petals carpet the ground around the base, catching the dawn light. The rough texture of the weathered stone blocks meets the smooth curve of the moss, while the cream-colored mortar glows softly in the low angle of the sun. A straight stone path leads inward, bordered by the creeping vines that soften the structure's corners.",
+       "subject": "Mossy Posts and Gate"
+      },
+      {
+       "id": "dew-reflection",
+       "paragraph": "The ground remains wet with morning dew, creating a mirror-like surface that reflects the pale sky above. The damp earth holds the weight of the early light, with a cool glow spreading across the meadow of wildflowers. Blooming trees frame the open sky, their branches casting soft shadows over the stone wall that curves around the side. The atmosphere is still, defined by the quiet geometry of the masonry and the gentle gradient of dawn.",
+       "subject": "Wet Ground and Sky"
+      }
+     ],
+     "furniture": [
+      "wooden gate in the centre",
+      "stone path",
+      "stone steps",
+      "wooden door",
+      "wall lantern in the centre"
+     ],
+     "id": "stone-farmhouse",
+     "kind": "built",
+     "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+     "name": "Stone Farmhouse",
+     "paletteGroupId": "palette-1",
+     "paragraph": "A low profile of weathered stone blocks rises from a meadow of wildflowers beneath blooming trees under the open sky. Dawn light spills across the damp earth, catching on scattered cherry blossom petals that carpet the ground. A wooden gate in the centre marks the entry point, flanked by mossy posts, leading to a straight stone path that runs between stone steps and a wooden door at the rear wall. A wall lantern in the centre hangs beside the entrance, casting a cool glow against the cream-colored mortar. The structure sits quietly, its rough-hewn corners softened by creeping vines. A wooden bench rests near the far corner. A low stone wall curves around the side. The ground remains wet with morning dew, reflecting the pale sky above.",
+     "practicalLights": [
+      "wall lantern in the centre"
+     ],
+     "setting": "exterior",
+     "surfaces": [
+      "wet"
+     ],
+     "timeOfDay": "dawn"
+    },
+    "findings": [
+     {
+      "code": "LIBRARY-PLACE-LINK",
+      "message": "Linked to your library place Stone Farmhouse, which the chosen pitch staged here. Review it and accept, or select another location.",
+      "path": "locationId",
+      "severity": "report"
+     },
+     {
+      "code": "LEAK-PROJECT",
+      "match": "damp earth scattered cherry blossom",
+      "measuredRef": "design §4.7 B4 (exemplar leak), extended across pieces (owner, NO BLEED, 2026-09-24)",
+      "message": "\"facets[0].paragraph\" repeats words from project \"Bandwidth: Four Seasons (take 5)\" (4e372351) storyboard panels (\"damp earth scattered cherry blossom\"). Nothing from another piece may reach this one.",
+      "path": "facets[0].paragraph",
+      "retakeNote": "this field repeats a run of words from another piece on this install. Rewrite it in this piece's own words.",
+      "severity": "gate",
+      "source": "project \"Bandwidth: Four Seasons (take 5)\" (4e372351) storyboard panels"
+     }
+    ]
+   }
+  }
+ }
+}

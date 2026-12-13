@@ -1,0 +1,82 @@
+{
+  "schema": "forensics-reference-corpus-sources/v1",
+  "policy": "Independently sourced public files with verified redistribution terms, pinned to an exact revision or URL and preserved byte for byte. Expectations describe instrument and admission behaviour only. No file carries an authenticity, manipulation or synthesis label, and nothing here qualifies a detector.",
+  "sources": {
+    "c2pa-public-testfiles": {
+      "name": "C2PA public test files",
+      "home": "https://github.com/c2pa-org/public-testfiles",
+      "revision": "22beccc075707475b038d8789d0136c009e43143",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+      "documents": [
+        "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/LICENSE",
+        "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/README.md",
+        "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/README.md"
+      ]
+    },
+    "exiftool-13.60": {
+      "name": "ExifTool 13.60 distribution test images",
+      "home": "https://github.com/exiftool/exiftool",
+      "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+      "documents": ["https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/README"]
+    },
+    "blender-durian": {
+      "name": "Sintel (Durian Open Movie Project)",
+      "home": "https://durian.blender.org/",
+      "revision": "download.blender.org, Last-Modified 2010-05-12",
+      "license": "CC-BY-3.0",
+      "attribution": "(c) copyright Blender Foundation | durian.blender.org. CC BY 3.0.",
+      "documents": ["https://durian.blender.org/sharing/"]
+    },
+    "blender-peach": {
+      "name": "Big Buck Bunny (Peach Open Movie Project)",
+      "home": "https://peach.blender.org/",
+      "revision": "download.blender.org, Last-Modified 2008-03-18",
+      "license": "CC-BY-3.0",
+      "attribution": "(c) copyright 2008, Blender Foundation | www.bigbuckbunny.org. CC BY 3.0.",
+      "documents": ["https://peach.blender.org/about/"]
+    },
+    "xiph-open-movie-sources": {
+      "name": "Xiph.Org Test Media: open-movie lossless sources",
+      "home": "https://media.xiph.org/",
+      "revision": "media.xiph.org, as served on acquisition",
+      "license": "CC-BY-3.0 (Sintel) and CC-BY-2.5 (Elephants Dream)",
+      "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org.",
+      "documents": ["https://media.xiph.org/", "https://orange.blender.org/", "https://durian.blender.org/sharing/"]
+    }
+  },
+  "rejected": [
+    {"source": "FFmpeg FATE suite", "url": "https://fate-suite.ffmpeg.org/", "decision": "rejected", "reason": "No redistribution licence is stated for the suite or for individual samples, so its terms are unclear."},
+    {"source": "ExifTool sample images page", "url": "https://exiftool.org/sample_images.html", "decision": "rejected", "reason": "Third-party camera samples with no stated licence. The distribution's own Perl-licensed test images are used instead."},
+    {"source": "NIST CFReDS", "url": "https://cfreds.nist.gov/", "decision": "deferred", "reason": "The datasets are case and disk images at gigabyte scale. No small standalone media file was identified without bulk download. Deferred, not rejected on licence."},
+    {"source": "Xiph derf y4m sequences", "url": "https://media.xiph.org/video/derf/", "decision": "not used", "reason": "Raw y4m sequences are gigabyte scale, and several have mixed provenance. The open-movie sources hosted beside them are used instead."}
+  ],
+  "originals": [
+    {"id": "c2pa-adobe-A", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/adobe-20220124-A.jpg", "kind": "image/jpeg", "purpose": "JPEG without Content Credentials", "documented": {"c2pa": "No Content Credentials (source README)"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-adobe-C", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/adobe-20220124-C.jpg", "detailed": "legacy/1.4/image/jpeg/manifests/adobe-20220124-C/detailed.json", "kind": "image/jpeg", "purpose": "One claim, signed with the C2PA Tool test certificate (not on a trust list)", "documented": {"c2pa": "One ingredient (source README); validation codes in detailed.json"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-adobe-CA", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/adobe-20220124-CA.jpg", "detailed": "legacy/1.4/image/jpeg/manifests/adobe-20220124-CA/detailed.json", "kind": "image/jpeg", "purpose": "Claim with a parent ingredient", "documented": {"c2pa": "One ingredient (source README)"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-adobe-E-dat-CA", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/adobe-20220124-E-dat-CA.jpg", "detailed": "legacy/1.4/image/jpeg/manifests/adobe-20220124-E-dat-CA/detailed.json", "kind": "image/jpeg", "purpose": "Negative C2PA case: hard-binding hash mismatch", "documented": {"c2pa": "Invalid credentials: Hard binding hash mismatch (source README)"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-adobe-E-sig-CA", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/adobe-20220124-E-sig-CA.jpg", "detailed": "legacy/1.4/image/jpeg/manifests/adobe-20220124-E-sig-CA/detailed.json", "kind": "image/jpeg", "purpose": "Negative C2PA case: invalid signature", "documented": {"c2pa": "Invalid credentials: Invalid signature (source README)"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-adobe-E-uri-CA", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/adobe-20220124-E-uri-CA.jpg", "detailed": "legacy/1.4/image/jpeg/manifests/adobe-20220124-E-uri-CA/detailed.json", "kind": "image/jpeg", "purpose": "Negative C2PA case: assertion URI hash mismatch", "documented": {"c2pa": "Invalid credentials: Assertion URI hash mismatch (source README)"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-adobe-XCA", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/adobe-20220124-XCA.jpg", "detailed": "legacy/1.4/image/jpeg/manifests/adobe-20220124-XCA/detailed.json", "kind": "image/jpeg", "purpose": "Negative C2PA case: off-golden-path hash mismatch", "documented": {"c2pa": "Incomplete credentials: Hash mismatch (source README)"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-nikon-building", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/nikon-20221019-building.jpeg", "detailed": "legacy/1.4/image/jpeg/manifests/nikon-20221019-building/detailed.json", "kind": "image/jpeg", "purpose": "Camera-produced JPEG with C2PA; claim signature mismatch per source", "documented": {"c2pa": "Invalid credentials: Claim signature mismatch (source README)"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-truepic-landscape", "source": "c2pa-public-testfiles", "path": "legacy/1.4/image/jpeg/truepic-20230212-landscape.jpg", "detailed": "legacy/1.4/image/jpeg/manifests/truepic-20230212-landscape/detailed.json", "kind": "image/jpeg", "purpose": "Camera capture with EXIF and C2PA; full-resolution photograph", "documented": {"c2pa": "Example of camera capture details, e.g. Exif metadata (source README)"}, "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "c2pa-truepic-zoetrope", "source": "c2pa-public-testfiles", "path": "legacy/1.4/video/mp4/truepic-20230212-zoetrope.mp4", "detailed": "legacy/1.4/video/mp4/manifests/truepic-20230212-zoetrope/detailed.json", "kind": "video/mp4", "purpose": "MP4 video with C2PA", "documented": {"c2pa": "Video with a manifest store (source directory)"}, "expect": {"c2pa": "by-mp4-brand", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "c2pa-adobe-pdf", "source": "c2pa-public-testfiles", "path": "legacy/1.4/pdf/adobe-20240110-single_manifest_store.pdf", "detailed": "legacy/1.4/pdf/manifests/adobe-20240110-single_manifest_store/detailed.json", "kind": "application/pdf", "purpose": "PDF with C2PA: a format the installed reader does not open", "documented": {"c2pa": "Single manifest store (source directory)"}, "expect": {"c2pa": "refused:c2pa-format-unsupported", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "exiftool-Canon", "source": "exiftool-13.60", "path": "t/images/Canon.jpg", "kind": "image/jpeg", "purpose": "Canon MakerNotes metadata in a minimal JPEG", "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "exiftool-GPS", "source": "exiftool-13.60", "path": "t/images/GPS.jpg", "kind": "image/jpeg", "purpose": "GPS metadata in a minimal JPEG", "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "exiftool-XMP", "source": "exiftool-13.60", "path": "t/images/XMP.jpg", "kind": "image/jpeg", "purpose": "Extensive XMP metadata in a JPEG", "expect": {"c2pa": "eligible", "jpeg-structure": "eligible", "pixel-domain": "by-dimensions"}},
+    {"id": "exiftool-TIFF", "source": "exiftool-13.60", "path": "t/images/ExifTool.tif", "kind": "image/tiff", "purpose": "TIFF with metadata: not opened by the C2PA reader", "expect": {"c2pa": "refused:c2pa-format-unsupported", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "exiftool-PNG", "source": "exiftool-13.60", "path": "t/images/PNG.png", "kind": "image/png", "purpose": "PNG with textual metadata", "expect": {"c2pa": "eligible", "jpeg-structure": "eligible-not-applicable", "pixel-domain": "by-dimensions"}},
+    {"id": "exiftool-QuickTime", "source": "exiftool-13.60", "path": "t/images/QuickTime.mov", "kind": "video/quicktime", "purpose": "Minimal QuickTime file with metadata atoms", "expect": {"c2pa": "by-mp4-brand", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "exiftool-RIFF-WAV", "source": "exiftool-13.60", "path": "t/images/RIFF.wav", "kind": "audio/wav", "purpose": "Minimal WAV with RIFF INFO metadata", "expect": {"c2pa": "refused:c2pa-format-unsupported", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "exiftool-CanonRaw", "source": "exiftool-13.60", "path": "t/images/CanonRaw.cr2", "kind": "image/x-canon-cr2", "purpose": "Camera raw: a format outside the image instruments", "expect": {"c2pa": "refused:c2pa-format-unsupported", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "exiftool-JXL", "source": "exiftool-13.60", "path": "t/images/JXL.jxl", "kind": "image/jxl", "purpose": "22-byte JPEG XL stub: an extreme unsupported boundary case", "expect": {"c2pa": "refused:c2pa-format-unsupported", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "blender-sintel-trailer-mp4", "source": "blender-durian", "url": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4", "kind": "video/mp4", "purpose": "H.264/AAC MP4 open-movie trailer", "expect": {"c2pa": "by-mp4-brand", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "blender-bbb-trailer-ogg", "source": "blender-peach", "url": "https://download.blender.org/peach/trailer/trailer_400p.ogg", "kind": "video/ogg", "purpose": "Theora/Vorbis Ogg open-movie trailer", "expect": {"c2pa": "refused:c2pa-format-unsupported", "jpeg-structure": "eligible-not-applicable"}},
+    {"id": "xiph-sintel-frame-png", "source": "xiph-open-movie-sources", "license": "CC-BY-3.0", "url": "https://media.xiph.org/sintel/sintel-1080-png/00010000.png", "kind": "image/png", "purpose": "Lossless rendered open-movie frame (PNG)", "expect": {"c2pa": "eligible", "jpeg-structure": "eligible-not-applicable", "pixel-domain": "by-dimensions"}},
+    {"id": "xiph-elephants-dream-flac", "source": "xiph-open-movie-sources", "license": "CC-BY-2.5", "url": "https://media.xiph.org/ED/ED-CM-St-16bit.flac", "kind": "audio/flac", "purpose": "16-bit stereo FLAC open-movie soundtrack", "expect": {"c2pa": "refused:c2pa-format-unsupported", "jpeg-structure": "refused:source-not-jpeg"}}
+  ]
+}

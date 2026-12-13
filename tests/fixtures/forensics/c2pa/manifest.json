@@ -1,0 +1,131 @@
+{
+  "schema": "forensic-c2pa-fixture/v1",
+  "purpose": "Known embedded signed C2PA asset; distinguish asset binding and cryptographic signature from signer trust.",
+  "upstream": {
+    "repository": "https://github.com/contentauth/c2pa-rs",
+    "releaseTag": "c2pa-v0.91.1",
+    "commit": "b979441f403653af036ff37e811487a80a050460",
+    "path": "sdk/tests/fixtures/C.jpg",
+    "sourceUrl": "https://github.com/contentauth/c2pa-rs/blob/b979441f403653af036ff37e811487a80a050460/sdk/tests/fixtures/C.jpg",
+    "downloadUrl": "https://raw.githubusercontent.com/contentauth/c2pa-rs/b979441f403653af036ff37e811487a80a050460/sdk/tests/fixtures/C.jpg"
+  },
+  "license": {
+    "spdx": "MIT",
+    "file": "LICENSE-MIT",
+    "sourceUrl": "https://github.com/contentauth/c2pa-rs/blob/b979441f403653af036ff37e811487a80a050460/LICENSE-MIT",
+    "selection": "Upstream offers MIT OR Apache-2.0; this copy uses MIT."
+  },
+  "imageProvenance": {
+    "kind": "upstream-generated-gradient",
+    "recipeUrl": "https://github.com/contentauth/c2pa-rs/blob/b979441f403653af036ff37e811487a80a050460/make_test_images/tests.json",
+    "generatorUrl": "https://github.com/contentauth/c2pa-rs/blob/b979441f403653af036ff37e811487a80a050460/make_test_images/src/make_test_images.rs#L339",
+    "observedClaimGenerator": "make_test_images/0.33.1 c2pa-rs/0.33.1",
+    "note": "Copied fixture bytes unchanged; the repository release pin is distinct from the historical claim-generator version."
+  },
+  "files": {
+    "C.jpg": {
+      "byteLength": 132518,
+      "sha256": "a2d14755db55de67a47c04090340d8266e892367be4104a45626d7a6fa6e9ffd"
+    },
+    "LICENSE-MIT": {
+      "byteLength": 1083,
+      "sha256": "89375a50de90d2dcaa04406086da832ad452ebcaf6ab402ef3d51b8401a67c71"
+    },
+    "sdk-0.91.1-reader.json": {
+      "byteLength": 4056,
+      "sha256": "2a920898655d195a6495743780c62926e671b61e9aa0fb02110bce393973872b"
+    }
+  },
+  "observedReader": {
+    "referenceVersion": "0.91.1",
+    "mode": "offline, verify_after_reading=true, ocsp_fetch=false, remote_manifest_fetch=false",
+    "format": "image/jpeg",
+    "activeManifest": "contentauth:urn:uuid:b2b1f7fa-b119-4de1-9c0d-c97fbea3f2c3",
+    "successCodes": [
+      "assertion.dataHash.match",
+      "claimSignature.validated",
+      "claimSignature.insideValidity",
+      "timeStamp.validated",
+      "timeStamp.trusted"
+    ],
+    "failureCodes": [
+      "signingCredential.untrusted"
+    ],
+    "informationalCodes": [
+      "signingCredential.ocsp.skipped"
+    ],
+    "source": "validation_results.activeManifest bins; validation_status alone omits successful checks"
+  },
+  "limits": [
+    "Test certificate/gradient fixture, not authentic capture evidence.",
+    "Valid signature and asset binding do not establish the truth of the image or asserted author.",
+    "No Cockpit trust-anchor set is configured; SDK timestamp trust status is retained separately from signer trust.",
+    "No network fetch or fresh revocation check occurred.",
+    "This is one positive SDK fixture, not a C2PA conformance suite.",
+    "The retained reader JSON is actual sandbox output; execution paths and private data are excluded."
+  ],
+  "qualification": {
+    "scope": "Explicit staged Spark CPU sandbox read; not a Cockpit evidence acquisition or experiment admission.",
+    "implementationSha256": "6dd8764c7532e3094d8ed7d46903e8a9c8b5966f5669ddf8d1dce0122cd9f792",
+    "environmentSha256": "a0fb460e706d4df6bcf3a6b060727a00679ca6a8f96ef69b4d8d9432c163268e",
+    "isolation": "landlock-seccomp-cgroup/v1",
+    "landlockAbi": 8,
+    "enforcedChecks": {
+      "scopedOriginalReadable": true,
+      "scopedOutputWritable": true,
+      "outsideReadDenied": true,
+      "homeReadDenied": true,
+      "procReadDenied": true,
+      "originalWriteDenied": true,
+      "originalChmodDenied": true,
+      "newFileDenied": true,
+      "symlinkDenied": true,
+      "hardlinkDenied": true,
+      "renameDenied": true,
+      "ipv4Denied": true,
+      "ipv6Denied": true,
+      "unixSocketDenied": true,
+      "forkDenied": true,
+      "gpuDenied": true,
+      "fileLimitEnforced": true,
+      "cpuAffinityOne": true,
+      "taskLimitEnforced": true,
+      "addressSpaceLimitEnforced": true
+    },
+    "maxTasks": 32,
+    "memoryMaxBytes": 2147483648,
+    "cpuParallelism": 1,
+    "parser": {
+      "tool": "c2pa",
+      "executableSha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+      "versionOutput": "c2pa-cffi0.91.1; official ARM64 archive dcbb3f52c5c90b4b1ddb9437347e184ea471a9cc05f0f6aad16c4faa4b536a17",
+      "arguments": [
+        "-I",
+        "-B",
+        "-S",
+        "{tool-script}",
+        "{tool-library}",
+        "{source}"
+      ],
+      "returnCode": 0,
+      "stdout": "command-01.stdout",
+      "stderr": "command-01.stderr",
+      "fileByteCap": 4194304,
+      "wallSeconds": 0.15307847689837217,
+      "cpuUserSeconds": 0.092772,
+      "cpuSystemSeconds": 0.021485,
+      "maxResidentBytes": 24907776,
+      "measurementScope": "wait4 for this exact parser process and its threads; excludes service controller"
+    },
+    "reportSha256": "c3608baafda2548a4dd059088538d14ab7c63ef40b6c75383923e99d2f8073df",
+    "projectedAxes": {
+      "manifestPresence": "present",
+      "assetBinding": "valid",
+      "signature": "valid",
+      "timestamp": "valid",
+      "signerTrust": "unknown",
+      "revocation": "unknown",
+      "ingredientAvailability": "unknown"
+    }
+  }
+}

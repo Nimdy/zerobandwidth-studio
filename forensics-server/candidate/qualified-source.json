@@ -1,0 +1,126 @@
+{
+  "schema": "forensic-qualified-candidate-source/v1",
+  "sources": [
+    {
+      "byteLength": 25494,
+      "name": "abstract_ipc.py",
+      "sha256": "4bc8760d59be18314f4117885e9a74239e91aa5341582cab2f2c2f547631063e"
+    },
+    {
+      "byteLength": 34837,
+      "name": "analyzer_cpu.py",
+      "sha256": "1a3f21811f3e2767a787e35d9729dac0ed8ffe1e687b87f007f0011bf1cbdcec"
+    },
+    {
+      "byteLength": 18933,
+      "name": "broker_candidate.py",
+      "sha256": "d99e2c196caa8ddb585b9f6f42ad33e207320bc0c6fed2552fedc695e3ea6521"
+    },
+    {
+      "byteLength": 13443,
+      "name": "broker_controls.py",
+      "sha256": "cb2289a33068912e21ae75380048e0f163573669d58bd692519795e0ce9875e9"
+    },
+    {
+      "byteLength": 9512,
+      "name": "broker_core.py",
+      "sha256": "fb8e898f90e4638a81491c533aa64dbc731e809c89b10bc1e06ac29f735f1f9c"
+    },
+    {
+      "byteLength": 34396,
+      "name": "broker_session.py",
+      "sha256": "2ae6dd9274eb53ad7a952b27656413aff7e88fdd8f99d546351c863ea38c7e69"
+    },
+    {
+      "byteLength": 3491,
+      "name": "candidate_filter.py",
+      "sha256": "0995df5b0fb4dc587d55b27c395eac6e9c7e3cb20bedd754cfb7ce9789936595"
+    },
+    {
+      "byteLength": 2752,
+      "name": "capture_case.py",
+      "sha256": "6d2115f088f0733e8fd0517f99462633a7820996c04f40697c5053798e0d9ad3"
+    },
+    {
+      "byteLength": 11698,
+      "name": "fd_manifest_contract.py",
+      "sha256": "a3a91095362326ed8f6fc6931b9c412761c6f5b5b866f46f2c108fd9b40ff17f"
+    },
+    {
+      "byteLength": 11619,
+      "name": "file_controls.py",
+      "sha256": "9daa513b674f305fd169b776396ee6fe097f5e19f6fdf673924e7f07506c7745"
+    },
+    {
+      "byteLength": 11763,
+      "name": "final_filter_witness.py",
+      "sha256": "2a9bd8b7e9c1c2ec9ba8a3aad7eaeb53d403c89ca5b2a3b182e4e470c177e429"
+    },
+    {
+      "byteLength": 12640,
+      "name": "final_image.py",
+      "sha256": "4e4104a23c35dc58ce86fdfd7cc8ecd9c9280695c29b85df5f23b42cfff054ff"
+    },
+    {
+      "byteLength": 23445,
+      "name": "ipc_fixture.py",
+      "sha256": "87d60bc38a477eac3811afd4b5559f4111270688c59009f4e57a880ea73be1ab"
+    },
+    {
+      "byteLength": 3561,
+      "name": "length_diagnostic.py",
+      "sha256": "7cf103bc57333904371e0dfaf5697e9c10e7f2dcd630bcba61e4192ef833b8d7"
+    },
+    {
+      "byteLength": 4502,
+      "name": "lifecycle_controls.py",
+      "sha256": "ce1a41573c9ce19efb0f91f1fed6f3817800c9f022a43f68fd2db175dd0ce482"
+    },
+    {
+      "byteLength": 16075,
+      "name": "private_evidence.py",
+      "sha256": "549ad78886cc928eced963c502150968c8298edf07ef3c491e14152691d9c65c"
+    },
+    {
+      "byteLength": 121369,
+      "name": "proc_cpu.py",
+      "sha256": "9471fc3667619ed0d44aad783bb8388076d21d6702c0f320c26f4b15a445e0b8"
+    },
+    {
+      "byteLength": 9783,
+      "name": "sandbox.py",
+      "sha256": "99f13c19f99541fdb27e5dee3a660aacdb6883bedb02f021f0efc56ef33f56e9"
+    },
+    {
+      "byteLength": 8406,
+      "name": "socket_observation.py",
+      "sha256": "cd8b447ee14edd12c8b854c2f834c5cd1678b132fea628755505bec948cd6375"
+    },
+    {
+      "byteLength": 1735,
+      "name": "socket_sentinel.py",
+      "sha256": "b4ce2c63851d93b9c10e6a3b7abc388897de147a934d27d96e2f93b8a8128a53"
+    },
+    {
+      "byteLength": 16511,
+      "name": "stdio_handoff.py",
+      "sha256": "49afb1fda01c6858af4d47f9c4a624dc6ad082a31cc5b1aab6bb6b9701a0ff41"
+    },
+    {
+      "byteLength": 10846,
+      "name": "task_controls.py",
+      "sha256": "405fcbde0fe95a309e47e95dcc4a9630585f3a682ca332249d15fbbe46df4a9a"
+    },
+    {
+      "byteLength": 14264,
+      "name": "trace_attach.py",
+      "sha256": "c992dd5c50d9d04db86903b7865c9905fb7bbb7b0237ae4f3c01cbb6d268269b"
+    },
+    {
+      "byteLength": 16951,
+      "name": "trusted_helper.py",
+      "sha256": "e953387739cf8a3bd58d628cea19fc0f18c92cba4df14d43537e0acedbf1d725"
+    }
+  ],
+  "upstreamFreezeSha256": "3dea3ba6ce9637c4d3c9c4a2355e73f23798dc1ee7cdf247965bed2d1c37a44f"
+}

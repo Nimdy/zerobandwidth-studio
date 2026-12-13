@@ -1,0 +1,1116 @@
+{
+ "_source": "Four Seasons take 7 (project 3b1b01d5-c6e7-463a-9260-0df899d78e9d), read by GET from the Spark on 2026-11-23: the accepted film-notes, film-look, film-scenes and film-design-place versions, copied as they are.",
+ "look": {
+  "content": {
+   "chosen": "A",
+   "pitches": [
+    {
+     "anchors": [
+      "weathered stone masonry",
+      "tall golden wheat stalks",
+      "slick stone bridge arches",
+      "snow-dusted timber cabin"
+     ],
+     "capture": null,
+     "cast": [
+      {
+       "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+       "form": "a woman",
+       "why": "The adopted source character is a human woman walking through the seasons."
+      }
+     ],
+     "castForm": "human",
+     "idea": "Realistic photographic framing that emphasizes the texture of the landscape and the subtle changes in natural light as Bandwidth moves through the four seasons.",
+     "keyFrames": [
+      {
+       "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+       "placeId": "stone-farmhouse",
+       "presence": "cast",
+       "sceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1",
+       "size": "medium",
+       "title": "Spring Gate",
+       "words": "A woman steps through a mossy wooden gate onto a damp stone path, cherry blossoms drifting around her."
+      }
+     ],
+     "letter": "A",
+     "logline": "A quiet, photographic observation of a woman walking through the turning of the year.",
+     "medium": {
+      "family": "photographic",
+      "phrase": "naturalistic documentary photography"
+     },
+     "palette": [
+      {
+       "group": "spring-palette",
+       "hex": "#2F5234",
+       "name": "forest green",
+       "role": "dominant meadow and foliage tones"
+      },
+      {
+       "group": "spring-palette",
+       "hex": "#EDEBE4",
+       "name": "chalk",
+       "role": "cherry blossom highlights and sky"
+      },
+      {
+       "group": "spring-palette",
+       "hex": "#7F7F7F",
+       "name": "grey",
+       "role": "stone farmhouse weathering"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#C9A13B",
+       "name": "gold",
+       "role": "wheat field and sun-drenched water"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#E3CF8A",
+       "name": "straw",
+       "role": "dried grass and jetty wood"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#E09A1F",
+       "name": "amber",
+       "role": "warm sunset reflection on the lake"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#C0272D",
+       "name": "red",
+       "role": "maple leaves drifting in the wind"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#C18A2B",
+       "name": "ochre",
+       "role": "sunlit forest floor and stream"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#5B6770",
+       "name": "slate",
+       "role": "stone bridge and overcast sky"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#F7F7F5",
+       "name": "white",
+       "role": "deep snow and hushed valley"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#B2B0AA",
+       "name": "ash grey",
+       "role": "frozen path and distant hills"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#F2E9D0",
+       "name": "cream",
+       "role": "soft interior cabin light and fireplace glow"
+      }
+     ],
+     "places": [
+      {
+       "id": "stone-farmhouse",
+       "kind": "built",
+       "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+       "name": "Stone Farmhouse",
+       "oneLine": "A low stone farmhouse opening onto a meadow of cherry blossoms",
+       "paletteGroup": "spring-palette",
+       "scale": "room",
+       "timeOfDay": "dawn"
+      },
+      {
+       "id": "summer-lake-jetty",
+       "kind": "built",
+       "name": "Summer Lake Jetty",
+       "oneLine": "A wooden jetty extending into still water beneath a golden wheat field",
+       "paletteGroup": "summer-palette",
+       "scale": "close",
+       "timeOfDay": "late afternoon"
+      },
+      {
+       "id": "maple-forest-bridge",
+       "kind": "built",
+       "name": "Maple Forest Bridge",
+       "oneLine": "An old stone bridge spanning a clear stream beneath a canopy of red leaves",
+       "paletteGroup": "autumn-palette",
+       "scale": "room",
+       "timeOfDay": "overcast"
+      },
+      {
+       "id": "winter-cabin-vista",
+       "kind": "built",
+       "name": "Winter Cabin Vista",
+       "oneLine": "A snow-covered hill overlooking a frozen valley, ending at a cabin with a lit window",
+       "paletteGroup": "winter-palette",
+       "scale": "vast",
+       "timeOfDay": "twilight"
+      }
+     ],
+     "risks": [
+      {
+       "axis": "structural",
+       "what": "Single source scene ID applied to four distinct seasonal moments"
+      }
+     ],
+     "story": [
+      {
+       "intention": "Spring departure from the farmhouse into the blossom meadow",
+       "placeIds": [
+        "stone-farmhouse"
+       ],
+       "sceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1"
+      }
+     ],
+     "styleId": null,
+     "styleName": null,
+     "title": "Seasonal Passage",
+     "visualLaw": "Light defines the season; the camera holds steady on the environment, allowing Bandwidth to move through the frame with deliberate, unhurried pacing.",
+     "worldSentence": "The world breathes in slow, seasonal cycles, capturing the woman's solitary journey through stone, wheat, maple, and snow with grounded realism."
+    },
+    {
+     "anchors": [
+      "halftone grain texture",
+      "vibrant pigment washes",
+      "ink-black shadow spotting",
+      "layered translucent overlays"
+     ],
+     "capture": "painted colour over line, ben-day dots, ink bleed at edges",
+     "cast": [
+      {
+       "needs": "a woman",
+       "why": "The source character requires a human form, but the drawn medium only supports drawn/light-being/nobody per eligibility JSON."
+      }
+     ],
+     "castForm": "drawn",
+     "idea": "Using a drawn medium with visible halftone grain and color misregistration, the environment shifts hue dramatically while the character remains a steady, grounded presence.",
+     "keyFrames": [
+      {
+       "characterId": null,
+       "placeId": "stone-farmhouse",
+       "presence": "anonymous",
+       "sceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1",
+       "size": "medium",
+       "title": "Spring Gate",
+       "words": "A woman steps through a mossy wooden gate onto a damp stone path, cherry blossoms drifting around her."
+      }
+     ],
+     "letter": "B",
+     "logline": "A drawn, graphic interpretation using layered color and visible line work to emphasize the emotional weight of each season.",
+     "medium": {
+      "family": "drawn",
+      "phrase": "Graphic Novel Ink, heavy black spotting, hatching"
+     },
+     "palette": [
+      {
+       "group": "spring-palette",
+       "hex": "#A6C83A",
+       "name": "lime",
+       "role": "fresh spring foliage wash"
+      },
+      {
+       "group": "spring-palette",
+       "hex": "#F7F7F5",
+       "name": "white",
+       "role": "blossom highlights"
+      },
+      {
+       "group": "spring-palette",
+       "hex": "#7F7F7F",
+       "name": "grey",
+       "role": "stone masonry"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#F28A1A",
+       "name": "tangerine",
+       "role": "heat haze and wheat fields"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#C9A13B",
+       "name": "gold",
+       "role": "sunset water reflection"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#F5BE98",
+       "name": "peach",
+       "role": "warm skin and wooden jetty"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#6B1E2A",
+       "name": "maroon",
+       "role": "deep autumn canopy"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#C18A2B",
+       "name": "ochre",
+       "role": "sunlit leaves and stream"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#5B6770",
+       "name": "slate",
+       "role": "stone bridge and shadows"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#E6E2DA",
+       "name": "pearl",
+       "role": "cold winter snow"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#B2B0AA",
+       "name": "ash grey",
+       "role": "frozen valley mist"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#F2E9D0",
+       "name": "cream",
+       "role": "interior cabin glow"
+      }
+     ],
+     "places": [
+      {
+       "id": "stone-farmhouse",
+       "kind": "built",
+       "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+       "name": "Stone Farmhouse",
+       "oneLine": "A low stone farmhouse opening onto a meadow of cherry blossoms",
+       "paletteGroup": "spring-palette",
+       "scale": "room",
+       "timeOfDay": "dawn"
+      },
+      {
+       "id": "summer-lake-jetty",
+       "kind": "built",
+       "name": "Summer Lake Jetty",
+       "oneLine": "A wooden jetty extending into still water beneath a golden wheat field",
+       "paletteGroup": "summer-palette",
+       "scale": "close",
+       "timeOfDay": "late afternoon"
+      },
+      {
+       "id": "maple-forest-bridge",
+       "kind": "built",
+       "name": "Maple Forest Bridge",
+       "oneLine": "An old stone bridge spanning a clear stream beneath a canopy of red leaves",
+       "paletteGroup": "autumn-palette",
+       "scale": "room",
+       "timeOfDay": "overcast"
+      },
+      {
+       "id": "winter-cabin-vista",
+       "kind": "built",
+       "name": "Winter Cabin Vista",
+       "oneLine": "A snow-covered hill overlooking a frozen valley, ending at a cabin with a lit window",
+       "paletteGroup": "winter-palette",
+       "scale": "vast",
+       "timeOfDay": "twilight"
+      }
+     ],
+     "risks": [
+      {
+       "axis": "aesthetic",
+       "what": "Graphic style may obscure naturalistic texture of library place"
+      }
+     ],
+     "story": [
+      {
+       "intention": "Spring departure from the farmhouse into the blossom meadow",
+       "placeIds": [
+        "stone-farmhouse"
+       ],
+       "sceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1"
+      }
+     ],
+     "styleId": "75b6eff5-b2ad-4474-a299-8405a8ab4ec3",
+     "styleName": "Nightline Draft",
+     "title": "Chromatic Cycles",
+     "visualLaw": "Color temperature dictates the emotional scale; linework sharpens in winter and softens in spring, mapping the internal rhythm of the year.",
+     "worldSentence": "The landscape is rendered through shifting graphic filters, transforming the natural world into a vivid, tactile experience of seasonal passage."
+    },
+    {
+     "anchors": [
+      "dried clay soil",
+      "stitched wool felt",
+      "practical miniature bulbs",
+      "cracked polymer joints"
+     ],
+     "capture": "dried clay splintering, visible stitching thread, finger-smudged grease, uneven felt texture, cracked polymer joints",
+     "cast": [
+      {
+       "needs": "a woman",
+       "why": "The source character requires a human form, but the sculpted medium only supports drawn/light-being/nobody per eligibility JSON."
+      }
+     ],
+     "castForm": "drawn",
+     "idea": "The environment is built from tactile materials like dried clay, felt, and wood. Macro depth of field focuses on textures, while practical lights simulate the shifting seasons.",
+     "keyFrames": [
+      {
+       "characterId": null,
+       "placeId": "stone-farmhouse",
+       "presence": "anonymous",
+       "sceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1",
+       "size": "medium",
+       "title": "Spring Gate",
+       "words": "A woman steps through a mossy wooden gate onto a damp stone path, cherry blossoms drifting around her."
+      }
+     ],
+     "letter": "C",
+     "logline": "A sculpted stop-motion approach using felt, clay, and practical miniature lighting to create a cozy, handcrafted atmosphere.",
+     "medium": {
+      "family": "sculpted",
+      "phrase": "Stop Motion, Felt And Clay, armature seams, macro depth of field, practical miniature light"
+     },
+     "palette": [
+      {
+       "group": "spring-palette",
+       "hex": "#6B7A3A",
+       "name": "moss",
+       "role": "spring felt and clay"
+      },
+      {
+       "group": "spring-palette",
+       "hex": "#E88AA5",
+       "name": "pink",
+       "role": "blossom accents"
+      },
+      {
+       "group": "spring-palette",
+       "hex": "#5B6770",
+       "name": "slate",
+       "role": "stone texture"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#E3CF8A",
+       "name": "straw",
+       "role": "summer clay wheat"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#E09A1F",
+       "name": "amber",
+       "role": "jetty wood and water glow"
+      },
+      {
+       "group": "summer-palette",
+       "hex": "#F5BE98",
+       "name": "peach",
+       "role": "warm skin tones"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#A2451F",
+       "name": "rust",
+       "role": "autumn clay leaves"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#9A4A2C",
+       "name": "burnt sienna",
+       "role": "forest floor texture"
+      },
+      {
+       "group": "autumn-palette",
+       "hex": "#5B6770",
+       "name": "slate",
+       "role": "stone bridge"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#F7F7F5",
+       "name": "white",
+       "role": "clay snow"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#8A8D8F",
+       "name": "pewter",
+       "role": "frozen path details"
+      },
+      {
+       "group": "winter-palette",
+       "hex": "#F2E9D0",
+       "name": "cream",
+       "role": "interior bulb glow"
+      }
+     ],
+     "places": [
+      {
+       "id": "stone-farmhouse",
+       "kind": "built",
+       "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+       "name": "Stone Farmhouse",
+       "oneLine": "A low stone farmhouse opening onto a meadow of cherry blossoms",
+       "paletteGroup": "spring-palette",
+       "scale": "room",
+       "timeOfDay": "dawn"
+      },
+      {
+       "id": "summer-lake-jetty",
+       "kind": "built",
+       "name": "Summer Lake Jetty",
+       "oneLine": "A wooden jetty extending into still water beneath a golden wheat field",
+       "paletteGroup": "summer-palette",
+       "scale": "close",
+       "timeOfDay": "late afternoon"
+      },
+      {
+       "id": "maple-forest-bridge",
+       "kind": "built",
+       "name": "Maple Forest Bridge",
+       "oneLine": "An old stone bridge spanning a clear stream beneath a canopy of red leaves",
+       "paletteGroup": "autumn-palette",
+       "scale": "room",
+       "timeOfDay": "overcast"
+      },
+      {
+       "id": "winter-cabin-vista",
+       "kind": "built",
+       "name": "Winter Cabin Vista",
+       "oneLine": "A snow-covered hill overlooking a frozen valley, ending at a cabin with a lit window",
+       "paletteGroup": "winter-palette",
+       "scale": "vast",
+       "timeOfDay": "twilight"
+      }
+     ],
+     "risks": [
+      {
+       "axis": "spatial",
+       "what": "Stop-motion scale may limit the vastness of the winter valley"
+      }
+     ],
+     "story": [
+      {
+       "intention": "Spring departure from the farmhouse into the blossom meadow",
+       "placeIds": [
+        "stone-farmhouse"
+       ],
+       "sceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1"
+      }
+     ],
+     "styleId": "fc386ee5-fb9f-4010-9ea3-5168f5672960",
+     "styleName": "Fiberglass Tension",
+     "title": "Tactile Seasons",
+     "visualLaw": "Physical texture dictates the mood; macro lenses capture the granular details of clay soil and felt leaves, while shallow focus isolates the character's quiet presence.",
+     "worldSentence": "The journey unfolds through handcrafted miniatures, transforming the seasonal road into a tangible, miniature world of dried clay, wool, and practical warmth."
+    }
+   ],
+   "version": 1
+  },
+  "contentSha": "f53c145bf1268b17dd1b1f160234be68951e15815e5a269541978ef76afabbcf",
+  "id": "46d01c5e-de28-4c18-9d75-3b28d75dee60",
+  "passVersion": "film-look@6#request-guidance@1#chosen",
+  "version": 2
+ },
+ "notes": {
+  "content": {
+   "coverage": {
+    "pageChars": 6000,
+    "pages": [
+     {
+      "continuedAfter": false,
+      "continuedBefore": false,
+      "end": 1517,
+      "field": "treatment",
+      "pageId": "treatment:0:1517:18f6f4dce5f0d0af959ddfb929068f596fd2e470efb5dc98d0cef4fa4d1a50fd",
+      "sourceSha256": "18f6f4dce5f0d0af959ddfb929068f596fd2e470efb5dc98d0cef4fa4d1a50fd",
+      "start": 0,
+      "text": "Bandwidth walks the same road through each season, beginning in spring at Stone Farmhouse. She leaves the farmhouse under a sky of blooming cherry trees, the meadow alive with wildiful flowers swaying in the breeze. As she walks, the wind carries the scent of blossoms and damp earth. In summer, the road winds through tall golden wheat, rippling in the heat, and she reaches a lake at its end. She rests on a wooden jetty as the sun dips low, painting the water in molten gold. Autumn comes with a change in the air—crisp and sharp—and the road now passes through a forest of red and orange maplets. Leaves drift down around her as she crosses the Maple Forest Bridge over a clear stream, the light filtering through the canopy like scattered embers. In winter, the road and bridge are buried under deep snow, the world hushed and still. Bandwidth climbs the final hill, her breath forming mist in the cold, and stops at the cabin with a lit window. She looks back over the white valley, the path now silent and frozen, and feels a quiet sense of completion. The world has turned around her, and though the road remains unchanged, the seasons have shaped her journey. She steps forward, opens the door, and enters the cabin. The warmth inside welcomes her, the light glowing softly from the fireplace and kitchen. She stands in the center of the room, hands in her coat, and watches the flames dance. The year ends, and she walks away, not knowing where next, but knowing she has been seen, and the road still waits."
+     }
+    ]
+   },
+   "notes": {
+    "ambiguities": [],
+    "scenes": [
+     {
+      "dialogue": [],
+      "duration": null,
+      "heading": null,
+      "id": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1",
+      "order": 0,
+      "source": {
+       "end": 1517,
+       "field": "treatment",
+       "sourceSha256": "18f6f4dce5f0d0af959ddfb929068f596fd2e470efb5dc98d0cef4fa4d1a50fd",
+       "start": 0,
+       "textSha256": "18f6f4dce5f0d0af959ddfb929068f596fd2e470efb5dc98d0cef4fa4d1a50fd"
+      }
+     }
+    ],
+    "source": {
+     "brief": "",
+     "treatment": "Bandwidth walks the same road through each season, beginning in spring at Stone Farmhouse. She leaves the farmhouse under a sky of blooming cherry trees, the meadow alive with wildiful flowers swaying in the breeze. As she walks, the wind carries the scent of blossoms and damp earth. In summer, the road winds through tall golden wheat, rippling in the heat, and she reaches a lake at its end. She rests on a wooden jetty as the sun dips low, painting the water in molten gold. Autumn comes with a change in the air—crisp and sharp—and the road now passes through a forest of red and orange maplets. Leaves drift down around her as she crosses the Maple Forest Bridge over a clear stream, the light filtering through the canopy like scattered embers. In winter, the road and bridge are buried under deep snow, the world hushed and still. Bandwidth climbs the final hill, her breath forming mist in the cold, and stops at the cabin with a lit window. She looks back over the white valley, the path now silent and frozen, and feels a quiet sense of completion. The world has turned around her, and though the road remains unchanged, the seasons have shaped her journey. She steps forward, opens the door, and enters the cabin. The warmth inside welcomes her, the light glowing softly from the fireplace and kitchen. She stands in the center of the room, hands in her coat, and watches the flames dance. The year ends, and she walks away, not knowing where next, but knowing she has been seen, and the road still waits.",
+     "version": 1
+    },
+    "sourceSha256": "9e28d182c230d49597c399a250b2620f9518f5ed377e07f6ed49323a2148ab6a",
+    "version": 1
+   },
+   "version": 1
+  },
+  "contentSha": "45aaf9acf21f837a97c0e501d0de546ed24ff7068b891b686397916db4e47ade",
+  "id": "abd50542-05d6-45f9-94fe-8d72e91cc079",
+  "passVersion": "film-notes@4#request-guidance@2",
+  "version": 2
+ },
+ "places": {
+  "maple-forest-bridge": {
+   "content": {
+    "allowedSceneIds": [
+     "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1"
+    ],
+    "facets": [
+     {
+      "id": "bridge-structure",
+      "paragraph": "The masonry shows years of weathering, with moss clinging to the lower stones and lichen tracing the joints. The arch curves gracefully over the water, creating a smooth passage that guides movement from one bank to the other. Below, the stream flows steadily, its surface reflecting the muted tones of the sky. The stones feel cool and slightly damp to the touch, contrasting with the dry leaf litter gathered along the edges. The structure holds firm against the current, standing as a quiet anchor in the forest.",
+      "subject": "stone arch and stream"
+     },
+     {
+      "id": "canopy-light",
+      "paragraph": "Branches stretch across the sky, interlacing to form a thick overhead layer. Crimson and ochre leaves filter the ambient light, casting soft, dappled shadows across the walkway. The air feels still, carrying the faint scent of damp soil and decaying foliage. Sunlight rarely breaks through, leaving the space in a gentle, even glow. The canopy frames the crossing, enclosing the area in a quiet, natural vault.",
+      "subject": "overhead foliage and illumination"
+     }
+    ],
+    "furniture": [
+     "foot of a path",
+     "mossy wooden railing",
+     "flat granite bench",
+     "near end of a bridge"
+    ],
+    "id": "maple-forest-bridge",
+    "kind": "built",
+    "locationId": "4920289c-885c-4718-b7b4-5605092963ae",
+    "name": "Maple Forest Bridge",
+    "paletteGroupId": "autumn-palette",
+    "paragraph": "A low stone arch spans a clear stream, its surface slick with morning moisture. The crossing begins at a foot of a path, steps onto a mossy wooden railing, and continues past a flat granite bench. A rusted iron bracket supports a pale lantern above the walkway. The path widens at a weathered stone slab, then narrows toward a near end of a bridge that marks the far bank. Dry leaves carpet the edges while damp earth lines the streambed. Overhead, a dense canopy of crimson and ochre leaves filters the flat grey light. The structure remains quiet, anchored by the steady flow of water beneath the arch, framed by the surrounding forest.",
+    "practicalLights": [
+     "pale lantern"
+    ],
+    "setting": "exterior",
+    "surfaces": [
+     "wet",
+     "dry"
+    ],
+    "timeOfDay": "overcast"
+   },
+   "contentSha": "10f4b57c533e277792acf57bce09dc92958244fb4bbbb073517b6c2233455220",
+   "id": "a30d2bdd-2f50-42b6-9fdd-c472d9464e05",
+   "passVersion": "artist-edit",
+   "version": 3
+  },
+  "stone-farmhouse": {
+   "content": {
+    "allowedSceneIds": [
+     "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1"
+    ],
+    "facets": [
+     {
+      "id": "masonry-and-path",
+      "paragraph": "Weathered stone blocks form a low profile, their rough-hewn corners softened by creeping vines. Cream-colored mortar fills the joints between the blocks, providing a muted contrast to the grey stonework. A straight stone path runs forward from the entry, flanked by a weathered stone step that marks the transition to the meadow. The ground remains wet with morning dew, reflecting the pale sky above. Scattered cherry blossom petals carpet the damp earth, while a low stone wall curves along the side, guiding movement through the space. The quiet geometry of the masonry holds the area in stillness under an open sky.",
+      "subject": "masonry and path"
+     },
+     {
+      "id": "lantern-and-bench",
+      "paragraph": "A single iron lantern hangs beside the entrance, casting a cool glow against the cream-colored mortar. Its dark metal frame contrasts with the soft gradient of early morning light filtering through the blooming trees. Further along the exterior, a wooden bench rests near the far corner, positioned to face the meadow of wildflowers. Mossy posts flank the entry point, anchoring the structure to the damp earth. A heavy wooden door sits at the rear wall, its grain weathered by the seasons. The space feels held in stillness, defined by the quiet geometry of the masonry and the soft gradient of early morning.",
+      "subject": "lantern and bench"
+     }
+    ],
+    "furniture": [
+     "wooden gate",
+     "straight stone path",
+     "weathered stone step",
+     "heavy wooden door",
+     "single iron lantern",
+     "wooden bench"
+    ],
+    "id": "stone-farmhouse",
+    "kind": "built",
+    "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+    "name": "Stone Farmhouse",
+    "paletteGroupId": "spring-palette",
+    "paragraph": "A low profile of weathered stone blocks rises from a meadow of wildflowers beneath blooming trees. Dawn light spills across the damp earth, catching on scattered cherry blossom petals that carpet the ground. A wooden gate marks the entry point, flanked by mossy posts, leading to a straight stone path that runs between a weathered stone step and a heavy wooden door at the rear wall. A single iron lantern hangs beside the entrance, casting a cool glow against the cream-colored mortar. The structure sits quietly under an open sky, its rough-hewn corners softened by creeping vines. A wooden bench rests near the far corner. The ground remains wet with morning dew, reflecting the pale sky above. A low stone wall curves around the side, guiding movement toward the gate. The space feels held in stillness, defined by the quiet geometry of the masonry and the soft gradient of early morning.",
+    "practicalLights": [
+     "single iron lantern"
+    ],
+    "setting": "exterior",
+    "surfaces": [
+     "wet"
+    ],
+    "timeOfDay": "dawn"
+   },
+   "contentSha": "47de2a233d55c8bc6be174c968b212ecc40210eece9e2f25a26972f0290a9783",
+   "id": "a0eb79b8-8d27-4e50-8811-0b3d49b95c96",
+   "passVersion": "film-design-place@5#request-guidance@1",
+   "version": 1
+  },
+  "summer-lake-jetty": {
+   "content": {
+    "allowedSceneIds": [
+     "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1"
+    ],
+    "facets": [
+     {
+      "id": "wheat-context",
+      "paragraph": "Tall golden wheat stalks fringe the bank, their heads heavy with grain bending toward the water. The field extends to the horizon, rippling in waves of straw and gold. The texture of the wheat contrasts with the smooth, amber-tinted surface of the lake. Sunlight filters through the stalks, casting long, soft shadows that stretch across the dry grass. The palette remains dominated by warm gold and straw tones, with the grey of the distant sky barely visible through the dense foliage.",
+      "subject": "Wheat Field Context"
+     },
+     {
+      "id": "timber-detail",
+      "paragraph": "The jetty is constructed from weathered timber planks, their surfaces worn smooth by years of exposure. Nail heads protrude slightly along the seams, and the wood grain runs parallel to the water's edge. Glass lanterns hang from rough-hewn posts along the shoreline, their warm light reflecting on the damp wood. The fixed bench sits at the far end, bolted securely to the frame. The wood absorbs the fading light, glowing with a deep amber hue. Moisture stains appear near the waterline, marking the high tide marks against the pale straw-colored timber.",
+      "subject": "Timber and Lantern Detail"
+     },
+     {
+      "id": "water-reflection",
+      "paragraph": "The lake surface is perfectly still, acting as a mirror for the golden sky and the surrounding wheat field. Amber reflections ripple gently when a breeze disturbs the glass. The water meets the jetty with a soft lap, creating a thin line of foam against the timber planks. The depth of the lake is obscured by the clarity of the reflections, drawing the eye toward the horizon. The temperature of the air feels warm, carrying the scent of dry earth and blooming reeds. The light is diffused, reducing contrast and highlighting the subtle variations in the water's color from deep gold to pale straw.",
+      "subject": "Water and Reflection"
+     }
+    ],
+    "furniture": [
+     "foot of the path",
+     "weathered railing",
+     "fixed bench",
+     "wooden jetty",
+     "glass lanterns"
+    ],
+    "id": "summer-lake-jetty",
+    "kind": "built",
+    "locationId": "a743e73c-860e-4ec4-9fe4-9956884878fe",
+    "name": "Summer Lake Jetty",
+    "paletteGroupId": "summer-palette",
+    "paragraph": "A wooden jetty stretches from the grassy bank into the glassy surface of the lake, flanked by tall golden wheat stalks swaying in the heat. The foot of the path meets the dock via a weathered railing, where a fixed bench sits beside the timber planks. glass lanterns line the shore, casting a soft glow over the dry grass and amber-tinted water. Sunlight glints off the lake, illuminating the grain of the timber and the subtle reflections dancing across the stillness. The palette of gold, straw, and amber dominates the scene, with dry earth textures contrasting against the smooth water.",
+    "practicalLights": [
+     "glass lanterns"
+    ],
+    "setting": "exterior",
+    "surfaces": [
+     "dry",
+     "water"
+    ],
+    "timeOfDay": "dusk"
+   },
+   "contentSha": "a8745df592e6634e577c168e1f0673c93fbd461bf33c314d735c9befdc90f2be",
+   "id": "06dafbf3-e694-4048-b2ca-6377bc26c5c5",
+   "passVersion": "artist-edit",
+   "version": 8
+  },
+  "winter-cabin-vista": {
+   "content": {
+    "allowedSceneIds": [
+     "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1"
+    ],
+    "facets": [
+     {
+      "id": "vista-approach",
+      "paragraph": "The incline rises steadily from the valley floor, blanketed in a uniform layer of fresh powder that catches the low ambient glow. Undisturbed drifts pile against the base of the timber structure, forming soft mounds that follow the natural contour of the ground. The terrain slopes upward in a continuous gradient, allowing the twilight sky to meet the roofline in a seamless transition. Packed tracks mark the central route, compressing the snow into a firm surface that guides the eye toward the threshold. Shadows stretch long across the drifts, emphasizing the quiet stillness of the open landscape.",
+      "subject": "snow-covered hill"
+     },
+     {
+      "id": "cabin-facade",
+      "paragraph": "The structure stands anchored at the crest, its weathered logs stacked in precise horizontal layers. A heavy wooden door occupies the lower center, framed by rough-hewn timber and flanked by two wide steps. Above the entrance, a rectangular glass pane emits a steady, warm illumination that spills outward onto the snow. The roofline cuts a sharp silhouette against the fading sky, while the surrounding walls absorb the cool tones of the environment. The composition balances the solid mass of the building against the open expanse of the frozen valley below.",
+      "subject": "timber cabin exterior"
+     }
+    ],
+    "furniture": [
+     "stone pathway",
+     "foot of the path",
+     "heavy wooden door",
+     "timber steps",
+     "lit window"
+    ],
+    "id": "winter-cabin-vista",
+    "kind": "built",
+    "locationId": "3753fbf2-bf3e-4627-bd1a-9667235b7c14",
+    "name": "Winter Cabin Vista",
+    "paletteGroupId": "winter-palette",
+    "paragraph": "A gentle slope rises from a frozen valley floor, covered in a thick layer of undisturbed powder. At the crest, a timber cabin anchors the horizon, its front wall facing the open sky. A stone pathway winds up the incline, leading directly to a heavy wooden door set into the facade. Flanking the entrance are two sturdy timber steps that bridge the transition from the foot of the path to the threshold. High above the door, a lit window casts a steady, warm glow onto the snow. The entire composition rests on a foundation of packed snow and ice, reflecting the fading ambient tones.",
+    "practicalLights": [
+     "lit window"
+    ],
+    "setting": "exterior",
+    "surfaces": [
+     "dry",
+     "wet"
+    ],
+    "timeOfDay": "twilight"
+   },
+   "contentSha": "460d6ec11078b4bf34a0cc6e90fa5b22c0b83f95bf1a637a57d970d2c38adb9a",
+   "id": "2ef154a3-c0a7-4e34-85d8-4cf1a740eb69",
+   "passVersion": "artist-edit",
+   "version": 3
+  }
+ },
+ "scenes": {
+  "content": {
+   "castPolicy": {
+    "policy": "single",
+    "version": 1
+   },
+   "castPolicySha256": "718b3e6f838a2b82a21a453b8fbfcf394f4db4ef270cfd47bb3c6036c87b4ce0",
+   "clock": {
+    "fps": 24,
+    "targetDurationSeconds": 180,
+    "version": 1
+   },
+   "clockSha256": "eae6cfc91ad78a99b729285a611a231039e48417982f9a39a756d6abc6ae9943",
+   "conflicts": [],
+   "scenes": [
+    {
+     "castPolicySha256": "718b3e6f838a2b82a21a453b8fbfcf394f4db4ef270cfd47bb3c6036c87b4ce0",
+     "clockSha256": "eae6cfc91ad78a99b729285a611a231039e48417982f9a39a756d6abc6ae9943",
+     "durationFrames": 4320,
+     "intention": "Spring departure from the farmhouse into the blossom meadow",
+     "sceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1",
+     "sceneNumber": 1,
+     "sequences": [
+      {
+       "firstSlot": 0,
+       "id": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1-scene-1",
+       "intention": "Bandwidth leaves the farmhouse and steps into the blooming meadow, establishing the journey's start and the spring environment's fragile beauty.",
+       "slotCount": 10,
+       "title": "Spring Gate"
+      },
+      {
+       "firstSlot": 10,
+       "id": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1-scene-2",
+       "intention": "Bandwidth reaches the lake and rests on the jetty as the sun dips, shifting the narrative to warmth and stillness.",
+       "slotCount": 10,
+       "title": "Summer Rest"
+      },
+      {
+       "firstSlot": 20,
+       "id": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1-scene-3",
+       "intention": "Bandwidth crosses the stone bridge as leaves drift down, marking the shift to crisp air and reflective movement.",
+       "slotCount": 10,
+       "title": "Autumn Crossing"
+      },
+      {
+       "firstSlot": 30,
+       "id": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1-scene-4",
+       "intention": "Bandwidth climbs the snowy hill and enters the cabin, concluding the seasonal cycle with warmth and quiet completion.",
+       "slotCount": 10,
+       "title": "Winter Arrival"
+      }
+     ],
+     "slots": [
+      {
+       "durationFrames": 144,
+       "intention": "Establishes the damp stone path and mossy gate under cherry blossoms, grounding the spring departure in quiet stillness.",
+       "placeId": "stone-farmhouse",
+       "slot": 0,
+       "startFrame": 0
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth steps through the gate, marking her exit from the farmhouse and the start of the journey.",
+       "placeId": "stone-farmhouse",
+       "slot": 1,
+       "startFrame": 144
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Close of drifting petals on the wet stone, emphasizing the fragile, fleeting nature of the season.",
+       "placeId": "stone-farmhouse",
+       "slot": 2,
+       "startFrame": 240
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wider frame reveals the meadow and blooming trees, expanding the space as she moves into it.",
+       "placeId": "stone-farmhouse",
+       "slot": 3,
+       "startFrame": 312
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth walks away from camera, her posture deliberate, showing progression into the landscape.",
+       "placeId": "stone-farmhouse",
+       "slot": 4,
+       "startFrame": 456
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Detail of wildflowers swaying in the breeze, capturing the atmospheric scent and movement.",
+       "placeId": "stone-farmhouse",
+       "slot": 5,
+       "startFrame": 552
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Bandwidth appears small against the meadow, reinforcing her solitary passage through nature.",
+       "placeId": "stone-farmhouse",
+       "slot": 6,
+       "startFrame": 624
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Close of damp earth and scattered blossoms, highlighting the texture of the spring ground.",
+       "placeId": "stone-farmhouse",
+       "slot": 7,
+       "startFrame": 768
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth pauses briefly, observing the trees, grounding her presence in the environment.",
+       "placeId": "stone-farmhouse",
+       "slot": 8,
+       "startFrame": 840
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Empty path stretches forward, leaving her to the journey ahead while holding the spring setting.",
+       "placeId": "stone-farmhouse",
+       "slot": 9,
+       "startFrame": 936
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Establishes the golden wheat field meeting the glassy lake, introducing the summer heat and stillness.",
+       "placeId": "summer-lake-jetty",
+       "slot": 10,
+       "startFrame": 1080
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth walks onto the jetty, transitioning from the field to the water's edge.",
+       "placeId": "summer-lake-jetty",
+       "slot": 11,
+       "startFrame": 1224
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Close of water lapping against timber planks, emphasizing the quiet rhythm of the lake.",
+       "placeId": "summer-lake-jetty",
+       "slot": 12,
+       "startFrame": 1320
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wide of the jetty extending into the water, framing her destination within the vast landscape.",
+       "placeId": "summer-lake-jetty",
+       "slot": 13,
+       "startFrame": 1392
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth sits on the fixed bench, her posture relaxing as she rests after the walk.",
+       "placeId": "summer-lake-jetty",
+       "slot": 14,
+       "startFrame": 1536
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Detail of glass lanterns and amber water reflections, capturing the fading light and warmth.",
+       "placeId": "summer-lake-jetty",
+       "slot": 15,
+       "startFrame": 1632
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wheat field ripples in the heat, showing the environment's living texture around the still water.",
+       "placeId": "summer-lake-jetty",
+       "slot": 16,
+       "startFrame": 1704
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Close of Bandwidth's hands resting on her knees, a quiet moment of pause and observation.",
+       "placeId": "summer-lake-jetty",
+       "slot": 17,
+       "startFrame": 1848
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth gazes at the horizon, her stillness mirroring the calm surface of the lake.",
+       "placeId": "summer-lake-jetty",
+       "slot": 18,
+       "startFrame": 1920
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wide of the jetty at dusk, holding the empty space as summer transitions toward evening.",
+       "placeId": "summer-lake-jetty",
+       "slot": 19,
+       "startFrame": 2016
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Establishes the stone arch bridge over the stream, framed by the dense autumn canopy.",
+       "placeId": "maple-forest-bridge",
+       "slot": 20,
+       "startFrame": 2160
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth steps onto the bridge, beginning the crossing through the damp forest.",
+       "placeId": "maple-forest-bridge",
+       "slot": 21,
+       "startFrame": 2304
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Close of damp leaves carpeting the stone path, emphasizing the seasonal shift and moisture.",
+       "placeId": "maple-forest-bridge",
+       "slot": 22,
+       "startFrame": 2400
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wide of the bridge arch, showing the steady stream flow and the structure's quiet anchor.",
+       "placeId": "maple-forest-bridge",
+       "slot": 23,
+       "startFrame": 2472
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth walks across as leaves drift down, integrating her movement with the falling foliage.",
+       "placeId": "maple-forest-bridge",
+       "slot": 24,
+       "startFrame": 2616
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Detail of mossy railing and iron bracket, highlighting the weathered textures of the bridge.",
+       "placeId": "maple-forest-bridge",
+       "slot": 25,
+       "startFrame": 2712
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wide of the canopy filtering flat grey light, establishing the overcast autumn atmosphere.",
+       "placeId": "maple-forest-bridge",
+       "slot": 26,
+       "startFrame": 2784
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Close of Bandwidth's boots on wet stone, grounding her steps in the slippery, natural terrain.",
+       "placeId": "maple-forest-bridge",
+       "slot": 27,
+       "startFrame": 2928
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth pauses mid-crossing, observing the stream, creating a moment of reflection.",
+       "placeId": "maple-forest-bridge",
+       "slot": 28,
+       "startFrame": 3000
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wide of the path leading into the forest, leaving her to continue her solitary journey.",
+       "placeId": "maple-forest-bridge",
+       "slot": 29,
+       "startFrame": 3096
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Establishes the snow-covered hill and distant cabin, introducing the hushed winter landscape.",
+       "placeId": "winter-cabin-vista",
+       "slot": 30,
+       "startFrame": 3240
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth climbs the path, her breath forming mist, emphasizing the cold and effort.",
+       "placeId": "winter-cabin-vista",
+       "slot": 31,
+       "startFrame": 3384
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Close of footprints pressing into deep powder, tracking her progress through the undisturbed snow.",
+       "placeId": "winter-cabin-vista",
+       "slot": 32,
+       "startFrame": 3480
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wide of the stone pathway winding up the incline, guiding the eye toward the threshold.",
+       "placeId": "winter-cabin-vista",
+       "slot": 33,
+       "startFrame": 3552
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth approaches the timber steps, her posture shifting as she nears the destination.",
+       "placeId": "winter-cabin-vista",
+       "slot": 34,
+       "startFrame": 3696
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Detail of the heavy wooden door and lit window, promising warmth and shelter ahead.",
+       "placeId": "winter-cabin-vista",
+       "slot": 35,
+       "startFrame": 3792
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wide of the cabin facade against twilight, framing the structure as a solid anchor in the snow.",
+       "placeId": "winter-cabin-vista",
+       "slot": 36,
+       "startFrame": 3864
+      },
+      {
+       "durationFrames": 72,
+       "intention": "Close of Bandwidth opening the door, marking the transition from cold exterior to interior.",
+       "placeId": "winter-cabin-vista",
+       "slot": 37,
+       "startFrame": 4008
+      },
+      {
+       "durationFrames": 96,
+       "intention": "Bandwidth steps inside, the warm glow of the interior welcoming her into the space.",
+       "placeId": "winter-cabin-vista",
+       "slot": 38,
+       "startFrame": 4080
+      },
+      {
+       "durationFrames": 144,
+       "intention": "Wide of the interior with fireplace light, holding her stillness as the year's journey concludes.",
+       "placeId": "winter-cabin-vista",
+       "slot": 39,
+       "startFrame": 4176
+      }
+     ],
+     "sourceSha256": "9e28d182c230d49597c399a250b2620f9518f5ed377e07f6ed49323a2148ab6a",
+     "startFrame": 0,
+     "timing": {
+      "durationFrames": 4320,
+      "origin": "proposed",
+      "reason": "No declared duration provided. Proposed 4320 frames (180s) to match TARGET_FRAMES. Divided evenly into four seasonal sequences (1080 frames each) to honor the slow, observational pacing and balanced seasonal progression outlined in the treatment."
+     }
+    }
+   ],
+   "sourceSha256": "9e28d182c230d49597c399a250b2620f9518f5ed377e07f6ed49323a2148ab6a",
+   "status": "ready",
+   "target": {
+    "decimalSeconds": "180",
+    "durationFrames": 4320,
+    "fps": 24,
+    "rounding": "nearest-frame-ties-up",
+    "roundingDeltaFrames": {
+     "denominator": "1",
+     "numerator": "0"
+    }
+   },
+   "totalFrames": 4320,
+   "version": 1
+  },
+  "contentSha": "95ee9c38c6dd3edacaf2adf58b5ac112ea71f1cc58efc7f48c27c985799b1f05",
+  "id": "692d075d-2255-41da-8faf-34f171ea7763",
+  "passVersion": "film-scenes@3#request-guidance@1",
+  "version": 1
+ }
+}

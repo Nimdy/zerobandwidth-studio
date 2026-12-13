@@ -1,0 +1,14 @@
+{
+ "schema": "forensics-test-research-modules/v1",
+ "description": "forensics-server/tests modules of the frozen F5 research lane, EXPERIMENTAL / UNQUALIFIED by the owner's F5 disposition of 2026-11-23. Each asserts frozen F5 campaign state (sealed Lane A or frozen-source hashes, the frozen campaign HEAD and PR5 receipt) or needs a research environment or opt-in. interpreter_share.py runs them as the research-service and research-science shares (the interpreter still comes from science-interpreter.json), from tests/research/ via npm run test:research, which compares every result with tests/research/EXPECTED_FAILURES.json. They are not part of the supported service and science shares. Change this list only in a reviewed commit with evidence (tests/research/README.md).",
+ "modules": [
+  "test_research_browser_asset",
+  "test_research_scene_checkpoint",
+  "test_spatial_gpu_capacity_probe",
+  "test_spatial_gpu_cuda_sandbox",
+  "test_spatial_gpu_output_reread",
+  "test_spatial_gpu_ptxjit_rlimit",
+  "test_spatial_gpu_v2",
+  "test_spatial_pr5_probe"
+ ]
+}

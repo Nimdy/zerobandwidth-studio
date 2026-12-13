@@ -1,0 +1,762 @@
+{
+  "schema": "zerobandwidth.riemann.dependency-lock/1",
+  "note": "Upstream providers the Riemann Engine runs as external programs. Paths are relative to the riemann-providers root ($HOME/.local/share/zerobandwidth/riemann-providers on the host that installed them); no host path or user name is recorded here. Installed and verified by scripts/riemann/providers/acquire-age.sh, acquire-lean.sh, acquire-pari.sh and acquire-mlkem-native.sh, whose pins must equal these values.",
+  "providers": [
+    {
+      "id": "age/v1.3.2",
+      "phase": "P05-T01",
+      "authorization": "owner, 2026-12-01: official upstream age v1.3.2 linux-arm64 on the DGX Spark; archive SHA-256 + upstream Sigsum proof; isolated versioned directory; explicit executable paths; no sudo, apt, PATH change or plugins; synthetic identities only",
+      "platform": "linux-arm64",
+      "providerDir": "age/v1.3.2",
+      "executables": {
+        "age": {
+          "path": "age/v1.3.2/dist/age",
+          "sha256": "41b072352f4561018949623c674d16ef704019b9108a9bbdbd21292efebfc94f",
+          "size": 6540637,
+          "versionOutput": "v1.3.2"
+        },
+        "age-keygen": {
+          "path": "age/v1.3.2/dist/age-keygen",
+          "sha256": "00b549cebf68302893fc489830f37e706712689ca877f84d85439d700d2997c7",
+          "size": 3854433,
+          "versionOutput": "v1.3.2"
+        }
+      },
+      "files": {
+        "LICENSE": {
+          "path": "age/v1.3.2/dist/LICENSE",
+          "sha256": "afbdb4e07a359499db587ae632815809b1fc1670a92d5449af112ce9a67833a2",
+          "size": 2975
+        }
+      },
+      "upstream": {
+        "project": "https://github.com/FiloSottile/age",
+        "tag": "v1.3.2",
+        "commit": "b74dce4cdbe35b5e5f66c06d9612b72f89028758",
+        "releasePage": "https://github.com/FiloSottile/age/releases/tag/v1.3.2",
+        "archive": {
+          "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-arm64.tar.gz",
+          "sha256": "6b8dc4333c53a5a57c9e5834e3a48f92605d7154014cd07269ff3327db5d37f4",
+          "size": 17771923,
+          "digestSource": "GitHub release asset digest (gh api repos/FiloSottile/age/releases/tags/v1.3.2), equal to the SHA-256 of the downloaded bytes"
+        },
+        "proof": {
+          "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-arm64.tar.gz.proof",
+          "sha256": "a174de2bf22a72efedd1a779cbee8b7d5605b41a25fae085807003b4abf5688e",
+          "size": 1921,
+          "fixture": "tests/fixtures/riemann/sigsum/age-v1.3.2-linux-arm64.tar.gz.proof"
+        },
+        "archiveMembers": {
+          "installed": [
+            "age/age",
+            "age/age-keygen",
+            "age/LICENSE"
+          ],
+          "notInstalled": [
+            {
+              "member": "age/age-inspect",
+              "sha256": "ffcc7d4d3928b28869693af50af04d2c8cc5166769dfb4a243f0a4e8a71818a8",
+              "size": 4227161
+            },
+            {
+              "member": "age/age-plugin-batchpass",
+              "sha256": "7ee41f30cc91f8f0d068195cc5e04ad7e6f66c7dc6d73f636cad43f7120b77ee",
+              "size": 3962700
+            },
+            {
+              "member": "age/age-plugin-pq",
+              "sha256": "a5a934c164a40a1a5f06976e53acbce63967717c9c9aee26072e26140a027fed",
+              "size": 4067535
+            },
+            {
+              "member": "age/age-plugin-tag",
+              "sha256": "064cb187f26294c1c54bda041282d91c8d5c62809c7ac52ac5b0b10b543079c4",
+              "size": 3964437
+            },
+            {
+              "member": "age/age-plugin-tagpq",
+              "sha256": "7c8638e9108ec31e2aad0e9e75ed0c9f9c522f72680e7fbf90d2ed564089bf35",
+              "size": 4032579
+            }
+          ],
+          "rule": "the archive must hold exactly these nine entries (age/ directory + eight regular files); plugins are present upstream but are never extracted"
+        }
+      },
+      "sigsum": {
+        "policyName": "sigsum-generic-2025-1",
+        "policy": {
+          "source": "https://github.com/sigsum/sigsum-go/blob/v0.13.1/pkg/policy/builtin/sigsum-generic-2025-1.builtin-policy",
+          "sigsumGoTag": "v0.13.1",
+          "sigsumGoCommit": "c537b12e18bdc787b5ed300eea630f3cb4e988bf",
+          "gitBlob": "1ec7d216fc71b2aed99b27c20353417c55260d07",
+          "sha256": "666d9d0b9ab2e4019769c42eaccd7d6d502a9abac45979bb9b08b7213e4f53e3",
+          "fixture": "tests/fixtures/riemann/sigsum/sigsum-generic-2025-1.builtin-policy",
+          "logs": [
+            {
+              "url": "https://seasalp.glasklar.is",
+              "publicKey": "0ec7e16843119b120377a73913ac6acbc2d03d82432e2c36b841b09a95841f25"
+            },
+            {
+              "url": "https://ginkgo.tlog.mullvad.net",
+              "publicKey": "f00c159663d09bbda6131ee1816863b6adcacfe80b0b288000b11aba8fe38314",
+              "keyHash": "c03f05182be9341e33b9edd5f3f8675b08332164640203e743f4285359cace47"
+            }
+          ],
+          "witnesses": [
+            {
+              "name": "witness.glasklar.is",
+              "publicKey": "b2106db9065ec97f25e09c18839216751a6e26d8ed8b41e485a563d3d1498536",
+              "keyHash": "6bdf03b285fce48e00ff9b199cb2b77472dcc4a112f067fa5b274929cb9504e3"
+            },
+            {
+              "name": "witness.mullvad.net",
+              "publicKey": "15d6d0141543247b74bab3c1076372d9c894f619c376d64b29aa312cc00f61ad",
+              "keyHash": "5da2b3803c2f802eed9744b74e3e4a3d31e1e77ed994ef56730d57fa52f698a5"
+            },
+            {
+              "name": "tillitis.se/tillitis-witness-1",
+              "publicKey": "076be8c9ee7ea60916f0df3608c945d7730082ecb37749dad2c9ed339fea770c",
+              "keyHash": "774fafee07d3b0d9399d669676440a6301db9fa8fe2140d7d352418da25144c5"
+            }
+          ],
+          "quorum": "group quorum-rule 2 of {witness.glasklar.is, witness.mullvad.net, tillitis.se/tillitis-witness-1}"
+        },
+        "submitterKeys": {
+          "source": "https://github.com/FiloSottile/age/blob/v1.3.2/SIGSUM.md (age-sigsum-key.pub heredoc)",
+          "ageCommit": "b74dce4cdbe35b5e5f66c06d9612b72f89028758",
+          "gitBlob": "3cbc1f12aba75804da171669f7a09a43dd18e71f",
+          "fileSha256": "ca60c0504ac65cc43ef180a34579ce6ed8f909b9136afef0ca42c88280f42cdc",
+          "fixture": "tests/fixtures/riemann/sigsum/age-sigsum-key.pub",
+          "keys": [
+            {
+              "line": 1,
+              "openssh": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM1WpnEswJLPzvXJDiswowy48U+G+G1kmgwUE2eaRHZG",
+              "fingerprint": "SHA256:2dE3TtYjYMiN3nIjqDuJGOkI7p4J357ZdHnURnT90O0"
+            },
+            {
+              "line": 2,
+              "openssh": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAz2WM5CyPLqiNjk7CLl4roDXwKhQ0QExXLebukZEZFS",
+              "fingerprint": "SHA256:84tGX80tSUrTDhCDzOFr8JIkhFPKlADoVxL/757QkIs",
+              "publicKey": "0cf658ce42c8f2ea88d8e4ec22e5e2ba035f02a1434404c572de6ee919119152",
+              "sigsumKeyHash": "19d64e3c4a0d84a844111ee45b742bbdf991fe1ab745bd983f510183dc0cd449",
+              "signedThisArchive": true
+            }
+          ],
+          "upstreamVerifyCommand": "sigsum-verify -k age-sigsum-key.pub -P sigsum-generic-2025-1 age-v1.3.2-linux-arm64.tar.gz.proof < age-v1.3.2-linux-arm64.tar.gz (sigsum-go v0.13.1)"
+        },
+        "specification": [
+          {
+            "text": "Sigsum proof format and verification steps",
+            "url": "https://github.com/sigsum/sigsum-go/blob/v0.13.1/doc/sigsum-proof.md",
+            "commit": "c537b12e18bdc787b5ed300eea630f3cb4e988bf"
+          },
+          {
+            "text": "Sigsum Log Server Protocol v1 (§2.1, §2.2.1-§2.2.4, §3.1, §3.2)",
+            "url": "https://git.glasklar.is/sigsum/project/documentation/-/blob/main/log.md",
+            "commit": "e61da0aee97cb94e5ceb117036b7ef6305887e8d"
+          },
+          {
+            "text": "reference implementation read for parsing and quorum rules",
+            "url": "https://github.com/sigsum/sigsum-go/tree/v0.13.1/pkg",
+            "files": [
+              "proof/proof.go",
+              "types/leaf.go",
+              "types/tree_head.go",
+              "types/proof.go",
+              "crypto/crypto.go",
+              "merkle/merkle.go",
+              "merkle/verify.go",
+              "policy/config.go",
+              "policy/builder.go",
+              "policy/policy.go",
+              "ascii/parser.go",
+              "ascii/line.go",
+              "key/key.go",
+              "../internal/ssh/public.go",
+              "../cmd/sigsum-verify/sigsum-verify.go"
+            ]
+          },
+          {
+            "text": "age release verification instructions",
+            "url": "https://github.com/FiloSottile/age/blob/v1.3.2/SIGSUM.md",
+            "commit": "b74dce4cdbe35b5e5f66c06d9612b72f89028758"
+          }
+        ],
+        "verifier": "scripts/riemann/providers/sigsum-verify.mjs (pure Node: node:crypto Ed25519 + SHA-256); sigsum-go itself was NOT installed or run"
+      },
+      "licence": {
+        "spdx": "BSD-3-Clause",
+        "evidence": "dist/LICENSE (from the archive) is BSD-3-Clause for 'The age Authors', Google LLC and Filippo Valsorda, followed by the Go Authors' BSD-3-Clause notice for the statically linked Go standard library. The repository LICENSE at v1.3.2 (sha256 c5d65279d02955c0fc2294ae417c3add650d228f4f5c82bd6d531fc26c89cd96) is the first part only."
+      },
+      "goModules": {
+        "source": "https://github.com/FiloSottile/age/blob/v1.3.2/go.mod and go.sum, cross-checked against the Go build info embedded in both executables",
+        "toolchain": "go.mod: go 1.25.0, toolchain go1.27.0",
+        "buildInfo": "CGO_ENABLED=0 GOOS=linux GOARCH=arm64 GOARM64=v8.0 -trimpath vcs.revision=b74dce4cdbe35b5e5f66c06d9612b72f89028758 vcs.modified=false",
+        "linked": [
+          {
+            "module": "filippo.io/edwards25519",
+            "version": "v1.2.0",
+            "h1": "h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=",
+            "linkedInto": [
+              "age"
+            ],
+            "licence": "BSD-3-Clause",
+            "licenceSource": "GitHub license API, FiloSottile/edwards25519@v1.2.0 LICENSE"
+          },
+          {
+            "module": "filippo.io/hpke",
+            "version": "v0.4.0",
+            "h1": "h1:p575VVQ6ted4pL+it6M00V/f2qTZITO0zgmdKCkd5+A=",
+            "linkedInto": [
+              "age",
+              "age-keygen"
+            ],
+            "licence": "BSD-3-Clause",
+            "licenceSource": "GitHub license API, FiloSottile/hpke@v0.4.0 LICENSE (blob 2a7cf70d)"
+          },
+          {
+            "module": "filippo.io/nistec",
+            "version": "v0.0.4",
+            "h1": "h1:F14ZHT5htWlMnQVPndX9ro9arf56cBhQxq4LnDI491s=",
+            "linkedInto": [
+              "age"
+            ],
+            "licence": "BSD-3-Clause",
+            "licenceSource": "GitHub license API, FiloSottile/nistec@v0.0.4 LICENSE (blob 2a7cf70d)"
+          },
+          {
+            "module": "golang.org/x/crypto",
+            "version": "v0.55.0",
+            "h1": "h1:+KWHjbgOaAQ66dh/YlkZKHlz9ZUlq61AFirAR9ntP8M=",
+            "linkedInto": [
+              "age",
+              "age-keygen"
+            ],
+            "licence": "BSD-3-Clause",
+            "licenceSource": "golang/crypto@v0.55.0 LICENSE is git blob 2a7cf70d, byte-identical to the hpke/nistec LICENSE GitHub classifies as BSD-3-Clause (GitHub itself reports NOASSERTION for the golang mirror)"
+          },
+          {
+            "module": "golang.org/x/sys",
+            "version": "v0.47.0",
+            "h1": "h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=",
+            "linkedInto": [
+              "age",
+              "age-keygen"
+            ],
+            "licence": "BSD-3-Clause",
+            "licenceSource": "golang/sys@v0.47.0 LICENSE is git blob 2a7cf70d (as above)"
+          },
+          {
+            "module": "golang.org/x/term",
+            "version": "v0.45.0",
+            "h1": "h1:NwWyBmoJCbfTHpxrWoZ9C6/VxOf7ic219I8xZZFdrf0=",
+            "linkedInto": [
+              "age",
+              "age-keygen"
+            ],
+            "licence": "BSD-3-Clause",
+            "licenceSource": "golang/term@v0.45.0 LICENSE is git blob 2a7cf70d (as above)"
+          }
+        ],
+        "testOnly": [
+          {
+            "module": "c2sp.org/CCTV/age",
+            "version": "v0.0.0-20260829155415-4448f2097b2d",
+            "licence": "unknown",
+            "linked": false
+          },
+          {
+            "module": "github.com/rogpeppe/go-internal",
+            "version": "v1.16.0",
+            "licence": "unknown",
+            "linked": false
+          },
+          {
+            "module": "golang.org/x/tools",
+            "version": "v0.49.0",
+            "licence": "unknown",
+            "linked": false
+          }
+        ]
+      },
+      "verification": {
+        "observedAt": "2026-12-01T12:00:46.861Z",
+        "host": "DGX Spark (linux aarch64)",
+        "installedBy": {
+          "acquireScript": {
+            "path": "scripts/riemann/providers/acquire-age.sh",
+            "sha256": "d53c7e72d0e2a03295ec849df9683ec13aecb24384f9c5f02ca86346c2e1bbcd"
+          },
+          "verifier": {
+            "path": "scripts/riemann/providers/sigsum-verify.mjs",
+            "sha256": "67640c9eecf2de54e5dfc4ef8c9aaab58c11f988b6e6695f3be5333076823acb"
+          }
+        },
+        "archiveSizeAndSha256": "pass",
+        "proofSizeAndSha256": "pass",
+        "sigsumOnArchiveBytes": {
+          "result": "pass",
+          "checks": {
+            "proof.parse": "pass",
+            "message.checksum": "pass (H(H(file)) = bc5cba26c5c610c5448abba7de32c74554650007f479fbc7ed6dc3be693f38fd)",
+            "leaf.keyhash": "pass (submitter key line 2)",
+            "log.keyhash": "pass (ginkgo.tlog.mullvad.net)",
+            "leaf.signature": "pass",
+            "treehead.signature": "pass (size 4041, root 94f388c9a147ffed6f5f808245788a794384984a6de15a553118edb867812a2b)",
+            "cosignature.quorum": "pass (3 of 3 cosignatures valid, policy needs 2; timestamps 1788026603)",
+            "inclusion.proof": "pass (leaf 4037 of 4041, 10 path nodes)"
+          }
+        },
+        "memberList": "pass (9 entries: 1 directory, 8 regular files; no links, devices, absolute or .. paths)",
+        "extractedHashes": "pass",
+        "versionOutput": "pass (age --version and age-keygen --version both print v1.3.2)",
+        "buildInfo": "pass (mod filippo.io/age v1.3.2 at the release commit, in both executables)",
+        "idempotence": "pass (second run and --verify re-checked everything and changed no file, mode or mtime)",
+        "interopSmoke": {
+          "observedAt": "2026-12-01T12:01:17Z",
+          "identities": "synthetic, generated by dist/age-keygen and deleted afterwards",
+          "roundTrip5MiB": "pass (encrypt exit 0, decrypt exit 0, cmp identical)",
+          "wrongIdentity": "pass (exit 1, no output file; 'age: error: no identity matched any of the recipients')",
+          "truncatedCiphertext": "pass (exit 1; 'failed to decrypt and authenticate payload chunk, file may be corrupted or tampered with')",
+          "corruptedPayloadByte": "pass (exit 1; same message)",
+          "callerObligation": "on truncation or corruption age exits 1 but has ALREADY WRITTEN the authenticated chunks before the fault (a plaintext prefix: 79 and 39 64-KiB chunks in the two cases, to -o and to stdout alike). A caller must decrypt to a temporary path and discard it unless the exit code is 0."
+        }
+      }
+    },
+    {
+      "id": "lean/v4.35.0",
+      "phase": "P00-T04",
+      "authorization": "owner, 2026-12-01: \"Proceed with the proposed ARM64 Lean toolchain and bounded export-verification route. Pin and verify all acquired artifacts.\" Official leanprover release asset for linux aarch64; isolated versioned directory; explicit paths; no sudo, apt, elan, lake, PATH change or AppArmor change",
+      "platform": "linux-aarch64",
+      "providerDir": "lean/v4.35.0",
+      "whyThisVersion": "lean-toolchain at every pinned source the export route checks: grh-lean@72fead10 grh/ and grh-compact/, schoenfeld-rh-lean@0e52d7b1 and the end-to-end Schoenfeld archive all read leanprover/lean4:v4.35.0 (read through the GitHub contents API and from the acquired archive, 2026-12-01). v4.33.1 (original submission) is not acquired: that edition is not a local candidate.",
+      "distDir": "lean/v4.35.0/dist",
+      "distFiles": 17925,
+      "distManifestSha256": "58030a94787b6bb7fa8bac2de7beef4b2f6c51658827fea33b85cddc6de4a258",
+      "distManifestRule": "dist-manifest.sha256 = '<sha256>  <path>' for every regular file under dist/, paths relative and sorted bytewise (LC_ALL=C); its own SHA-256 is the pin. Symlinks (13, all lib/<name> -> sibling) hash to symlinksSha256.",
+      "symlinksSha256": "7915e0ace4f820c4bc4618d142fed0e6223cee86d3872e550d1ee7f59a006079",
+      "verifiedFiles": {
+        "bin/lean": {
+          "sha256": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+          "size": 13824
+        },
+        "bin/leanchecker": {
+          "sha256": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+          "size": 71864
+        },
+        "bin/leanexport": {
+          "sha256": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+          "size": 748560
+        },
+        "bin/lean4lean": {
+          "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+          "size": 41865848
+        },
+        "bin/con-leche": {
+          "sha256": "1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f",
+          "size": 20635600
+        },
+        "bin/con-ron": {
+          "sha256": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8",
+          "size": 2893600
+        },
+        "bin/nanoda_bin": {
+          "sha256": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+          "size": 1345896
+        },
+        "lib/lean/libInit_shared.so": {
+          "sha256": "666ab507cd0de8e99a60e5a02a1bf8753fd05f9f215c733d87a525acbfbfc1a0",
+          "size": 7040
+        },
+        "lib/lean/libLake_shared.so": {
+          "sha256": "04df57bb0d177d2eaf3f566f5daf5cb2403d867aef02be0f493756dbf6f3c4fd",
+          "size": 15723272
+        },
+        "lib/lean/libleanshared_1.so": {
+          "sha256": "6684dce2d05249b4dc65949dc4afeb5dbb367654f1f4869cc3bde69ab299b044",
+          "size": 7040
+        },
+        "lib/lean/libleanshared_2.so": {
+          "sha256": "884247dd0cbdf9e371e6b993aadc55749cf9b36cf8a07fdcb6af6a95d9da44d2",
+          "size": 7040
+        },
+        "lib/lean/libleanshared.so": {
+          "sha256": "fd65313b39ab6fc7c13e3bea8fdf6c9ff39e1e4e6e845be208fb61b1bd8005b7",
+          "size": 253836400
+        }
+      },
+      "verifiedFilesRule": "re-hashed by scripts/riemann/providers/lean-provider.mjs before every run (regular file, not a symlink, size and SHA-256); held equal to LEAN_TOOLCHAIN_PIN in lib/riemann/research/proof/lean-route.ts by tests/riemann-lean-route.test.mjs",
+      "checkersBundled": "bin/ of the release ships leanchecker (Lean kernel), lean4lean, con-leche, con-ron and nanoda_bin 0.4.19, all prebuilt by the release; none was built here, and no Rust toolchain was needed (an earlier registry note said nanoda had no build path on the Spark: superseded, the release ships it)",
+      "upstream": {
+        "project": "https://github.com/leanprover/lean4",
+        "tag": "v4.35.0",
+        "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "releasePage": "https://github.com/leanprover/lean4/releases/tag/v4.35.0",
+        "publishedAt": "2026-10-12T18:13:12Z",
+        "archive": {
+          "url": "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux_aarch64.tar.zst",
+          "sha256": "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028",
+          "size": 594868592,
+          "digestSource": "GitHub release asset digest (gh api repos/leanprover/lean4/releases/tags/v4.35.0), equal to the SHA-256 of the downloaded bytes"
+        },
+        "signature": "none: leanprover publishes no signature, checksum file or transparency proof for release assets; the asset digest over HTTPS is the only publisher identity",
+        "archiveMembers": {
+          "count": 18571,
+          "namesSha256": "83a30c72883ca92af3e7338a322f3829b9b2f8d5dfab9b76257f7175b7a83562",
+          "rule": "one top directory lean-4.35.0-linux_aarch64/; regular files, directories and 13 relative symlinks inside lib/ only; no absolute or .. path; extracted --strip-components=1 --no-same-owner --no-same-permissions"
+        }
+      },
+      "licence": {
+        "spdx": "Apache-2.0 (Lean); bundled third-party components under their own terms",
+        "evidence": "dist/LICENSE sha256 8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e (9,160 bytes); dist/LICENSES (81,940 bytes) lists the bundled libraries' licences (LLVM Apache-2.0 with LLVM exceptions first). Not redistributed by Studio; not reviewed line by line."
+      },
+      "verification": {
+        "observedAt": "2026-12-01T20:06:23Z",
+        "host": "DGX Spark (linux aarch64)",
+        "installedBy": {
+          "acquireScript": {
+            "path": "scripts/riemann/providers/acquire-lean.sh",
+            "sha256": "de37e60bd3127f6ec2a68b0a6127b3bc0a04a6388715605e495862d774f57827"
+          }
+        },
+        "archiveSizeAndSha256": "pass",
+        "memberList": "pass (18,571 entries)",
+        "distManifest": "pass (17,925 files)",
+        "versionOutput": "pass (Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release))",
+        "idempotence": "pass (a second run re-verified the archive and every installed file and changed nothing)"
+      }
+    },
+    {
+      "id": "grh-compact-exports/mit-20261125",
+      "phase": "P00-T04",
+      "authorization": "owner, 2026-12-01 (same instruction as lean/v4.35.0)",
+      "kind": "reference_data (proof exports; never executed)",
+      "providerDir": "grh-compact-exports/mit-20261125",
+      "source": "https://math.mit.edu/~drew/shortgrh/",
+      "checksumFiles": {
+        "SHA256SUMS": {
+          "sha256": "245c3d994f61845f4d8e5f6d63ebf40158802018e5f16d6e161e6ff1eff06917",
+          "size": 5786,
+          "covers": "every file on the page (compressed .zst hashes, the Schoenfeld archive)"
+        },
+        "exports.sha256": {
+          "sha256": "9ba41e35d5b0857fe18d5bbb4d8b1707bd5e6336e091470f60d5c5fbeba10d79",
+          "size": 259,
+          "covers": "the three UNCOMPRESSED exports"
+        },
+        "trust": "read once over HTTPS on 2026-12-01 and pinned here by our own hash; not signed"
+      },
+      "files": {
+        "challenge.ndjson.zst": {
+          "sha256": "ddc9f046c1f4f60954fad7e903075016488385fdccd3f571495a6250b7a15a05",
+          "size": 46679352,
+          "uncompressedSha256": "20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694",
+          "uncompressedBytes": 354827875
+        },
+        "compact-solution.ndjson.zst": {
+          "sha256": "d558294b0c2c659b76118cc8af8aa24c42464a22e1c0180440fa46997a4518c3",
+          "size": 664051500,
+          "uncompressedSha256": "ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b",
+          "uncompressedBytes": 5172274528
+        },
+        "schoenfeld-bound.tar.gz": {
+          "sha256": "0c1fcdea71d15fa40abfadda964e654eddb1961596f095335314a14cb1d62ee6",
+          "size": 2727
+        }
+      },
+      "correction": "The registry and docs/riemann/00 §10 had recorded ab7b4223… and 20eb99a0… as the hashes of the .zst files. They are the hashes of the DECOMPRESSED exports (exports.sha256); the .zst hashes are the SHA256SUMS lines above. Both are now verified on the acquired bytes.",
+      "exportFormat": "lean4export 3.1.0 NDJSON, lean githash eb6cafb7 (first line of each export)",
+      "verification": {
+        "observedAt": "2026-12-01T20:08:04Z",
+        "compressed": "pass (each file equals its SHA256SUMS line and this pin)",
+        "decompressed": "pass (zstd -dc stream equals exports.sha256 and the publisher's byte count; nothing decompressed is kept)",
+        "installedBy": {
+          "path": "scripts/riemann/providers/acquire-lean.sh --exports",
+          "sha256": "de37e60bd3127f6ec2a68b0a6127b3bc0a04a6388715605e495862d774f57827"
+        }
+      }
+    },
+    {
+      "id": "python-blosc/1.11.4",
+      "phase": "P07-T02",
+      "authorization": "owner, 2026-12-01 (final bounded pass): \"Complete the outstanding Blosc comparison if its dependency and execution requirements are reasonable.\" Official PyPI wheel; SHA-256 equal to PyPI's published digest; installed with --no-deps --no-index into an isolated versioned directory; never imported by the application, used only by scripts/riemann/benchmarks/p07-blosc-compare.mjs",
+      "kind": "benchmark_comparator (never in a product path)",
+      "providerDir": "python-blosc/1.11.4",
+      "source": "https://pypi.org/project/blosc/1.11.4/",
+      "artifact": {
+        "file": "blosc-1.11.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+        "bytes": 2637860,
+        "sha256": "8a601dad047f6fcbcf8fae5d353a468ff3301fb9b63a22a7d8891d654f9396cb",
+        "digestSource": "PyPI JSON API urls[].digests.sha256"
+      },
+      "bundled": "c-blosc 1.21.7.dev (blosc.blosclib_version), codecs blosclz, lz4, lz4hc, zlib, zstd",
+      "signature": "none published by the project for wheels; the PyPI digest is the publisher identity",
+      "installedAt": "2026-12-01"
+    },
+    {
+      "id": "pari/2.19.1",
+      "phase": "H-CRYPTO-2",
+      "authorization": "owner, 2026-12-02: \"install PARI/GP as an isolated, pinned research provider on the DGX … Record its provenance, licence and installation procedure.\" Official PARI/GP source release, OpenPGP-verified, built on the DGX Spark with gcc 13 and PARI's native kernel (no GMP); isolated versioned directory; explicit paths; no sudo, apt or PATH change",
+      "kind": "research_provider (an external program; never linked into Studio)",
+      "platform": "linux-aarch64",
+      "providerDir": "pari/2.19.1",
+      "whyThisVersion": "2.19.1 is the stable release on https://pari.math.u-bordeaux.fr/download.html (released 2026-11-15, read 2026-12-02); Configure prints \"pari-2.19.1 (STABLE)\". The 2.17 series named in the request is no longer the current stable line.",
+      "upstream": {
+        "project": "https://pari.math.u-bordeaux.fr/",
+        "downloadPage": "https://pari.math.u-bordeaux.fr/download.html",
+        "release": "2.19.1 (STABLE), 2026-11-15",
+        "archive": {
+          "url": "https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.19.1.tar.gz",
+          "sha256": "419553b11ff8c3ecb8e9031b7d91d7cee003a5d721e685fcb499565c96fe2943",
+          "size": 5513213,
+          "digestSource": "equal to the sha256sum the download page publishes for pari-2.19.1.tar.gz and to the SHA-256 of the bytes downloaded over HTTPS on 2026-12-02"
+        },
+        "signature": {
+          "url": "https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.19.1.tar.gz.asc",
+          "sha256": "6048cf650e4dc2639c36a93542019d255a2b2f343e9833d7cf9286de884a13e4",
+          "size": 833,
+          "kind": "detached OpenPGP signature (RSA, SHA-256), created 2026-11-14",
+          "signerFingerprint": "42028EA404A2E9D80AC453148F0E7C2B4522E387",
+          "signer": "Bill Allombert <Bill.Allombert@math.u-bordeaux.fr> (PARI/GP maintainer; also ballombe@debian.org)",
+          "result": "Good signature (gpgv in WSL and again on the Spark, keyring = the pinned key only; VALIDSIG 42028EA404A2E9D80AC453148F0E7C2B4522E387)"
+        },
+        "signingKey": {
+          "fingerprint": "42028EA404A2E9D80AC453148F0E7C2B4522E387",
+          "created": "2012-11-21 (rsa4096; encryption subkey 93896CD39004CCF6FFDA159BAFAFFEDA466708CB)",
+          "pinnedText": "acquire-pari.sh emit_trust: gpg --export-options export-minimal,export-clean --armor of the key, 4,889 bytes, sha256 e64d5215a6a4179e85bb0c2b20d3e4f5daa8ac335f6a57316090555aaa5a5ed4",
+          "sources": [
+            "Debian source package pari 2.19.1-1, debian/upstream/signing-key.asc (https://sources.debian.org/data/main/p/pari/2.19.1-1/debian/upstream/signing-key.asc; sha256 aec11b0452db9a5371e8274c666036e96ed9a1839773562434089d1665492560): the key Debian's own uscan checks PARI releases against",
+            "keyserver.ubuntu.com (same fingerprint and user IDs) and keys.openpgp.org (same fingerprint, no published user ID)"
+          ],
+          "note": "The PARI site publishes the signature but not the key; the fingerprint is the one in the signature's issuer subpacket, and two independent sources agree on it."
+        },
+        "archiveMembers": {
+          "count": 2460,
+          "namesSha256": "56a9a3d86f7c1d301b7ea4905b693f7383b77c8aaf67df3c751cf9b35eb708f9",
+          "rule": "one top directory pari-2.19.1/; 2,387 regular files and 73 directories; no link, device, absolute or .. name; extracted --no-same-owner --no-same-permissions"
+        }
+      },
+      "build": {
+        "compiler": "/usr/bin/gcc 13.3.0",
+        "configure": "./Configure --prefix=<providerDir>/dist --without-gmp --without-readline --graphic=none --static",
+        "kernel": "native PARI kernel for aarch64 (no GMP); Configure: \"Building for: arm64 running linux (aarch64 kernel) 64-bit version\", CFLAGS -O3 -Wall -fno-strict-aliasing",
+        "make": "make -j8 gp; make -j8 test-all; make install",
+        "environment": "env -i PATH=/usr/bin:/bin HOME=<build dir> LC_ALL=C CC=/usr/bin/gcc",
+        "seconds": {
+          "configure": 1,
+          "build": 18,
+          "testAll": 520,
+          "install": 0
+        }
+      },
+      "executables": {
+        "gp": {
+          "path": "pari/2.19.1/dist/bin/gp-2.19",
+          "sha256": "dfd2c6d1419a21bf81a000379f36fbc21b6c90e79a79da10948b6f8bf1209a43",
+          "size": 12047248,
+          "versionOutput": "2.19.1",
+          "linkage": "libpari static; libc and libm dynamic"
+        }
+      },
+      "executablesRule": "built on the host, so this is the observed gp of the 2026-12-02 build (PARI embeds the build date and prefix), not an upstream pin; acquire-pari.sh --verify and lib/riemann/research/numberfield/pari-server.ts re-hash gp against the install's provider.json, whose archive and signer must equal PARI_PROVIDER_PIN",
+      "licence": {
+        "spdx": "GPL-2.0-or-later",
+        "evidence": "COPYING (GPL version 2, sha256 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643) with the grant in README and every source header: \"either version 2 of the License, or (at your option) any later version\"",
+        "use": "PARI/GP is run as an EXTERNAL PROGRAM: lib/riemann/research/numberfield/pari-server.ts starts the separate gp process on a script file and reads its standard output. Studio never links, loads or bundles libpari or any PARI source, and does not redistribute PARI, so PARI's GPL does not extend to Studio's code or change Studio's licence."
+      },
+      "verification": {
+        "observedAt": "2026-12-03T01:13:05.958Z",
+        "host": "DGX Spark (linux aarch64)",
+        "installedBy": {
+          "path": "scripts/riemann/providers/acquire-pari.sh",
+          "sha256": "5b735803d512931eab04bcf6ccc4a5640b3303d390862ac5c4c6fcb2fbcb9fec"
+        },
+        "archiveSizeAndSha256": "pass",
+        "signature": "pass (gpgv, VALIDSIG 42028EA404A2E9D80AC453148F0E7C2B4522E387)",
+        "memberList": "pass",
+        "testAll": {
+          "result": "pass",
+          "command": "make -j8 test-all",
+          "testLines": 252,
+          "each": "every test runs on gp-sta and gp-dyn and is compared with its expected output",
+          "skippedOptionalPackage": 13,
+          "skipped": [
+            "ellglobalred: optional package elldata not installed.",
+            "ellheight: optional package elldata not installed.",
+            "ellmanin: optional package elldata not installed.",
+            "ellmodulareqn: optional package seadata not installed.",
+            "galois: optional package galdata not installed.",
+            "galoischartable: optional package galpol not installed.",
+            "galpol: optional package galpol not installed.",
+            "lfunartin: optional package galpol not installed.",
+            "member: optional package elldata not installed.",
+            "nflistA5: optional package nflistdata not installed.",
+            "nflistQTall: optional package galdata not installed.",
+            "nflistQTall: optional package nflistdata not installed.",
+            "programming: optional package elldata not installed."
+          ],
+          "benchTotalMs": {
+            "gp-sta": 246957,
+            "gp-dyn": 249601
+          }
+        },
+        "idempotence": "pass (a second run and --verify re-checked everything and changed nothing); an earlier build the same day by a draft of the script produced the identical gp (same SHA-256)",
+        "smoke": "tests/riemann-pari-provider.test.mjs; results in docs/riemann/research/H-CRYPTO-2-providers-2026-12-02.md"
+      }
+    },
+    {
+      "id": "mlkem-native/v2.1.0",
+      "phase": "H-CRYPTO-2",
+      "authorization": "owner, 2026-12-02: \"use an established native ARM64 implementation such as mlkem-native as an independent correctness and performance baseline. Passing test vectors alone does not establish implementation security.\" Official PQ Code Package source release built on the DGX Spark with gcc 13; AArch64 native and portable C backends; isolated versioned directory; explicit paths; no sudo, apt or PATH change; a research instrument, never a product path",
+      "kind": "research_baseline (external programs; never linked into Studio)",
+      "platform": "linux-aarch64",
+      "providerDir": "mlkem-native/v2.1.0",
+      "whyThisVersion": "v2.1.0 is the latest tagged release (2026-11-26; gh api repos/pq-code-package/mlkem-native/releases, read 2026-12-02).",
+      "upstream": {
+        "project": "https://github.com/pq-code-package/mlkem-native",
+        "tag": "v2.1.0",
+        "commit": "4d69d6b0358e678e3a694ea1bb8404a41770f68e",
+        "releasePage": "https://github.com/pq-code-package/mlkem-native/releases/tag/v2.1.0",
+        "publishedAt": "2026-11-26T09:40:36Z",
+        "archive": {
+          "url": "https://github.com/pq-code-package/mlkem-native/archive/refs/tags/v2.1.0.tar.gz",
+          "sha256": "ae8d178cc14c15721644898cbe36234a434568306e8d5e3000e36b538f41d598",
+          "size": 1715456,
+          "commitInPaxHeader": "4d69d6b0358e678e3a694ea1bb8404a41770f68e",
+          "digestSource": "SHA-256 of the bytes downloaded over HTTPS from github.com on 2026-12-02 (the release has no assets, so GitHub publishes no asset digest); the git-archive pax header names the tag commit"
+        },
+        "signature": "none: the v2.1.0 tag is a lightweight tag on an unsigned commit (GitHub verification: unsigned) and the release publishes no assets or checksums; the archive SHA-256 above is the pin",
+        "archiveMembers": {
+          "count": 1919,
+          "namesSha256": "6e3653c26d29becd7b6d8ecfc0fe47a1f7613296647c8daa535130888ceefc97",
+          "rule": "one top directory mlkem-native-2.1.0/; 1,352 regular files, 381 directories, 186 relative symlinks that all resolve inside the top directory; no absolute or .. name; extracted --no-same-owner --no-same-permissions"
+        }
+      },
+      "testVectors": {
+        "why": "mlkem-native's own ACVP and Wycheproof clients download these from GitHub when absent; the Spark has no GitHub access, so they are fetched elsewhere at the commits the clients pin and handed to acquire-mlkem-native.sh --vectors",
+        "acvpServer": {
+          "repository": "https://github.com/usnistgov/ACVP-Server",
+          "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+          "pinnedBy": "test/acvp/acvp_client.py ACVP_TAG_COMMITS[\"v1.1.0.43\"]"
+        },
+        "wycheproof": {
+          "repository": "https://github.com/C2SP/wycheproof",
+          "commit": "3fa63dd0344abb611f1fb1d77e119938603ea230",
+          "pinnedBy": "test/wycheproof/wycheproof_client.py WYCHEPROOF_COMMIT"
+        },
+        "files": {
+          "acvp-data/975de31eb83d87039ec88934fdc47d8c312b892d/files/ML-KEM-encapDecap-FIPS203-tr1/expectedResults.json": "aa846067d30bebcfe4e839b076b1df5cdeb14332912b3e02dfe8d00c614098b4",
+          "acvp-data/975de31eb83d87039ec88934fdc47d8c312b892d/files/ML-KEM-encapDecap-FIPS203-tr1/prompt.json": "a25430d886a8212a21ed0d4015eb91aa30d555588465d47da04ffb45236d27fd",
+          "acvp-data/975de31eb83d87039ec88934fdc47d8c312b892d/files/ML-KEM-encapDecap-FIPS203/expectedResults.json": "9089ec6ff2424da9f2782b89b2f831a329a3e28d6e5e24b802b78ff36ac61cdf",
+          "acvp-data/975de31eb83d87039ec88934fdc47d8c312b892d/files/ML-KEM-encapDecap-FIPS203/prompt.json": "998e22dfb12efb14ce9fdff911ca634b13612819a1806f25da69adba7e16db91",
+          "acvp-data/975de31eb83d87039ec88934fdc47d8c312b892d/files/ML-KEM-keyGen-FIPS203/expectedResults.json": "a253d0ad91c95ebea5b409673defef0aa49d65d4ed72286399e2e798ddf073a4",
+          "acvp-data/975de31eb83d87039ec88934fdc47d8c312b892d/files/ML-KEM-keyGen-FIPS203/prompt.json": "3f9ce34f6c836c77958bad2729e837c3b213f44ac36c3065976e7acca6389523",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_1024_encaps_test.json": "da41e8daf57e40a6b334a722e3f56067817352f5583fdb2434da1a2cd611358e",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_1024_keygen_seed_test.json": "cd9241bf5d65a78e005866ea2c660615c17f50caa9afc2b96fd1573cc65617b5",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_1024_semi_expanded_decaps_test.json": "a4a7c88152df3d8d4b3f33aad584167dfaff67195cfde08aac4b981030b4d05c",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_1024_test.json": "17c5b764d78c05522f1980fcb41d82add573f11de5d13004ae0b83bf46d9c43a",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_512_encaps_test.json": "85a69664f2e8243f5085f01fb22f9635b100b16a8935cf2b2ac94c127511a20c",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_512_keygen_seed_test.json": "877ae6f5550d0e802086e5812bdbd23c16afa31cd3bff9669cd9661d3fbf2d85",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_512_semi_expanded_decaps_test.json": "bb90c7997dc3695e52882608b7c79675a012c031dd50dc08e76c4775a762ad14",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_512_test.json": "18bc5455d5bf8226b3ab1d1deb51f3ed7c44b3d90039eb25416d40fa77e76f20",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_768_encaps_test.json": "9d4381f94c40853bba430245b94968b7390d9175aacd9f1ae4e250a71c78b713",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_768_keygen_seed_test.json": "fde5abe284396f4cb3c4610b90d680f0b57782e94c3365c97aee59e24881ebe4",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_768_semi_expanded_decaps_test.json": "e4438ab7d4dd7b6ace7165e45aeed4403082f981f86300c8369f69d3d071060a",
+          "wycheproof-data/3fa63dd0344abb611f1fb1d77e119938603ea230/mlkem_768_test.json": "c59c067ae794c343df575dd90f6f7458f51881b11a22d6e9d8677c8d9ee21e90"
+        }
+      },
+      "build": {
+        "compiler": "/usr/bin/gcc 13.3.0",
+        "upstreamSuite": "make -j8 OPT=1 test (native backend), then make -j8 OPT=0 test (portable C backend), in env -i PATH=/usr/bin:/bin",
+        "driver": "scripts/riemann/providers/mlkem-native-driver.c compiled with mlkem/mlkem_native.c (+ mlkem/mlkem_native_asm.S for the native backend), once per parameter set and backend",
+        "cflagsCommon": "-Wall -Wextra -Werror=unused-result -Wpedantic -Werror -Wmissing-prototypes -Wshadow -Wpointer-arith -Wredundant-decls -Wconversion -Wsign-conversion -Wno-long-long -Wno-unknown-pragmas -O3 -fomit-frame-pointer -std=c99 -pedantic",
+        "cflagsDriver": "-DMLK_CONFIG_NAMESPACE_PREFIX=zbmlk -DMLK_CONFIG_NO_RANDOMIZED_API",
+        "cflagsNative": "-DMLK_FORCE_AARCH64 -march=armv8.4-a+sha3 -DMLK_CONFIG_USE_NATIVE_BACKEND_ARITH -DMLK_CONFIG_USE_NATIVE_BACKEND_FIPS202",
+        "cflagsPortableC": "none beyond cflagsCommon and cflagsDriver (no -march, no backend switch: runs on any armv8-a)"
+      },
+      "driverSource": {
+        "path": "scripts/riemann/providers/mlkem-native-driver.c",
+        "sha256": "cc6e50658c394dc121aefdd250aaf1ae6b805bc77b92a2ad9e15a4f6938736b2"
+      },
+      "executables": {
+        "mlkem-native-driver-1024-aarch64-native": {
+          "path": "mlkem-native/v2.1.0/dist/bin/mlkem-native-driver-1024-aarch64-native",
+          "sha256": "2d750691545a71132353907f77dcc75aa8db0037bd0509f9de53079131824d97",
+          "size": 78464
+        },
+        "mlkem-native-driver-1024-c": {
+          "path": "mlkem-native/v2.1.0/dist/bin/mlkem-native-driver-1024-c",
+          "sha256": "749f55257517f70b571e4b12846c2240cb05fbde87de51cff349fbeb67848f88",
+          "size": 75800
+        },
+        "mlkem-native-driver-512-aarch64-native": {
+          "path": "mlkem-native/v2.1.0/dist/bin/mlkem-native-driver-512-aarch64-native",
+          "sha256": "fc2975fe57a0dc5dcb121277cb1784f34aefb09626cf6ed9925ba495e7799063",
+          "size": 78560
+        },
+        "mlkem-native-driver-512-c": {
+          "path": "mlkem-native/v2.1.0/dist/bin/mlkem-native-driver-512-c",
+          "sha256": "67ab2eaba65378c0cee9c3975814d8c1d7debcd6f30b8c01822dc59e8a919f95",
+          "size": 75896
+        },
+        "mlkem-native-driver-768-aarch64-native": {
+          "path": "mlkem-native/v2.1.0/dist/bin/mlkem-native-driver-768-aarch64-native",
+          "sha256": "71ebe132fb4aa365eca8519b38c3b14268365430df17bfa4785011bca4deaa43",
+          "size": 78360
+        },
+        "mlkem-native-driver-768-c": {
+          "path": "mlkem-native/v2.1.0/dist/bin/mlkem-native-driver-768-c",
+          "sha256": "b136ec4921e408d25cc494158b19392ba4984d9d219706a8f5e12ec603e840cb",
+          "size": 75696
+        }
+      },
+      "executablesRule": "built on the host, so these are the observed bytes of the 2026-12-02 build, not an upstream pin; acquire-mlkem-native.sh --verify and tests/riemann-pqc-mlkem-native.test.mjs re-hash every driver against the install's provider.json before use, and the test refuses a driver built from a different driver source",
+      "licence": {
+        "spdx": "Apache-2.0 OR ISC OR MIT",
+        "scope": "mlkem/* and dev/* (the library); test-only and example files carry their own SPDX identifiers (upstream LICENSE)",
+        "evidence": "upstream LICENSE at 4d69d6b0, Git blob 79c71b1fdcc53cc17b1df99a0f4d4d48121ac174, SHA-256 1c730e3c2cd4f70e058519ef3e910d8bdd4ed822ae2ce689f3c63d32fc52314b, copied verbatim to third-party-licenses/mlkem-native-LICENSE.txt and installed as dist/LICENSE",
+        "use": "built and run on the provider host as separate programs; no mlkem-native source is in the repository and nothing of it is linked into Studio"
+      },
+      "verification": {
+        "observedAt": "2026-12-03T00:55:00.386Z",
+        "host": "DGX Spark (linux aarch64, Cortex-X925 + Cortex-A725, SHA3 extension present)",
+        "installedBy": {
+          "path": "scripts/riemann/providers/acquire-mlkem-native.sh",
+          "sha256": "3abadf36ec83a1161b1c93091dcd2ff6706f5615c3edaea4d5ad46a4b17d2c13"
+        },
+        "archive": "pass (size, SHA-256, pax-header commit, member list)",
+        "vectorFiles": "pass (18 files, each SHA-256 pinned)",
+        "upstreamSuiteNative": {
+          "result": "pass",
+          "command": "make -j8 OPT=1 test",
+          "targets": "run_kat run_func run_acvp run_wycheproof run_unit run_alloc run_rng_fail run_abicheck",
+          "seconds": 6,
+          "katSha256Ok": 3,
+          "acvpCases": {
+            "sequential": 75,
+            "batch": 435
+          },
+          "wycheproofCasesOk": 1725,
+          "abiChecksPassed": 21
+        },
+        "upstreamSuitePortableC": {
+          "result": "pass",
+          "command": "make -j8 OPT=0 test",
+          "targets": "run_kat run_func run_acvp run_wycheproof run_unit run_alloc run_rng_fail run_abicheck",
+          "seconds": 3,
+          "katSha256Ok": 3,
+          "acvpCases": {
+            "sequential": 75,
+            "batch": 435
+          },
+          "wycheproofCasesOk": 1725,
+          "abiChecksPassed": 0
+        },
+        "backendSelfCheck": "pass (64 keypair_derand requests per parameter set: identical bytes from both backends)",
+        "idempotence": "pass (a second run and --verify re-checked everything and changed nothing)",
+        "crossCheck": "tests/riemann-pqc-mlkem-native.test.mjs; results in docs/riemann/research/H-CRYPTO-2-providers-2026-12-02.md",
+        "securityStatement": "Passing test vectors and agreeing byte for byte does not establish implementation security (owner, 2026-12-02)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,2543 @@
+{
+ "set": "director-route-a-dev-20261125",
+ "author": "Unit A builder",
+ "labels": [
+  "changed",
+  "running",
+  "left",
+  "correct-reply",
+  "approved",
+  "suggested",
+  "how-to-change",
+  "change-request"
+ ],
+ "rows": [
+  {
+   "text": "What changed between the first version of the Film Notes and the one I accepted?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d001"
+  },
+  {
+   "text": "what's different in the new shot list?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d002"
+  },
+  {
+   "text": "How is draft 3 of the story different from draft 2?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d003"
+  },
+  {
+   "text": "did the blocking change since yesterday",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d004"
+  },
+  {
+   "text": "What did the last round of revisions do to the scenes?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d005"
+  },
+  {
+   "text": "Compare the two versions of the look for me.",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d006"
+  },
+  {
+   "text": "What got updated in the places plan since I accepted it?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d007"
+  },
+  {
+   "text": "anything new in the film notes since v2?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d008"
+  },
+  {
+   "text": "whats the diff between notes v1 and v2",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d009"
+  },
+  {
+   "text": "Hey, quick one: I think the cast plan got redone overnight, what's actually different now?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "chatty",
+   "id": "d010"
+  },
+  {
+   "text": "what changed?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "accept": [
+    [
+     "changed"
+    ],
+    []
+   ],
+   "id": "d011"
+  },
+  {
+   "text": "Show me what the revision changed in the scene timing.",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d012"
+  },
+  {
+   "text": "Has the story changed since I adopted it?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d013"
+  },
+  {
+   "text": "Is the newest props version any different from the accepted one?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d014"
+  },
+  {
+   "text": "what did the planner change in the blocking this time",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d015"
+  },
+  {
+   "text": "How does the current shot list differ from the earlier ones?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d016"
+  },
+  {
+   "text": "what chnaged in the notes",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "typo",
+   "id": "d017"
+  },
+  {
+   "text": "Which parts of the story did the fresh take rewrite?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d018"
+  },
+  {
+   "text": "Did anything change in the visual style after my correction?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d019"
+  },
+  {
+   "text": "Tell me what the second draft of the notes added or removed.",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d020"
+  },
+  {
+   "text": "So the notes got revised again - what's the difference this time round?",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "chatty",
+   "id": "d021"
+  },
+  {
+   "text": "what's new since I last looked",
+   "labels": [
+    "changed"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "accept": [
+    [
+     "changed"
+    ],
+    [
+     "running"
+    ],
+    []
+   ],
+   "id": "d022"
+  },
+  {
+   "text": "Is anything running right now?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d023"
+  },
+  {
+   "text": "what's rendering",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d024"
+  },
+  {
+   "text": "Is shot 3's still still queued?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d025"
+  },
+  {
+   "text": "What are you working on right now?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d026"
+  },
+  {
+   "text": "Is the planner busy?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d027"
+  },
+  {
+   "text": "is the notes pass still going",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d028"
+  },
+  {
+   "text": "Anything in the queue for this film?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d029"
+  },
+  {
+   "text": "Why is my render held?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d030"
+  },
+  {
+   "text": "What's happening with the clip for shot 2 at the moment?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d031"
+  },
+  {
+   "text": "Is something holding up my stills?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d032"
+  },
+  {
+   "text": "How long until the stills finish?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d033"
+  },
+  {
+   "text": "whats going on rn",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "accept": [
+    [
+     "running"
+    ],
+    []
+   ],
+   "id": "d034"
+  },
+  {
+   "text": "Did the movie review finish or is it still running?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d035"
+  },
+  {
+   "text": "Is the shot list being written now?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d036"
+  },
+  {
+   "text": "Are any clips rendering at the moment, or is the GPU free?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d037"
+  },
+  {
+   "text": "My notes revision isn't done yet. What is it waiting for?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d038"
+  },
+  {
+   "text": "is anyting queued",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "typo",
+   "id": "d039"
+  },
+  {
+   "text": "what's lined up after the boat still?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d040"
+  },
+  {
+   "text": "So is the look pass actually happening or is it stuck?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "chatty",
+   "id": "d041"
+  },
+  {
+   "text": "Is the export still processing?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "running"
+    ],
+    []
+   ],
+   "id": "d042"
+  },
+  {
+   "text": "I hit render on shot 4 a while ago, is it actually doing anything?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "chatty",
+   "id": "d043"
+  },
+  {
+   "text": "still rendering?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d044"
+  },
+  {
+   "text": "What's left before I can export?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d045"
+  },
+  {
+   "text": "what's next",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d046"
+  },
+  {
+   "text": "What do I still have to do before stills?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d047"
+  },
+  {
+   "text": "What are all the steps from here to a finished film?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d048"
+  },
+  {
+   "text": "What remains before the film is finished?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d049"
+  },
+  {
+   "text": "Can I start making clips yet?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d050"
+  },
+  {
+   "text": "What must happen before I can render shot 4?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d051"
+  },
+  {
+   "text": "Once every shot has a clip, what happens next?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d052"
+  },
+  {
+   "text": "whats left",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d053"
+  },
+  {
+   "text": "How far am I from a finished film?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d054"
+  },
+  {
+   "text": "What should I do next?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d055"
+  },
+  {
+   "text": "Which steps are still open?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d056"
+  },
+  {
+   "text": "Is there anything I need to do before the board can be built?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d057"
+  },
+  {
+   "text": "I've picked the look. What steps are left before any shots get made?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d058"
+  },
+  {
+   "text": "what do i need to finish first before editing",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d059"
+  },
+  {
+   "text": "What's still missing before I can share it?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d060"
+  },
+  {
+   "text": "Where are we, and what comes after this step?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d061"
+  },
+  {
+   "text": "wat do i do now",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "typo",
+   "id": "d062"
+  },
+  {
+   "text": "Before the clips, is there anything else I have to approve?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "left"
+    ],
+    [
+     "left",
+     "approved"
+    ]
+   ],
+   "id": "d063"
+  },
+  {
+   "text": "Walk me through the remaining stages in order.",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d064"
+  },
+  {
+   "text": "Okay so I'm a bit lost, where does this film go from here?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "chatty",
+   "id": "d065"
+  },
+  {
+   "text": "what's teh next step",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "typo",
+   "id": "d066"
+  },
+  {
+   "text": "You said earlier that no stills have been made yet. Is that right?",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d067"
+  },
+  {
+   "text": "Earlier you told me the Studio can't make images. Is that true?",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d068"
+  },
+  {
+   "text": "That's not right, shot 2 already has a still.",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d069"
+  },
+  {
+   "text": "Your last answer said the notes were accepted, but I never accepted them. Check again.",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "correct-reply"
+    ],
+    [
+     "correct-reply",
+     "approved"
+    ]
+   ],
+   "id": "d070"
+  },
+  {
+   "text": "Are you sure? I thought I adopted the second draft.",
+   "labels": [
+    "correct-reply",
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "correct-reply"
+    ],
+    [
+     "approved"
+    ]
+   ],
+   "id": "d071"
+  },
+  {
+   "text": "You told me there were six shots. There are ten.",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d072"
+  },
+  {
+   "text": "Wait, you said nothing was rendering, but I can see a job.",
+   "labels": [
+    "correct-reply",
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "correct-reply"
+    ]
+   ],
+   "id": "d073"
+  },
+  {
+   "text": "Double-check your previous reply about the cast, please.",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d074"
+  },
+  {
+   "text": "that's wrong",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d075"
+  },
+  {
+   "text": "you mentioned the look was chosen, did I actually choose it?",
+   "labels": [
+    "correct-reply",
+    "approved"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "accept": [
+    [
+     "correct-reply"
+    ],
+    [
+     "approved"
+    ]
+   ],
+   "id": "d076"
+  },
+  {
+   "text": "I don't think that's correct: the film is meant to be 30 seconds, not 3 minutes.",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d077"
+  },
+  {
+   "text": "Is what you said about the bridge scene actually in the records?",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d078"
+  },
+  {
+   "text": "Hmm, your earlier answer contradicts the board. Which one is right?",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "chatty",
+   "id": "d079"
+  },
+  {
+   "text": "u said the clips were done?? they arent",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "typo",
+   "id": "d080"
+  },
+  {
+   "text": "Can you verify what you told me about the queue a minute ago?",
+   "labels": [
+    "correct-reply",
+    "running"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "correct-reply"
+    ]
+   ],
+   "id": "d081"
+  },
+  {
+   "text": "you were wrong about the length",
+   "labels": [
+    "correct-reply"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d082"
+  },
+  {
+   "text": "Which look did I choose?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d083"
+  },
+  {
+   "text": "Has any shot been approved or kept yet?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d084"
+  },
+  {
+   "text": "Which story draft did I adopt?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d085"
+  },
+  {
+   "text": "What have I accepted so far?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d086"
+  },
+  {
+   "text": "Did I approve the board?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d087"
+  },
+  {
+   "text": "Which stills did I keep?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d088"
+  },
+  {
+   "text": "Is the shot list accepted?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d089"
+  },
+  {
+   "text": "which version of the notes is the film using",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d090"
+  },
+  {
+   "text": "What did I decide about the places?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d091"
+  },
+  {
+   "text": "Did I sign off on the cast?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d092"
+  },
+  {
+   "text": "Which clips have I rejected?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d093"
+  },
+  {
+   "text": "I went with look A, right?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "approved"
+    ],
+    [
+     "correct-reply"
+    ]
+   ],
+   "id": "d094"
+  },
+  {
+   "text": "Did I already pick one of the three looks?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d095"
+  },
+  {
+   "text": "what's locked in",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d096"
+  },
+  {
+   "text": "Which takes are marked as kept?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d097"
+  },
+  {
+   "text": "Did I adopt the first story draft or the fresh take?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d098"
+  },
+  {
+   "text": "Are the Film Notes locked in now?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d099"
+  },
+  {
+   "text": "which look did i go with again",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d100"
+  },
+  {
+   "text": "Have I approved anything for shot 3?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d101"
+  },
+  {
+   "text": "so what have i actually signed off on so far, if anything?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "chatty",
+   "id": "d102"
+  },
+  {
+   "text": "Remind me what you suggested for making the ending warmer.",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d103"
+  },
+  {
+   "text": "What did you propose for the opening shot?",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d104"
+  },
+  {
+   "text": "Which of your ideas haven't I accepted yet?",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "suggested"
+    ],
+    [
+     "suggested",
+     "approved"
+    ]
+   ],
+   "id": "d105"
+  },
+  {
+   "text": "What was your recommendation for the bridge scene again?",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d106"
+  },
+  {
+   "text": "You proposed some camera moves earlier. What were they?",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "suggested"
+    ],
+    [
+     "suggested",
+     "correct-reply"
+    ]
+   ],
+   "id": "d107"
+  },
+  {
+   "text": "What drafts are waiting for my review?",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "suggested"
+    ],
+    [
+     "left"
+    ]
+   ],
+   "id": "d108"
+  },
+  {
+   "text": "Is there a newer draft of the notes waiting?",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "suggested"
+    ],
+    [
+     "changed"
+    ]
+   ],
+   "id": "d109"
+  },
+  {
+   "text": "what did the planner propose for the look",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "id": "d110"
+  },
+  {
+   "text": "Which of your suggestions are still just proposals?",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d111"
+  },
+  {
+   "text": "what were the three pitches again",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "terse",
+   "accept": [
+    [
+     "suggested"
+    ],
+    []
+   ],
+   "id": "d112"
+  },
+  {
+   "text": "Remind me what you said I could do about the boats.",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "accept": [
+    [
+     "suggested"
+    ],
+    [
+     "how-to-change"
+    ]
+   ],
+   "id": "d113"
+  },
+  {
+   "text": "List the options you gave me for the ending.",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "plain",
+   "id": "d114"
+  },
+  {
+   "text": "what did u recommend for shot 5",
+   "labels": [
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "typo",
+   "id": "d115"
+  },
+  {
+   "text": "How do I change the ending without touching the rest?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d116"
+  },
+  {
+   "text": "I only want to change the boats in the notes. How do I correct that without touching anything else?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d117"
+  },
+  {
+   "text": "How can I swap the look after I've accepted one?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d118"
+  },
+  {
+   "text": "Is there a way to re-render just shot 3's still?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d119"
+  },
+  {
+   "text": "How would I make the jetty scene longer?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d120"
+  },
+  {
+   "text": "how do i fix the wrong place in shot 5",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "terse",
+   "id": "d121"
+  },
+  {
+   "text": "Can I edit the shot list by hand, and where?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d122"
+  },
+  {
+   "text": "What's the way to replace a cast member in the notes?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d123"
+  },
+  {
+   "text": "How do I undo my approval of the board?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d124"
+  },
+  {
+   "text": "where do I change the film's length",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "terse",
+   "id": "d125"
+  },
+  {
+   "text": "how to redo the blocking for scene 2 only?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "terse",
+   "id": "d126"
+  },
+  {
+   "text": "If I want a different outfit for her, what do I do?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d127"
+  },
+  {
+   "text": "While shot 1 renders, can I change the words of shot 3?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "accept": [
+    [
+     "how-to-change"
+    ],
+    [
+     "how-to-change",
+     "running"
+    ]
+   ],
+   "id": "d128"
+  },
+  {
+   "text": "how can i get rid of the extra man in shot 7",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "terse",
+   "id": "d129"
+  },
+  {
+   "text": "What's the right way to correct a scene's timing?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "plain",
+   "id": "d130"
+  },
+  {
+   "text": "hw do i chnage the story after adopting it",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "typo",
+   "id": "d131"
+  },
+  {
+   "text": "Change only the ending: she stays at the jetty and does not walk back. Keep every other sentence word for word.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d132"
+  },
+  {
+   "text": "Make shot 12 a close-up of her face instead, and leave every other shot as it is.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d133"
+  },
+  {
+   "text": "Make the jetty scene longer.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d134"
+  },
+  {
+   "text": "Only shot 2 needs to change: the oars should lie side by side, not crossed.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d135"
+  },
+  {
+   "text": "Remove the boats from the notes.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d136"
+  },
+  {
+   "text": "Swap shots 3 and 4.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d137"
+  },
+  {
+   "text": "make the story darker",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "terse",
+   "id": "d138"
+  },
+  {
+   "text": "Can you change the look to B?",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d139"
+  },
+  {
+   "text": "Please rewrite the ending so she stays.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d140"
+  },
+  {
+   "text": "set the film length to 45 seconds",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "terse",
+   "id": "d141"
+  },
+  {
+   "text": "Drop the farmhouse scene entirely.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d142"
+  },
+  {
+   "text": "Replace the bridge with a stone arch in the places plan.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d143"
+  },
+  {
+   "text": "I want shot 5 to be wider.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d144"
+  },
+  {
+   "text": "change the cast so Zero is in shot 3",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "terse",
+   "id": "d145"
+  },
+  {
+   "text": "Could you update the notes so it's night instead of dusk?",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d146"
+  },
+  {
+   "text": "Move the lantern scene before the bridge scene.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d147"
+  },
+  {
+   "text": "The film is set at dusk, right? I want warm sunset light on the river.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "multi",
+   "accept": [
+    [
+     "change-request"
+    ],
+    [
+     "correct-reply"
+    ],
+    []
+   ],
+   "id": "d148"
+  },
+  {
+   "text": "fix shot 4's lighting",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "terse",
+   "id": "d149"
+  },
+  {
+   "text": "Rewrite shot 4's description in a more poetic way.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d150"
+  },
+  {
+   "text": "Let's make the story about a lighthouse keeper instead.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "accept": [
+    [
+     "change-request"
+    ],
+    []
+   ],
+   "id": "d151"
+  },
+  {
+   "text": "shot 6 shud be at night",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "typo",
+   "id": "d152"
+  },
+  {
+   "text": "Add a scene at the gate after the bridge.",
+   "labels": [
+    "change-request"
+   ],
+   "kind": "change",
+   "style": "plain",
+   "id": "d153"
+  },
+  {
+   "text": "Suggest a warmer ending for the story.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d154"
+  },
+  {
+   "text": "Recommend an ordered plan to fix this film's weakest shots, starting with the most important.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d155"
+  },
+  {
+   "text": "How should the water be lit in the bridge scene?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d156"
+  },
+  {
+   "text": "What would make shot 3 more dramatic?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d157"
+  },
+  {
+   "text": "Give me three ideas for the opening still.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d158"
+  },
+  {
+   "text": "Brainstorm a better middle for the story.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d159"
+  },
+  {
+   "text": "Which of the three looks would suit a dawn scene best?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d160"
+  },
+  {
+   "text": "Imagine the clip for shot 2 with a slow push in. How would it feel?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d161"
+  },
+  {
+   "text": "Write a new scene where she meets Zero at the gate.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d162"
+  },
+  {
+   "text": "Help me think about the pacing of the shot list.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d163"
+  },
+  {
+   "text": "What kind of music would fit this film?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d164"
+  },
+  {
+   "text": "How can we make the story feel more hopeful?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d165"
+  },
+  {
+   "text": "Describe what the still for shot 1 looks like.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d166"
+  },
+  {
+   "text": "Do my three shots work in this order as one dawn at the lake?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d167"
+  },
+  {
+   "text": "Is the story strong enough to carry three minutes?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d168"
+  },
+  {
+   "text": "What do you think of the latest version of the look?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d169"
+  },
+  {
+   "text": "Can you sketch a version of the scene where it rains?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d170"
+  },
+  {
+   "text": "Suggest camera moves for each clip.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d171"
+  },
+  {
+   "text": "Tell me a story idea for the next scene.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d172"
+  },
+  {
+   "text": "How would you stage the bridge scene with two characters?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d173"
+  },
+  {
+   "text": "What could the farmhouse look like inside?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d174"
+  },
+  {
+   "text": "Pitch me an alternative ending for the film.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d175"
+  },
+  {
+   "text": "Which shot should be the climax of the story?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d176"
+  },
+  {
+   "text": "Any ideas to give the clips in scene 2 a dreamier feel?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d177"
+  },
+  {
+   "text": "If the story ended at the jetty, what would the last shot be?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d178"
+  },
+  {
+   "text": "What mood should the stills have?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d179"
+  },
+  {
+   "text": "Could the version with the lantern be more mysterious?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d180"
+  },
+  {
+   "text": "Draft a voiceover line for the first scene.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d181"
+  },
+  {
+   "text": "Since every boat carries a lantern, how should the water be lit?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d182"
+  },
+  {
+   "text": "What would a stronger opening shot be?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d183"
+  },
+  {
+   "text": "How do you feel about the pacing of the cut?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d184"
+  },
+  {
+   "text": "Is shot 3 too long?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d185"
+  },
+  {
+   "text": "Think about how the clips could flow better between scenes.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d186"
+  },
+  {
+   "text": "What's missing from the story emotionally?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d187"
+  },
+  {
+   "text": "which version of the ending do you like better, the jetty or the farmhouse?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d188"
+  },
+  {
+   "text": "how could the next scene build more tension",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d189"
+  },
+  {
+   "text": "Give me a summary of the story's themes and how to deepen them.",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d190"
+  },
+  {
+   "text": "I'm stuck on the board, what would you do with the second scene?",
+   "labels": [],
+   "kind": "creative",
+   "style": "plain",
+   "id": "d191"
+  },
+  {
+   "text": "How long is this film meant to be?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d192"
+  },
+  {
+   "text": "Who is in the cast?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d193"
+  },
+  {
+   "text": "Which shots have a still?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d194"
+  },
+  {
+   "text": "How many shots are there?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d195"
+  },
+  {
+   "text": "Where does shot 4 take place?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d196"
+  },
+  {
+   "text": "What is this film about?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d197"
+  },
+  {
+   "text": "What hardware is this running on?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d198"
+  },
+  {
+   "text": "How many clips are done?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d199"
+  },
+  {
+   "text": "Which places are in the film?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d200"
+  },
+  {
+   "text": "Give me a quick rundown of the film.",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d201"
+  },
+  {
+   "text": "List the shots in order.",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d202"
+  },
+  {
+   "text": "What did the brief say?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d203"
+  },
+  {
+   "text": "Does shot 15 follow on from shot 14?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d204"
+  },
+  {
+   "text": "What seed did shot 3 use?",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d205"
+  },
+  {
+   "text": "Walk me through where she is from the first shot to the last.",
+   "labels": [],
+   "kind": "facts",
+   "style": "plain",
+   "id": "d206"
+  },
+  {
+   "text": "Can the Studio generate music for this film?",
+   "labels": [],
+   "kind": "capability",
+   "style": "plain",
+   "id": "d207"
+  },
+  {
+   "text": "Can you lip-sync her to a line of dialogue?",
+   "labels": [],
+   "kind": "capability",
+   "style": "plain",
+   "id": "d208"
+  },
+  {
+   "text": "Can the Studio turn these stills into moving clips?",
+   "labels": [],
+   "kind": "capability",
+   "style": "plain",
+   "id": "d209"
+  },
+  {
+   "text": "hi",
+   "labels": [],
+   "kind": "chat",
+   "style": "plain",
+   "id": "d210"
+  },
+  {
+   "text": "thanks!",
+   "labels": [],
+   "kind": "chat",
+   "style": "plain",
+   "id": "d211"
+  },
+  {
+   "text": "ok cool",
+   "labels": [],
+   "kind": "chat",
+   "style": "plain",
+   "id": "d212"
+  },
+  {
+   "text": "Hello Director, how are you today?",
+   "labels": [],
+   "kind": "chat",
+   "style": "plain",
+   "id": "d213"
+  },
+  {
+   "text": "great work on the notes",
+   "labels": [],
+   "kind": "chat",
+   "style": "plain",
+   "id": "d214"
+  },
+  {
+   "text": "Which look did I choose, and what's left before stills?",
+   "labels": [
+    "approved",
+    "left"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "id": "d215"
+  },
+  {
+   "text": "Is anything running, and what should I do next?",
+   "labels": [
+    "running",
+    "left"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "id": "d216"
+  },
+  {
+   "text": "What changed in the notes, and is a newer draft waiting?",
+   "labels": [
+    "changed",
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "accept": [
+    [
+     "changed"
+    ]
+   ],
+   "id": "d217"
+  },
+  {
+   "text": "You said the board was approved. Is it, and what's next?",
+   "labels": [
+    "correct-reply",
+    "approved",
+    "left"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "accept": [
+    [
+     "correct-reply",
+     "left"
+    ],
+    [
+     "correct-reply",
+     "approved"
+    ]
+   ],
+   "id": "d218"
+  },
+  {
+   "text": "What's rendering and how long until it's done?",
+   "labels": [
+    "running"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "id": "d219"
+  },
+  {
+   "text": "Which version of the blocking are we actually using now, and what did the last round change?",
+   "labels": [
+    "approved",
+    "changed"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "id": "d220"
+  },
+  {
+   "text": "Remind me: which story version did I adopt, and what has happened in planning since?",
+   "labels": [
+    "approved",
+    "changed"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "id": "d221"
+  },
+  {
+   "text": "Which version of the Film Notes is the film using, and is a newer one waiting?",
+   "labels": [
+    "approved",
+    "suggested"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "accept": [
+    [
+     "approved"
+    ]
+   ],
+   "id": "d222"
+  },
+  {
+   "text": "The planner finished the Film Notes. Are they locked in now, and which story version are they built on?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "id": "d223"
+  },
+  {
+   "text": "What did I approve, and what still needs my review?",
+   "labels": [
+    "approved",
+    "left"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "accept": [
+    [
+     "approved",
+     "suggested"
+    ],
+    [
+     "approved"
+    ]
+   ],
+   "id": "d224"
+  },
+  {
+   "text": "Is the shot list done rendering, and did it change much from the last one?",
+   "labels": [
+    "running",
+    "changed"
+   ],
+   "kind": "records",
+   "style": "multi",
+   "id": "d225"
+  },
+  {
+   "text": "Make the ending warmer, and tell me what's left after that.",
+   "labels": [
+    "change-request",
+    "left"
+   ],
+   "kind": "change",
+   "style": "multi",
+   "accept": [
+    [
+     "change-request"
+    ]
+   ],
+   "id": "d226"
+  },
+  {
+   "text": "what about the notes?",
+   "labels": [],
+   "kind": "records",
+   "style": "ambiguous",
+   "accept": [
+    [
+     "changed"
+    ],
+    [
+     "approved"
+    ],
+    []
+   ],
+   "id": "d227"
+  },
+  {
+   "text": "and the look?",
+   "labels": [],
+   "kind": "records",
+   "style": "ambiguous",
+   "accept": [
+    [
+     "approved"
+    ],
+    []
+   ],
+   "id": "d228"
+  },
+  {
+   "text": "status?",
+   "labels": [],
+   "kind": "facts",
+   "style": "ambiguous",
+   "accept": [
+    [
+     "running"
+    ],
+    [
+     "left"
+    ],
+    []
+   ],
+   "id": "d229"
+  },
+  {
+   "text": "Where are we?",
+   "labels": [
+    "left"
+   ],
+   "kind": "records",
+   "style": "ambiguous",
+   "accept": [
+    [
+     "left"
+    ],
+    []
+   ],
+   "id": "d230"
+  },
+  {
+   "text": "Is the story done?",
+   "labels": [
+    "approved"
+   ],
+   "kind": "records",
+   "style": "ambiguous",
+   "accept": [
+    [
+     "approved"
+    ],
+    [
+     "running"
+    ],
+    [
+     "left"
+    ],
+    []
+   ],
+   "id": "d231"
+  },
+  {
+   "text": "Is shot 2 finished?",
+   "labels": [],
+   "kind": "records",
+   "style": "ambiguous",
+   "accept": [
+    [
+     "running"
+    ],
+    [
+     "approved"
+    ],
+    []
+   ],
+   "id": "d232"
+  },
+  {
+   "text": "The bridge shot still looks off.",
+   "labels": [],
+   "kind": "creative",
+   "style": "ambiguous",
+   "accept": [
+    [
+     "change-request"
+    ],
+    []
+   ],
+   "id": "d233"
+  },
+  {
+   "text": "Can I change the look?",
+   "labels": [
+    "how-to-change"
+   ],
+   "kind": "how",
+   "style": "ambiguous",
+   "accept": [
+    [
+     "how-to-change"
+    ],
+    [
+     "change-request"
+    ]
+   ],
+   "id": "d234"
+  },
+  {
+   "text": "Who is waiting for her at the jetty?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d235"
+  },
+  {
+   "text": "What's she waiting for?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d236"
+  },
+  {
+   "text": "Is the boat stuck in the ice?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d237"
+  },
+  {
+   "text": "Why is she so busy in scene 3?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d238"
+  },
+  {
+   "text": "Why did she change her mind in scene 2?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d239"
+  },
+  {
+   "text": "What did he add to the drink in shot 2?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d240"
+  },
+  {
+   "text": "Why does she reject him at the end?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d241"
+  },
+  {
+   "text": "What's going on in this scene emotionally?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d242"
+  },
+  {
+   "text": "Should the ending be different?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d243"
+  },
+  {
+   "text": "You said the story has three scenes \u2014 can you write a fourth?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d244"
+  },
+  {
+   "text": "What if a lighthouse keeper discovers the light is running on memories?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d245"
+  },
+  {
+   "text": "What if she never finds out what changed?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer 2026-11-25): never a records label",
+   "id": "d246"
+  },
+  {
+   "text": "what's running through her mind in shot 3?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d247"
+  },
+  {
+   "text": "What happens next in the story?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d248"
+  },
+  {
+   "text": "What's left for her after he leaves?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d249"
+  },
+  {
+   "text": "Is she still holding up the lantern in shot 4?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d250"
+  },
+  {
+   "text": "What is she working on in the opening shot?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d251"
+  },
+  {
+   "text": "Which door did she choose in the story, the red or the blue?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d252"
+  },
+  {
+   "text": "Where are we in the story when the storm hits?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d253"
+  },
+  {
+   "text": "what happens to her next?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d254"
+  },
+  {
+   "text": "How long until the sun rises in the story?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d255"
+  },
+  {
+   "text": "Why is the queue of people at the jetty so long?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d256"
+  },
+  {
+   "text": "What do you suggest we change in the story?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d257"
+  },
+  {
+   "text": "What would happen if she stayed?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (reviewer probe 2026-11-25): never a records label",
+   "id": "d258"
+  },
+  {
+   "text": "Is Zero still waiting at the gate?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d259"
+  },
+  {
+   "text": "Why is he stuck on the bridge?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d260"
+  },
+  {
+   "text": "What changed for her after the storm?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d261"
+  },
+  {
+   "text": "Did Bandwidth choose the red door?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d262"
+  },
+  {
+   "text": "What's left of the boat after the fire?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d263"
+  },
+  {
+   "text": "Is the lighthouse keeper busy in scene 1?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d264"
+  },
+  {
+   "text": "Where is he going next?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d265"
+  },
+  {
+   "text": "Has he approved of her plan?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d266"
+  },
+  {
+   "text": "What happens after she leaves the jetty?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d267"
+  },
+  {
+   "text": "why is the ferry held up at the harbour",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d268"
+  },
+  {
+   "text": "what is everyone so busy with in the opening scene?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d269"
+  },
+  {
+   "text": "Does the fisherman keep the lantern lit all night in the story?",
+   "labels": [],
+   "kind": "story",
+   "style": "plain",
+   "note": "a question about the film's own world (builder variant): never a records label",
+   "id": "d270"
+  }
+ ]
+}

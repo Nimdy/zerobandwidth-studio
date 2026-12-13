@@ -1,0 +1,39 @@
+ZeroBandwidth Studio
+Copyright (C) 2026 David L. Eierdam
+
+The original code of ZeroBandwidth Studio, the Forensics Lab included, is
+free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software
+Foundation, version 3 only (AGPL-3.0-only). The full text is in LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+Not everything in this repository is covered by that licence:
+
+- Parts copied or adapted from other projects keep their own licences:
+  GPL-3.0 (two files derived from ComfyUI, each marked in its header, and the
+  ComfyUI node packs in comfy-nodes/ with the harnesses that run them), the
+  LTX-2 Community License Agreement (workflow graphs in templates/ descended
+  from Lightricks' example workflows, kept as separate files and read at run
+  time, and test fixtures restating them), MIT (ComfyOrg workflow templates
+  and other adapted code), Apache-2.0 (gsplat CUDA derivatives, values copied
+  from Lightricks/LTX-2, Black Forest Labs' Kontext resolution table, quoted
+  Lean declarations), BSD (age and Sigsum verification data) and the NIST
+  notice (ML-KEM test vectors). THIRD_PARTY_NOTICES.md lists each one, and the
+  full licence texts are in third-party-licenses/.
+- The ZeroBandwidth names and logos and the characters Zero and Bandwidth are
+  not licensed by the AGPL; see TRADEMARKS.md.
+- The ZeroBandwidth Radio tracks in public/ZeroBandwidth_Radio/ are not
+  licensed by the AGPL; their terms are in that folder's LICENSE.md.
+- No model weights are included. The models the studio downloads and runs
+  keep their own licences (MODEL-LICENSES.md), among them LTX-2.5 under the
+  LTX-2.x Community License Agreement
+  (third-party-licenses/LTX-2.x-Community-License.txt). InsightFace's face
+  models (non-commercial research only) were removed from the studio on
+  2026-12-06 and are no longer used.
+
+LICENSING.md explains all of this in plain words. COMMERCIAL-LICENSING.md
+describes the separate commercial licence for the copyright holder's own code.

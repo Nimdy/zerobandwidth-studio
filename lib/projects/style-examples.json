@@ -1,0 +1,299 @@
+[
+ {
+  "name": "Cartoony Vibe",
+  "tags": [
+   "Cel Animation",
+   "Classic 2D",
+   "thick outlines"
+  ],
+  "styleTags": [
+   "hand-drawn pencil lines",
+   "visible layer seams",
+   "plastic-like flat colors",
+   "ink bleed in edges",
+   "uneven stroke pressure"
+  ],
+  "note": "a bright interior in full daylight · a crowd, no single hero; faces at several depths, some turned away",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/cartoony-vibe.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Cel Animation, Classic 2D, thick outlines\n[Target]: wide shot of a sunlit kitchen interior with cluttered work surfaces\n[Design]: A crowd of faces in bright, cartoonish styles fills the frame, some turned away, others looking down at cooking pans. Thick outlines define each face, cel-shaded with vibrant reds and yellows. Sunlight streams through a window, casting bold shadows on the tiled floor. A stainless steel counter holds a steaming pot and a half-burnt wok.\n[Style]: hand-drawn pencil lines, visible layer seams, plastic-like flat colors, ink bleed in edges, uneven stroke pressure",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/cartoony-vibe.mp4"
+   },
+   "motionPrompt": "A slow, steady drift forward. Everything in the scene keeps its own gentle movement -- light, particles, weather, surfaces -- and the frame holds. The Cartoony Vibe treatment stays consistent from first frame to last.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Brushside Visions",
+  "tags": [
+   "Gouache Painting",
+   "visible brushwork",
+   "pigment bleed"
+  ],
+  "styleTags": [
+   "paper tooth",
+   "wet wash layers",
+   "translucent overlays",
+   "uneven pigment saturation"
+  ],
+  "note": "a vast natural landscape with a small figure · a child, absorbed in something and not looking at the camera",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/brushside-visions.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Gouache Painting, visible brushwork, pigment bleed\n[Target]: wide, low-angle shot of a rocky tundra ridge at dawn, child crouched mid-action\n[Design]: A child crouches on cracked ice, pressing a glowing red stone into the snow. Frost patterns shimmer on the rock behind them. Morning light slants from the east, catching pigment bleed in the gouache texture. The surface of the ice reflects a distant, misty horizon.\n[Style]: paper tooth, wet wash layers, translucent overlays, uneven pigment saturation",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/brushside-visions.mp4"
+   },
+   "motionPrompt": "A slow, steady drift forward. Everything in the scene keeps its own gentle movement -- light, particles, weather, surfaces -- and the frame holds. The Brushside Visions treatment stays consistent from first frame to last.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Glowframe Fables",
+  "tags": [
+   "Stylised CG",
+   "3D Animated Feature",
+   "subsurface skin",
+   "toy-like materials",
+   "soft key light"
+  ],
+  "styleTags": [
+   "plastic sheen",
+   "subsurface scattering",
+   "visible pixel seams",
+   "low poly gloss",
+   "ambient occlusion bloom"
+  ],
+  "note": "an enclosed machine space · a machine as the subject",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/glowframe-fables.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Stylised CG, 3D Animated Feature, subsurface skin, toy-like materials, soft key light\n[Target]: wide-angle view of a central reactor console, machine limbs extending into the frame, one armature half-buried in glowing circuits\n[Design]: A metallic robot with toy-like joints stands in a low-ceilinged server hall, its body lit from below by a soft key glow. Subsurface skin pulses faintly under the light, catching reflections in its curved surface. Circuit traces flow like veins along its frame, pulsing with gentle blue luminescence. A coolant pipe runs behind it, dripping with liquid light.\n[Style]: plastic sheen, subsurface scattering, visible pixel seams, low poly gloss, ambient occlusion bloom",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/glowframe-fables.mp4"
+   },
+   "motionPrompt": "A slow, steady drift forward. Everything in the scene keeps its own gentle movement -- light, particles, weather, surfaces -- and the frame holds. The Glowframe Fables treatment stays consistent from first frame to last.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Fiberglass Tension",
+  "tags": [
+   "Stop Motion",
+   "Felt And Clay",
+   "armature seams",
+   "macro depth of field",
+   "practical miniature light"
+  ],
+  "styleTags": [
+   "dried clay splintering",
+   "visible stitching thread",
+   "finger-smudged grease",
+   "uneven felt texture",
+   "cracked polymer joints"
+  ],
+  "note": "a domestic room, ordinary and lived-in · a very old person, hands and face doing most of the work",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/fiberglass-tension.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Stop Motion, Felt And Clay, armature seams, macro depth of field, practical miniature light\n[Target]: medium wide shot, hands and face at center, cluttered wooden table, sunlight through window\n[Design]: An old man sits in a sunlit kitchen, hands stirring a pot of soup, steam rising. Felt walls show seams where clay meets armature. A chipped teacup leans beside a stack of worn books. Light from a window casts soft shadows across his weathered hands and face.\n[Style]: dried clay splintering, visible stitching thread, finger-smudged grease, uneven felt texture, cracked polymer joints",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/fiberglass-tension.mp4"
+   },
+   "motionPrompt": "A slow, steady drift forward. Everything in the scene keeps its own gentle movement -- light, particles, weather, surfaces -- and the frame holds. The Fiberglass Tension treatment stays consistent from first frame to last.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Geometric Signal",
+  "tags": [
+   "Flat Graphic",
+   "Vector Poster",
+   "bold shape blocking"
+  ],
+  "styleTags": [
+   "stippled stroke lines",
+   "ink bleed at joints",
+   "saturated cyan and magenta",
+   "sharp vector cut",
+   "halftone dot pattern"
+  ],
+  "note": "somewhere high and open · someone in heavy protective gear, face hidden by a mask, visor or helmet",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/geometric-signal.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Flat Graphic, Vector Poster, bold shape blocking\n[Target]: wide overhead view of a metal gantry at dawn, mid-frame, subject at eye level\n[Design]: A man in a full-body white protective suit with a face mask and visor stands on a steel gantry overlooking a valley. The structure is clean and angular, with bold geometric lines cutting through the sky. A single dawn sun hits the left side, casting sharp shadows. His suit reflects the metal beams, showing flat vector textures and sharp edges.\n[Style]: stippled stroke lines, ink bleed at joints, saturated cyan and magenta, sharp vector cut, halftone dot pattern",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/geometric-signal.mp4"
+   },
+   "motionPrompt": "A slow, steady drift forward. Everything in the scene keeps its own gentle movement -- light, particles, weather, surfaces -- and the frame holds. The Geometric Signal treatment stays consistent from first frame to last.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Nightline Draft",
+  "tags": [
+   "Graphic Novel Ink",
+   "heavy black spotting",
+   "hatching"
+  ],
+  "styleTags": [
+   "painted colour over line",
+   "ben-day dots",
+   "ink bleed at edges"
+  ],
+  "note": "an agricultural or industrial exterior in weather that is NOT rain · a very large creature or structure with a person small enough to read as scale",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/nightline-draft.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Graphic Novel Ink, heavy black spotting, hatching\n[Target]: wide shot from low level, looking up at a rusted crane structure in heat haze\n[Design]: A massive rusted crane extends into the sky, its metal beams thick with heat distortion. A woman in a heavy red wool coat crouches on the ground near its base, one hand gripping a broken cable. The sky glows with amber haze, and black hatching pulses across the crane’s surface. Her shadow stretches long and jagged over cracked concrete.\n[Style]: painted colour over line, ben-day dots, ink bleed at edges",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/nightline-draft.mp4"
+   },
+   "motionPrompt": "A slow, steady drift forward. Everything in the scene keeps its own gentle movement -- light, particles, weather, surfaces -- and the frame holds. The Nightline Draft treatment stays consistent from first frame to last.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Filament Tide World",
+  "tags": [
+   "Risograph",
+   "Screen Print",
+   "Fluorescent Overlay"
+  ],
+  "styleTags": [
+   "overlapping cyan-magenta layers",
+   "visible halftone grain",
+   "paper tooth showing through",
+   "slight colour misregistration"
+  ],
+  "note": "when the planet itself should be the bassline",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/filament-tide-world.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Risograph, Screen Print, Fluorescent Overlay\n[Target]: high atmosphere, looking down the curve of the world, the living particle surface, no figures\n[Design]: An entire planet whose continents are standing waves of neon particles. Cyan ridges collide with magenta storms. Filament columns rise from the peaks into black space. A small ring-sun hangs on the far limb. There is no solid ground — the density of particles is the only terrain.\n[Style]: overlapping cyan-magenta layers, visible halftone grain, paper tooth showing through, slight colour misregistration",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/filament-tide-world.mp4"
+   },
+   "motionPrompt": "The planet turns slowly. Particle ridges drift and collide, filament columns rise and sway, the ring-sun creeps along the limb. The frame holds.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Steelwave Cube World",
+  "tags": [
+   "Technical Pen",
+   "Blueprint",
+   "Neon Marker"
+  ],
+  "styleTags": [
+   "precise glowing grid lines",
+   "orange-cyan intersections",
+   "nested cubes at every scale",
+   "fine particle dust on planes"
+  ],
+  "note": "when architecture should replace geology",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/steelwave-cube-world.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Technical Pen, Blueprint, Neon Marker\n[Target]: dead-center down a canyon of stacked cubes toward a vanishing cyan core, empty lattice landscape, no figures\n[Design]: A world made only of nested glowing grids. Mountain ranges are stacks of orange-edged cubes. The sky is the same lattice receding to a bright square. Rooms sit inside rooms inside rooms. Gravity follows the grid lines, inward forever.\n[Style]: precise glowing grid lines, orange-cyan intersections, nested cubes at every scale, fine particle dust on planes",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/steelwave-cube-world.mp4"
+   },
+   "motionPrompt": "The camera glides slowly forward down the canyon of stacked cubes toward the bright core. Grid lines slide past. Fine particle dust drifts across the planes. Nothing else moves.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Helix Current World",
+  "tags": [
+   "Light Painting",
+   "Fiber Optics",
+   "Phosphor Trail"
+  ],
+  "styleTags": [
+   "gold-emerald corkscrew ribbons",
+   "long motion-blur trails",
+   "sparks peeling from every ridge",
+   "black void between coils"
+  ],
+  "note": "when walking forward should put you above where you started",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/helix-current-world.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Light Painting, Fiber Optics, Phosphor Trail\n[Target]: three-quarter view of the whole coil, core bright and off-center, the helix itself as the planet\n[Design]: A planet whose rivers, ranges and atmosphere are one continuous gold-green corkscrew. Ridges twist like a living spring. The surface never closes. A bright knot sits where the helix tightens into a core. The topology does not close — forward becomes above.\n[Style]: gold-emerald corkscrew ribbons, long motion-blur trails, sparks peeling from every ridge, black void between coils",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/helix-current-world.mp4"
+   },
+   "motionPrompt": "The coil turns slowly on its axis. Sparks peel from the ridges and trail into the void. The bright knot at the core pulses. The frame holds.",
+   "seconds": 16
+  }
+ },
+ {
+  "name": "Dual-Signal World",
+  "tags": [
+   "Cel Animation",
+   "Glow Cel",
+   "Limited Palette"
+  ],
+  "styleTags": [
+   "clean linework over luminous fill",
+   "cyan-violet split",
+   "particle weather mixing overhead",
+   "soft bloom at the join"
+  ],
+  "note": "when two biomes should be two beings written into the rock",
+  "behaviour": "treatment",
+  "proof": {
+   "shipped": "style-examples/dual-signal-world.jpg"
+  },
+  "kind": "style",
+  "proofPrompt": "[Tags]: Cel Animation, Glow Cel, Limited Palette\n[Target]: wide planetary vista, both figures equal and distant in the lower center\n[Design]: Left hemisphere is geometric cyan crystal mountains and faceted forests. Right hemisphere is flowing violet current-ocean and streaming particle rivers. They meet on a shallow plane of concentric ripples. Two small luminous figures stand on that plane, hands almost touching. The ground between them is a shared ripple that never stops.\n[Style]: clean linework over luminous fill, cyan-violet split, particle weather mixing overhead, soft bloom at the join",
+  "proofSeed": 77001,
+  "demo": {
+   "ref": {
+    "shipped": "style-examples/dual-signal-world.mp4"
+   },
+   "motionPrompt": "A slow drift forward across the plane. Concentric ripples move outward from between the two figures. Particle weather streams overhead, cyan on one side and violet on the other. The two figures stay still.",
+   "seconds": 16
+  }
+ }
+]

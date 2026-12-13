@@ -1,0 +1,3 @@
+insightface==1.0.1 \
+    --hash=sha256:27af24891bbba470cb3573b366a0fcca8989fc8503c9f8f281e8cba6fd716075 \
+    --hash=sha256:5f373f6fedbdda5cbc59a34ca386a75a2995cdaf6899402590ae9eb4308fc2e8

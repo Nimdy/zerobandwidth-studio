@@ -1,0 +1,272 @@
+{
+  "$comment": "Word lists the Director's planning passes read (lib/projects/planning/planning-findings.ts, leak-check.ts, look-types.ts). They sit beside the board checks' own list (board-lint-vocabulary.json), which the passes compose rather than copy; these are only the checks the board has no rule for yet, each drawn from a slip seen in a measured brain answer (the design review's pitch probe, vb_pitch.md, 2026-09-24) or from the design's validators (ARTIST_DIRECTOR_DESIGN §4.7, §6.3). Every entry is matched as a whole word or phrase, case-insensitively.",
+  "brands": {
+    "$comment": "W3 (design §6.3 finish sentence: 'no brands'). A maker's name in a finish is either drawn as a logo or pulls the render toward that maker's house look, and neither is the piece's.",
+    "words": [
+      "kodak", "portra", "ektachrome", "ektar", "kodachrome", "fuji", "fujifilm", "velvia", "provia", "cinestill", "ilford", "agfa", "polaroid",
+      "arri", "alexa", "red epic", "red komodo", "panavision", "cooke", "zeiss", "leica", "canon", "nikon", "sony", "hasselblad", "blackmagic",
+      "unreal engine", "octane", "redshift", "arnold render", "blender", "midjourney", "artstation", "pixar", "ghibli", "disney", "dreamworks"
+    ]
+  },
+  "qualityTokens": {
+    "$comment": "Quality and process tokens (design §6.3 finish: 'no quality or process tokens'). They describe the render, not the picture, and the model draws their average.",
+    "words": [
+      "8k", "4k", "16k", "uhd", "hdr", "masterpiece", "best quality", "high quality", "highly detailed", "ultra detailed", "ultra-detailed",
+      "hyperrealistic", "hyper-realistic", "trending on", "award-winning", "award winning", "ray tracing", "ray-traced", "raytraced",
+      "photorealistic render", "octane render", "volumetric rendering", "subsurface scattering", "procedural", "simulation", "texture mapping",
+      "cgi", "3d render"
+    ]
+  },
+  "hands": {
+    "$comment": "HANDS. A hand placed on an object is drawn large, often twice, with the wrong count of fingers (AGENTS.md 'Check the hands'; vb_pitch.md pitch C 'leans against a turning brass valve'). The approved board frames the lead from the chest up and gives the hands nothing to do.",
+    "phrases": [
+      "touches", "touching", "touched", "grips", "gripping", "gripped", "holds a", "holding a", "holds an", "holding an", "in his hand", "in her hand",
+      "in their hand", "in his hands", "in her hands", "in their hands", "clutches", "clutching",
+      "leans against", "leaning against", "leant against", "leaned against", "hand on", "hands on", "hand rests", "hands rest", "hand resting",
+      "hands resting", "fingers on", "fingertips", "reaches for", "reaching for", "reaches out", "reaching out", "palm on", "palms on", "palm against",
+      "palms against", "presses his hand", "presses her hand", "presses their hand", "rests his hand", "rests her hand", "rests a hand", "runs his hand",
+      "runs her hand", "turns the valve", "turns a valve", "turning the valve", "under his palm", "under her palm", "under their palm",
+      "under its palm", "beneath his palm", "beneath her palm", "beneath their palm"
+    ],
+    "$exceptionsComment": "A hand verb said of a THING is no hand: 'Where it touches the ground a flat ring of green light bursts outward' (the Worlds glyph tornado, 2026-09-25/26, rendered clean). Each exception is a longer phrase holding the hit.",
+    "exceptions": [
+      "touches the ground", "touching the ground", "touched the ground", "touch the ground", "touches down",
+      "touching down", "touched down", "touches the water", "touches the surface", "touches the sea", "touches the horizon", "touches the sky"
+    ]
+  },
+  "heldLight": {
+    "$comment": "A SMALL LIGHT HELD IS DRAWN AS A PHONE. The 2026-09-24 review reported that 'He looks down at the light held below the frame, its glow lighting his jaw from beneath' drew a smartphone in a one-shot still; that still has not been re-opened for this list, so it is a reported failure, not yet a MEASURED_REFERENCE entry. A glow in a hand, cupped, lifted to a face or coming from below the frame is what a screen looks like. 'verbs' near a 'lights' noun in one clause, or any of the 'phrases', is caught.",
+    "verbs": [
+      "held", "holds", "holding", "cradles", "cradled", "cradling", "cups", "cupped", "cupping", "carries", "carried", "carrying", "lifts",
+      "lifted", "lifting", "raises", "raised", "raising", "clasps", "clasped", "clasping"
+    ],
+    "lights": ["light", "lights", "glow", "glows", "lantern", "lamp", "candle", "torch", "flame", "orb", "spark", "sparks", "ember", "embers", "flare", "beam", "bulb"],
+    "phrases": ["below the frame", "from beneath", "lit from below", "from below his", "from below her", "from below their", "under his chin", "under her chin", "under their chin", "cupped palms", "cupped hands"],
+    "$openFrameComment": "In a frame with nobody in it, or an open view where any figure is small and far, light from beneath the ground is the ground's, not a screen under a chin: 'violet light glows up from beneath the salt' (the Worlds crystal surge, rendered clean). These phrases are not held there.",
+    "openFramePhrases": ["from beneath"]
+  },
+  "transformedCopy": {
+    "$comment": "A copy of a person is drawn as a SECOND PERSON (MEASURED_REFERENCE §8ag: a reflection became another man and a pair of legs). The board checks own the explicit wording; these are the shapes a pass wrote around it: a possessive shadow and a mirror that shows someone.",
+    "phrases": [
+      "his shadow", "her shadow", "their shadow", "its shadow", "man's shadow", "woman's shadow", "figure's shadow", "being's shadow",
+      "his reflection", "her reflection", "their reflection", "its reflection", "his double", "her double", "his twin", "her twin"
+    ],
+    "mirrorShows": ["shows him", "shows her", "shows them", "holds him", "holds her", "holds them", "catches him", "catches her", "catches them"]
+  },
+  "wetExtra": {
+    "$comment": "S7's wet words, as a pass writes them beside the board's own list: 'Rain beads on the steel fence' glazes a dry place as surely as 'wet'.",
+    "words": ["rain", "rains", "raining", "rainy", "beads", "beaded", "beading", "damp", "dripping", "drips", "drip", "puddle", "puddles", "drizzle", "dew"]
+  },
+  "frontal": {
+    "$comment": "Frontal posing, as a pass writes it: centred, facing the lens, eyes out of the picture (the craft rule; AGENTS §8am). Reported, never retaken: a piece's own rules may ask for it.",
+    "phrases": [
+      "facing the viewer", "faces the viewer", "faces us", "facing us", "looking straight out", "looks straight out", "stares straight out",
+      "looks into the lens", "looking into the lens", "stares into the lens", "straight at the viewer", "at the viewer", "toward the viewer"
+    ]
+  },
+  "haloVerbs": {
+    "$comment": "W5 as a verb: 'Spores circle his head' is a halo as surely as 'a ring above his head'. A verb here within a clause of 'his/her/their/its head' is caught.",
+    "words": ["circle", "circles", "circling", "circled", "ring", "rings", "ringing", "ringed", "orbit", "orbits", "orbiting", "crown", "crowns", "crowning", "encircle", "encircles", "encircling", "haloes", "halo"]
+  },
+  "motionForbidden": {
+    "$comment": "What a clip sentence must never carry (AGENTS.md: camera equipment drew a tripod into both empty rooms, 2026-09-20; asking for stillness held five times in twelve). Composed motion drops a subject or world line that carries one; the shot writer's check refuses it.",
+    "phrases": [
+      "camera", "cameras", "tripod", "dolly", "crane", "gimbal", "steadicam", "rig", "lens", "locked off", "locked-off", "lock off", "holds still",
+      "stays still", "perfectly still", "motionless", "static shot", "does not move", "unmoving", "no movement", "stands still", "keeps still"
+    ]
+  },
+  "speedWords": {
+    "$comment": "SPEED WORDING ON THE SLOW-MOTION LANE (ltx25-i2v-speed). The speed LoRA's card says the trained value drives the slowdown and speed wording must stay OUT of the prompt; the measured cells (MEASURED_REFERENCE §8bk) bound only the action. On that lane a subject or world line carrying one of these is dropped from the clip, as a forbidden line is; on every other lane they are ordinary words.",
+    "phrases": [
+      "slow", "slowly", "slowed", "slows", "slowing", "slower", "slow motion", "slow-motion", "in slow motion", "slow-mo", "slo-mo", "time slows"
+    ]
+  },
+  "microMotion": {
+    "$comment": "AN ACTION TOO SMALL TO SLOW DOWN. The slow-motion lane slows the action the clip is given (MEASURED_REFERENCE §8bk slowed a head snapping up and a sharp turn); a weight shift, a lean or a breath slowed down is a still with a tremor. Love Has a Shape's plan asked for a lean 16 times in 27 (2026-09-25). The shot writer's check asks again for a slow-motion slot whose action is one of these; on every other lane they are ordinary words.",
+    "phrases": [
+      "shifts weight", "shifts his weight", "shifts her weight", "shifts its weight", "shifts their weight", "shifting weight", "weight shifts",
+      "leans", "leaning", "leans in", "leans forward", "leans back", "sways gently", "swaying gently", "breathes", "breathing",
+      "holds still", "stays still", "waits", "waiting", "rests", "resting"
+    ]
+  },
+  "motionPlaceholders": {
+    "$comment": "A CLASS OR A RELATION WHERE A THING BELONGS, in a clip's subject line. The shot writer's prompt once gave its whole-body action by example ('turns sharply toward a piece of the furniture, strides toward one of the lights, steps into the light'), an example copied verbatim binds a relation into the clip, and the model satisfies a relation by drawing something (MEASURED_REFERENCE §8bo: 'what stands above' drew a man in the ceiling, at two seeds). A subject line naming one of these, or a placeholder in angle brackets, is asked again: name the furniture or the light exactly. The place's own furniture and lights are taken out of the line first, so a light a place calls 'the light over the door' is a thing, not a placeholder.",
+    "phrases": [
+      "a piece of the furniture", "a piece of furniture", "piece of the furniture", "piece of furniture", "the furniture", "its furniture", "some furniture",
+      "one of the lights", "one of its lights", "one of the lamps", "one of its lamps", "a light", "the light", "the lights", "some light",
+      "something", "somewhere", "what stands", "whatever"
+    ]
+  },
+  "musicWords": {
+    "$comment": "MUSICWORD. A sound or music word in words that become a picture draws nothing, or is drawn as a screen, a graphic or a thing that shares the word (the wow lab, 2026-09-25, each on one seed and opened: 'Bars of light rise and fall' drew neon rods and rebuilt the lump as a neon spiral, fb362754; 'Waves of light burst out of the clay' drew gas-burner flames, 39b1d946; 'Rings ... pulse out through the air' drew an upright bubble with lightning, 1a517b14; and the shot writer wrote 'Magenta neon tubes hum a steady electric tone', a sound, which draws nothing). Held on render-bound fields only: a mood or a logline may talk about the music. 'exceptions' are the longer phrases where the word is not the music ('kicks up dust', 'a drop of water', 'skin tone'). The Four Seasons Film run (2026-11-19) added two and kept one: 'sound of' ('the sound of flowing water fills the damp air', in a place facet composed into every still there) is a sound, which cannot be drawn; 'visual rhythm' names the eye outright (rows of wheat, blossoms against stone), so it is the picture's repetition and not the music; and 'hum' stays, because 'The practicalLights along the cabin eaves hum with a soft, amber warmth' is the measured 'tubes hum a steady electric tone' again: the lights hum, and a hum draws nothing.",
+    "phrases": [
+      "beat", "beats", "downbeat", "downbeats", "pulse", "pulses", "pulsing", "pulsed", "pulsate", "pulsates", "pulsating",
+      "rhythm", "rhythms", "rhythmic", "rhythmically", "hum", "hums", "humming", "hummed", "tone", "bass", "bassline", "sub-bass",
+      "kick", "kicks", "kick drum", "sub", "the drop", "bass drop", "beat drop", "sound wave", "sound waves", "sound-wave", "soundwave", "soundwaves", "waveform",
+      "waveforms", "equalizer", "equalizers", "equaliser", "equalisers", "edm", "frequency", "frequencies", "vibrate", "vibrates",
+      "vibrating", "vibration", "vibrations", "sound of", "sounds of"
+    ],
+    "exceptions": [
+      "kick up", "kicks up", "kicking up", "kicked up", "a drop of", "the drop of", "the drop from", "the drop to", "the drop below", "the drop into", "sheer drop", "sea bass", "beats down", "beat down",
+      "skin tone", "flesh tone", "earth tone", "warm tone", "cool tone", "mid tone", "colour tone", "color tone", "continuous tone",
+      "half tone", "sepia tone", "tone on tone", "visual rhythm", "visual rhythms"
+    ]
+  },
+  "plannerMeta": {
+    "$comment": "META. The planner talking about its own instructions inside words that are composed into pictures. The Film place prompt said 'Name concrete destinations already in this place' until 2026-11-19 (#136), and the planner still reads 'a concrete destination named verbatim' (the place parse's refusal) and furniture 'copied word for word' (the place prompt, the marks refusal, the RENDER-NAME retake); the Four Seasons Film run (2026-11-19) wrote 'The landscape guides the eye toward three concrete destinations: the wheat field, the lake shore, and the wooden jetty', then on its retake 'The landscape presents three concrete destinations: ...', and that sentence was accepted into the lake's place paragraph, whose sentences the shots there quote. These are the instructions' own terms; none of them is a thing a picture can show. Held on render-bound fields only: a plan's reasoning may use them.",
+    "phrases": [
+      "concrete destination", "concrete destinations", "word for word", "verbatim"
+    ]
+  },
+  "massNouns": {
+    "$comment": "MASS-NOUN. 'a' or 'an' on a word that names a class of things rather than one thing. The Four Seasons Film run (2026-11-19) wrote 'A simple wooden furniture sits on the cabin porch' into a place paragraph and copied 'simple wooden furniture' into its furniture list from it; code then used that name word for word as her blocking spot and the camera destination of shots 10 to 12, the still words of shots 10 and 11 quoted 'A simple wooden furniture sits on the cabin porch', and shot 11's read 'The woman stops at the simple wooden furniture'. A destination has to be a thing the model can find in the picture (MEASURED_REFERENCE §8as), and a class is not one. 'nouns' are the class words; 'joins' may not stand between the article and the noun (so 'a piece of furniture' and 'a bench and furniture' are not this); 'after' are the words that end the noun phrase, so a class word used as a modifier ('a furniture store', 'an equipment rack') never matches. Unmeasured as a picture defect: it is held because the name becomes every shot's spot.",
+    "nouns": [
+      "furniture", "equipment", "machinery", "luggage", "baggage", "clothing", "debris", "scenery", "decor", "décor", "signage", "seating", "wildlife"
+    ],
+    "joins": [
+      "of", "and", "or", "with", "in", "on", "at", "by", "for", "from", "to", "near", "beside", "under", "over", "the", "a", "an", "its", "their", "his", "her"
+    ],
+    "after": [
+      "sits", "sit", "sitting", "stands", "stand", "standing", "rests", "rest", "resting", "lies", "lie", "lying", "is", "are", "was", "were",
+      "leans", "leaning", "hangs", "hanging", "waits", "remains", "fills", "lines", "lined",
+      "on", "in", "at", "by", "near", "beside", "under", "beneath", "over", "against", "along", "across", "inside", "outside", "behind", "below", "above",
+      "with", "from", "and", "or", "that", "which", "where", "weathered", "worn"
+    ]
+  },
+  "timingWords": {
+    "$comment": "TIMING. The model hears nothing and follows no timing (MEASURED_REFERENCE §8bi, §8br); sync is the edit's job. A layer or a voice given a timing ('spins in time with the kick', the wow lab's pitch A, 2026-09-25) is a prop that sits there. Held on what a pitch says each layer and voice looks like.",
+    "phrases": [
+      "in time with", "in time to", "in time", "in sync", "in step with", "synced", "synchronised", "synchronized", "on the one", "on every bar",
+      "each bar", "every bar", "per bar", "every other bar", "on cue", "with the music", "to the music", "with the song", "to the song",
+      "each time", "every time", "whenever"
+    ]
+  },
+  "ringsInAir": {
+    "$comment": "RING-AIR. Rings of light lie FLAT on a floor or on water: 'rings of magenta light spread across the concrete floor' drew flat, expanding rings (c3b9ad2e, one seed, opened); 'Rings ... pulse out through the air' drew an upright bubble (1a517b14) and rings 'around her' a hoop and a halo near her head (1bc8cd3f). A ring noun and an air phrase in one sentence is caught.",
+    "rings": ["ring", "rings", "hoop", "hoops", "ripples of light", "shockwave", "shockwaves", "shock wave", "shock waves"],
+    "air": ["through the air", "in the air", "into the air", "in mid-air", "in midair", "mid-air", "midair", "through the haze", "around her", "around him", "around them", "around his", "around her body", "around their"],
+    "$flatComment": "A ring that lies on a surface: a phrase of one of these after the ring in its clause ('rings of pink light roll out across the concrete floor') makes it flat, whatever else the sentence holds. The sentence-wide rule refused five measured-good texts where another clause put shards or slabs 'in the air' (the Worlds cistern and frozen rain, E3, 2026-09-26).",
+    "flatPrepositions": ["across", "over", "along", "on", "upon", "out across", "out over"],
+    "flatSurfaces": [
+      "floor", "floors", "ground", "water", "waters", "grass", "asphalt", "sand", "salt", "street", "streets", "ice", "lake", "sea", "surface",
+      "pavement", "deck", "plain", "plains", "puddle", "pool", "flood", "field", "tiles", "stone", "concrete", "dunes", "desert", "mud", "snow", "road"
+    ]
+  },
+  "glowingCracks": {
+    "$comment": "CRACKS. 'Glowing cracks' and 'split open along glowing cracks' drew lightning bolts (shockwave B, the wow lab's strip, 2026-09-25, one seed). Light that breaks out of something is a light burning INSIDE it and shining out through splits across its surface (the Breakthrough landing, c3b9ad2e). 'lights' are the light words that make a crack glow; 'cracks' the openings.",
+    "lights": ["glowing", "glowing-hot", "luminous", "lit", "burning", "shining", "blazing", "radiant", "incandescent", "molten", "fiery", "electric", "light-filled", "bright"],
+    "cracks": ["crack", "cracks", "fissure", "fissures", "crackle", "crackles", "fracture", "fractures", "crack line", "crack lines"]
+  },
+  "simile": {
+    "$comment": "SIMILE. A simile's comparison is drawn: 'like stars' draws stars, 'as if on fire' draws flames (the wow lab, 2026-09-25; the Kiln Firing words were written without 'as if lit by fire' for this reason). Say what is there.",
+    "phrases": ["like", "as if", "as though", "resembling", "resembles", "resemble"]
+  },
+  "nameClash": {
+    "$comment": "NAME-CLASH. A phrase that is the everyday name of ANOTHER object is drawn as that object: 'spinning wheel' is a wheel for spinning yarn (the wow lab, 2026-09-25). Only measured clashes are listed; each entry is {phrase, say}.",
+    "entries": [
+      { "phrase": "spinning wheel", "say": "name the wheel by its parts (for a potter's wheel, 'the round steel wheel head of a potter's wheel')" },
+      { "phrase": "spinning wheels", "say": "name the wheels by their parts" }
+    ]
+  },
+  "handWork": {
+    "$comment": "HANDS, AS A PIECE'S ALLOWED ACTIONS. Love Has a Shape's style lock proposed actionsAllowed ['wedges clay', 'centres the wheel', 'opens the walls', 'observes the cooling'] (2026-09-25): every one a hand on the work, which the HANDS gate then refused in every shot, so the writer fell back on 'shifts her weight' and 'leans toward the disc'. These are the verbs of work done with the hands; read with the HANDS phrases on each allowed action.",
+    "phrases": [
+      "wedges", "wedging", "kneads", "kneading", "centres", "centring", "centers", "centering", "moulds", "moulding", "molds", "molding",
+      "shapes the", "shaping the", "sculpts", "sculpting", "carves", "carving", "pinches", "pinching", "pats", "patting", "strokes", "stroking",
+      "picks up", "picking up", "grabs", "grabbing", "lifts the", "lifts a", "throws a pot", "trims", "trimming", "pulls up the", "opens the walls",
+      "writes", "writing", "paints", "painting", "sews", "sewing", "types", "typing", "plays the", "strums", "strumming", "waves her hand", "waves his hand",
+      "claps", "clapping", "points at", "pointing at", "points to", "pointing to"
+    ]
+  },
+  "voiceForm": {
+    "$comment": "A voice that takes a form (the wow lab, 2026-09-25; UNMEASURED until the Ghost in the Clay cell passes on two seeds). A voice may be drawn as a form made of the world's OWN material ('a calm sculpted face ... formed from the same clay, the same colour and grain') provided the words name that material and carry no person noun, no clothes and no skin. 'body' words make a text a form; 'skin' words give it flesh, which is drawn as a person.",
+    "body": ["face", "faces", "head", "heads", "body", "bodies", "torso", "bust", "shoulders", "arms", "eyes", "mouth", "lips", "brow", "jaw", "cheeks", "profile", "features"],
+    "skin": ["skin", "skinned", "flesh", "fleshy", "complexion", "freckles", "freckled", "pores"]
+  },
+  "eventRemoval": {
+    "$comment": "EVENT-REMOVAL. An event that takes something AWAY is ignored: the Worlds city vortex asked for every window to go dark and the windows stayed lit (2026-09-25/26, opened). The model ADDS rather than transforms (§8ag); an event is something that arrives.",
+    "phrases": [
+      "is now dark", "are now dark", "now dark", "goes dark", "go dark", "goes out", "go out", "went out", "goes black", "disappears", "disappear",
+      "disappeared", "vanishes", "vanish", "vanished", "no longer", "is gone", "are gone", "has gone", "have gone", "switches off", "switched off",
+      "turns off", "turned off", "is removed", "are removed", "is erased", "are erased", "dies out", "is extinguished", "are extinguished"
+    ]
+  },
+  "eventBody": {
+    "$comment": "EVENT-BODY. A bridge's landing is an EDIT of its opening, so the figure keeps the opening's pose; a whole-body movement in the event line asks the take for a pose the landing does not hold. Only cloth, hair or grass may move on a figure in an event line ('the figure's coat stirs in the wind', the Worlds leviathan). A person word or pronoun followed within four words by one of these verbs is caught.",
+    "subjects": ["he", "she", "the figure", "the man", "the woman", "the person", "the girl", "the boy", "the dancer", "the singer", "the rider", "the keeper"],
+    "verbs": [
+      "walks", "walk", "walking", "runs", "run", "running", "turns", "turn", "turning", "spins", "spinning", "steps", "step", "stepping", "jumps",
+      "jumping", "leaps", "leaping", "kneels", "kneeling", "crouches", "crouching", "falls", "falling", "collapses", "dances", "dancing", "raises",
+      "raising", "lifts his", "lifts her", "reaches", "reaching", "climbs", "climbing", "sits", "sitting", "stands up", "rises to", "looks up",
+      "looks down", "looks away", "looks back", "throws", "throwing", "waves", "waving", "flinches", "stumbles", "staggers", "backs away", "strides",
+      "whirls", "wheels round", "springs up", "ducks", "shields", "covers his", "covers her", "opens his arms", "opens her arms"
+    ]
+  },
+  "eventRelation": {
+    "$comment": "EVENT-RELATION. A relation or a class where a thing belongs is drawn as something that satisfies it: 'what stands above the opening frame' drew a man in an aperture in the ceiling, at two seeds (MEASURED_REFERENCE §8bo). A concrete place ('beyond the end of the pier') is not one. The place's own furniture and lights are taken out of the line first.",
+    "phrases": [
+      "what stands", "what lies", "what waits", "what is above", "what is beyond", "what is behind", "whatever", "something", "somewhere", "someone",
+      "where he was looking", "where she was looking", "where they were looking", "where he looks", "where she looks", "a piece of the furniture",
+      "a piece of furniture", "piece of the furniture", "one of the lights", "one of its lights", "one of the lamps", "one of its lamps"
+    ]
+  },
+  "viewTravel": {
+    "$comment": "EVENT-CAMERA. An event line carries no camera: a derived landing holds the framing by construction (both ends are one composition), and words asking the view to travel as well confound it. 'the view' followed by one of these verbs is caught, with the equipment and stillness words (motionForbidden).",
+    "verbs": [
+      "pushes", "push", "pulls", "pull", "travels", "travel", "tilts", "tilt", "pans", "pan", "drifts", "drift", "arcs", "arc", "moves", "move",
+      "glides", "glide", "tracks", "track", "orbits", "orbit", "swings", "swing", "sweeps", "sweep", "cranes", "rises", "rise", "sinks", "sink",
+      "zooms", "zoom", "circles", "circle", "climbs", "climb", "descends", "descend", "follows", "follow", "rotates", "rotate", "turns", "turn"
+    ]
+  },
+  "grainWords": {
+    "$comment": "GRAIN. No bare 'grain' (Four Seasons take 2, 2026-11-19: a wheat field's 'dense rows of grain', 'a solid wall of grain' and 'the golden grain' were gated as film grain, three of four findings on its first place); the finish phrases it stood in for are listed. Finish words that put grain and murky crushed shadows into every still (style-vs-projects REPORT cause 4, 2026-09-26): the monolith, written with 'Fine film grain.', measured grain on 8 of 8 seeds and shows it at 100%; the colossus and kintsugi, with no grain word, have clean skies; Alive in the Code carried the words in 56 of 56 shots and is crunchy at 100%. 'cinematic photograph' is the generic look a project asked for instead of committing to one. A gate where the Director wrote the words; a report where they came from the artist's own style entry. 'exceptions' are a material's grain ('the same colour and grain', 'wood grain').",
+    "phrases": [
+      "grainy", "film grain", "fine grain", "coarse grain", "heavy grain", "visible grain", "subtle grain", "light grain", "soft grain", "grain texture", "grain structure", "grain overlay", "blacks crushed", "crushed blacks", "crushed shadows",
+      "highlights blooming", "blooming highlights", "retains visible texture", "retain visible texture", "retains its texture", "keeps visible texture",
+      "keep visible texture", "keeps its texture", "keeping its texture", "keeps its detail", "keeping its detail", "the dark retains", "cinematic photograph"
+    ],
+    "exceptions": [
+      "colour and grain", "color and grain", "wood grain", "the grain of", "grain of the wood", "grain of sand", "grain of rice", "grain of salt"
+    ]
+  },
+  "bareSkin": {
+    "$comment": "Wardrobe contradicted in prose: 'walks barefoot' beside 'black leather Chelsea boots' in one pitch (vb_pitch.md pitch A). Wardrobe is the artist's (D5); these are read with the appearance list the board checks own.",
+    "words": ["barefoot", "bare feet", "bare-footed", "shirtless", "bare-chested", "naked"]
+  },
+  "genericWorldWords": {
+    "$comment": "Words every pitch for any song may use without converging: the divergence check (design §4.7, 'a content noun in all three pitches') does not count them. 'liquid' is deliberately NOT here: it is the fixture the check was written for (three 35B pitches all liquid, vb_pitch.md).",
+    "words": [
+      "light", "lights", "lit", "dark", "darkness", "voice", "voices", "place", "places", "world", "worlds", "frame", "frames", "song", "music",
+      "sound", "colour", "colours", "color", "colors", "section", "sections", "centre", "center", "figure", "view", "views", "space", "time",
+      "motion", "movement", "moves", "moving", "slow", "slowly", "fast", "warm", "cool", "cold", "soft", "deep", "pulse", "beat", "beats", "first",
+      "last", "whole", "single", "each", "every", "other", "another", "same", "own", "still", "never", "always", "again", "until", "while", "within",
+      "shape", "shapes", "line", "lines", "row", "rows", "edge", "edges", "air", "ground", "floor", "wall", "walls", "open", "opens", "closed", "close", "far",
+      "near", "small", "large", "long", "short", "high", "low", "black", "white", "grey", "gray", "shot", "shots", "camera", "lens", "wide",
+      "medium", "detail", "piece", "film", "video", "image", "images", "picture", "pictures", "hook", "drop", "drums", "bass", "chord", "chords",
+      "harmony", "vocal", "vocals", "release", "energy", "moment", "moments", "slowly", "begins", "becomes", "turns", "holds", "stays", "keeps",
+      "across", "through", "toward", "towards", "around", "behind", "above", "below", "beyond", "inside", "outside"
+    ]
+  },
+  "functionWords": {
+    "$comment": "English function words, dropped before content n-grams are compared (design §4.7 B4, the exemplar-leak rule): a shared 'at the end of the' is grammar, not a borrowed idea.",
+    "words": [
+      "a", "an", "the", "and", "or", "but", "nor", "so", "yet", "of", "in", "on", "at", "to", "into", "onto", "from", "with", "by", "as", "for", "about",
+      "over", "under", "up", "down", "out", "off", "than", "then", "that", "this", "these", "those", "there", "here", "which", "who", "whom", "whose",
+      "what", "when", "where", "while", "why", "how", "is", "are", "was", "were", "be", "been", "being", "am", "has", "have", "had", "having", "do",
+      "does", "did", "will", "would", "shall", "should", "can", "could", "may", "might", "must", "it", "its", "it's", "he", "him", "his", "she",
+      "her", "hers", "they", "them", "their", "theirs", "we", "us", "our", "you", "your", "i", "me", "my", "one", "ones", "no", "not", "all",
+      "any", "some", "more", "most", "less", "least", "very", "just", "only", "also", "too", "each", "every", "both", "either", "neither",
+      "such", "own", "same", "other", "if", "because", "until", "after", "before", "again", "once", "s"
+    ]
+  },
+  "mechanics": {
+    "$comment": "THE PHRASE BANK'S OWN WORDS (NO BLEED 4, owner 2026-09-24). The bank carries mechanics only -- framing, turn, placement, gaze, fill -- and every word its templates may use is on this list, so a place, prop, palette or motif word from the board a wording was observed on can never ride along into another piece. tests/director-no-bleed.test.mjs holds every template to it. The leak check drops these before comparing content, because two pieces that both frame a man at the left third have borrowed nothing.",
+    "words": [
+      "an", "a", "extreme", "wide", "shot", "medium", "distant", "view", "fills", "fill", "entire", "frame", "frame's", "edge", "edges", "seen",
+      "directly", "very", "close", "range", "side", "face", "profile", "turned", "turn", "toward", "towards", "facing", "three-quarter",
+      "behind", "third", "near", "lower", "upper", "left", "right", "centre", "center", "eyes", "resting", "looking", "look", "small", "dark",
+      "silhouette", "far", "away", "fifth", "height", "body", "inner", "detail", "against", "bright", "light", "overhead", "straight",
+      "bird's-eye", "onto", "above", "below", "level", "back", "camera", "lens", "close-up", "shoulders", "waist", "chest", "head", "figure"
+    ]
+  }
+}

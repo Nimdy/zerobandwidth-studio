@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zerobandwidth:riemann:implementation-plan:v1",
+  "title": "ZeroBandwidth Riemann implementation task plan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "repository",
+    "planning_baseline",
+    "prepared_date",
+    "date_timezone",
+    "runtime_implemented",
+    "benchmark_results",
+    "execution_order",
+    "completion_rule",
+    "task_statuses",
+    "phase_readiness_rule",
+    "release_gates",
+    "phases"
+  ],
+  "properties": {
+    "schema": {
+      "const": "zb-riemann-implementation-plan/v1"
+    },
+    "status": {
+      "enum": [
+        "planning-only",
+        "implementation-in-progress",
+        "implementation-reviewed"
+      ]
+    },
+    "repository": {
+      "const": "the private development repository"
+    },
+    "planning_baseline": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "prepared_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_timezone": {
+      "const": "America/New_York"
+    },
+    "runtime_implemented": {
+      "type": "boolean"
+    },
+    "benchmark_results": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "execution_order": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completion_rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_statuses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "phase_readiness_rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release_gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/gate"
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/phase"
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_revision",
+        "verification_scope",
+        "result",
+        "limitations"
+      ],
+      "properties": {
+        "source_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verification_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "implementation",
+        "acceptance",
+        "depends_on",
+        "evidence_required",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^P[0-9]{2}-T[0-9]{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "ready",
+            "in_progress",
+            "passed",
+            "complete_no_useful_candidate",
+            "failed",
+            "resource_blocked",
+            "review_pending",
+            "cancelled"
+          ]
+        },
+        "implementation": {
+          "type": "string",
+          "minLength": 20
+        },
+        "acceptance": {
+          "type": "string",
+          "minLength": 20
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^P[0-9]{2}-T[0-9]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "evidence_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "lane",
+        "status",
+        "dependencies",
+        "objective",
+        "proposed_paths",
+        "exit_gate",
+        "tasks",
+        "hard_task_dependencies",
+        "optional_phase_dependencies",
+        "entry_gate_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^P[0-9]{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lane": {
+          "enum": [
+            "foundation",
+            "engineering",
+            "research",
+            "integration",
+            "optimization",
+            "qualification",
+            "delivery"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "ready",
+            "in_progress",
+            "passed",
+            "complete_no_useful_candidate",
+            "failed",
+            "resource_blocked",
+            "review_pending",
+            "cancelled"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^P[0-9]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "hard_task_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^P[0-9]{2}-T[0-9]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "optional_phase_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^P[0-9]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "entry_gate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 20
+        },
+        "proposed_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "exit_gate": {
+          "type": "string",
+          "minLength": 20
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "required_tasks",
+        "rule"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "required_tasks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^P[0-9]{2}-T[0-9]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    }
+  }
+}

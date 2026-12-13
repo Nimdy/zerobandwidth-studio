@@ -1,0 +1,127 @@
+{
+  "arms": [
+    {
+      "id": "A-default",
+      "label": "F4 default policy (assumed intrinsics)",
+      "policy": {
+        "calibrationEvidenceId": null,
+        "cameraModel": "PINHOLE",
+        "focalLengthFactor": 1.2,
+        "intrinsicsMode": "assumed",
+        "matchRatio": 0.8,
+        "maxFeatures": 1024,
+        "randomSeed": 7,
+        "ransacMaxError": 2,
+        "sensitivity": "bounded-v1",
+        "version": "reference-geometry-policy/v1"
+      }
+    },
+    {
+      "id": "A-repeat",
+      "label": "Repeat of A-default",
+      "policy": {
+        "calibrationEvidenceId": null,
+        "cameraModel": "PINHOLE",
+        "focalLengthFactor": 1.2,
+        "intrinsicsMode": "assumed",
+        "matchRatio": 0.8,
+        "maxFeatures": 1024,
+        "randomSeed": 7,
+        "ransacMaxError": 2,
+        "sensitivity": "bounded-v1",
+        "version": "reference-geometry-policy/v1"
+      }
+    },
+    {
+      "id": "B-estimated",
+      "label": "Solver-estimated intrinsics",
+      "policy": {
+        "calibrationEvidenceId": null,
+        "cameraModel": "PINHOLE",
+        "focalLengthFactor": 1.2,
+        "intrinsicsMode": "estimated",
+        "matchRatio": 0.8,
+        "maxFeatures": 1024,
+        "randomSeed": 7,
+        "ransacMaxError": 2,
+        "sensitivity": "bounded-v1",
+        "version": "reference-geometry-policy/v1"
+      }
+    }
+  ],
+  "experimentId": "syn1-lego-30k-image-only/v1",
+  "frameSelectionPolicy": {
+    "duplicateDifference": 0.002,
+    "excludedFrames": [],
+    "masks": [],
+    "maxFrames": 16,
+    "minSharpness": 0,
+    "minTemporalDistanceSeconds": 0,
+    "sceneChangeThreshold": 0.6,
+    "sceneSegment": 0,
+    "sourceMode": "unordered-images",
+    "version": "frame-selection-policy/v1"
+  },
+  "inputManifestSha256": "75ce5aec4491852bab1949eb4eb7bf5b9d00196b7e5ba1dea6f441fe1e7bcec1",
+  "limitations": [
+    "Synthetic renders on a black background with a uniform focal length; not real-camera, physical-scene or F5 qualification.",
+    "The selection is a designed overlapping ring, not an arbitrary photo set.",
+    "Alignment fits relative scale; no metric scale or physical accuracy is claimed. Units are synthetic scene units.",
+    "F4's synthetic-fixture acceptance bounds are shown for reference only and are not applied as a pass mark."
+  ],
+  "metrics": [
+    "registered share of supplied images",
+    "connected components",
+    "camera-centre error after one proper Sim(3) fitted to registered centres, normalized by the oracle centre RMS radius",
+    "absolute orientation error after that alignment",
+    "relative rotation and translation-direction errors between consecutive supplied images (gauge-free)",
+    "solver focal length against the generator focal length",
+    "A-default against A-repeat consistency"
+  ],
+  "oracleSha256": "a038cf86f6a0a713d27f786ae86c431c78b5360ea77596627165b81a200b69bb",
+  "schema": "forensic-syn1-preregistration/v1",
+  "selected": [
+    "train:r_1",
+    "train:r_2",
+    "train:r_15",
+    "train:r_20",
+    "train:r_24",
+    "train:r_25",
+    "train:r_28",
+    "train:r_29",
+    "train:r_34",
+    "train:r_50",
+    "train:r_54",
+    "train:r_59",
+    "train:r_67",
+    "train:r_68",
+    "train:r_76",
+    "train:r_97"
+  ],
+  "selectionRule": {
+    "azimuthBinWidthDegrees": 22.5,
+    "azimuthBins": 16,
+    "designUse": "Generator camera centres choose the viewpoints, as a planned station map would. They are not an analyzer input, and the supply order is the pose-free frame index.",
+    "elevationBandDegrees": [
+      15,
+      45
+    ],
+    "id": "ring-elevation-band/v1",
+    "split": "train",
+    "supplyOrder": "ascending frame index",
+    "targetElevationDegrees": 30,
+    "tieBreak": "lowest frame index"
+  },
+  "sources": {
+    "bindingSha256": "70e712ac10938226f459a1c8669ef0b57cc7a3c0e98410a019cb88ae75c13546",
+    "driverSha256": "1ba7f2d1853500702f403d3335d6af21f93f56d0c394ab3f0c1029eb1873e9d8",
+    "generatorCamerasSha256": "82d46cfbd405d7da8562b6fa75b6fb0631a3f941adf66f0c023acb8bf9ea273a",
+    "syn1Sha256": "e0485ef958cf6238eaca8cff8d46c7e19538712d34861971258a5e1f168165a4"
+  },
+  "stopConditions": [
+    "A refused, cancelled or interrupted job stops the experiment; nothing is re-admitted.",
+    "An incomplete F3 receipt stops the experiment; no image is substituted.",
+    "An analytical failure of an arm is recorded as the result for that arm; no parameter is changed and re-run."
+  ],
+  "track": "Synthetic engineering track of #18. Separate from the frozen physical L0 protocol; changes none of it."
+}

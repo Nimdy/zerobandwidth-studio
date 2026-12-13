@@ -1,0 +1,24 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-s32-stereo-extremes.forced-4",
+  "recipe": "wav-s32-stereo-extremes",
+  "description": "s32 stereo, 700 frames: alternating near-full-scale extremes (modular wrap at k = 32)",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "forced",
+  "estimates": null,
+  "source_bytes": 5644,
+  "source_sha256": "4bb48b09fda831f9da555f017afaeeaf2694f2cb3d58ca3e36316bfef4f2c45e",
+  "candidate_index": 4,
+  "candidate_name": "modular",
+  "sampled_bytes": 5644,
+  "adapter_mode": "adapted",
+  "stream_bytes": 5701,
+  "stream_sha256": "332a1b2642851485acf1ad09af47e0280ae8052bfab729cd93491285e1e104cb",
+  "file_bytes": 2735,
+  "file_sha256": "67318f23536b5da35e0f5e9036e9b7089a5716208de246a7e251680edb0bc676"
+}

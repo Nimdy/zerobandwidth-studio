@@ -1,0 +1,24 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-odd-tail-list-trailing.forced-3",
+  "recipe": "wav-odd-tail-list-trailing",
+  "description": "s16 stereo, 900 frames + a 3-byte partial frame (odd data, pad byte), a LIST chunk before and after, 5 bytes after RIFF",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "forced",
+  "estimates": null,
+  "source_bytes": 3691,
+  "source_sha256": "248c0d55ab168b542c1819082cd0e362219b9975f02fcf2f98b8e946a5deffde",
+  "candidate_index": 3,
+  "candidate_name": "lifting",
+  "sampled_bytes": 3691,
+  "adapter_mode": "adapted",
+  "stream_bytes": 3710,
+  "stream_sha256": "596361e3fb385f65da338ca250afd889bd2da2c5c07c254341e2b8954cd59544",
+  "file_bytes": 1415,
+  "file_sha256": "c90172b6286c9a639b60553bb162541a1fa02905a387d2f9d4b99e960fa50206"
+}

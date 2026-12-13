@@ -1,0 +1,240 @@
+"""Unqualified sidecar wiring. No parent alias import, cache busting, or extra model call."""
+from __future__ import annotations
+import contextlib
+import hashlib
+import importlib
+import json
+import os
+from pathlib import Path
+import stat
+import sys
+import types
+import torch
+from . import pack_hash
+_IMPORTED_FILES=pack_hash.snapshot(str(Path(__file__).parent))
+from . import observer, bridge
+
+NAME='cockpit-attention-v1'
+PARENT_SHA='d51515ad8f74fb7407c5f89720e864954189d376f460bcdf8d9561291d9e6fb1'
+PARENT_FILES={'__init__.py':'f8959c28c5cdc0830a143fb2855c388192fb1b337c4a86359c211ffbd8ea50c6','taps.py':'4500dc3fbd6435394198d488fd54682b45a3d414824aca28bb4e5f1fc1e0d1a5','pack_hash.py':'8cc1c26a5eca2f21c7ac9ee17275ad38c67f5146df108a7c823598f3c996021d'}
+NODES_SHA='bc13c5b30448ab9af58491a07c343b21c5300bb952bb22d2552b1c7c8194ac35'
+def need(ok,reason):
+ if not ok:raise ValueError(reason)
+def sha(data):return hashlib.sha256(data).hexdigest()
+def bounded(path,limit=2*1024*1024):
+ fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ try:
+  before=os.fstat(fd);need(stat.S_ISREG(before.st_mode) and 0<before.st_size<=limit,'source is not bounded regular bytes')
+  pieces=[];left=before.st_size
+  while left:
+   data=os.read(fd,min(left,65536));need(data,'source ended early');pieces.append(data);left-=len(data)
+  after=os.fstat(fd);need((before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns),'source changed during read')
+  return b''.join(pieces)
+ finally:os.close(fd)
+def code_at(code,*names):
+ for name in names:
+  matches=[c for c in code.co_consts if isinstance(c,types.CodeType) and c.co_name==name];need(len(matches)==1,'pinned definition missing');code=matches[0]
+ return code
+def code_signature(code):
+ # marshal bytes depend on intern/reference bookkeeping, so compare every executable code field.
+ constants=tuple(code_signature(v) if isinstance(v,types.CodeType) else v for v in code.co_consts)
+ fields=('co_nlocals','co_stacksize','co_code','co_names','co_varnames','co_freevars','co_cellvars','co_flags','co_argcount','co_posonlyargcount','co_kwonlyargcount','co_filename','co_name','co_qualname','co_firstlineno','co_linetable','co_exceptiontable')
+ return constants,tuple(getattr(code,k) for k in fields)
+def check_function(function,code,globals_dict):
+ need(isinstance(function,types.FunctionType) and function.__globals__ is globals_dict and code_signature(function.__code__)==code_signature(code),'loaded method differs from pinned source')
+def verify_class(cls,code,globals_dict):
+ need(isinstance(cls,type),'loaded class missing')
+ for method in (c for c in code.co_consts if isinstance(c,types.CodeType)):
+  live=cls.__dict__.get(method.co_name)
+  if isinstance(live,(classmethod,staticmethod)):live=live.__func__
+  check_function(live,method,globals_dict)
+
+def resolve_parent(mapping=None):
+ """Only the current global mapping establishes which already-loaded pack owns the nodes."""
+ if mapping is None:
+  nodes=sys.modules.get('nodes');need(nodes is not None,'Comfy nodes registry is not loaded');mapping=nodes.NODE_CLASS_MAPPINGS
+ cls=mapping.get('CockpitObservingGuider');need(isinstance(cls,type),'parent CockpitObservingGuider is not loaded')
+ module=sys.modules.get(cls.__module__);need(module is not None and getattr(module,'CockpitObservingGuider',None) is cls,'mapped class does not own its loaded module')
+ path=Path(module.__file__);need(path.name=='taps.py' and not path.is_symlink(),'parent module location differs')
+ contents={name:bounded(path.parent/name) for name in PARENT_FILES}
+ need(all(sha(contents[n])==v for n,v in PARENT_FILES.items()),'parent pack source bytes differ')
+ # The actual loaded pack's hasher is itself checked, including the code object.
+ hash_module=sys.modules.get(module.pack_sha256.__module__);need(hash_module is not None,'loaded parent hash owner missing')
+ hash_code=compile(contents['pack_hash.py'],hash_module.__file__,'exec',dont_inherit=True)
+ for name in ('pack_files','file_sha256','pack_sha256','_excluded'):check_function(getattr(hash_module,name),code_at(hash_code,name),hash_module.__dict__)
+ need(module.pack_sha256 is hash_module.pack_sha256 and module.file_sha256 is hash_module.file_sha256,'parent hash aliases differ')
+ need(module.PACK_SHA256==PARENT_SHA and module.pack_sha256(str(path.parent))==PARENT_SHA,'parent pack identity differs')
+ code=compile(contents['taps.py'],module.__file__,'exec',dont_inherit=True)
+ for name in ('CockpitObservingGuider','CockpitLatentTap','CockpitTapManifest'):
+  need(mapping.get(name) is getattr(module,name) and module.NODE_CLASS_MAPPINGS.get(name) is getattr(module,name),'parent registered node identity differs')
+ for name in ('CockpitObservingGuider','CockpitTapManifest','ObservingGuider','_Stream'):verify_class(getattr(module,name),code_at(code,name),module.__dict__)
+ for name in ('open_session','current_prompt','collect_manifest','write_manifest','ui_entries','_atomic_json'):check_function(getattr(module,name),code_at(code,name),module.__dict__)
+ return module
+
+_LOADED=pack_hash.files_sha256(_IMPORTED_FILES)
+PACK_SHA256=pack_hash.snapshot_sha256(_IMPORTED_FILES)
+need(pack_hash.pack_sha256(str(Path(__file__).parent))==PACK_SHA256,'sidecar source changed during load')
+del _IMPORTED_FILES
+def provenance(parent):
+ need(pack_hash.pack_sha256(str(Path(__file__).parent))==PACK_SHA256,'sidecar source changed after load')
+ return {'name':NAME,'sha256':PACK_SHA256,'parentPackSha256':PARENT_SHA,'files':dict(_LOADED)}
+def registry():
+ module=sys.modules.get('nodes');need(module is not None,'Comfy nodes registry unavailable');return module.NODE_CLASS_MAPPINGS
+
+def runtime(parent):
+ root=Path(parent.comfyui_root())
+ for rel,want in bridge.BRIDGE_PINNED_SOURCES.items():need(sha(bounded(root/rel))==want,'Comfy witness source differs: '+rel)
+ node_module=sys.modules.get('nodes');need(node_module is not None and Path(node_module.__file__).resolve()==(root/'nodes.py').resolve(),'loaded core node module differs')
+ raw=bounded(root/'nodes.py');need(sha(raw)==NODES_SHA,'core encoder node bytes differ')
+ encoder=registry().get('CLIPTextEncode');need(encoder is getattr(node_module,'CLIPTextEncode',None),'registered core encoder differs')
+ verify_class(encoder,code_at(compile(raw,node_module.__file__,'exec',dont_inherit=True),'CLIPTextEncode'),node_module.__dict__)
+ # These are class definitions only; never a model constructor or alternate backend.
+ return types.SimpleNamespace(encoder=encoder,clip=importlib.import_module('comfy.sd').CLIP,
+  te=importlib.import_module('comfy.text_encoders.lt').LTXAVTEModel,
+  model=importlib.import_module('comfy.ldm.lightricks.av_model').LTXAVModel,
+  patchifier=importlib.import_module('comfy.ldm.lightricks.symmetric_patchifier').SymmetricPatchifier,
+  connector=importlib.import_module('comfy.ldm.lightricks.embeddings_connector').Embeddings1DConnector,
+  attention=importlib.import_module('comfy.ldm.lightricks.model').CrossAttention)
+
+class Ticket:
+ """An in-memory exact encode witness, not a cross-Run cache-origin certificate."""
+ def __init__(self,origin,prompt,pack):
+  self.origin=origin;self.prompt=prompt;self.pack=pack;self.encoded=None;self.conditioning=None;self.reason='encode not witnessed';self.conditioning_snapshot=None;self.conditioning_transform=None;self.conditioning_transform_attempts=0;self.conditioning_transform_reason=None
+ def refuse(self,reason):self.reason=str(reason);self.encoded=None
+ def status(self):return 'witnessed' if self.encoded is not None and self.encoded.status=='witnessed' else 'unresolved'
+
+def encode_once(parent,rt,clip,text,spans_json):
+ """Delegate the original CLIPTextEncode call once and observe its actual scheduled call."""
+ ticket=Ticket(parent.current_prompt(),text,provenance(parent));stack=contextlib.ExitStack()
+ def scheduled(original,tokens,*args,**kwargs):
+  witness=None;scope=contextlib.ExitStack()
+  try:
+   need(ticket.encoded is None,'multiple scheduled encode calls')
+   need(type(clip.cond_stage_model) is rt.te,'foreign LTX encoder')
+   tokenizer_owner=clip.tokenizer.gemma4;raw=tokenizer_owner.tokenizer_json_data
+   if isinstance(raw,torch.Tensor):
+    need(raw.device.type=='cpu' and raw.dtype==torch.uint8 and raw.numel()<=64*1024*1024,'tokenizer tensor is not bounded CPU bytes');raw=raw.contiguous().numpy().tobytes()
+   need(isinstance(raw,bytes) and len(raw)<=64*1024*1024 and sha(raw)==observer.TOKENIZER_SHA256,'tokenizer raw bytes differ')
+   tokenizer=tokenizer_owner.tokenizer.tokenizer;spans=json.loads(spans_json)
+   need(isinstance(spans,list) and 1<=len(spans)<=6 and len(spans_json)<=16384,'selected spans exceed bounds')
+   witness=bridge.EncoderWitness(prompt=text,tokens=tokens,tokenizer=tokenizer,spans=spans,special_ids={i for i,t in tokenizer.get_added_tokens_decoder().items() if t.special},tokenizer_sha256=sha(raw))
+   scope.enter_context(witness.observe(clip.cond_stage_model,rt.te,type(clip.cond_stage_model.gemma3_12b)))
+  except Exception as error:scope.close();ticket.refuse(error);witness=None
+  # Original return/exception is never caught as a reason to retry.
+  with scope:result=original(tokens,*args,**kwargs)
+  if witness is not None:
+   witness.finish(result,clip.cond_stage_model);ticket.encoded=witness;ticket.reason=witness.reason
+  return result
+ try:
+  need(type(clip) is rt.clip,'foreign CLIP wrapper')
+  stack.enter_context(bridge.method_scope(clip,'encode_from_tokens_scheduled',rt.clip,scheduled))
+ except Exception as error:stack.close();ticket.refuse(error)
+ with stack:original=rt.encoder().encode(clip,text)
+ ticket.conditioning=original[0]
+ conditioning.root_snapshot(ticket)
+ return original[0],ticket
+
+def stage_for(parent,rt,guider,ticket,block,callback,rows):
+ prompt_id,node_id=parent.current_prompt();pack=provenance(parent)
+ need(isinstance(ticket,Ticket) and ticket.status()=='witnessed','encoder ticket unavailable')
+ need(ticket.origin[0]==prompt_id,'cached conditioning was not encoded for this prompt; persistent origin provenance is unimplemented')
+ need(ticket.pack==pack,'conditioning ticket pack differs')
+ conditioning_binding=conditioning.binding(ticket,guider._attention_positive,parent)
+ need(type(block) is int and 0<=block<=63 and type(callback) is int and 0<=callback<=31,'target selection out of bounds')
+ need(isinstance(rows,list) and 1<=len(rows)<=64 and all(type(n) is int and n>=0 for n in rows) and len(set(rows))==len(rows),'query rows out of bounds')
+ model=guider.model_patcher.model.diffusion_model;need(type(model) is rt.model,'foreign diffusion model')
+ identity={'runId':None,'runBinding':'unresolved-until-receipt','promptId':prompt_id,'samplerNode':node_id,'stage':guider.label}
+ def factory(mapping,grid,evaluation,cb):
+  return observer.PictureTextObserver(model,rt.attention,block_index=block,selection={'evaluationIndex':evaluation,'callbackIndex':cb,'queryGrid':grid['shape'],'gridOrder':grid['order'],'gridWitness':'executed-patchifier','queryRows':rows},identity={**identity,'passKind':'real'},mapping=mapping,source_hashes=observer.PINNED_SOURCES,pack=pack,observer_sha256=_LOADED['observer.py'])
+ witness=bridge.StageWitness(ticket.encoded,model=model,model_type=rt.model,patchifier_type=rt.patchifier,connector_type=rt.connector,cross_attention_type=rt.attention,block_index=block,callback_index=callback,identity=identity,source_hashes=bridge.BRIDGE_PINNED_SOURCES,bridge_sha256=_LOADED['bridge.py'],observer_factory=factory)
+ return witness,{'attentionSchema':'cockpit-attention-sidecar/v1','sidecar':pack,'identity':identity,'encoderOrigin':{'promptId':ticket.origin[0],'nodeId':ticket.origin[1],'promptSha256':sha(ticket.prompt.encode())},'conditioningBinding':conditioning_binding,'qualification':'CPU conditioning seam research; no GPU parity'}
+
+def guider_type(parent,rt):
+ base=bridge.attention_guider_type(parent.ObservingGuider,parent_pack_sha256=parent.PACK_SHA256)
+ class SidecarGuider(base):
+  def sample(self,*args,**kwargs):
+   stream=None;self.picture_text_witness=None;self.picture_text_stream=None;self.picture_text_result={'status':'unresolved','reason':'sidecar setup did not finish','witness':None}
+   try:
+    # Current execution identity is sampled now, never read from an old encode ticket.
+    need(resolve_parent() is parent,'parent registry changed after guider construction')
+    prompt_id,node_id=parent.current_prompt()
+    header={'attentionSchema':'cockpit-attention-sidecar/v1','sidecar':provenance(parent),'identity':{'runId':None,'runBinding':'unresolved-until-receipt','promptId':prompt_id,'samplerNode':node_id,'stage':self.label},'encoderOrigin':None,'qualification':'CPU bootstrap research only; no graph executor or GPU parity'}
+    session=parent.open_session(prompt_id);stream=parent._Stream(session,self.label,'picture-text-v1',header)
+    # A current unresolved descriptor uses the same owner even if no tensor is captured.
+    witness,header=stage_for(parent,rt,self,self._attention_ticket,*self._attention_selection)
+    stream.header.update(header);self.picture_text_witness=witness;self.picture_text_stream=stream
+   except Exception as error:self.picture_text_result={'status':'unresolved','reason':str(error),'witness':None}
+   ok=False
+   try:
+    original=super().sample(*args,**kwargs);ok=True;return original
+   finally:
+    if stream is not None:
+     # Observer failures stay advisory; parent sampling/writer exceptions retain their identity.
+     try:stream.finish(ok,{'attentionWitness':self.picture_text_result})
+     except Exception as error:self.picture_text_result={'status':'unresolved','reason':'sidecar index write failed: '+str(error),'witness':None}
+ return SidecarGuider
+
+class CockpitAttentionEncodeV1:
+ CATEGORY='cockpit/attention-v1';FUNCTION='encode';RETURN_TYPES=('CONDITIONING','COCKPIT_ATTENTION_TICKET_V1')
+ @classmethod
+ def INPUT_TYPES(cls):return {'required':{'clip':('CLIP',),'text':('STRING',{'multiline':True}),'spans_json':('STRING',{'default':'[]'})}}
+ def encode(self,clip,text,spans_json):
+  parent=resolve_parent();return encode_once(parent,runtime(parent),clip,text,spans_json)
+class CockpitAttentionGuiderV1:
+ CATEGORY='cockpit/attention-v1';FUNCTION='get_guider';RETURN_TYPES=('GUIDER',)
+ @classmethod
+ def INPUT_TYPES(cls):
+  data=resolve_parent().CockpitObservingGuider.INPUT_TYPES();data['required'].update(ticket=('COCKPIT_ATTENTION_TICKET_V1',),block_index=('INT',{'default':0,'min':0,'max':63}),callback_index=('INT',{'default':1,'min':0,'max':31}),query_rows_json=('STRING',{'default':'[0]'}));return data
+ def get_guider(self,model,positive,negative,cfg,label,arm_deaf,arm_mute,arm_unprompted,arm_negative,arm_probe,probe_blocks,record_real,real_pass,ticket,block_index,callback_index,query_rows_json,unprompted=None):
+  parent=resolve_parent();rt=runtime(parent);selected={'deaf':arm_deaf,'mute':arm_mute,'unprompted':arm_unprompted,'negative':arm_negative,'probe':arm_probe}
+  guider=guider_type(parent,rt)(model);guider.set_conds(positive,negative);guider.set_cfg(cfg)
+  guider.configure(label=label,arms=tuple(arm for arm in parent.ARMS if selected[arm]),probe_blocks=parent.parse_blocks(probe_blocks),real_pass=real_pass,record_real=record_real,unprompted=unprompted)
+  try:rows=json.loads(query_rows_json) if len(query_rows_json)<=4096 else None
+  except (TypeError,ValueError):rows=None
+  guider._attention_positive=positive;guider._attention_ticket=ticket;guider._attention_selection=(block_index,callback_index,rows)
+  return (guider,)
+def declaration(parent,expected_sidecar_sha256,expected_parent_sha256):
+ prompt_id,node_id=parent.current_prompt()
+ valid=lambda v:isinstance(v,str) and len(v)==64 and all(c in '0123456789abcdef' for c in v)
+ expected={'sidecarSha256':expected_sidecar_sha256 if valid(expected_sidecar_sha256) else None,'parentPackSha256':expected_parent_sha256 if valid(expected_parent_sha256) else None}
+ value={'schema':'cockpit-attention-declaration/v1','identity':{'runId':None,'runBinding':'unresolved-until-receipt','promptId':prompt_id,'nodeId':node_id},'expected':expected,'observed':{'sidecar':None,'parentPackSha256':parent.PACK_SHA256},'status':'unavailable','reason':'declaration did not finish'}
+ try:
+  value['observed']['sidecar']=provenance(parent)
+  need(all(expected.values()),'expected pack declarations must be lowercase SHA256 literals')
+  matched=expected['sidecarSha256']==PACK_SHA256 and expected['parentPackSha256']==parent.PACK_SHA256
+  value.update(status='matched' if matched else 'mismatch',reason=None if matched else 'expected instrumentation differs from loaded provenance')
+ except Exception as error:value['reason']=str(error)[:2000] or 'instrumentation unavailable'
+ return value
+
+def record_declaration(parent,value):
+ session=parent.open_session(value['identity']['promptId'])
+ try:
+  stream=parent._Stream(session,'instrumentation','attention-declaration-v1',{'attentionDeclaration':value})
+  stream.finish(True)
+ except Exception as error:
+  # Never erase/repair an earlier declaration. Multiple family streams make the
+  # descriptor invalid; storage refusing BOTH writes cannot promise evidence.
+  failed={**value,'status':'unavailable','reason':('declaration write failed: '+str(error))[:2000]}
+  try:
+   stream=parent._Stream(session,'instrumentation','attention-declaration-failure-v1',{'attentionDeclaration':failed})
+   stream.finish(True)
+  except Exception:pass
+
+class CockpitAttentionManifestV1:
+ DESCRIPTION='Unqualified sparse attention sidecar (cockpit-attention-v1 pack sha256:'+PACK_SHA256+'). Loaded identity only; no parity or semantic claim.'
+ CATEGORY='cockpit/attention-v1';FUNCTION='declare';RETURN_TYPES=();OUTPUT_NODE=True
+ @classmethod
+ def INPUT_TYPES(cls):return {'required':{'samples':('LATENT',),'expected_sidecar_sha256':('STRING',),'expected_parent_sha256':('STRING',)}}
+ @classmethod
+ def IS_CHANGED(cls,samples,expected_sidecar_sha256,expected_parent_sha256):return float('nan')
+ def declare(self,samples,expected_sidecar_sha256,expected_parent_sha256):
+  parent=resolve_parent()
+  try:record_declaration(parent,declaration(parent,expected_sidecar_sha256,expected_parent_sha256))
+  except Exception:pass  # Instrument evidence is advisory; the parent delegates once.
+  return parent.CockpitTapManifest().declare(samples)
+NODE_CLASS_MAPPINGS={cls.__name__:cls for cls in (CockpitAttentionEncodeV1,CockpitAttentionGuiderV1,CockpitAttentionManifestV1)}
+NODE_DISPLAY_NAME_MAPPINGS={'CockpitAttentionEncodeV1':'Cockpit Attention Encode v1 (research)','CockpitAttentionGuiderV1':'Cockpit Attention Guider v1 (research)','CockpitAttentionManifestV1':'Cockpit Attention Manifest v1 (research)'}
+
+from . import conditioning
+NODE_CLASS_MAPPINGS['CockpitAttentionConditioningV1']=conditioning.CockpitAttentionConditioningV1
+NODE_DISPLAY_NAME_MAPPINGS['CockpitAttentionConditioningV1']='Cockpit Attention Conditioning v1 (research)'

@@ -1,0 +1,61 @@
+{
+  "description": "Exact seven Guided fields from the two observed 35B failures; production identities and private source inputs excluded.",
+  "drafts": [
+    {
+      "label": "stable-framing sentence in action and camera",
+      "fields": {
+        "initialFraming": {
+          "mode": "source-owned"
+        },
+        "action": {
+          "mode": "text",
+          "text": "The gaunt figure lowers from standing into a balanced crouch, pausing with fingertips visibly separated from the crystal. The shifting light form remains fully visible at chest height with a clear dark-air gap beneath it. The central cracked translucent crystal stays fixed in the fractured floor. The view remains stable and level, preserving the original composition."
+        },
+        "interaction": {
+          "mode": "not-applicable"
+        },
+        "performance": {
+          "mode": "not-applicable"
+        },
+        "camera": {
+          "mode": "text",
+          "text": "The view remains stable and level, preserving the original composition."
+        },
+        "audio": {
+          "mode": "not-applicable"
+        },
+        "atmosphere": {
+          "mode": "source-owned"
+        }
+      }
+    },
+    {
+      "label": "pull-back sentence in action and camera",
+      "fields": {
+        "initialFraming": {
+          "mode": "source-owned"
+        },
+        "action": {
+          "mode": "text",
+          "text": "The gaunt figure lowers into a balanced crouch, extending one hand toward the crystal with fingertips stopping visibly short of the surface, while the shifting light form remains hovering to the right with a visible dark-air gap beneath it. The camera executes a gentle pull-back to keep the crouching figure, the central crystal, and the complete hovering form in view, preserving the opening composition and continuity with the next shot."
+        },
+        "interaction": {
+          "mode": "not-applicable"
+        },
+        "performance": {
+          "mode": "not-applicable"
+        },
+        "camera": {
+          "mode": "text",
+          "text": "The camera executes a gentle pull-back to keep the crouching figure, the central crystal, and the complete hovering form in view, preserving the opening composition and continuity with the next shot."
+        },
+        "audio": {
+          "mode": "not-applicable"
+        },
+        "atmosphere": {
+          "mode": "source-owned"
+        }
+      }
+    }
+  ]
+}

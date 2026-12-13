@@ -1,0 +1,531 @@
+{
+  "schema": "zb-research-expected-failures/v1",
+  "suite": "tests/research",
+  "status": "F5 EXPERIMENTAL / UNQUALIFIED",
+  "statement": "Every entry below is a recorded failure, not a pass. npm test is the gate for the supported product; npm run test:research runs this suite, names every recorded failure, and exits non-zero on any drift from this record. Never add, remove or re-pin an entry to make a run green.",
+  "authority": {
+    "disposition": "Owner F5 disposition, 2026-11-23: preserve F5 as experimental and scientifically unqualified; do not silently re-pin historical hashes, change accepted scientific constraints, or alter the original evidence to make failing tests pass; preserve the F5 research and its negative findings.",
+    "issues": [
+      "Nimdy/zerobandwidth-studio#18 (F5 research, deferred)",
+      "#194 of the earlier private engineering repository (AC5 and AC6 open)"
+    ],
+    "changes": "An entry changes only in a reviewed commit with evidence. An f5-qualification or historical-contract entry also needs the owner's research decision (#18). See tests/research/README.md."
+  },
+  "baseline": {
+    "commit": "18abf63 (deploy 193)",
+    "tree": "4aeba480c6620ce6fff1a3776f93bad81808b777",
+    "run": "integ195 on the DGX Spark (<private development evidence>)",
+    "tests": 10735,
+    "failures": 13,
+    "skipped": 0,
+    "firstRed": "3f65d70 (the LEGO 30K research replay, part of PR #12) first changed the four shared files the F5 lane pins: forensics-server/protocol.py, lib/forensics/execution-server.ts, lib/forensics/analyzer-registry.ts and forensics-server/spatial_gpu_runtime.py. Every F5 source file still equals its pin."
+  },
+  "classes": {
+    "f5-qualification": "Asserts frozen F5 campaign state (sealed Lane A or frozen-source hashes, a pinned profile, the frozen campaign HEAD) that mainline work has since changed. Re-pinning, retiring the freeze or requalifying is the owner's research decision.",
+    "historical-contract": "Reproduces a historical contract from exact historical bytes the current checkout can no longer supply (precedent: docs/archive/2026-11-22/RC1_TEST_DISPOSITION.md rows 5-11).",
+    "harness-environment": "Needs a research environment or explicit opt-in that this suite does not provide. Providing one may need installs or retained-archive access, which the owner decides."
+  },
+  "files": [
+    {
+      "path": "tests/research/forensic-f5-capacity-d2.test.mjs",
+      "sha256": "4b995e9889ae5bf094387002ed31e4db25f61617ad7657327ada750ae1f6e7f5",
+      "movedFrom": {
+        "path": "tests/forensic-f5-capacity-d2.test.mjs",
+        "gitBlob": "582df9ef58b9c66d5fab573b24550fcff0813711"
+      },
+      "pathRewrites": [
+        {
+          "from": "new URL('..', import.meta.url)",
+          "to": "new URL('../..', import.meta.url)"
+        }
+      ],
+      "tests": [
+        "A v2 refuses 131073",
+        "B production v3 refuses 196608",
+        "C f5-capacity-d2/v1 accepts 196608",
+        "D E capacity state count follows admitted cap",
+        "F production render/evaluate contracts remain 131072",
+        "G H I J envelope math",
+        "K L M 90 percent grow-stop and 27 names",
+        "N O P baseline, no QUALIFIED, production constants frozen",
+        "capacity history parser admits 196608 and production history stays v3",
+        "frozen hashes and Lane A remain byte-identical",
+        "PR5 recipe discriminator selects characterization child without replacing production script",
+        "focused Python capacity tests pass"
+      ]
+    },
+    {
+      "path": "tests/research/forensic-f5-pr2-coverage.test.mjs",
+      "sha256": "4e1f5e399721c63824deb42b9a8c8be8f229612c1006e78f9cefca43daa4014b",
+      "movedFrom": {
+        "path": "tests/forensic-f5-pr2-coverage.test.mjs",
+        "gitBlob": "562051c480c182f79b231c58b26fba5b52784f6e"
+      },
+      "pathRewrites": [
+        {
+          "from": "new URL('..', import.meta.url)",
+          "to": "new URL('../..', import.meta.url)"
+        },
+        {
+          "from": "from './fixtures/generator-camera.mjs'",
+          "to": "from '../fixtures/generator-camera.mjs'"
+        },
+        {
+          "from": "from './spatial-ui-fixture.mjs'",
+          "to": "from '../spatial-ui-fixture.mjs'"
+        }
+      ],
+      "tests": [
+        "I coverage.json parses under forensic-spatial-coverage/v2",
+        "H/P Q2 freeze uses the frozen 8/1/3 split and omits historicalComparison",
+        "G freezeGeneratorDataset projects D2 7/1/4 without rewriting initialization",
+        "O mixed v1/v2 freeze and dataset parameters reject",
+        "M generator validateSpatialOutputs compares against recomputed freeze",
+        "M coverage contract rejects a class that disagrees with d_hull/B",
+        "N generator dataset materialization resolves exact object bytes",
+        "N F4 grant path does not materialize a generator dataset",
+        "P Lane A mutation guard: execution-server and analyzer-registry stay pinned",
+        "spatialSame freeze identity is exact for dataset and training projection"
+      ]
+    },
+    {
+      "path": "tests/research/forensic-f5-pr3-gpu-child.test.mjs",
+      "sha256": "5cf18789947ab5ff9810ef9696869261602185ba48bb557f59586d41a91a9394",
+      "movedFrom": {
+        "path": "tests/forensic-f5-pr3-gpu-child.test.mjs",
+        "gitBlob": "7e2542a45c04125b58bd2c0f61d16365297b7119"
+      },
+      "pathRewrites": [
+        {
+          "from": "new URL('..', import.meta.url)",
+          "to": "new URL('../..', import.meta.url)"
+        }
+      ],
+      "tests": [
+        "PR3 Lane A sealed hashes remain byte-identical",
+        "PR3 CPU FROZEN_SOURCES io/dataset/math remain the PR2 identities; child pin is PR4",
+        "PR3 GPU child adds v2 beside unchanged v1 bodies",
+        "PR3 frozen recipe and 27 GPU train names stay closed",
+        "PR3 history_v2 parser still accepts a 7000-row variable-N artifact",
+        "PR3 focused Python unit tests pass"
+      ]
+    },
+    {
+      "path": "tests/research/forensic-f5-pr4-evaluate.test.mjs",
+      "sha256": "4f285c2d22ebc67d677234d0c7976e619b000cbd6d6f5b543471ae5fdcda6d54",
+      "movedFrom": {
+        "path": "tests/forensic-f5-pr4-evaluate.test.mjs",
+        "gitBlob": "64fa01cc7bd071035619336e0c7b5ff418a68b67"
+      },
+      "pathRewrites": [
+        {
+          "from": "new URL('..', import.meta.url)",
+          "to": "new URL('../..', import.meta.url)"
+        }
+      ],
+      "tests": [
+        "PR4 Lane A sealed hashes remain byte-identical",
+        "PR4 FROZEN_SOURCES refreshes spatial_child only",
+        "PR4 GPU train output count stays 27 and CPU evaluate names stay historical",
+        "PR4 coverage grant is frozen dataset identity, not a partial-batch hull",
+        "PR4 parsers reject authenticity classification and accept ineligible findings",
+        "PR4 adapter maps the finding to inference without numeric authenticity",
+        "PR4 Python evaluate_v2 emits parser-valid evaluation and finding artifacts",
+        "PR4 Python policy key sets: v1 rejects coverage grant, v2 requires it",
+        "PR4 focused Python unit tests pass"
+      ]
+    },
+    {
+      "path": "tests/research/forensic-f5-pr5-cuda-sandbox.test.mjs",
+      "sha256": "30f4cd68bbd45ad0571dc6c0ecb013adca11a9b594980d4ba06552b0e2920dea",
+      "movedFrom": {
+        "path": "tests/forensic-f5-pr5-cuda-sandbox.test.mjs",
+        "gitBlob": "070a1754db1027d58efc7675a7044c96b492d4e9"
+      },
+      "pathRewrites": [
+        {
+          "from": "new URL('..', import.meta.url)",
+          "to": "new URL('../..', import.meta.url)"
+        }
+      ],
+      "tests": [
+        "PR5 CUDA sandbox keeps Lane A, CPU freeze, v2 science, and envelope",
+        "PR5 CUDA sandbox kernel A-E"
+      ]
+    },
+    {
+      "path": "tests/research/forensic-f5-pr5-probe.test.mjs",
+      "sha256": "4af5f4f3f3bb283815fedf5215e414cedd919611deb9305bc45a4b4b6c9a586e",
+      "movedFrom": {
+        "path": "tests/forensic-f5-pr5-probe.test.mjs",
+        "gitBlob": "e57102578d475dc26f4961dc079cdfd82c483218"
+      },
+      "pathRewrites": [
+        {
+          "from": "new URL('..', import.meta.url)",
+          "to": "new URL('../..', import.meta.url)"
+        }
+      ],
+      "tests": [
+        "PR5 A probe binds the v2 GPU child hash and refuses historical v1",
+        "PR5 B spatial_train_v2 helper hash is bound",
+        "PR5 C gsplat pin is bound",
+        "PR5 D frozen profile remains exact",
+        "PR5 E GPU train output count stays 27",
+        "PR5 F v1 GPU function bodies remain HEAD identities",
+        "PR5 G DefaultStrategy wrapper omits refine_stop_iter and never nulls strategy",
+        "PR5 H I no Q-gate execution and no qualification fixture creation",
+        "PR5 J Lane A sealed hashes remain byte-identical",
+        "PR5 K CPU FROZEN_SOURCES remain the PR4 identities",
+        "PR5 L adopted probe proof must carry implementation and environment hashes"
+      ]
+    },
+    {
+      "path": "tests/research/forensic-f5-pr6-harness.test.mjs",
+      "sha256": "27537cea39f8f9ac5c245efcc457cf7f2d6ecf40800e193830a7fe575643392a",
+      "movedFrom": {
+        "path": "tests/forensic-f5-pr6-harness.test.mjs",
+        "gitBlob": "7f8f75013fa17de11b97733c0d6905d0d0ecaf21"
+      },
+      "pathRewrites": [
+        {
+          "from": "new URL('..', import.meta.url)",
+          "to": "new URL('../..', import.meta.url)"
+        }
+      ],
+      "tests": [
+        "PR6 A PR5 receipt identity is bound exactly",
+        "PR6 B failed PR5 receipts are refused",
+        "PR6 E stage order is frozen",
+        "PR6 F old campaign receipts cannot satisfy current stages",
+        "PR6 G G0-G8 exist as PASS/FAIL/STOP/NOT-RUN",
+        "PR6 I Q1 Frame 11 extra-arc is encoded",
+        "PR6 J Q3 must abstain",
+        "PR6 K Q4 seeds are 7/11/42 LEVEL 1",
+        "PR6 L Q5 envelope is exact",
+        "PR6 M authenticity remains ineligible",
+        "PR6 N Q6 unresolved prevents QUALIFIED",
+        "PR6 O Lane A hashes preserved",
+        "PR6 P CPU FROZEN_SOURCES preserved",
+        "PR6 Q live Q stages are not invoked from the npm suite",
+        "PR6 archive name does not collide with Lane B 20261004"
+      ]
+    },
+    {
+      "path": "tests/research/forensics-python-research.test.mjs",
+      "sha256": "a0b36bd6359f7342ade1f671faea16eb4dcb23b3c51e602ea8fe8c7b1c395589",
+      "tests": [
+        "F5 research Python regressions on the service interpreter (frozen lane)",
+        "F5 research Python regressions on the science interpreter (frozen lane)"
+      ]
+    }
+  ],
+  "node": [
+    {
+      "file": "tests/research/forensic-f5-capacity-d2.test.mjs",
+      "test": "frozen hashes and Lane A remain byte-identical",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "forensics-server/protocol.py is d0835a18… against its sealed pin 47a12053…; the execution-server.ts and analyzer-registry.ts pins after it are not reached.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-capacity-d2.test.mjs",
+      "test": "focused Python capacity tests pass",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "test_spatial_capacity cannot import: the production capacity child refuses the changed protocol.py (\"Pinned protocol.py hash differs\", spatial_gpu_capacity_child.py); the test_spatial_gpu_capacity_probe run after it is not reached.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr2-coverage.test.mjs",
+      "test": "P Lane A mutation guard: execution-server and analyzer-registry stay pinned",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "lib/forensics/execution-server.ts is 274d787a… against its sealed pin 5696d8b7…; the analyzer-registry.ts pin after it is not reached.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr3-gpu-child.test.mjs",
+      "test": "PR3 Lane A sealed hashes remain byte-identical",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "lib/forensics/execution-server.ts is 274d787a… against its sealed pin 5696d8b7…; the analyzer-registry.ts and protocol.py pins after it are not reached.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr3-gpu-child.test.mjs",
+      "test": "PR3 focused Python unit tests pass",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "test_spatial_gpu_v2.py: test_ad_lane_a_mutation_guard fails on the same execution-server.ts pin; the module's other tests pass.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr4-evaluate.test.mjs",
+      "test": "PR4 Lane A sealed hashes remain byte-identical",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "lib/forensics/execution-server.ts is 274d787a… against its sealed pin 5696d8b7…; the analyzer-registry.ts and protocol.py pins after it are not reached.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr5-cuda-sandbox.test.mjs",
+      "test": "PR5 CUDA sandbox keeps Lane A, CPU freeze, v2 science, and envelope",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "lib/forensics/execution-server.ts is 274d787a… against its sealed pin 5696d8b7…; the frozen-CPU, v2/v3 child and sandbox-policy assertions after it are not reached.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr5-cuda-sandbox.test.mjs",
+      "test": "PR5 CUDA sandbox kernel A-E",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "test_spatial_gpu_cuda_sandbox.py: test_g_lane_a_hashes_unchanged fails on the same execution-server.ts pin; the module's other tests pass. Not a CUDA failure: no GPU is used.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr5-probe.test.mjs",
+      "test": "PR5 D frozen profile remains exact",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "The protocol.py timeout-profile pattern changed: 3f65d70 added research-scene-render to the 300 s branch of resources() (protocol.py:60). The asserted values are unchanged.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr5-probe.test.mjs",
+      "test": "PR5 J Lane A sealed hashes remain byte-identical",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "lib/forensics/execution-server.ts is 274d787a… against its sealed pin 5696d8b7…; the analyzer-registry.ts and protocol.py pins after it are not reached.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensic-f5-pr6-harness.test.mjs",
+      "test": "PR6 O Lane A hashes preserved",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "lib/forensics/execution-server.ts is 274d787a… against its sealed pin 5696d8b7…; the analyzer-registry.ts and protocol.py pins after it are not reached.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensics-python-research.test.mjs",
+      "test": "F5 research Python regressions on the service interpreter (frozen lane)",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "Aggregate of the research-service entries under python.entries: two sealed Lane A pins (execution-server.ts) and two research-environment needs. The runner compares each inner result separately.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    },
+    {
+      "file": "tests/research/forensics-python-research.test.mjs",
+      "test": "F5 research Python regressions on the science interpreter (frozen lane)",
+      "class": "f5-qualification",
+      "firstRed": "3f65d70",
+      "cause": "Aggregate of the research-science entries under python.entries: the capacity child and probe pins, four sealed Lane A pins and three historical-contract projections. The runner compares each inner result separately.",
+      "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+    }
+  ],
+  "python": {
+    "runner": "forensics-server/tests/interpreter_share.py (research-service, research-science)",
+    "modulesList": "forensics-server/tests/research-modules.json",
+    "shares": [
+      "research-service",
+      "research-science"
+    ],
+    "modules": {
+      "test_research_browser_asset": "02bd7fbf56868bd9d90deabec10b518c0f73b9f9a4ef8f3d42bf6a35e3653576",
+      "test_research_scene_checkpoint": "a10c853a0cbe60b67071d2418875b4d45e71e89e2ec5765634827230bb5bb131",
+      "test_spatial_capacity": "714e75aa12249456bc499003e9bb91731923da489cfea803bef62a18d158895d",
+      "test_spatial_gpu_capacity_probe": "44688e672984c47fb616a51386504af62b1eb5bafa44dbd4a53baa060e239431",
+      "test_spatial_gpu_cuda_sandbox": "a18f1ecbe7aa86604ef67116c315b0ee6e679721edb72bba985a25ba0780a859",
+      "test_spatial_gpu_output_reread": "50d13c788093fa691575bfd61b2809c8f32b703bdc5cbf37203b8144bf2d0b1b",
+      "test_spatial_gpu_ptxjit_rlimit": "c004ab355d1a26eda5bcb3aab3f1eb2529bf9415a5910d223fcb634e07e55945",
+      "test_spatial_gpu_v2": "4d895e66139559d4c32d33ca838035d034e991ec86bdd584f5c885010945cbe7",
+      "test_spatial_pr5_probe": "a9ee4ac5b9dc8f203ab23759e58d6d71e36e9a140f0ef4d021a51fb1a5018725",
+      "test_spatial_qualification": "c55edb8cd00f3f324d1b480303b86def2e2fea08a8afa51868375e3e75855ab3"
+    },
+    "entries": [
+      {
+        "share": "research-service",
+        "id": "setUpClass (test_research_browser_asset.BrowserAsset)",
+        "outcome": "ERROR",
+        "class": "harness-environment",
+        "firstRed": "f041c62",
+        "cause": "Needs NumPy and torch, a research torch environment: system python3 has neither, and no pinned research torch environment is provided. It has not passed in the default suite since it was added.",
+        "disposition": "Retained red until the owner provides the research environment or opt-in it needs; engineering does not provision it."
+      },
+      {
+        "share": "research-service",
+        "id": "test_research_scene_checkpoint.RetainedCheckpoint.test_exact_safe_native_checkpoint_full_sh3",
+        "outcome": "FAIL",
+        "class": "harness-environment",
+        "firstRed": "3f65d70",
+        "cause": "Needs the explicit FORENSICS_RESEARCH_CHECKPOINT_CPU=1 opt-in and the retained LEGO checkpoint, which this suite does not grant. It has not passed in the default suite since it was added.",
+        "disposition": "Retained red until the owner provides the research environment or opt-in it needs; engineering does not provision it."
+      },
+      {
+        "share": "research-service",
+        "id": "test_spatial_gpu_cuda_sandbox.Tests.test_g_lane_a_hashes_unchanged",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "Sealed Lane A pin: lib/forensics/execution-server.ts is 274d787a… against 5696d8b7….",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-service",
+        "id": "test_spatial_gpu_ptxjit_rlimit.UnitTests.test_l_lane_a_unchanged",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "Sealed Lane A pin: lib/forensics/execution-server.ts is 274d787a… against 5696d8b7….",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "unittest.loader._FailedTest.test_spatial_capacity",
+        "outcome": "ERROR",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "The module cannot import: the production capacity child refuses the changed protocol.py at import (\"Pinned protocol.py hash differs\", spatial_gpu_capacity_child.py), so none of its tests run.",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_capacity_probe.Tests.test_discriminator_and_probe_module",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "forensics-server/spatial_gpu_runtime.py is 639e8586… against the probe's pinned GPU_RUNTIME_SHA256 83fa5560…; 3f65d70 is its only change since the import.",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_capacity_probe.Tests.test_frozen_production_sources_unchanged",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "forensics-server/protocol.py is d0835a18… against its frozen pin 47a12053….",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_capacity_probe.Tests.test_isolated_child_ignores_pythonpath_decoy",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "The isolated capacity child stops at its import-time bootstrap (\"Pinned protocol.py hash differs\") before the refusal this test expects.",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_capacity_probe.Tests.test_isolated_child_missing_helper_path_fails_closed",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "The isolated capacity child stops at its import-time bootstrap (\"Pinned protocol.py hash differs\") before the refusal this test expects.",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_capacity_probe.Tests.test_isolated_child_pins_helpers_from_exact_capsule_paths",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "The isolated capacity child refuses the changed protocol.py at bootstrap (\"Pinned protocol.py hash differs\").",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_capacity_probe.Tests.test_isolated_child_reaches_argv_from_unrelated_cwd",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "The isolated capacity child stops at its import-time bootstrap (\"Pinned protocol.py hash differs\") before the argument check this test expects.",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_capacity_probe.Tests.test_isolated_child_wrong_helper_hash_fails_closed",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "The isolated capacity child stops at its import-time bootstrap (\"Pinned protocol.py hash differs\") before the helper-hash refusal this test expects.",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_capacity_probe.Tests.test_python_isolated_bootstrap_from_capsule_paths",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "The probe's isolated bootstrap refuses the changed protocol.py (\"Pinned protocol hash differs\").",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_output_reread.HelperTests.test_k_lane_a_hashes_unchanged",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "Sealed Lane A pin: lib/forensics/execution-server.ts is 274d787a… against 5696d8b7….",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_gpu_v2.Tests.test_ad_lane_a_mutation_guard",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "Sealed Lane A pin: lib/forensics/execution-server.ts is 274d787a… against 5696d8b7….",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_pr5_probe.Tests.test_j_lane_a_hashes_unchanged",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "Sealed Lane A pin: lib/forensics/execution-server.ts is 274d787a… against 5696d8b7….",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_qualification.SpatialQualificationHarness.test_a_pr5_receipt_prerequisite_exact_match",
+        "outcome": "FAIL",
+        "class": "historical-contract",
+        "firstRed": "3f65d70",
+        "cause": "historical_lane_a_projection must rebuild the exact historical Lane A bytes from the checkout, where only the approved registry-description wrapper may differ. lib/forensics/execution-server.ts has changed beyond that (274d787a… against 5696d8b7…), so the historical root cannot be rebuilt.",
+        "disposition": "Retained red. Restoring a sealed fixture of the historical bytes, or retiring the contract, is the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_qualification.SpatialQualificationHarness.test_b_wrong_pr5_receipt_refuses",
+        "outcome": "FAIL",
+        "class": "historical-contract",
+        "firstRed": "3f65d70",
+        "cause": "historical_lane_a_projection must rebuild the exact historical Lane A bytes from the checkout, where only the approved registry-description wrapper may differ. lib/forensics/execution-server.ts has changed beyond that (274d787a… against 5696d8b7…), so the historical root cannot be rebuilt.",
+        "disposition": "Retained red. Restoring a sealed fixture of the historical bytes, or retiring the contract, is the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_qualification.SpatialQualificationHarness.test_g_g0_g8_parser_evaluator",
+        "outcome": "FAIL",
+        "class": "historical-contract",
+        "firstRed": "3f65d70",
+        "cause": "historical_lane_a_projection must rebuild the exact historical Lane A bytes from the checkout, where only the approved registry-description wrapper may differ. lib/forensics/execution-server.ts has changed beyond that (274d787a… against 5696d8b7…), so the historical root cannot be rebuilt.",
+        "disposition": "Retained red. Restoring a sealed fixture of the historical bytes, or retiring the contract, is the owner's research decision in #18."
+      },
+      {
+        "share": "research-science",
+        "id": "test_spatial_qualification.SpatialQualificationHarness.test_o_lane_a_hashes_preserved",
+        "outcome": "FAIL",
+        "class": "f5-qualification",
+        "firstRed": "3f65d70",
+        "cause": "Sealed Lane A pin: lib/forensics/execution-server.ts is 274d787a… against 5696d8b7….",
+        "disposition": "Retained red. Never re-pinned (owner F5 disposition, 2026-11-23); it changes only with the owner's research decision in #18."
+      }
+    ]
+  }
+}

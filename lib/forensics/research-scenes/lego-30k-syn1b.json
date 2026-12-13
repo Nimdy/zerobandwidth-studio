@@ -1,0 +1,347 @@
+{
+ "schema": "forensic-synthetic-camera-recovery-binding/v1",
+ "experimentId": "syn1b-lego-30k-dense-arc/v1",
+ "sceneId": "lego-30k",
+ "archive": "forensics-syn1b-lego-20261108",
+ "caseId": "2097b77b-77d3-4021-a614-b82f21e73dba",
+ "files": {
+  "preregistration": {
+   "path": "prepared/syn1b-preregistration.json",
+   "sha256": "202abd7bb78e41806659993b47850e8ab0c70a4e2a4d45d3824ef21392de9109",
+   "byteLength": 8121,
+   "role": "PREREGISTRATION"
+  },
+  "manifest": {
+   "path": "prepared/syn1b-input-manifest.json",
+   "sha256": "aed7b1985d4c98901888557fd823a095bad48dfe099f2cf931b16724bd826717",
+   "byteLength": 2525,
+   "role": "IMAGE_MANIFEST"
+  },
+  "oracle": {
+   "path": "prepared/syn1b-oracle-evaluation-only.json",
+   "sha256": "48efa0605d6f2f38275c733eb77800b9d05974c802737a7f9e922be3b0030f2b",
+   "byteLength": 13402,
+   "role": "ORACLE_EVALUATION_ONLY"
+  },
+  "evaluation": {
+   "path": "run/syn1b-evaluation.json",
+   "sha256": "0c657ede7b6a0f768a2d817b3ee9a5c7dd31513eeb66e4ea2175b04de8fbaeb3",
+   "byteLength": 139019,
+   "role": "COMPARATOR_RESULT"
+  },
+  "posthoc": {
+   "path": "run/syn1b-posthoc-pair-support.json",
+   "sha256": "2c264133ea00f0a3ae2cfd8ce0f8079058469da4b00676d3fb5f28658b4be033",
+   "byteLength": 4649,
+   "role": "POSTHOC_DIAGNOSTIC"
+  },
+  "arcMeasures": {
+   "path": "run/syn1b-arc-measures.json",
+   "sha256": "223a401ea84919ff447e485ccd1edb55b3d6eed606993a3cf00c3fc1d39b7715",
+   "byteLength": 17794,
+   "role": "PREREGISTERED_MEASURES"
+  },
+  "selection": {
+   "receipt": {
+    "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/frame-selection/receipt.json",
+    "sha256": "c391e02a91a53130a951d6654437b5af9cb9703a3ec2cc93295e42146e6a74bf",
+    "byteLength": 23983,
+    "role": "SEALED_RECEIPT"
+   },
+   "experiment": {
+    "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/frame-selection/experiment.json",
+    "sha256": "11738453b65a0640ccc83cf7c8586ce47c1b9c931ded1f8b95cf787d0f20bde3",
+    "byteLength": 118465,
+    "role": "EXPERIMENT_SPEC"
+   },
+   "report": {
+    "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/frame-selection/selection.json",
+    "sha256": "c90ee18596cc3ac328b92c5f59f3f9b73294de2638562ff940c38d1e4310255b",
+    "byteLength": 45818,
+    "role": "SELECTION_REPORT"
+   }
+  },
+  "natives": [
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-00/receipt.json",
+     "sha256": "6a071ba750b05b9074c63c47a69cca6897d6925661d2a0f0c4e3d2831e5967e0",
+     "byteLength": 20063,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-00/experiment.json",
+     "sha256": "83821149fc06d1f1c88a49669f616458cae9d394a3fcd79a09459f095b1573f5",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-01/receipt.json",
+     "sha256": "f9bffdac7d802d66fda7a42b1b2c2a373deb40aecc2725979cd707dbf3f2fa6b",
+     "byteLength": 20039,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-01/experiment.json",
+     "sha256": "b1c2dcbaac0f5c4c6f90077c06bf0cad78992f1e881e963760bc267034cb008b",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-02/receipt.json",
+     "sha256": "c9cd75ea88eef61dccb6e77dac116a64ccfbda9de228e3a613323f5f76f50021",
+     "byteLength": 20052,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-02/experiment.json",
+     "sha256": "1c430aa8c4b57aef2636967b00aa32b4e5b929d995a4a914f4a0257b8e6ecf7d",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-03/receipt.json",
+     "sha256": "217a0d910e7a5a626dadfe882e7469f436f433131c1f849a3ebae07f6e2677dd",
+     "byteLength": 20049,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-03/experiment.json",
+     "sha256": "35d1c16be7eb18ee732c0086b4d5d97c0e4d8fe2371a70e011875d9de4558d68",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-04/receipt.json",
+     "sha256": "624eb814381dc71cac8a8154685739c25d17c9112ce3c6fbb482b7ce7c19862c",
+     "byteLength": 20050,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-04/experiment.json",
+     "sha256": "a3b4a7601cd4e9788317446ee872265b5e712a7d3d0df62e938bec154dc8730f",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-05/receipt.json",
+     "sha256": "b1848ba0d16eac0eaf50d6fd52ddec64c6c4e782745a788283ca8c5611a807e3",
+     "byteLength": 20064,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-05/experiment.json",
+     "sha256": "32f8fc526cf029a5bdd50a57791e6e23f74c320463c2db529e0c9304d0d8be81",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-06/receipt.json",
+     "sha256": "77919c8eae7d8913ec350ed4bac7937a50f6f559fc1bf64391234fff2348a9d1",
+     "byteLength": 20074,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-06/experiment.json",
+     "sha256": "e4b5bcdc67e8a60c67d8eace94d804b85537e85eed390cd031b549053dfd077b",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-07/receipt.json",
+     "sha256": "b1194723438d296dab285a279a7b06078a688785af5cb515d325ef0ab3714c94",
+     "byteLength": 20073,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-07/experiment.json",
+     "sha256": "0cf68f6deedc96c71a9a837e8b210c5661e9c54b76b425aac6b2f134a5f936b5",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-08/receipt.json",
+     "sha256": "085854dd77562f42dc27f4d6f0c20257f459f5cacaea6d5b9059b9cb05d51c4f",
+     "byteLength": 20049,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-08/experiment.json",
+     "sha256": "519bf10622cdfc7376688f036232b8f2735b54aa2c0c9e0b24f3ca0684ca4191",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-09/receipt.json",
+     "sha256": "f0a3e14601c04c6982b1e28ab5c437c1002c6775fc429d648853ef9d0c6f7d46",
+     "byteLength": 20071,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-09/experiment.json",
+     "sha256": "722aac500ba7764927257f1d16c317b931ec8e99c906d2ec962d1a41762e7fc0",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-10/receipt.json",
+     "sha256": "8ea2851e3161808b0f2c1e7b244b15a0e76494486a5da09cbb2a1f08828fd3bc",
+     "byteLength": 20063,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-10/experiment.json",
+     "sha256": "0acff3405991e1781d3cf135428159028d1252b63a8124e2c56c0410116ce50c",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-11/receipt.json",
+     "sha256": "19b2a98520159f71851c6f329a16dff928dc91d743c039654fb7439d2cd284ae",
+     "byteLength": 20040,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-11/experiment.json",
+     "sha256": "9b80198379c97091f485787a70c82880d6d78126e8998f848d2ce36d92e364c0",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-12/receipt.json",
+     "sha256": "0a09816411d1429c312f7af9ebe04c4527983f369ee1fc9fcc8e1eade25a0d60",
+     "byteLength": 20050,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-12/experiment.json",
+     "sha256": "709b18d9273d189170a7d25662684e00a2c3d3bdea427804330c876c6a84e360",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-13/receipt.json",
+     "sha256": "0bd5dfeafc9821359912dba9d4a7fe70ebe503b801bf20450d44b501647abc19",
+     "byteLength": 20087,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-13/experiment.json",
+     "sha256": "7c287f481753709a7d6b7d4da6e8683e2f1c3f5882798a3f7ef6603f43c14fab",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-14/receipt.json",
+     "sha256": "203ba60772ae1fac6f7cd3c41143fbfdbf6a31d5a341af8d0510eccf58bed786",
+     "byteLength": 20063,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-14/experiment.json",
+     "sha256": "356ff177bd557db404d8776de8862ec37231483d3481bb80fdbe212758fe9538",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   },
+   {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-15/receipt.json",
+     "sha256": "321e38adb0137d0a3cdd8eefe35a31eadb279e63725b07e0a8144243f227f752",
+     "byteLength": 20051,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/image-measurements-15/experiment.json",
+     "sha256": "4d0f9d17510dc161622b39bc67474f2e9ac36072d580622d63f1f3e418747d74",
+     "byteLength": 1333,
+     "role": "EXPERIMENT_SPEC"
+    }
+   }
+  ],
+  "arms": {
+   "A-default": {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/scene-geometry-A-default/receipt.json",
+     "sha256": "6d43c67d57b4cade06a84c72a2d8caf6bc8837d0413f779481ace26192b638bf",
+     "byteLength": 31322,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/scene-geometry-A-default/experiment.json",
+     "sha256": "401a4cc50afb97ffd2a9a1ef28f25211530dd144e26c38e495518ef38bba5f38",
+     "byteLength": 24709,
+     "role": "EXPERIMENT_SPEC"
+    },
+    "geometry": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/scene-geometry-A-default/geometry.json",
+     "sha256": "8f6a6fc1cca2ec788a70dab0015fdc130c57163f66f7bfb06cc9ec41864ccb3a",
+     "byteLength": 10580131,
+     "role": "F4_GEOMETRY"
+    }
+   },
+   "A-repeat": {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/scene-geometry-A-repeat/receipt.json",
+     "sha256": "a86237678d2803e5c550780afac7a2c9c918af96aa46bfcc841c99b1e8f9ed7f",
+     "byteLength": 31322,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/scene-geometry-A-repeat/experiment.json",
+     "sha256": "868246a557073b9c10fa271cc3b2895e0bab9d0f02a4eb0ed85d3076dafd559f",
+     "byteLength": 24709,
+     "role": "EXPERIMENT_SPEC"
+    },
+    "geometry": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/scene-geometry-A-repeat/geometry.json",
+     "sha256": "8f6a6fc1cca2ec788a70dab0015fdc130c57163f66f7bfb06cc9ec41864ccb3a",
+     "byteLength": 10580131,
+     "role": "F4_GEOMETRY"
+    }
+   },
+   "B-estimated": {
+    "receipt": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/scene-geometry-B-estimated/receipt.json",
+     "sha256": "b1634d268457cf10e36184d4988904491f790128f5d7657f551fe897ce6fafc1",
+     "byteLength": 22033,
+     "role": "SEALED_RECEIPT"
+    },
+    "experiment": {
+     "path": "run/2097b77b-77d3-4021-a614-b82f21e73dba/scene-geometry-B-estimated/experiment.json",
+     "sha256": "8a33d5e36c75cc8ca802e2b321a23cdf31f09f50a0dc4138f2ed99435c4a132d",
+     "byteLength": 24711,
+     "role": "EXPERIMENT_SPEC"
+    }
+   }
+  }
+ }
+}

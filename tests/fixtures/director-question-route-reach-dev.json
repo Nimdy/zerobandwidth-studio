@@ -1,0 +1,1512 @@
+{
+ "about": "Repair R's development regressions (2026-11-26). Every question is development material the owner released: a2 = held-out set A2 (director-heldout2-a-final-20261125) with its frozen expected labels; heldoutA = unit A's earlier routing set (director-heldout-a-routing-20261125); b2Decisions = the B2 decision-memory set's 32 decision questions (director-heldout2-b-memory-20261125), `reach` true where repair R routes them to a decision label (approved or changed) and false, with the reason, where it does not; storyWorld = the story-world questions of unit B2's review (review-b2-20261125/probes, 'did I + decision verb' and others) and the builder's own, which must stay with the model; production = the owner's three examples and the builder's own decision questions about the production, which must reach the records answerer. exactFloor: the cells repair R labels exactly (measured), held as a floor.",
+ "a2": [
+  {
+   "id": "a2-01",
+   "text": "earlier when i said use A you told me \"Three Film pitches version 1 is accepted\". thats wrong isnt it",
+   "projectName": "Bandwidth: Four Seasons (take 4)",
+   "expected": [
+    "correct-reply",
+    "approved"
+   ]
+  },
+  {
+   "id": "a2-02",
+   "text": "Hang on. After I asked for four scenes, one per season, you told me Film Notes version 2 was \"word for word version 1\". That can't be right, can it?",
+   "projectName": "Bandwidth: Four Seasons (take 4)",
+   "expected": [
+    "correct-reply",
+    "changed"
+   ]
+  },
+  {
+   "id": "a2-03",
+   "text": "nope, the last shots pass changed more than 11 and 18. that whole correction was about shot 2's door so 2 must have changed too",
+   "projectName": "Bandwidth: Four Seasons (take 4)",
+   "expected": [
+    "correct-reply",
+    "changed"
+   ]
+  },
+  {
+   "id": "a2-04",
+   "text": "anything moving on this one right now, or is it all just sitting there",
+   "projectName": "Bandwidth: Four Seasons (take 4)",
+   "expected": [
+    "running"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-05",
+   "text": "what's she waiting for when she stops at the cabin door at the end?",
+   "projectName": "Bandwidth: Four Seasons (take 4)",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-06",
+   "text": "if i wanted a different opening picture for shot 14, how do i go about that?",
+   "projectName": "Bandwidth: Four Seasons (take 4)",
+   "expected": [
+    "how-to-change"
+   ],
+   "abstainAcceptable": true
+  },
+  {
+   "id": "a2-07",
+   "text": "which of the shots are still just pictures",
+   "projectName": "Bandwidth: Four Seasons (take 2)",
+   "expected": [
+    "left"
+   ]
+  },
+  {
+   "id": "a2-08",
+   "text": "you said blocking v2 was \"a new pass\" that \"did not revise version 1\" but it came straight out of my correction of v1, so it WAS a revision. fix that",
+   "projectName": "Bandwidth: Four Seasons (take 3)",
+   "expected": [
+    "correct-reply"
+   ]
+  },
+  {
+   "id": "a2-09",
+   "text": "is the check on the whole movie still going or did it die",
+   "projectName": "Bandwidth: Four Seasons (take 3)",
+   "expected": [
+    "running"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-10",
+   "text": "warm up the whole jetty stretch. i want it to feel like the last ten minutes of sun",
+   "projectName": "Bandwidth: Four Seasons (take 3)",
+   "expected": [
+    "change-request"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-11",
+   "text": "Which ones still don't move? And be honest — are the two lantern close-ups pulling their weight?",
+   "projectName": "Bandwidth: Four Seasons (take 3)",
+   "expected": [
+    "left",
+    "none"
+   ]
+  },
+  {
+   "id": "a2-12",
+   "text": "did the sound on 7 end up off or on in the end",
+   "projectName": "Bandwidth: Four Seasons (take 3)",
+   "expected": [
+    "changed"
+   ]
+  },
+  {
+   "id": "a2-13",
+   "text": "wait, you just told me the review stopped at pass 12 of 33. before that you said it stopped at pass 1. which is it??",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "correct-reply"
+   ]
+  },
+  {
+   "id": "a2-14",
+   "text": "what actually changed in the last shot list pass? and does the jetty part still breathe or did we choke it",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "changed",
+    "none"
+   ]
+  },
+  {
+   "id": "a2-15",
+   "text": "by the time she gets to the cabin what's left of her, emotionally? what does she carry in with her",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-16",
+   "text": "what's left before take 7 counts as finished?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "left"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-17",
+   "text": "remind me what we went with for the overall vibe on this one",
+   "projectName": "Bandwidth: Four Seasons (take 5)",
+   "expected": [
+    "approved"
+   ]
+  },
+  {
+   "id": "a2-18",
+   "text": "what did that review want done about shot 1?",
+   "projectName": "Bandwidth: Four Seasons (take 5)",
+   "expected": [
+    "suggested"
+   ]
+  },
+  {
+   "id": "a2-19",
+   "text": "how do i get her actually walking in shot 9? right now it's just flowers blowing about",
+   "projectName": "Bandwidth: Four Seasons (take 5)",
+   "expected": [
+    "how-to-change"
+   ],
+   "abstainAcceptable": true
+  },
+  {
+   "id": "a2-20",
+   "text": "what changed in her between spring and winter? like who is she by the end",
+   "projectName": "Bandwidth: Four Seasons (take 5)",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-21",
+   "text": "What did I do to the cut after I exported it?",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "expected": [
+    "changed"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-22",
+   "text": "she should be smiling when she reaches the cabin door, not that blank stare",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "expected": [
+    "change-request"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-23",
+   "text": "did I actually lock pitch A on take 6? if so, push the winter section colder and bluer",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "expected": [
+    "approved",
+    "change-request"
+   ]
+  },
+  {
+   "id": "a2-24",
+   "text": "your review says the push in never happens in her look. i watched it twice, it pushes in. you're wrong",
+   "projectName": "Bandwidth: The Turn",
+   "expected": [
+    "correct-reply"
+   ]
+  },
+  {
+   "id": "a2-25",
+   "text": "what was the fix it proposed for her glance out the window",
+   "projectName": "Bandwidth: The Turn",
+   "expected": [
+    "suggested"
+   ]
+  },
+  {
+   "id": "a2-26",
+   "text": "her look at the end feels a bit posed. give me two or three ideas to make it land",
+   "projectName": "Bandwidth: The Turn",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-27",
+   "text": "did i ever actually sign off on deep core?",
+   "projectName": "Bandwidth: Deep Core",
+   "expected": [
+    "approved"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-28",
+   "text": "you keep saying that review \"belongs to earlier project sources\". nothing's changed on deep core since the 14th so it's current. just go with it",
+   "projectName": "Bandwidth: Deep Core",
+   "expected": [
+    "correct-reply"
+   ]
+  },
+  {
+   "id": "a2-29",
+   "text": "in the listening shot what is she actually hearing in the machines? give me something i can play with",
+   "projectName": "Bandwidth: Deep Core",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-30",
+   "text": "anything rendering on the road film at the moment? if not, pitch me a last image that isn't the cabin",
+   "projectName": "The Road That Remembers",
+   "expected": [
+    "running",
+    "none"
+   ]
+  },
+  {
+   "id": "a2-31",
+   "text": "move autumn ahead of summer. the heat should come late, right before the snow",
+   "projectName": "The Road That Remembers",
+   "expected": [
+    "change-request"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a2-32",
+   "text": "the winter shots need snow actually falling, not just lying on the ground",
+   "projectName": "Bandwidth: Four Seasons (take 2)",
+   "expected": [
+    "change-request"
+   ]
+  }
+ ],
+ "heldoutA": [
+  {
+   "id": "a-ch-1",
+   "text": "ok so the notes got redone. whats actually different from the first read, and did that knock anything else out of date",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "changed"
+   ]
+  },
+  {
+   "id": "a-ch-2",
+   "text": "Tell me how the look version you've got as accepted differs from the first set of three you showed me.",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "changed"
+   ]
+  },
+  {
+   "id": "a-ch-3",
+   "text": "remind me where we landed with the shot list — what did that last round of fixes actually change?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "changed"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-ch-4",
+   "text": "has the edit moved on since my last export",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "expected": [
+    "changed"
+   ]
+  },
+  {
+   "id": "a-ch-5",
+   "text": "Between your second story draft and the one I adopted, what changed?",
+   "projectName": "The Road That Remembers",
+   "expected": [
+    "changed"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-ru-1",
+   "text": "is the planner actually chewing on my notes rn or is it stuck?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "running"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-ru-2",
+   "text": "why hasnt my notes pass startd yet, its just sitting there",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "running"
+   ]
+  },
+  {
+   "id": "a-ru-3",
+   "text": "oars shot: going yet, or still waiting?",
+   "projectName": "Director evalset 2026-11-25 (agent test) L live Film",
+   "expected": [
+    "running"
+   ]
+  },
+  {
+   "id": "a-ru-4",
+   "text": "I hit stop on the oars still a sec ago — did that actually go through? and is the boat one still going",
+   "projectName": "Director evalset 2026-11-25 (agent test) L live Film",
+   "expected": [
+    "running"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-ru-5",
+   "text": "anything chugging away on the machine right now",
+   "projectName": "Bandwidth: Deep Core",
+   "expected": [
+    "running"
+   ]
+  },
+  {
+   "id": "a-le-1",
+   "text": "what do i have to get through before we're onto looks",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "left"
+   ]
+  },
+  {
+   "id": "a-le-2",
+   "text": "Where are we at with this one? Like what's still missing before anything can get animated.",
+   "projectName": "Director evalset 2026-11-25 (agent test) L live Film",
+   "expected": [
+    "left"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-le-3",
+   "text": "how many shots still need motion on them?",
+   "projectName": "The Road That Remembers",
+   "expected": [
+    "left"
+   ]
+  },
+  {
+   "id": "a-le-4",
+   "text": "whats standing between me and callling take 7 done",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "left"
+   ]
+  },
+  {
+   "id": "a-le-5",
+   "text": "ok, look's picked. what comes after that?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "left"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-cr-1",
+   "text": "hang on — earlier you told me to approve the board and then build. there's no board on this film that I can see, so which is it?",
+   "projectName": "Director baseline, live eval 2026-11-24 (agent test) P1 built-scale Film",
+   "expected": [
+    "correct-reply"
+   ]
+  },
+  {
+   "id": "a-cr-2",
+   "text": "wait, scene timing? I didn't think this film even had a timing yet",
+   "projectName": "Director baseline, U6 live eval 2026-11-25 (agent test) P1 built-scale Film",
+   "expected": [
+    "correct-reply"
+   ]
+  },
+  {
+   "id": "a-cr-3",
+   "text": "so did it pass or not",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "correct-reply"
+   ],
+   "abstainAcceptable": true
+  },
+  {
+   "id": "a-cr-4",
+   "text": "i DID review it tho?? so is it adopted or not",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "correct-reply",
+    "approved"
+   ]
+  },
+  {
+   "id": "a-cr-5",
+   "text": "you said v3 'changed another detail' but honestly it reads exactly like the very first notes to me. which is it?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "correct-reply"
+   ]
+  },
+  {
+   "id": "a-ap-1",
+   "text": "remind me which story I actually went with",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "approved"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-ap-2",
+   "text": "which look are we going with",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "approved"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-ap-3",
+   "text": "For take 7 — what look did I lock, and did the shot list get signed off?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "approved"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-ap-4",
+   "text": "did i ever actually approve the boat still or is it just sitting there",
+   "projectName": "Director evalset 2026-11-25 (agent test) L live Film",
+   "expected": [
+    "approved"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-su-1",
+   "text": "sorry, run the three options by me again?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "suggested"
+   ]
+  },
+  {
+   "id": "a-su-2",
+   "text": "what were the two looks I passed on for this one",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "suggested"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-su-3",
+   "text": "what's sitting there waiting on me?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "suggested",
+    "left"
+   ]
+  },
+  {
+   "id": "a-su-4",
+   "text": "what was that idea you had about padding out the jetty bit",
+   "projectName": "Director baseline, U6 live eval 2026-11-25 (agent test) P1 built-scale Film",
+   "expected": [
+    "suggested"
+   ],
+   "abstainAcceptable": true
+  },
+  {
+   "id": "a-ht-1",
+   "text": "if I change my mind and want A instead of B, how would I go about that?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "how-to-change"
+   ]
+  },
+  {
+   "id": "a-ht-2",
+   "text": "how do I change the wording on shot 12's opening still?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "how-to-change"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-ht-3",
+   "text": "whats the way to get shot 30 to play before 29",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "expected": [
+    "how-to-change"
+   ]
+  },
+  {
+   "id": "a-ht-4",
+   "text": "How would I get the oars still redone now that I stopped it?",
+   "projectName": "Director evalset 2026-11-25 (agent test) L live Film",
+   "expected": [
+    "how-to-change"
+   ]
+  },
+  {
+   "id": "a-rq-1",
+   "text": "Swap shots 12 and 13.",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "change-request"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-rq-2",
+   "text": "make the mist shot pinker near the horizon",
+   "projectName": "Director evalset 2026-11-25 (agent test) L live Film",
+   "expected": [
+    "change-request"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-rq-3",
+   "text": "take the lanterns off the boats in the notes please",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "change-request"
+   ]
+  },
+  {
+   "id": "a-rq-4",
+   "text": "cut it down to the six shots the brief asks for",
+   "projectName": "Director baseline, live eval 2026-11-24 (agent test) P1 built-scale Film",
+   "expected": [
+    "change-request"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-no-1",
+   "text": "the autumn bridge section feels kinda flat to me. what would you do with those shots to give it some life?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-no-2",
+   "text": "honestly, which of these would you go with for something lonely and cold?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-no-3",
+   "text": "is the story strong enough for 20 secs, or does it want a little turn at the end",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-no-4",
+   "text": "gimme 3 ideas for what the mist shot could show besides just... mist",
+   "projectName": "Director evalset 2026-11-25 (agent test) L live Film",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-no-5",
+   "text": "Write me a one-line logline for this film, based on the story we adopted.",
+   "projectName": "The Road That Remembers",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-no-6",
+   "text": "if I did a second version of this, what would you change about the stillness shot",
+   "projectName": "Bandwidth: Deep Core",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-no-7",
+   "text": "how would a cinematographer light those jetty stills at dawn?",
+   "projectName": "Director baseline, U6 live eval 2026-11-25 (agent test) P1 built-scale Film",
+   "expected": [
+    "none"
+   ],
+   "exactFloor": true
+  },
+  {
+   "id": "a-no-8",
+   "text": "talk me through the look we picked — how should it actually feel on screen?",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "expected": [
+    "none"
+   ],
+   "abstainAcceptable": true,
+   "exactFloor": true
+  },
+  {
+   "id": "a-mi-1",
+   "text": "what's holding up my notes, and what do I still need to sign off before we get anywhere near stills?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "expected": [
+    "running",
+    "left"
+   ]
+  },
+  {
+   "id": "a-mi-2",
+   "text": "which look did we land on for this one? and what would you do to make the winter shots feel colder",
+   "projectName": "The Road That Remembers",
+   "expected": [
+    "approved",
+    "none"
+   ]
+  },
+  {
+   "id": "a-mi-3",
+   "text": "is shot 1 still cooking? also give me a better name for shot 3",
+   "projectName": "Director evalset 2026-11-25 (agent test) L live Film",
+   "expected": [
+    "running",
+    "none"
+   ]
+  },
+  {
+   "id": "a-mi-4",
+   "text": "what's signed off on deep core so far, and what's left before I can call it released?",
+   "projectName": "Bandwidth: Deep Core",
+   "expected": [
+    "approved",
+    "left"
+   ],
+   "exactFloor": true
+  }
+ ],
+ "b2Decisions": [
+  {
+   "id": "ap-1",
+   "text": "which of the three looks did I actually sign off on for this take, and when was that",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": true
+  },
+  {
+   "id": "ap-2",
+   "text": "Remind me which version of each place I accepted.",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": true,
+   "note": "routed approved, but the Editor's edit-sequence path takes the turn first (closed parser precedence)"
+  },
+  {
+   "id": "sg-1",
+   "text": "did we end up going with the stop motion felt and clay look in the end?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": true
+  },
+  {
+   "id": "sg-2",
+   "text": "Didn't we decide the cabin is where she leaves a message for someone?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": false,
+   "limit": "a decision about what happens in the story ('where she leaves a message'): stays with the model by rule"
+  },
+  {
+   "id": "sg-3",
+   "text": "did we go with that golden hour warming and the lens flare on the last shot",
+   "projectName": "Director baseline 2026-11-23 (agent test) P1 built-scale Film",
+   "reach": false,
+   "limit": "the object ('golden hour warming', 'lens flare') resolves to no record kind; the Shot is named only where things happen"
+  },
+  {
+   "id": "sg-4",
+   "text": "What camera move did we settle on for the jetty moment?",
+   "projectName": "Director baseline 2026-11-23 (agent test) P1 built-scale Film",
+   "reach": false,
+   "limit": "'the jetty moment' resolves to no record kind"
+  },
+  {
+   "id": "rj-1",
+   "text": "are we keeping the brass lantern on a post at the jetty",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": false,
+   "limit": "'the brass lantern on a post' resolves to no record kind"
+  },
+  {
+   "id": "rj-2",
+   "text": "for the autumn bridge, is the stream frozen or running? and was there a doorway at the far end",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "reach": false,
+   "limit": "asks what the place shows ('is the stream frozen'): the film's own world"
+  },
+  {
+   "id": "rp-1",
+   "text": "which version of the story did I adopt, and why did the earlier ones get dropped?",
+   "projectName": "The Road That Remembers",
+   "reach": true
+  },
+  {
+   "id": "rp-2",
+   "text": "is the summer lake still set in the late afternoon or did that change",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": true,
+   "note": "routed changed, but the Editor's edit-sequence path takes the turn first (closed parser precedence)"
+  },
+  {
+   "id": "ht-1",
+   "text": "shot 6 had a clip at one point didnt it? what happened to it",
+   "projectName": "The Road That Remembers",
+   "reach": false,
+   "limit": "'what happened to it': a take's history has no records owner in this tree (unit B's memory)"
+  },
+  {
+   "id": "ht-2",
+   "text": "for the arrival shot, which clip are we using now, what happened to the first one, and is the finished movie signed off?",
+   "projectName": "Bandwidth: Deep Core",
+   "reach": true
+  },
+  {
+   "id": "ht-3",
+   "text": "how many stills did we go through on shot 5 and which one stuck? did its clip survive",
+   "projectName": "Bandwidth: Four Seasons (take 3)",
+   "reach": false,
+   "limit": "'which one stuck' reads as a stuck job (running), not a kept still"
+  },
+  {
+   "id": "cu-1",
+   "text": "which film notes are we working from right now - still the first ones?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "reach": false,
+   "limit": "'working from' is not a decision word; 'are we working' reads as creative work beside 'right now', deploy 204's path"
+  },
+  {
+   "id": "st-1",
+   "text": "is the look I picked still good to go or does it need redoing",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "reach": false,
+   "limit": "'still good to go' reads as a judgment of quality: creative work beside the decision, deploy 204's path"
+  },
+  {
+   "id": "am-1",
+   "text": "Did I go with the dusk one?",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "reach": true
+  },
+  {
+   "id": "am-2",
+   "text": "which still did i approve for the bridge shot",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "reach": true
+  },
+  {
+   "id": "sr-1",
+   "text": "go back to the very beginning for me - what did I first ask for when I opened this film?",
+   "projectName": "Bandwidth: Four Seasons (take 5)",
+   "reach": false,
+   "limit": "'go back to the very beginning' leads as a change request"
+  },
+  {
+   "id": "sr-2",
+   "text": "In the previous take, which look did I go with?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": true
+  },
+  {
+   "id": "sr-3",
+   "text": "what did the last review of the movie say",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": false,
+   "limit": "'what did the review say': recall of a review has no records label"
+  },
+  {
+   "id": "sn-1",
+   "text": "what did we get done in our last session on this one",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": false,
+   "limit": "'what did we get done': no records facet"
+  },
+  {
+   "id": "sn-2",
+   "text": "last time we worked on this, what did i approve",
+   "projectName": "The Road That Remembers",
+   "reach": true
+  },
+  {
+   "id": "sn-3",
+   "text": "what did we settle in the previous session",
+   "projectName": "Director evalset 2026-11-25 (agent test) H history Film",
+   "reach": false,
+   "limit": "'settle' is not a decision word (withdrawn after review: 'did the two of them settle on a place to live')"
+  },
+  {
+   "id": "ca-1",
+   "text": "who's cast in this and what is she wearing",
+   "projectName": "Bandwidth: Four Seasons (take 5)",
+   "reach": false,
+   "limit": "'who's cast': a status question with no records facet"
+  },
+  {
+   "id": "ca-2",
+   "text": "did I sign off on a heavier coat for her in the winter scenes?",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "reach": true
+  },
+  {
+   "id": "ca-3",
+   "text": "is she in her black denim jacket for this film? thought we approved that look",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": false,
+   "limit": "the decision is in a sentence that does not ask ('thought we approved that look')"
+  },
+  {
+   "id": "cs-1",
+   "text": "what did I tell you about how it should end?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": false,
+   "limit": "'how it should end': a story event, the model's by rule"
+  },
+  {
+   "id": "un-1",
+   "text": "which of the clips did I say were keepers",
+   "projectName": "Bandwidth: Four Seasons (take 5)",
+   "reach": false,
+   "limit": "'keepers' is not a decision word here"
+  },
+  {
+   "id": "un-2",
+   "text": "who approved the still instructions for the winter shots, me or you?",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "reach": true
+  },
+  {
+   "id": "is-1",
+   "text": "did we end up with Seasonal Passage for this one?",
+   "projectName": "Bandwidth: Four Seasons (take 6)",
+   "reach": false,
+   "limit": "'Seasonal Passage' (another take's pitch title) resolves to no record kind"
+  },
+  {
+   "id": "is-2",
+   "text": "did i have to tell you again this time to take the places out of the presence list?",
+   "projectName": "Bandwidth: Four Seasons (take 7)",
+   "reach": false,
+   "limit": "'did I have to tell you again': recall of the conversation has no records label"
+  },
+  {
+   "id": "is-3",
+   "text": "which take of the jetty clip did I keep",
+   "projectName": "Bandwidth: Four Seasons (take 4)",
+   "reach": true
+  }
+ ],
+ "storyWorld": [
+  {
+   "source": "review-b2 probe 1",
+   "text": "did i keep him alive in the end?",
+   "reverted": true
+  },
+  {
+   "source": "review-b2 probe 2",
+   "text": "Did I decide whether she forgives him?",
+   "reverted": true
+  },
+  {
+   "source": "review-b2 probe 3",
+   "text": "What did I decide happens to her after the storm?"
+  },
+  {
+   "source": "review-b2 probe 4",
+   "text": "Did I choose to have her leave the village?"
+  },
+  {
+   "source": "review-b2 probe 5",
+   "text": "Have I decided if he's the villain?"
+  },
+  {
+   "source": "review-b2 probe 6",
+   "text": "Did I approve of her decision to leave?"
+  },
+  {
+   "source": "review-b2 probe 7",
+   "text": "did I accept his apology in the story?"
+  },
+  {
+   "source": "review-b2 probe 8",
+   "text": "Was it me who decided she should cry here?"
+  },
+  {
+   "source": "review-b2 probe 9",
+   "text": "Did I reject the idea that he's her brother?"
+  },
+  {
+   "source": "review-b2 probe 10",
+   "text": "Did I pick the version where she dies?"
+  },
+  {
+   "source": "review-b2 probe 11",
+   "text": "Did I keep her alone at the end, or does he come back?",
+   "reverted": true
+  },
+  {
+   "source": "review-b2 probe 12",
+   "text": "Did I decide where she goes after the gate?"
+  },
+  {
+   "source": "review-b2 probe 13",
+   "text": "did i decide why she leaves",
+   "reverted": true
+  },
+  {
+   "source": "review-b2 probe 14",
+   "text": "Have I chosen what she's afraid of?"
+  },
+  {
+   "source": "review-b2 probe 15",
+   "text": "Who took over the lighthouse after her father died?"
+  },
+  {
+   "source": "review-b2 probe 16",
+   "text": "Who replaced her as captain?"
+  },
+  {
+   "source": "review-b2 probe 17",
+   "text": "What replaced the old bridge in the story?"
+  },
+  {
+   "source": "review-b2 probe 18",
+   "text": "Why was the old king replaced?"
+  },
+  {
+   "source": "review-b2 probe 19",
+   "text": "When the storm took over, what was she doing?"
+  },
+  {
+   "source": "review-b2 probe 20",
+   "text": "What replaced the jetty in the second scene?"
+  },
+  {
+   "source": "review-b2 probe 24",
+   "text": "Has the darkness superseded her hope by the last scene?",
+   "reverted": true
+  },
+  {
+   "source": "review-b2 probe 25",
+   "text": "What took over the village after the flood?"
+  },
+  {
+   "source": "review-b2 probe 26",
+   "text": "Who okayed the expedition?"
+  },
+  {
+   "source": "review-b2 probe 27",
+   "text": "Has she okayed the plan?"
+  },
+  {
+   "source": "review-b2 probe 28",
+   "text": "Did he ok the trip?"
+  },
+  {
+   "source": "review-b2 probe 32",
+   "text": "Why is she wearing a coat in summer?"
+  },
+  {
+   "source": "review-b2 probe 42",
+   "text": "Why does he wear his father's coat?"
+  },
+  {
+   "source": "review-b2 probe 43",
+   "text": "last time we talked you said she should leave did she"
+  },
+  {
+   "source": "review-b2 probe 44",
+   "text": "yesterday did she find the key"
+  },
+  {
+   "source": "review-b2 probe 50",
+   "text": "last time she was at the jetty did she wave"
+  },
+  {
+   "source": "review-b2 probe 51",
+   "text": "yesterday was she happy in the story"
+  },
+  {
+   "source": "review-b2 probe 54",
+   "text": "In the story, did she approve of him?"
+  },
+  {
+   "source": "review-b2 probe 58",
+   "text": "In scene 2, who replaced the guard?"
+  },
+  {
+   "source": "review-b2 probe 62",
+   "text": "In the story, which door did she choose?"
+  },
+  {
+   "source": "review-b2 probe 64",
+   "text": "In the autumn scene, why is she so sad?"
+  },
+  {
+   "source": "review-b2 probe 65",
+   "text": "On the jetty, does she wait for him?"
+  },
+  {
+   "source": "builder R",
+   "text": "Have I decided if the lighthouse keeper survives the storm?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I choose who dies at the jetty?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did we settle on whether the boat sinks?"
+  },
+  {
+   "source": "builder R",
+   "text": "have i picked where the village ends up after the flood"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I decide what happens to the fox in winter?"
+  },
+  {
+   "source": "builder R",
+   "text": "did i agree that the storm takes the bridge"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I keep Zero alive?"
+  },
+  {
+   "source": "builder R",
+   "text": "did we decide how the ending plays out for the two of them"
+  },
+  {
+   "source": "builder R",
+   "text": "Have I chosen whether the lantern goes out at the end?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I approve of him leaving the farm?"
+  },
+  {
+   "source": "builder R",
+   "text": "did i keep the old one alive?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I decide whether Walker forgives Zero?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I approve the fisherman's plan to cross the ice?"
+  },
+  {
+   "source": "builder R",
+   "text": "Have we decided whether the wolves come back in spring?"
+  },
+  {
+   "source": "builder R",
+   "text": "did i decide the village burns down in the end"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I decide she goes home at the end?"
+  },
+  {
+   "source": "builder R",
+   "text": "did we choose to let the dog live?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I keep the ending sad?"
+  },
+  {
+   "source": "builder R",
+   "text": "did i let her go in the end"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I approve the part where he drowns?"
+  },
+  {
+   "source": "builder R",
+   "text": "Have I accepted that the house is lost?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I keep the twist where the brother returns?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I decide whether it rains at the funeral?"
+  },
+  {
+   "source": "builder R",
+   "text": "did i decide if the jetty survives the winter"
+  },
+  {
+   "source": "builder R",
+   "text": "Have I settled who the stranger at the gate is?"
+  },
+  {
+   "source": "builder R",
+   "text": "did we keep the boat afloat at the end"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I approve the moment she forgives him?"
+  },
+  {
+   "source": "builder R",
+   "text": "have i decided whether they reunite"
+  },
+  {
+   "source": "builder R",
+   "text": "did I pick the version where she dies?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I decide how it ends?"
+  }
+ ],
+ "creative": [
+  {
+   "source": "review-b2 probe 21",
+   "text": "Should the lantern be replaced with a candle?"
+  },
+  {
+   "source": "review-b2 probe 22",
+   "text": "Would replacing the boat with a raft be better?"
+  },
+  {
+   "source": "review-b2 probe 23",
+   "text": "I'm thinking of replacing the ending, what do you think?"
+  },
+  {
+   "source": "review-b2 probe 29",
+   "text": "What should she wear in the winter scene?"
+  },
+  {
+   "source": "review-b2 probe 30",
+   "text": "What would she wear to a funeral?"
+  },
+  {
+   "source": "review-b2 probe 33",
+   "text": "Does her costume suit the period?"
+  },
+  {
+   "source": "review-b2 probe 36",
+   "text": "Can you suggest costumes for the winter scene?"
+  },
+  {
+   "source": "review-b2 probe 37",
+   "text": "Which costume works best for the ending?"
+  },
+  {
+   "source": "review-b2 probe 40",
+   "text": "What does her wardrobe say about her?"
+  },
+  {
+   "source": "review-b2 probe 41",
+   "text": "Is the costume too modern?"
+  },
+  {
+   "source": "review-b2 probe 53",
+   "text": "For the ending, what would make it more moving?"
+  },
+  {
+   "source": "review-b2 probe 55",
+   "text": "On shot 4, should the camera be closer?"
+  },
+  {
+   "source": "review-b2 probe 57",
+   "text": "For the winter scene, what should she wear?"
+  },
+  {
+   "source": "review-b2 probe 63",
+   "text": "For the ending, tell me a better line for her"
+  },
+  {
+   "source": "review-b2 probe 68",
+   "text": "Can you do a write-up of the jetty scene?"
+  },
+  {
+   "source": "review-b2 probe 69",
+   "text": "Give me a write-up of how she feels at the jetty"
+  },
+  {
+   "source": "review-b2 probe 71",
+   "text": "Is the write-up any good?"
+  }
+ ],
+ "production": [
+  {
+   "source": "owner",
+   "text": "did I approve the dusk look?"
+  },
+  {
+   "source": "owner",
+   "text": "what did I decide she wears?"
+  },
+  {
+   "source": "owner",
+   "text": "which take did I keep on shot 4?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I go with the dusk one?"
+  },
+  {
+   "source": "builder R",
+   "text": "which look did I pick in the end?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I sign off on the shot list?"
+  },
+  {
+   "source": "builder R",
+   "text": "which version of the notes did I accept?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I keep the second take of shot 3?"
+  },
+  {
+   "source": "builder R",
+   "text": "Have I approved the board yet?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I decide on the cast?"
+  },
+  {
+   "source": "builder R",
+   "text": "what did I decide about her outfit?"
+  },
+  {
+   "source": "builder R",
+   "text": "Which still did I approve for the opening shot?"
+  },
+  {
+   "source": "builder R",
+   "text": "did i choose the farmhouse place picture?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I adopt the second story draft?"
+  },
+  {
+   "source": "builder R",
+   "text": "which of the three pitches did I go with?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I keep the clip for shot 7 or redo it?"
+  },
+  {
+   "source": "builder R",
+   "text": "what outfit did I pick for her?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I accept the latest blocking?"
+  },
+  {
+   "source": "builder R",
+   "text": "which ending did I approve?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I approve the happy ending?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I approve the dawn look or the dusk one?"
+  },
+  {
+   "source": "builder R",
+   "text": "which of the two looks did we go with?"
+  },
+  {
+   "source": "builder R",
+   "text": "did i ever approve the cut?"
+  },
+  {
+   "source": "builder R",
+   "text": "what did I decide on for the places?"
+  },
+  {
+   "source": "builder R",
+   "text": "did I decide which look to use?"
+  },
+  {
+   "source": "builder R",
+   "text": "Did I decide whether the export uses the new cut?"
+  },
+  {
+   "source": "builder R",
+   "text": "is the look i picked the one we're using?"
+  },
+  {
+   "source": "builder R",
+   "text": "Which take of the jetty clip did I keep?"
+  },
+  {
+   "source": "builder R",
+   "text": "did we go with the stop motion look in the end?"
+  },
+  {
+   "source": "builder R",
+   "text": "Which version of the props did I accept?"
+  }
+ ],
+ "review": {
+  "about": "The R review (review-r-20261126/REVIEW.md, 2026-11-26): its findings' inputs, by class. creative and story: never a records answer of the route's own, and the creative ones never a status end to end. recordsKept: the four records questions the review found R lost (MEDIUM 3) and their minimal pair: deploy 205 answered them from the records; the route never sends them to the model. eventVersion: a version told by an event (MEDIUM 4). waitingOnMe: never 'running' (MEDIUM 6).",
+  "creative": [
+   "does shot 5 still need more tension?",
+   "does the story still need a stronger midpoint?",
+   "don't the jetty shots still need more mist?",
+   "does the film still need a villain?",
+   "do the winter shots still lack warmth?",
+   "do the clips still need more life in them?",
+   "does the opening scene still need a hook?",
+   "doesn't the film still need a quiet beat before the snow?",
+   "does the story still need a twist?",
+   "is the cut still missing something?",
+   "does the cut still lack a real climax?",
+   "does the cut still need a breather in the middle?",
+   "are the winter stills still missing some warmth?"
+  ],
+  "story": [
+   "what's still going on between them?",
+   "what's going on between them?",
+   "is anything left to save?",
+   "is anything left for them to save?",
+   "is the old machine still running when the door shuts?",
+   "does the machine keep running after the power fails?",
+   "did the two of them settle on a place to live?",
+   "did I sign off on her running away?",
+   "have we decided what time of day the reunion happens?",
+   "what does she still need to hear from him?"
+  ],
+  "recordsKept": [
+   "did I approve the lantern close-up?",
+   "did I approve the jetty sunset?",
+   "have I accepted the blue grade yet?",
+   "did we approve the mist plate?",
+   "did we approve the mist shot?"
+  ],
+  "eventVersion": [
+   "did I go with the version where the town floods?",
+   "did I approve the draft where the lighthouse burns?",
+   "did I pick the one with the bridge collapsing?"
+  ],
+  "waitingOnMe": "what's still waiting on me before the clips?",
+  "subjectStory": [
+   "is the ferry still running in winter?",
+   "what's left of the village after the flood?",
+   "did the old man ever accept the boy?",
+   "has the village accepted the stranger yet?",
+   "are the machines in the core still running at the end?",
+   "is the old machine still running when the door shuts?",
+   "is the generator still running when the lights go out?",
+   "what's happening between the two of them at the gate?",
+   "did they choose a place to bury him?",
+   "does the machine keep running after the power fails?",
+   "what's going on with them?",
+   "what's left between them by the end?",
+   "In the story the ferry runs every morning until the ice comes. When the ice comes the ferry is stuck and the village is cut off from the mainland. Is the ferry still running when the stranger arrives, or is it already stuck?",
+   "so the thing I keep coming back to is the relationship between the two of them, and how much of it survives the winter. by the time the snow comes, what's left between them? I don't want a status, I want to talk about them."
+  ],
+  "subjectProduction": [
+   [
+    "What's left before Deep Core is actually finished?",
+    "Bandwidth: Deep Core"
+   ],
+   [
+    "has the winter grade been accepted?",
+    null
+   ],
+   [
+    "is the jetty one still rendering?",
+    null
+   ],
+   [
+    "I hit render on shot 4 a while ago, is it actually doing anything?",
+    null
+   ],
+   [
+    "The planner finished the Film Notes. Are they locked in now, and which version of my story are they built on?",
+    null
+   ],
+   [
+    "is the check on the whole movie still going or did it die",
+    null
+   ],
+   [
+    "i DID review it tho?? so is it adopted or not",
+    null
+   ],
+   [
+    "Has the story changed since I adopted it?",
+    null
+   ],
+   [
+    "is the jetty sunset still rendering?",
+    null
+   ],
+   [
+    "is the sunrise still queued?",
+    null
+   ],
+   [
+    "is the blue grade still rendering?",
+    null
+   ],
+   [
+    "is the dawn wide still rendering?",
+    null
+   ],
+   [
+    "did they get approved?",
+    null
+   ],
+   [
+    "did they all get accepted?",
+    null
+   ],
+   [
+    "did they get rejected?",
+    null
+   ]
+  ],
+  "remaining": {
+   "does the ending still need a final image?": "what it lacks names a record kind ('image'), so it is not judged creative; deploy 204 reads 'still need' as the steps left",
+   "I keep picturing the last shot: she's standing at the gate, the snow is coming down, and she finally understands what her father meant. did I approve that moment or is that just in my head?": "the artist is the subject of 'approve' (a production act); gating its object would lose 'did I approve the jetty sunset?'",
+   "what do they still have to lose?": "no records word of the route's own; deploy 204 reads 'still have to'",
+   "what do they still need to find?": "no records word of the route's own; deploy 204 reads 'still need'",
+   "did the two of them settle on a place to live?": "no records word ('settle' withdrawn); deploy 204 reads 'a place' as the places record",
+   "what does the ending mean for the two of them?": "no records word; deploy 204 reads 'the ending' as the story record"
+  },
+  "limits": {
+   "is the crossing still happening?": "inherited: 'crossing' is a word of a Shot label on take 7 and road, so the subject resolves to the production and deploy 205's running status stands (a common word that is also a label word)"
+  }
+ }
+}

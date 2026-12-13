@@ -1,0 +1,26 @@
+{
+  "schema": "forensics-video-inspection-construction-truth/v1",
+  "declaredBeforeEncoding": true,
+  "dimensions": [96, 64],
+  "frameCount": 384,
+  "baseTimeBase": {"numerator": "1", "denominator": "25"},
+  "rawFrameRecipe": "owned-gray-decimal-ordinal-9bit-barcode-moving-marker/v1",
+  "recognizableIdentity": "Three decimal digits plus a nine-bit ordinal barcode are drawn directly into each owned gray frame; they are construction labels, not an inference from acquisition metadata.",
+  "windows": {
+    "later": {"startOrdinal": 269, "frameCount": 8, "actualOrdinals": [269,270,271,272,273,274,275,276]},
+    "adjacent": {"startOrdinal": 277, "frameCount": 8, "actualOrdinals": [277,278,279,280,281,282,283,284]},
+    "keyframeBoundary": {"startOrdinal": 253, "frameCount": 8, "actualOrdinals": [253,254,255,256,257,258,259,260], "declaredGOP": 32},
+    "unavailableTail": {"startOrdinal": 380, "frameCount": 8, "onlyExistingOrdinals": [380,381,382,383], "expectedOutcome": "failed or refused; no complete fabricated window"}
+  },
+  "controls": {
+    "long-cfr.mkv": {"kind": "384-frame lossless numbered CFR source", "ptsFormulaBaseTicks": "ordinal", "nativeOracle": "base-gray-construction", "gop": 32},
+    "long-vfr.mkv": {"kind": "legitimate VFR derivative; no detector label", "parent": "long-cfr.mkv", "ptsFormulaBaseTicks": "ordinal+floor(ordinal/3)", "nativeOracle": "base-gray-construction"},
+    "offset-cfr.mkv": {"kind": "nonzero first-PTS CFR derivative", "parent": "long-cfr.mkv", "ptsFormulaBaseTicks": "ordinal+50", "nativeOracle": "base-gray-construction", "sourceFirstPresentationTime": {"numerator": "2", "denominator": "1"}, "sourceRelativeTimeBaseTicks": "ordinal"},
+    "long-bframes.mp4": {"kind": "normal lossy H.264 B-frame and GOP-boundary control", "parent": "long-cfr.mkv", "ptsFormulaBaseTicks": "ordinal", "gop": 32, "requiredKeyframeOrdinals": [0,32,64,96,128,160,192,224,256,288,320,352], "requiredPictureType": "B", "nativeOracle": "pinned-native-decoder-readback-only", "pixelEqualityToParent": "NOT_ASSERTED_LOSSY_CODEC", "decodeOrderInference": "UNKNOWN"},
+    "long-no-pts.h264": {"kind": "timestamp-less elementary copy of B-frame bitstream", "parent": "long-bframes.mp4", "primaryPTS": "UNAVAILABLE", "nativeOracle": "exact-decoded-equality-to-B-frame-parent", "sourceRelativeTime": null, "filterFallbackMustNotBecomePrimary": true},
+    "known-derivative.mkv": {"kind": "declared owned luma-bias derivative; no manipulation-detector label", "parent": "long-cfr.mkv", "ptsFormulaBaseTicks": "ordinal", "nativeOracle": "gray-construction-plus12-below-row38", "identityLabelsPreserved": true},
+    "malformed.bin": {"kind": "fixed non-video bytes", "expectedOutcome": "failed or refused; no fabricated frame or preview"}
+  },
+  "limits": {"maximumEncodedMediaBytes": 8388608, "maximumOneEncodedFileBytes": 2097152},
+  "limitations": ["Construction truth is independent of the new measurement method; no measurement module is imported.", "Pinned FFmpeg/FFprobe readback verifies encoded construction, not an independent decoder implementation.", "Lossy B-frame native hashes are recorded readback identities, not claims of exact equality to their gray parent.", "Repeated-PTS arithmetic is a separate pure unit control, not an uncertain muxing experiment.", "No detection rates, capture-time inference, authenticity claim or F5 qualification."]
+}

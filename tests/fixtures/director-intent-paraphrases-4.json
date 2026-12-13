@@ -1,0 +1,41 @@
+{
+  "authored": "Builder INTENT, round 2 (w12) 2026-11-27 ~23:30 UTC: written after reading the protocol-6 failure traces and before any code change; not copied from S3/C4 cells",
+  "editorAmbiguousNoEntry": [
+    "Version 2 of the jetty place is the one I want; the lake behind it should look darker.",
+    "The cabin should have smoke coming out of the chimney in that one.",
+    "That bit with the lantern needs to feel warmer.",
+    "Shot 4's place should be the autumn bridge instead.",
+    "The dawn place version should have more mist over the field."
+  ],
+  "editorUnsupportedNoEntry": [
+    "Play shot 3 twice as fast in the timeline.",
+    "Run shot 7 backwards in the cut.",
+    "Put shot 2 in slow motion on the timeline.",
+    "Speed shot 5 up so it takes half the time in the edit.",
+    "Make shot 9 race through in a third of the time on the sequence."
+  ],
+  "editorStillEnters": [
+    "Trim shot 3 by a second.",
+    "Lower the music under shot 4 to half.",
+    "Fade shot 6 out over two seconds.",
+    "Move shot 2 after shot 5 in the timeline.",
+    "Cut the last second off shot 8."
+  ],
+  "storyRevisionClarify": [
+    "Revise the first story draft: make it colder.",
+    "Rewrite the original story draft so the bridge is gone.",
+    "Revise story draft 1 so she arrives at dawn.",
+    "Change the earlier story draft: keep only one boat."
+  ],
+  "routeRecords": [
+    "is the film ready to ship?",
+    "what's holding up the shots?",
+    "what's the blocker on the notes?",
+    "what's different in the latest version of the shots?",
+    "what changed in the newest shots version?"
+  ],
+  "routeStory": [
+    "Is his fall still rendering when the lights go out?",
+    "Is her dance still going when the snow starts?"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "metadataChecked": "2026-10-25",
+  "runtimeTag": "b9864",
+  "metadataSources": [
+    "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b9864",
+    "https://huggingface.co/api/models/unsloth/Qwen3-4B-Instruct-2507-GGUF?blobs=true",
+    "https://huggingface.co/api/models/unsloth/Qwen3-VL-8B-Instruct-GGUF?blobs=true",
+    "https://huggingface.co/api/models/unsloth/Qwen3.6-35B-A3B-GGUF?blobs=true"
+  ],
+  "runtimes": {
+    "aarch64": {
+      "filename": "llama-b9864-bin-ubuntu-arm64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b9864/llama-b9864-bin-ubuntu-arm64.tar.gz",
+      "bytes": 12866117,
+      "sha256": "9ef522232df33344b98b7bb2aa3a0b3dba428c1889b188b55b78565eebf8cbe9"
+    },
+    "x86_64": {
+      "filename": "llama-b9864-bin-ubuntu-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b9864/llama-b9864-bin-ubuntu-x64.tar.gz",
+      "bytes": 15862230,
+      "sha256": "06393bce8f2089692e4ba5aba7c4316e1cef3d215ddafbc3922265ce0c3d8de0"
+    }
+  },
+  "models": {
+    "chat": [
+      {
+        "filename": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+        "environmentPrefix": "BRAIN_MODEL",
+        "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+        "bytes": 2497281120,
+        "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+      }
+    ],
+    "vlm": [
+      {
+        "filename": "Qwen3-VL-8B-Instruct-Q4_K_M.gguf",
+        "environmentPrefix": "VLM_MODEL",
+        "url": "https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/b93a7ee713758252c555be4210c00540df954dc2/Qwen3-VL-8B-Instruct-Q4_K_M.gguf",
+        "bytes": 5027785568,
+        "sha256": "108e7ff92b78eefd3db4741885104acba514255c11b617d3c7b197a5f46efe89"
+      },
+      {
+        "filename": "Qwen3-VL-8B-mmproj-F16.gguf",
+        "environmentPrefix": "VLM_MMPROJ",
+        "url": "https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/b93a7ee713758252c555be4210c00540df954dc2/mmproj-F16.gguf",
+        "bytes": 1159030336,
+        "sha256": "d406d03ebabefdef86a2c86bf0c1b65f9e046f7a81c218f25de4931b46a07fc4"
+      }
+    ],
+    "planner": [
+      {
+        "filename": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+        "environmentPrefix": "PLANNER_MODEL",
+        "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/resolve/a483e9e6cbd595906af30beda3187c2663a1118c/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+        "bytes": 22134528992,
+        "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1983 @@
+{
+  "components": [
+    {
+      "evidence": [
+        "lib/adapters/lora-keymap.ts:1-23",
+        "THIRD_PARTY_NOTICES.md:13"
+      ],
+      "files": [
+        {
+          "path": "lib/adapters/lora-keymap.ts",
+          "sha256": "ed1087e49cd0e11fb3631ec319b8a93c34f0aa38ddc76f95d0cdc7acc15be70d"
+        }
+      ],
+      "licence": "GPL-3.0",
+      "paths": [
+        "lib/adapters/lora-keymap.ts"
+      ],
+      "relation": "Modified TypeScript port of ComfyUI's LoRA key mapping.",
+      "upstream": {
+        "path": "comfy/lora.py",
+        "repository": "https://github.com/Comfy-Org/ComfyUI",
+        "revision": "12d5279438bfefc058a269eae805ceab6047777f"
+      }
+    },
+    {
+      "evidence": [
+        "lib/lab/viz/ltxav-latent-rgb.ts:1-22",
+        "THIRD_PARTY_NOTICES.md:14"
+      ],
+      "files": [
+        {
+          "path": "lib/lab/viz/ltxav-latent-rgb.ts",
+          "sha256": "4e799ae856c727b3414842c6cd824eb8e4714b36fffa7840547299b3480c84f4"
+        }
+      ],
+      "licence": "GPL-3.0",
+      "paths": [
+        "lib/lab/viz/ltxav-latent-rgb.ts"
+      ],
+      "relation": "LTXAV latent preview factors and bias copied verbatim.",
+      "upstream": {
+        "path": "comfy/latent_formats.py",
+        "repository": "https://github.com/Comfy-Org/ComfyUI",
+        "revision": "12d5279438bfefc058a269eae805ceab6047777f"
+      }
+    },
+    {
+      "evidence": [
+        "lib/projects/character-source-spec.ts:30-50",
+        "THIRD_PARTY_NOTICES.md (Black Forest Labs FLUX reference code)"
+      ],
+      "files": [
+        {
+          "path": "lib/projects/character-source-spec.ts",
+          "sha256": "aa89aec95a738df7542edbd108cf6ca9dd783d15cd4cc3a42472d82b07082eca"
+        }
+      ],
+      "licence": "Apache-2.0",
+      "paths": [
+        "lib/projects/character-source-spec.ts"
+      ],
+      "relation": "KONTEXT_BUCKETS restates Black Forest Labs' 17 Kontext training resolutions (lines 46-50), identical pair for pair to its Apache-2.0 reference code; the rest is owner source. Corrected 2026-12-06: first recorded as a copy of ComfyUI's GPL-3.0 nodes_flux.py, which carries the same list taken from BFL. Copyright Black Forest Labs.",
+      "upstream": {
+        "path": "src/flux/util.py (PREFERED_KONTEXT_RESOLUTIONS)",
+        "repository": "https://github.com/black-forest-labs/flux",
+        "revision": "802fb4713906133fcbd0d8dc5351620ca4773036"
+      }
+    },
+    {
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md:16"
+      ],
+      "files": [
+        {
+          "path": "comfy-nodes/cockpit-attention-v1/__init__.py",
+          "sha256": "8418cd16758e488d84633e77c96131473f0e46ac97fc55088023a569eb1ccafd"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v1/bootstrap.py",
+          "sha256": "d4d32f4869e2e44c073c9e63a66038d81b56f5c4cb962a4c2280aedd3eab41e9"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v1/bridge.py",
+          "sha256": "8c8542d29677cc0fe274b0ac59ce8d1c441aa6613ee167f013cedbba728263ab"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v1/conditioning.py",
+          "sha256": "64ebdf74d1176bad44c8a29895e93c2e3fd2e9230e085749f57cd76dc0392b8f"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v1/observer.py",
+          "sha256": "d4d8d5d59cbfc31db432f6afa7ef8831c0d18bd5da9ace479953e05447d1adc6"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v1/pack_hash.py",
+          "sha256": "a236f9a632822772bcce032385eb375690833397012e23adef11754564f8ecf0"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v2/__init__.py",
+          "sha256": "8418cd16758e488d84633e77c96131473f0e46ac97fc55088023a569eb1ccafd"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v2/bootstrap.py",
+          "sha256": "ef8073a22100e40931c121379870b49c3cd6af74da20cf89d87f4acfb0d7d386"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v2/bridge.py",
+          "sha256": "8c8542d29677cc0fe274b0ac59ce8d1c441aa6613ee167f013cedbba728263ab"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v2/conditioning.py",
+          "sha256": "bb4569457b839183327e88533227d4ec52a07e7507ebd938ae0d39553c1cb91a"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v2/observer.py",
+          "sha256": "d4d8d5d59cbfc31db432f6afa7ef8831c0d18bd5da9ace479953e05447d1adc6"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v2/pack_hash.py",
+          "sha256": "a236f9a632822772bcce032385eb375690833397012e23adef11754564f8ecf0"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v3/__init__.py",
+          "sha256": "8418cd16758e488d84633e77c96131473f0e46ac97fc55088023a569eb1ccafd"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v3/bootstrap.py",
+          "sha256": "58c0ff0fb4d4419bbb0b086dabed698648fe85fba53703f7bec7eeeb87bffcd1"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v3/bridge.py",
+          "sha256": "8c8542d29677cc0fe274b0ac59ce8d1c441aa6613ee167f013cedbba728263ab"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v3/conditioning.py",
+          "sha256": "d4969e904102289ac82c83eee0dfb6334bdedb9f8bc8ad0d098f35b076fa1be5"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v3/observer.py",
+          "sha256": "d4d8d5d59cbfc31db432f6afa7ef8831c0d18bd5da9ace479953e05447d1adc6"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v3/pack_hash.py",
+          "sha256": "a236f9a632822772bcce032385eb375690833397012e23adef11754564f8ecf0"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v4/__init__.py",
+          "sha256": "8418cd16758e488d84633e77c96131473f0e46ac97fc55088023a569eb1ccafd"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v4/bootstrap.py",
+          "sha256": "7a3f0f2611000a45e797bb2d206a7d619039bbeeefbbfaeb1e5adf1a3cc1b567"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v4/bridge.py",
+          "sha256": "288681310e39a42ddbf4842a9b8a922a5f529ae4075e8c0075a7bf78212d6fe8"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v4/conditioning.py",
+          "sha256": "35b7402dca929baeb7daecda81c3f7964c21e61cfc6e20e59c87360f082b6a66"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v4/observer.py",
+          "sha256": "d4d8d5d59cbfc31db432f6afa7ef8831c0d18bd5da9ace479953e05447d1adc6"
+        },
+        {
+          "path": "comfy-nodes/cockpit-attention-v4/pack_hash.py",
+          "sha256": "a236f9a632822772bcce032385eb375690833397012e23adef11754564f8ecf0"
+        },
+        {
+          "path": "comfy-nodes/cockpit-taps/__init__.py",
+          "sha256": "f8959c28c5cdc0830a143fb2855c388192fb1b337c4a86359c211ffbd8ea50c6"
+        },
+        {
+          "path": "comfy-nodes/cockpit-taps/pack_hash.py",
+          "sha256": "8cc1c26a5eca2f21c7ac9ee17275ad38c67f5146df108a7c823598f3c996021d"
+        },
+        {
+          "path": "comfy-nodes/cockpit-taps/taps.py",
+          "sha256": "4500dc3fbd6435394198d488fd54682b45a3d414824aca28bb4e5f1fc1e0d1a5"
+        },
+        {
+          "path": "comfy-nodes/tests/attention_runtime_checks.py",
+          "sha256": "18e11bc0a6e77d6e736901f64809822d26f9bf89239ef76151c789325123429a"
+        },
+        {
+          "path": "comfy-nodes/tests/make_tap_session.py",
+          "sha256": "b0a9ddda2b802f497fdad5661143af6089a98019d61912810f62a220747ff26d"
+        },
+        {
+          "path": "comfy-nodes/tests/test_cockpit_taps.py",
+          "sha256": "8be19f4d8155113aae0c40a6f719878463ecc2390c2516c14c6d814347a96f81"
+        },
+        {
+          "path": "comfy-nodes/tests/test_prism_templates.py",
+          "sha256": "c360f99864f3e30c515791c05f6ad8d9c266a4dbbb021953e8de76d117882acc"
+        }
+      ],
+      "licence": "GPL-3.0",
+      "paths": [
+        "comfy-nodes/"
+      ],
+      "relation": "ComfyUI custom node packs written in this repository; the tap callback documents modelling on KJNodes 3f200542 (GPLv3).",
+      "upstream": null
+    },
+    {
+      "evidence": [
+        "lib/comfy/ltx25-lab-packages.ts:163-208",
+        "THIRD_PARTY_NOTICES.md:74"
+      ],
+      "files": [
+        {
+          "path": "lib/comfy/ltx25-lab-packages.ts",
+          "sha256": "44019dcb53fda48bb316a60e01bb6347de1b70bfa54562e2b4eb616ca8fed71b"
+        }
+      ],
+      "licence": "Apache-2.0",
+      "paths": [
+        "lib/comfy/ltx25-lab-packages.ts"
+      ],
+      "relation": "Stage-2 sigma lists (LTX25_LAB_STAGE2_LADDERS, lines 163-208) copied token for token; the rest is owner source. Copyright Lightricks.",
+      "upstream": {
+        "path": "packages/ltx-pipelines/src/ltx_pipelines/utils/constants.py",
+        "repository": "https://github.com/Lightricks/LTX-2",
+        "revision": "a95ab856"
+      }
+    },
+    {
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md:102-118"
+      ],
+      "files": [
+        {
+          "path": "forensics-server/spatial_d1b_native.cu",
+          "sha256": "cb47eeaba76dd0fa1da7cddf80669fec8ab4d2bc63194fea28893ed07f2bbf41"
+        },
+        {
+          "path": "forensics-server/spatial_d1c_native.cu",
+          "sha256": "a8dc4336adfd4120d347ae03c2fd28ba66cdfbec0686185f36f53cf89c54dd6d"
+        },
+        {
+          "path": "forensics-server/capacity/science/capacity_native.cu",
+          "sha256": "ce06915e9d309d24eacc05e33c3353157fdd1e7db6fad85c052152fb650660fc"
+        }
+      ],
+      "licence": "Apache-2.0",
+      "paths": [
+        "forensics-server/spatial_d1b_native.cu",
+        "forensics-server/spatial_d1c_native.cu",
+        "forensics-server/capacity/science/capacity_native.cu"
+      ],
+      "relation": "Diagnostic CUDA derivatives that keep the upstream Apache notices in their headers.",
+      "upstream": {
+        "path": "gsplat/cuda (original source SHA-256 00c7ef050aed6f79b6c6938b9a537da2ba23a74893dab6e95eee12c0ab2a120e)",
+        "repository": "https://github.com/nerfstudio-project/gsplat",
+        "revision": "512d366b67073d77ca099ede742683c165dfc23b"
+      }
+    },
+    {
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md:90-94",
+        "lib/qa/prism-tiny-decoder.json:3-8"
+      ],
+      "files": [
+        {
+          "path": "lib/qa/vendor/taeltx2_3.py",
+          "sha256": "ced879523bf00d3463878ebb237931e12de0e7d2e2f3a3d02985f6d5a295ccfd"
+        },
+        {
+          "path": "lib/qa/vendor/taehv-LICENSE.txt",
+          "sha256": "532f9e394518ffddecd294a517d5b41d79d3d3866c3fb95a6cb0e8bcc02370bf"
+        }
+      ],
+      "licence": "MIT-TAehv",
+      "paths": [
+        "lib/qa/vendor/taeltx2_3.py",
+        "lib/qa/vendor/taehv-LICENSE.txt"
+      ],
+      "relation": "Decoder-only adaptation; the original MIT notice sits beside it.",
+      "upstream": {
+        "path": "taehv.py",
+        "repository": "https://github.com/madebyollin/taehv",
+        "revision": "011dfc2112197741c540e0bdd5b7b67bcc930771"
+      }
+    },
+    {
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md:96-100"
+      ],
+      "files": [
+        {
+          "path": "lib/qa/training_set_audit.py",
+          "sha256": "d139dc3022c0988e85e47e732941a21aa6e24aa4db76005a746ac80aaba09221"
+        }
+      ],
+      "licence": "MIT-ai-toolkit",
+      "paths": [
+        "lib/qa/training_set_audit.py"
+      ],
+      "relation": "Bucket-selection arithmetic adapted.",
+      "upstream": {
+        "path": "bucket selection script (SHA-256 0c690491050606fd0c3692f8b1bdb3cf20aba2f53de747358afdb656c185372f)",
+        "repository": "https://github.com/ostris/ai-toolkit",
+        "revision": "ecee894ed2b1f3716d9d7326693061ec1a3105bb"
+      }
+    },
+    {
+      "evidence": [
+        "lib/forensics/research-browser-ply.ts:4-8",
+        "docs/FORENSICS_BROWSER_WORKSPACE.md:71-77"
+      ],
+      "files": [
+        {
+          "path": "lib/forensics/research-browser-ply.ts",
+          "sha256": "b7b69e84296b609f9d7f85de3bcdad50f2e269a92da4ca46176ebeb75c793e2b"
+        }
+      ],
+      "licence": "MIT-WorldLabs-Spark",
+      "paths": [
+        "lib/forensics/research-browser-ply.ts"
+      ],
+      "relation": "Encoder adapted (ceiling exponent in place of floor).",
+      "upstream": {
+        "path": "SH shared-exponent encoder",
+        "repository": "https://github.com/sparkjsdev/spark",
+        "revision": null,
+        "revisionNote": "Spark 2.3.1 named in the source; revision not recorded."
+      }
+    },
+    {
+      "evidence": [
+        "tests/fixtures/forensics/c2pa/manifest.json",
+        "THIRD_PARTY_NOTICES.md:120-124"
+      ],
+      "files": [
+        {
+          "path": "tests/fixtures/forensics/c2pa/C.jpg",
+          "sha256": "a2d14755db55de67a47c04090340d8266e892367be4104a45626d7a6fa6e9ffd"
+        },
+        {
+          "path": "tests/fixtures/forensics/c2pa/LICENSE-MIT",
+          "sha256": "89375a50de90d2dcaa04406086da832ad452ebcaf6ab402ef3d51b8401a67c71"
+        }
+      ],
+      "licence": "MIT-C2PA",
+      "paths": [
+        "tests/fixtures/forensics/c2pa/C.jpg",
+        "tests/fixtures/forensics/c2pa/LICENSE-MIT"
+      ],
+      "relation": "Test image copied unchanged.",
+      "upstream": {
+        "path": "sdk/tests/fixtures/C.jpg",
+        "repository": "https://github.com/contentauth/c2pa-rs",
+        "revision": "b979441f403653af036ff37e811487a80a050460"
+      }
+    },
+    {
+      "evidence": [
+        "tests/fixtures/riemann/pqc/README.md",
+        "THIRD_PARTY_NOTICES.md:123-125"
+      ],
+      "files": [
+        {
+          "path": "tests/fixtures/riemann/pqc/acvp-ml-kem-encapdecap-fips203.json",
+          "sha256": "96cdf868505967ce812d78696fe9fc07479280590dffc20ddcf5a11a77c169e9"
+        },
+        {
+          "path": "tests/fixtures/riemann/pqc/acvp-ml-kem-keygen-fips203.json",
+          "sha256": "0c093e87f6217858486ba0086a4e905a3a6167e2770d0ce51a270c3645524156"
+        },
+        {
+          "path": "third-party-licenses/NIST-ACVP-Server-notice.txt",
+          "sha256": "48335eb608bcd6baf1922768a0401c037fddaefd5c207f3b6c7e918eeb99e4b3"
+        }
+      ],
+      "licence": "NIST-ACVP-Server-Notice",
+      "paths": [
+        "tests/fixtures/riemann/pqc/acvp-ml-kem-encapdecap-fips203.json",
+        "tests/fixtures/riemann/pqc/acvp-ml-kem-keygen-fips203.json",
+        "third-party-licenses/NIST-ACVP-Server-notice.txt"
+      ],
+      "relation": "Trimmed subset of NIST's ML-KEM (FIPS 203) ACVP vectors: whole tests dropped, every kept test unchanged, a provenance header added (2026-12-02).",
+      "upstream": {
+        "path": "gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json, gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json",
+        "repository": "https://github.com/usnistgov/ACVP-Server",
+        "revision": "c719d09ba78c58c8a2083f0967c23fafb2e088bc"
+      }
+    },
+    {
+      "evidence": [
+        "scripts/riemann/dependency-lock.json",
+        "THIRD_PARTY_NOTICES.md:127-129"
+      ],
+      "files": [
+        {
+          "path": "third-party-licenses/mlkem-native-LICENSE.txt",
+          "sha256": "1c730e3c2cd4f70e058519ef3e910d8bdd4ed822ae2ce689f3c63d32fc52314b"
+        }
+      ],
+      "licence": "mlkem-native-Apache-2.0-OR-ISC-OR-MIT",
+      "paths": [
+        "third-party-licenses/mlkem-native-LICENSE.txt"
+      ],
+      "relation": "Licence text of mlkem-native v2.1.0, the H-CRYPTO-2 research baseline that scripts/riemann/providers/acquire-mlkem-native.sh builds from the upstream source archive on the provider host. No mlkem-native source is in this repository; scripts/riemann/providers/mlkem-native-driver.c is Studio's own program calling mlkem-native's public API, compiled only on the provider host.",
+      "upstream": {
+        "path": "LICENSE",
+        "repository": "https://github.com/pq-code-package/mlkem-native",
+        "revision": "4d69d6b0358e678e3a694ea1bb8404a41770f68e"
+      }
+    },
+    {
+      "evidence": [
+        "tests/fixtures/prism-attention-ltx25-config.json:2-4"
+      ],
+      "files": [
+        {
+          "path": "tests/fixtures/adapter-keymap/spark-headers-2026-09-28.json.gz",
+          "sha256": "ed5dd3ab899b38786e0052bd165534d31b0f2db9928ec0283b44048a9f048f7d"
+        },
+        {
+          "path": "tests/fixtures/prism-attention-ltx25-config.json",
+          "sha256": "9e6080d090ae609aff6d586d872f6e561700cd9aa92097dedc9237c059827449"
+        }
+      ],
+      "licence": "LTX-2.x-Community-License",
+      "paths": [
+        "tests/fixtures/adapter-keymap/spark-headers-2026-09-28.json.gz",
+        "tests/fixtures/prism-attention-ltx25-config.json"
+      ],
+      "relation": "Tensor names, shapes and configuration metadata derived from LTX-2.5 model headers.",
+      "upstream": {
+        "path": "model safetensors headers",
+        "repository": "https://huggingface.co/Lightricks/LTX-2.5",
+        "revision": null,
+        "revisionNote": "Read from the installed LTX-2.5 files on the Spark; no weights are included."
+      }
+    },
+    {
+      "evidence": [
+        "scripts/riemann/dependency-lock.json:86-93",
+        "scripts/riemann/providers/acquire-age.sh:71-95",
+        "THIRD_PARTY_NOTICES.md:126-133"
+      ],
+      "files": [
+        {
+          "path": "tests/fixtures/riemann/sigsum/sigsum-generic-2025-1.builtin-policy",
+          "sha256": "666d9d0b9ab2e4019769c42eaccd7d6d502a9abac45979bb9b08b7213e4f53e3"
+        },
+        {
+          "path": "scripts/riemann/providers/acquire-age.sh",
+          "sha256": "d53c7e72d0e2a03295ec849df9683ec13aecb24384f9c5f02ca86346c2e1bbcd"
+        }
+      ],
+      "licence": "BSD-2-Clause-sigsum",
+      "paths": [
+        "tests/fixtures/riemann/sigsum/sigsum-generic-2025-1.builtin-policy",
+        "scripts/riemann/providers/acquire-age.sh"
+      ],
+      "relation": "Sigsum trust policy (log and witness keys, quorum rule) copied byte for byte as verification data; acquire-age.sh embeds the same text in a heredoc and is otherwise owner source.",
+      "upstream": {
+        "path": "pkg/policy/builtin/sigsum-generic-2025-1.builtin-policy",
+        "repository": "https://github.com/sigsum/sigsum-go",
+        "revision": "c537b12e18bdc787b5ed300eea630f3cb4e988bf"
+      }
+    },
+    {
+      "evidence": [
+        "scripts/riemann/dependency-lock.json:124-130",
+        "scripts/riemann/providers/acquire-age.sh:66-70",
+        "THIRD_PARTY_NOTICES.md:126-133"
+      ],
+      "files": [
+        {
+          "path": "tests/fixtures/riemann/sigsum/age-sigsum-key.pub",
+          "sha256": "ca60c0504ac65cc43ef180a34579ce6ed8f909b9136afef0ca42c88280f42cdc"
+        },
+        {
+          "path": "tests/fixtures/riemann/sigsum/age-v1.3.2-linux-arm64.tar.gz.proof",
+          "sha256": "a174de2bf22a72efedd1a779cbee8b7d5605b41a25fae085807003b4abf5688e"
+        },
+        {
+          "path": "scripts/riemann/providers/acquire-age.sh",
+          "sha256": "d53c7e72d0e2a03295ec849df9683ec13aecb24384f9c5f02ca86346c2e1bbcd"
+        }
+      ],
+      "licence": "BSD-3-Clause-age",
+      "paths": [
+        "tests/fixtures/riemann/sigsum/age-sigsum-key.pub",
+        "tests/fixtures/riemann/sigsum/age-v1.3.2-linux-arm64.tar.gz.proof",
+        "scripts/riemann/providers/acquire-age.sh"
+      ],
+      "relation": "age's published Sigsum signing keys and one unmodified release proof, kept as verification data; acquire-age.sh embeds the key file in a heredoc.",
+      "upstream": {
+        "path": "SIGSUM.md (age-sigsum-key.pub) and the v1.3.2 release asset age-v1.3.2-linux-arm64.tar.gz.proof",
+        "repository": "https://github.com/FiloSottile/age",
+        "revision": "b74dce4cdbe35b5e5f66c06d9612b72f89028758"
+      }
+    },
+    {
+      "evidence": [
+        "lib/riemann/research/proof/declaration-index.ts:56-64",
+        "lib/riemann/sources/registry.ts:88-108",
+        "THIRD_PARTY_NOTICES.md:135-140"
+      ],
+      "files": [
+        {
+          "path": "lib/riemann/sources/theorems.ts",
+          "sha256": "67f2aeb5a166ccbf34b29f609f8737e5605053be395806b95bf3d6f2b5c75234"
+        },
+        {
+          "path": "lib/riemann/research/proof/declaration-index.ts",
+          "sha256": "ad01060a947d9ac50479212dce946d9603b6ba39982a959d51b54ed00e9260ef"
+        }
+      ],
+      "licence": "Apache-2.0",
+      "paths": [
+        "lib/riemann/sources/theorems.ts",
+        "lib/riemann/research/proof/declaration-index.ts"
+      ],
+      "relation": "Lean declaration statements quoted verbatim as provenance records; the rest is owner source. The same files also quote lsernau/grh-lean 72fead10 and AndrewVSutherland/schoenfeld-rh-lean 0e52d7b1 (Apache-2.0) and two sources whose terms are unresolved (owner decision D11).",
+      "upstream": {
+        "path": "RiemannHypothesis, LFunction, Chebyshev.psi, vonMangoldt declarations",
+        "repository": "https://github.com/leanprover-community/mathlib4",
+        "revision": "56a00585",
+        "revisionNote": "Short revision as recorded in lib/riemann/sources/registry.ts."
+      }
+    },
+    {
+      "evidence": [
+        "templates/ltx25-lab-retake.json:408",
+        "templates/ltx25-lab-extend.json:557",
+        "templates/ltx25-extend.json:557",
+        "templates/ltx25-retake.json:408",
+        "lib/comfy/ltx25-lab-retake-package.ts:125",
+        "THIRD_PARTY_NOTICES.md:76"
+      ],
+      "files": [
+        {
+          "path": "templates/ltx25-lab-retake.json",
+          "sha256": "76d30e5b07644b7bb41a14163394753c311e5ed2333724de8a6f31708249b06b"
+        },
+        {
+          "path": "templates/ltx25-lab-extend.json",
+          "sha256": "3c1e22333eea1822988c1c6d9eb917d9868bf13a254de1d82de9010ad4baa1bc"
+        },
+        {
+          "path": "templates/ltx25-extend.json",
+          "sha256": "7499741b5a10ca27fcf3936e5bbfec8208153d10863cb14d678ebfb0a29b2e12"
+        },
+        {
+          "path": "templates/ltx25-retake.json",
+          "sha256": "62c1943b6ea4ecca570a6d5a8cd99cf69a209df2aa0fd1716830160822006159"
+        }
+      ],
+      "licence": "Apache-2.0",
+      "paths": [
+        "templates/ltx25-lab-retake.json",
+        "templates/ltx25-lab-extend.json",
+        "templates/ltx25-extend.json",
+        "templates/ltx25-retake.json"
+      ],
+      "relation": "The ManualSigmas list copied token for token; the graphs are otherwise built in this repository from installed nodes. Copyright Lightricks.",
+      "upstream": {
+        "path": "packages/ltx-pipelines/src/ltx_pipelines/utils/constants.py (DISTILLED_SIGMA_VALUES)",
+        "repository": "https://github.com/Lightricks/LTX-2",
+        "revision": "a95ab856bf29407b6b066ede0abe1846050db56c"
+      }
+    },
+    {
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md:59"
+      ],
+      "files": [
+        {
+          "path": "tests/fixtures/prism-attention-v3-compiled.json",
+          "sha256": "6e05888e967a49e1c335b27b670fdf6745ed60404c69f7c99ef95979e7c069a1"
+        },
+        {
+          "path": "tests/fixtures/prism-attention-v4-compiled.json",
+          "sha256": "58611081f4e099d48c49dedf0902ecc0383fcfb2ece59c7ab4b98abeb7c1a01d"
+        },
+        {
+          "path": "tests/fixtures/prism-attention-runtime-v3.json",
+          "sha256": "7e3d767f7570d979768a242f2c0c167a5748475bc8a396ce0112063267cac6ff"
+        },
+        {
+          "path": "tests/fixtures/prism-attention-runtime-v4.json",
+          "sha256": "d98304041bf0270d4f10dd665b98684a0b12ca45ef46308fff862c015031fcf9"
+        },
+        {
+          "path": "tests/fixtures/lab-attention-view/bench-8f690971.json",
+          "sha256": "23765ded81cc93d839040f3e570f44870ded19bf9de3a6f73805df3b78eafea3"
+        },
+        {
+          "path": "tests/capability-selected-adapter-fixture.mjs",
+          "sha256": "4039f232b4444a0252c8ac64a4a216c47700e9cd4696dd635fbaefbca280b9a8"
+        },
+        {
+          "path": "tests/fixtures/prism-exact-receipts.mjs",
+          "sha256": "7649946c80f79f4bd437c73839cb53f8fdef78c3ca3180566f31e5a37b8fb61a"
+        },
+        {
+          "path": "tests/film-arrival.test.mjs",
+          "sha256": "ed2f99005fb906005d210305734d5fcaf40d44e48e28e98f7b3996b8976ac3f8"
+        }
+      ],
+      "licence": "LTX-2-Community-License",
+      "paths": [
+        "tests/fixtures/prism-attention-v3-compiled.json",
+        "tests/fixtures/prism-attention-v4-compiled.json",
+        "tests/fixtures/prism-attention-runtime-v3.json",
+        "tests/fixtures/prism-attention-runtime-v4.json",
+        "tests/fixtures/lab-attention-view/bench-8f690971.json",
+        "tests/capability-selected-adapter-fixture.mjs",
+        "tests/fixtures/prism-exact-receipts.mjs",
+        "tests/film-arrival.test.mjs"
+      ],
+      "relation": "Test fixtures that restate compiled or partial graphs of the LTX-licensed templates.",
+      "upstream": {
+        "path": "example_workflows/2.5 (through this repository's LTX-licensed templates)",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": "b9446f5972d33ebeda7d970eb89b80b687db7626"
+      }
+    },
+    {
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md:18"
+      ],
+      "files": [
+        {
+          "path": "scripts/lab-prism-derive-reference.py",
+          "sha256": "7a29c78388779e33194c1c060999a50a09fa9a1a65838470264eee5d9461c83a"
+        },
+        {
+          "path": "scripts/prism-attention-cpu-proof.py",
+          "sha256": "896a93b0fc365b777a977d2753a7351c158e2736e4a33bfcc50bcf981fe1042e"
+        },
+        {
+          "path": "scripts/prism-attention-bridge-cpu-proof.py",
+          "sha256": "180df2b606de6ecc44b45a820cae9b728b200ab503ac80a7cb3f029a3278599b"
+        },
+        {
+          "path": "scripts/prism-attention-conditioning-cpu-proof.py",
+          "sha256": "e9e27b71127a6328aa53bd228608f1fe573cd6be5c10bca76491e1ff18ddb112"
+        },
+        {
+          "path": "scripts/prism-attention-v2-cpu-proof.py",
+          "sha256": "ae61d04e52c23e4036b1911efee0fff379a960d072f4c75d2b69e8f5d2289e5a"
+        },
+        {
+          "path": "scripts/prism-attention-v3-cpu-proof.py",
+          "sha256": "9d3f65390b22c48912d6ce473664ed5f67f0030b7e3f02667140aa27a0729ef9"
+        },
+        {
+          "path": "scripts/prism-attention-v4-cpu-proof.py",
+          "sha256": "003bb68de0724ecbfabefb227acd9f31884733b9e5683ad750b6b56cdb08183c"
+        },
+        {
+          "path": "scripts/prism-attention-sidecar-cpu-proof.py",
+          "sha256": "e4c4efbd9c538c485cafc5d219057f07f146337c916574ce9cbe9ec49289d714"
+        },
+        {
+          "path": "tests/python/prism_attention_conditioning_cases.py",
+          "sha256": "763e5e69b714c93daf7779ad008a77ed525b479e16157dad5ee4d75362786e5a"
+        },
+        {
+          "path": "tests/python/prism_attention_v2_factory_cases.py",
+          "sha256": "6ff8720cb4318e20d6d6aa6e9df6f95c4604f36a480e0e0b87eb3d394fbd08e7"
+        },
+        {
+          "path": "tests/python/prism_attention_v3_cases.py",
+          "sha256": "fb956fb186099af1f1a52b3bb4837611199a557f866d054e6c70433cd272a84a"
+        },
+        {
+          "path": "tests/python/prism_attention_v4_cases.py",
+          "sha256": "3b1dbb5b62fa0cd48add05d9f969f9b87fdfdf84f4487269fd992355c699e30e"
+        },
+        {
+          "path": "tests/python/prism_attention_v1_cases.py",
+          "sha256": "68f26716c60bbf46561dcdd020435199a4dbd1cec6ada59d47dc51fa9cee1965"
+        },
+        {
+          "path": "tests/python/prism_attention_bridge_v1_cases.py",
+          "sha256": "c1fbb339e5d12feec012a2911e35cf8cd99e6442334e850b0cbeb4605d999780"
+        },
+        {
+          "path": "tests/python/prism_attention_clip_scheduling_cases.py",
+          "sha256": "c143303f120cd980055efd3f3266a7d4deaa76bae49abe06af4097661ca3bc06"
+        },
+        {
+          "path": "tests/python/prism_attention_sidecar_cases.py",
+          "sha256": "8538dae4b8e01d24c6ee1a169c99ec21f6917b18a196e6f295885a9579a91332"
+        },
+        {
+          "path": "tests/python/prism_attention_install_cases.py",
+          "sha256": "a998ec230994541418be2ee9ac866f8fb6484f66129f3a1061db08b51d87af5f"
+        }
+      ],
+      "licence": "GPL-3.0",
+      "paths": [
+        "scripts/lab-prism-derive-reference.py",
+        "scripts/prism-attention-cpu-proof.py",
+        "scripts/prism-attention-bridge-cpu-proof.py",
+        "scripts/prism-attention-conditioning-cpu-proof.py",
+        "scripts/prism-attention-v2-cpu-proof.py",
+        "scripts/prism-attention-v3-cpu-proof.py",
+        "scripts/prism-attention-v4-cpu-proof.py",
+        "scripts/prism-attention-sidecar-cpu-proof.py",
+        "tests/python/prism_attention_conditioning_cases.py",
+        "tests/python/prism_attention_v2_factory_cases.py",
+        "tests/python/prism_attention_v3_cases.py",
+        "tests/python/prism_attention_v4_cases.py",
+        "tests/python/prism_attention_v1_cases.py",
+        "tests/python/prism_attention_bridge_v1_cases.py",
+        "tests/python/prism_attention_clip_scheduling_cases.py",
+        "tests/python/prism_attention_sidecar_cases.py",
+        "tests/python/prism_attention_install_cases.py"
+      ],
+      "relation": "Owner harnesses that import ComfyUI's GPL-3.0 modules, or run only inside such harnesses, to exercise the comfy-nodes packs; distributed under GPL-3.0 with them.",
+      "upstream": {
+        "path": "comfy.*, nodes, folder_paths (imported modules)",
+        "repository": "https://github.com/Comfy-Org/ComfyUI",
+        "revision": null,
+        "revisionNote": "Imported from the installed ComfyUI checkout at run time; no ComfyUI source is copied."
+      }
+    }
+  ],
+  "copyrightHolder": "David L. Eierdam",
+  "copyrightHolderStatus": "recorded",
+  "generatedFrom": {
+    "commit": "3175437a2a26b7f68855ddc1160e940a7e1f4dfe",
+    "policy": {
+      "id": "zerobandwidth-public-release-tree-v2",
+      "path": "docs/public-release-tree-policy.json",
+      "sha256": "8a49bb849ff3dd806b04071f8fa057314af0fd830becc0f4cfe08f4a61fe668a"
+    },
+    "provenance": {
+      "path": "docs/public-release-provenance.json",
+      "sha256": "0140f950aba311e274eca7fe916f00fdbc6d5565449b367c965793b0d7fb89e0"
+    }
+  },
+  "licences": {
+    "AGPL-3.0-only": {
+      "name": "GNU Affero General Public License v3.0 only",
+      "note": "The owner's selected terms (PR #118). The builder reports whether LICENSE is present and never reads it.",
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "AGPL-3.0-only",
+      "text": "LICENSE",
+      "upstream": null,
+      "upstreamGitBlob": null
+    },
+    "Apache-2.0": {
+      "name": "Apache License 2.0",
+      "note": "The retained Apache License 2.0 text (gsplat's copy). Each Apache-2.0 fragment's own copyright line is in its component notice.",
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "Apache-2.0",
+      "text": "third-party-licenses/gsplat-Apache-2.0.txt",
+      "textGitBlob": "1dc520ba6aa1ff169e95250cf0398beb3757590a",
+      "textSha256": "96a4f89293c0df19880da9b0e35f67589f5885ea61b224ef16bb2bd599a8a44d",
+      "upstream": "https://github.com/nerfstudio-project/gsplat/blob/512d366b67073d77ca099ede742683c165dfc23b/LICENSE",
+      "upstreamGitBlob": "1dc520ba6aa1ff169e95250cf0398beb3757590a"
+    },
+    "BSD-2-Clause-sigsum": {
+      "name": "BSD 2-Clause License (Copyright (c) 2021, The Sigsum Project Authors)",
+      "note": null,
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "BSD-2-Clause",
+      "text": "third-party-licenses/sigsum-go-BSD-2-Clause.txt",
+      "textGitBlob": "d7d27d809ea40e928a4959e92ee7033d02ccbc49",
+      "textSha256": "6a1e3378dcd18baade08ac30ec4ba33b72d1b1697c00226ef85b9c9cefdb4e65",
+      "upstream": "https://github.com/sigsum/sigsum-go/blob/c537b12e18bdc787b5ed300eea630f3cb4e988bf/LICENSE",
+      "upstreamGitBlob": "d7d27d809ea40e928a4959e92ee7033d02ccbc49"
+    },
+    "BSD-3-Clause-age": {
+      "name": "BSD 3-Clause License (Copyright 2019 The age Authors, 2019 Google LLC, 2022 Filippo Valsorda)",
+      "note": null,
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "BSD-3-Clause",
+      "text": "third-party-licenses/age-BSD-3-Clause.txt",
+      "textGitBlob": "0080870bc29b23d7605816ac0a535a4eef9d1553",
+      "textSha256": "c5d65279d02955c0fc2294ae417c3add650d228f4f5c82bd6d531fc26c89cd96",
+      "upstream": "https://github.com/FiloSottile/age/blob/b74dce4cdbe35b5e5f66c06d9612b72f89028758/LICENSE",
+      "upstreamGitBlob": "0080870bc29b23d7605816ac0a535a4eef9d1553"
+    },
+    "GPL-3.0": {
+      "name": "GNU General Public License v3.0 (the terms of Comfy-Org/ComfyUI)",
+      "note": null,
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": null,
+      "text": "third-party-licenses/ComfyUI-GPL-3.0.txt",
+      "textGitBlob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "textSha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "upstream": "https://github.com/Comfy-Org/ComfyUI/blob/12d5279438bfefc058a269eae805ceab6047777f/LICENSE",
+      "upstreamGitBlob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+    },
+    "LTX-2-Community-License": {
+      "name": "LTX-2 Community License Agreement (January 5, 2026)",
+      "note": "Not an OSI-approved licence. Use restrictions (Attachment A), a USD 10M revenue threshold and a competing-product clause apply; distribution of derivatives is under this agreement with a full copy and prominent modification notices.",
+      "osiApproved": false,
+      "sourceAvailable": true,
+      "spdx": null,
+      "text": "third-party-licenses/LTX-2-Community-License.txt",
+      "textGitBlob": "b0d79e2e318e8931fbdad112136372ec28603d2d",
+      "textSha256": "7c8ef302fa1444a3a5650c2dfa09c6927a52b233202431023abb32519f354397",
+      "upstream": "https://github.com/Lightricks/ComfyUI-LTXVideo/blob/b9446f5972d33ebeda7d970eb89b80b687db7626/LICENSE",
+      "upstreamGitBlob": "b0d79e2e318e8931fbdad112136372ec28603d2d"
+    },
+    "LTX-2.x-Community-License": {
+      "name": "LTX-2.x Community License Agreement (August 11, 2026, as amended November 11, 2026)",
+      "note": "Governs the LTX-2.5 models. The text is added by the licensing-notices work (U1); a candidate fails until it is present with this exact blob.",
+      "osiApproved": false,
+      "sourceAvailable": true,
+      "spdx": null,
+      "text": "third-party-licenses/LTX-2.x-Community-License.txt",
+      "textGitBlob": "3f685b621ae5f96ff59e06df9d375400a96459df",
+      "textSha256": "f0a06b1bf9228b2964477f0964e83ab1fd4f0c69807350fd1914de86c2543961",
+      "upstream": "https://github.com/Lightricks/LTX-2/blob/daa6b16fc7f0f1628f2c9e36a303e3312b333cc6/LICENSE-2_x",
+      "upstreamGitBlob": "3f685b621ae5f96ff59e06df9d375400a96459df"
+    },
+    "MIT-C2PA": {
+      "name": "MIT License (Copyright 2020 Adobe), selected from c2pa-rs's MIT OR Apache-2.0",
+      "note": null,
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "MIT",
+      "text": "third-party-licenses/C2PA-MIT.txt",
+      "textGitBlob": "e1e3bd7e9efec69f22be9f88fb8c37f6649a99d3",
+      "textSha256": "89375a50de90d2dcaa04406086da832ad452ebcaf6ab402ef3d51b8401a67c71",
+      "upstream": "https://github.com/contentauth/c2pa-rs/blob/b979441f403653af036ff37e811487a80a050460/LICENSE-MIT",
+      "upstreamGitBlob": "e1e3bd7e9efec69f22be9f88fb8c37f6649a99d3"
+    },
+    "MIT-ComfyOrg-workflow-templates": {
+      "name": "MIT License (Copyright (c) 2023-present ComfyOrg)",
+      "note": null,
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "MIT",
+      "text": "third-party-licenses/ComfyOrg-workflow-templates-MIT.txt",
+      "textGitBlob": "ec6ae8a4821329f417a3e74e6dd108f499d08290",
+      "textSha256": "5dccd61c80c847cd6b22fa98124010163ab8646e573557a16a5cae31122f2056",
+      "upstream": "https://github.com/Comfy-Org/workflow_templates/blob/8f6709b8f6ef808b0eccc47eff28ada4a58adbbe/LICENSE",
+      "upstreamGitBlob": "ec6ae8a4821329f417a3e74e6dd108f499d08290"
+    },
+    "MIT-TAehv": {
+      "name": "MIT License (Copyright (c) 2025 Ollin Boer Bohan)",
+      "note": null,
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "MIT",
+      "text": "third-party-licenses/TAehv-MIT.txt",
+      "textGitBlob": "6dc1edfbb0516416aa9ba7984116ec4281745d85",
+      "textSha256": "532f9e394518ffddecd294a517d5b41d79d3d3866c3fb95a6cb0e8bcc02370bf",
+      "upstream": "https://github.com/madebyollin/taehv/blob/011dfc2112197741c540e0bdd5b7b67bcc930771/LICENSE",
+      "upstreamGitBlob": "6dc1edfbb0516416aa9ba7984116ec4281745d85"
+    },
+    "MIT-WorldLabs-Spark": {
+      "name": "MIT License (Copyright (c) 2025 World Labs Technologies, Inc.)",
+      "note": "Blob compared with sparkjsdev/spark master on 2026-11-23.",
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "MIT",
+      "text": "docs/licenses/spark-MIT.txt",
+      "textGitBlob": "ee2b4276c116e9df0127555c812dd11b29f0bb30",
+      "textSha256": "51829693e5dccd9ca1daa093991faac3aaa93238eb8fd5f5cb4130af85791d64",
+      "upstream": "https://github.com/sparkjsdev/spark/blob/f94964a712e217b7121ae642299fdac6041e5a12/LICENSE",
+      "upstreamGitBlob": "ee2b4276c116e9df0127555c812dd11b29f0bb30"
+    },
+    "MIT-ai-toolkit": {
+      "name": "MIT License (Copyright (c) 2024 Ostris LLC)",
+      "note": null,
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "MIT",
+      "text": "third-party-licenses/ai-toolkit-MIT.txt",
+      "textGitBlob": "d72f95d548901698a309fcf56d64c086ddc264cf",
+      "textSha256": "e73058fe55271c3bb4f991e695110525c9597f254360413968e01c95b0180f51",
+      "upstream": "https://github.com/ostris/ai-toolkit/blob/ecee894ed2b1f3716d9d7326693061ec1a3105bb/LICENSE",
+      "upstreamGitBlob": "d72f95d548901698a309fcf56d64c086ddc264cf"
+    },
+    "NIST-ACVP-Server-Notice": {
+      "name": "NIST-developed software notice (usnistgov/ACVP-Server README, License section)",
+      "note": "An excerpt, so no upstream blob is compared: the text file copies README.md lines 292-296 verbatim (README Git blob ab9fadddd98a464c7240794a906c2f7df5838b12) under a source header. NIST-developed software is not subject to copyright protection within the United States (17 U.S.C. 105); the notice permits use, copying, modification and distribution and asks for a change notice and acknowledgement of NIST.",
+      "osiApproved": false,
+      "sourceAvailable": false,
+      "spdx": null,
+      "text": "third-party-licenses/NIST-ACVP-Server-notice.txt",
+      "textGitBlob": "a17992d8d048bdc2c4a14afeb6efbaaff51b49bf",
+      "textSha256": "48335eb608bcd6baf1922768a0401c037fddaefd5c207f3b6c7e918eeb99e4b3",
+      "upstream": "https://github.com/usnistgov/ACVP-Server/blob/c719d09ba78c58c8a2083f0967c23fafb2e088bc/README.md",
+      "upstreamGitBlob": null
+    },
+    "mlkem-native-Apache-2.0-OR-ISC-OR-MIT": {
+      "name": "mlkem-native licence (Apache-2.0 OR ISC OR MIT for mlkem/* and dev/*)",
+      "note": "Complete upstream LICENSE of mlkem-native v2.1.0 (tag commit 4d69d6b0), compared by Git blob on 2026-12-02. It records that the library (mlkem/*, dev/*) is Apache-2.0 OR ISC OR MIT, that test-only and example files carry their own SPDX identifiers, and reproduces the three licence texts.",
+      "osiApproved": true,
+      "sourceAvailable": false,
+      "spdx": "Apache-2.0 OR ISC OR MIT",
+      "text": "third-party-licenses/mlkem-native-LICENSE.txt",
+      "textGitBlob": "79c71b1fdcc53cc17b1df99a0f4d4d48121ac174",
+      "textSha256": "1c730e3c2cd4f70e058519ef3e910d8bdd4ed822ae2ce689f3c63d32fc52314b",
+      "upstream": "https://github.com/pq-code-package/mlkem-native/blob/4d69d6b0358e678e3a694ea1bb8404a41770f68e/LICENSE",
+      "upstreamGitBlob": "79c71b1fdcc53cc17b1df99a0f4d4d48121ac174"
+    }
+  },
+  "schema": "zerobandwidth-public-provenance/v1",
+  "templateFamilies": {
+    "comfyorg-flux2-klein-image-edit": {
+      "attributions": [],
+      "evidence": [
+        "lib/comfy/flux2-klein-4b-edit.ts:27-29",
+        "lib/comfy/workflow-catalog-manifest.ts:1204",
+        "THIRD_PARTY_NOTICES.md:25"
+      ],
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "relation": "API fork of the Visual Workflow: subgraph flattened, one to three chained ReferenceLatent images, settings per file.",
+      "upstream": {
+        "path": "templates/image_flux2_klein_image_edit_4b_distilled.json",
+        "repository": "https://github.com/Comfy-Org/workflow_templates",
+        "revision": "04f33569dad7a1d277429bda9f35209dfa4d91cf"
+      }
+    },
+    "comfyorg-flux2-klein-text-to-image": {
+      "attributions": [],
+      "evidence": [
+        "lib/comfy/flux2-klein-4b.ts:25-27",
+        "lib/comfy/workflow-catalog-manifest.ts:1162",
+        "THIRD_PARTY_NOTICES.md:25"
+      ],
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "relation": "API fork of the Visual Workflow: subgraph flattened, sampler settings and loaders changed per file.",
+      "upstream": {
+        "path": "templates/image_flux2_klein_text_to_image.json",
+        "repository": "https://github.com/Comfy-Org/workflow_templates",
+        "revision": "8f6709b8f6ef808b0eccc47eff28ada4a58adbbe"
+      }
+    },
+    "comfyorg-qwen-image-edit-2511": {
+      "attributions": [],
+      "evidence": [
+        "lib/comfy/qwen-image-edit-2511-official-full.ts:64-69",
+        "lib/comfy/qwen-image-edit-2511-project-keyframe.ts:24-27",
+        "THIRD_PARTY_NOTICES.md:26"
+      ],
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "relation": "API fork derived manually from the default non-Lightning Visual Workflow; reference count and output raster per file.",
+      "upstream": {
+        "path": "templates/image_qwen_image_edit_2511.json",
+        "repository": "https://github.com/Comfy-Org/workflow_templates",
+        "revision": "a861fcde234d5cda3095087c509858fb001a6093"
+      }
+    },
+    "comfyorg-z-image": {
+      "attributions": [],
+      "evidence": [
+        "lib/comfy/z-image-base.ts:22-24",
+        "lib/comfy/workflow-catalog-manifest.ts:1423",
+        "THIRD_PARTY_NOTICES.md:27"
+      ],
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "relation": "API fork of the Z-Image Base text-to-image Visual Workflow.",
+      "upstream": {
+        "path": "templates/image_z_image.json",
+        "repository": "https://github.com/Comfy-Org/workflow_templates",
+        "revision": "d11b69157009227ad2a7d3a927a1eb68a3d5f281"
+      }
+    },
+    "comfyorg-z-image-turbo": {
+      "attributions": [],
+      "evidence": [
+        "lib/comfy/workflow-catalog-manifest.ts:1131-1145",
+        "templates/z-image-turbo.json sha256 3574754a502ca891c59a6eee51e029ef3eabe83c74516b31de57f7fab6f366c4"
+      ],
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "relation": "API export of the Comfy-Org template, unchanged since the export. The catalog labels it a repository artifact (lib/comfy/workflow-catalog-manifest.ts:1131-1145); that label is a misattribution.",
+      "upstream": {
+        "path": "templates/image_z_image_turbo.json",
+        "repository": "https://github.com/Comfy-Org/workflow_templates",
+        "revision": null,
+        "revisionNote": "Not recorded at the 2026-07-01 export. The bytes equal image_z_image_turbo.json in the first commit (1a554c60) of the earlier private engineering repository, and its prompt text matches image_z_image_turbo.json in comfyui_workflow_templates_json 0.1.131 installed on the Spark (the seed differs)."
+      }
+    },
+    "ltx-audio-to-video-two-stage": {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "evidence": [
+        "lib/comfy/workflow-catalog-manifest.ts:1000",
+        "lib/comfy/ltx25-a2v-package.ts:71-75",
+        "lib/comfy/ltx25-lab-prism-packages.ts:197"
+      ],
+      "licence": "LTX-2-Community-License",
+      "relation": "Fork of ltx25-i2v-two-stage carrying the vendor's audio-to-video conditioning node for node; the Prism forks are derived from it by script.",
+      "upstream": {
+        "path": "example_workflows/2.5/LTX-2.5_A2V_Two_Stage_Distilled.json",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": null,
+        "revisionNote": "Upstream revision not recorded when the fork was derived. The repository's licence text is pinned at b9446f5972d33ebeda7d970eb89b80b687db7626 and 15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d (third-party-licenses/UPSTREAM_LICENSE_SOURCES.json) and is unchanged at master as of 2026-11-12."
+      }
+    },
+    "ltx-dev-two-stage": {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "evidence": [
+        "lib/comfy/ltx25-lab-packages.ts:352-372",
+        "lib/comfy/ltx25-lab-packages.ts:565",
+        "THIRD_PARTY_NOTICES.md:29-37"
+      ],
+      "licence": "LTX-2-Community-License",
+      "relation": "Forks of the lab two-stage graphs with four settings matched, by script, to a community dev graph whose origin is uncertain and which is not published (docs/community-workflows/LTX-2-5-dev-model). The Comfy-Org MIT notice is kept for the owner-recorded connection of that graph to Comfy-Org/workflow_templates.",
+      "upstream": {
+        "path": "example_workflows/2.5/LTX-2.5_T2V_I2V_Two_Stage_Distilled.json",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": null,
+        "revisionNote": "Upstream revision not recorded when the fork was derived. The repository's licence text is pinned at b9446f5972d33ebeda7d970eb89b80b687db7626 and 15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d (third-party-licenses/UPSTREAM_LICENSE_SOURCES.json) and is unchanged at master as of 2026-11-12."
+      }
+    },
+    "ltx-first-last-frame-two-stage": {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "evidence": [
+        "lib/comfy/ltx25-i2v-bridge-package.ts:42-55",
+        "lib/comfy/workflow-catalog-manifest.ts:971"
+      ],
+      "licence": "LTX-2-Community-License",
+      "relation": "Fork of ltx25-i2v-two-stage with first-and-last-frame conditioning mirrored from a video_ltx2_5_flf2v_fast_dev.json reference copy whose own source is not recorded (it is not in comfyui_workflow_templates_json 0.1.131).",
+      "upstream": {
+        "path": "example_workflows/2.5/LTX-2.5_T2V_I2V_Two_Stage_Distilled.json",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": null,
+        "revisionNote": "Upstream revision not recorded when the fork was derived. The repository's licence text is pinned at b9446f5972d33ebeda7d970eb89b80b687db7626 and 15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d (third-party-licenses/UPSTREAM_LICENSE_SOURCES.json) and is unchanged at master as of 2026-11-12."
+      }
+    },
+    "ltx-ingredients-reference-only": {
+      "attributions": [],
+      "evidence": [
+        "lib/comfy/ltx25-ingredients-reference-only-package.ts:19-21",
+        "lib/comfy/workflow-catalog-manifest.ts:795",
+        "docs/community-workflows/ltx25-ingredients-reference-only.provenance.json",
+        "THIRD_PARTY_NOTICES.md:48"
+      ],
+      "licence": "LTX-2-Community-License",
+      "relation": "Reference-only API adaptation of the Ingredients Visual Workflow; retired package kept for its history.",
+      "upstream": {
+        "path": "example_workflows/2.5/LTX-2.5_ICLoRA_Ingredients_Single_Stage_Distilled.json",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": "b9446f5972d33ebeda7d970eb89b80b687db7626"
+      }
+    },
+    "ltx-native-multishot": {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "evidence": [
+        "scripts/derive-lab-multishot-templates.mjs:2-30",
+        "lib/comfy/ltx25-lab-multishot-packages.ts"
+      ],
+      "licence": "LTX-2-Community-License",
+      "relation": "Written by scripts/derive-lab-multishot-templates.mjs from templates/ltx25-i2v-bridge.json: the in-place image node on both stages takes 2, 3 or 4 stills at artist-given frames, and the still-loading path is copied once per added shot.",
+      "upstream": {
+        "path": "example_workflows/2.5/LTX-2.5_T2V_I2V_Two_Stage_Distilled.json",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": null,
+        "revisionNote": "Derived from templates/ltx25-i2v-bridge.json (family ltx-first-last-frame-two-stage), whose upstream revision was not recorded when it was forked. The repository's licence text is pinned at b9446f5972d33ebeda7d970eb89b80b687db7626 and 15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d (third-party-licenses/UPSTREAM_LICENSE_SOURCES.json)."
+      }
+    },
+    "ltx-single-stage-distilled": {
+      "attributions": [],
+      "evidence": [
+        "lib/comfy/ltx25-i2v-package.ts:10-18",
+        "lib/comfy/ltx25-i2v-cinemagraph-package.ts:19-26",
+        "lib/comfy/workflow-catalog-manifest.ts:775",
+        "lib/comfy/workflow-catalog-manifest.ts:834"
+      ],
+      "licence": "LTX-2-Community-License",
+      "relation": "ltx25-i2v was converted from the Visual Workflow by scripts/convert-visual-to-api.mjs (subgraphs flattened, switch lattice folded, installed int8 weights substituted); the others are forks of ltx25-i2v adding one adapter or loader each. The catalog labels ltx25-i2v a repository artifact; that label is a misattribution.",
+      "upstream": {
+        "path": "example_workflows/2.5/LTX-2.5_T2V_I2V_Single_Stage_Distilled.json",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": null,
+        "revisionNote": "Upstream revision not recorded when the fork was derived. The repository's licence text is pinned at b9446f5972d33ebeda7d970eb89b80b687db7626 and 15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d (third-party-licenses/UPSTREAM_LICENSE_SOURCES.json) and is unchanged at master as of 2026-11-12."
+      }
+    },
+    "ltx-two-stage-distilled": {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "evidence": [
+        "lib/comfy/ltx25-i2v-two-stage-package.ts:10-38",
+        "lib/comfy/workflow-catalog-manifest.ts:892",
+        "lib/comfy/ltx25-lab-packages.ts:82-87",
+        "lib/comfy/ltx25-lab-prism-packages.ts:197",
+        "lib/comfy/ltx25-lab-adapter-packages.ts:180",
+        "lib/comfy/ltx25-lab-attention-package.ts:31"
+      ],
+      "licence": "LTX-2-Community-License",
+      "relation": "Derived from the pinned ltx25-i2v bytes into the vendor's two-stage topology and diffed against the official two-stage blueprint shipped with ComfyUI (Comfy-Org video_ltx2_5_i2v, MIT); every lab, adapter, speed, temporal, BF16, Prism and attention fork descends from it by script. The Comfy-Org MIT notice is kept because the structure was checked against that template.",
+      "upstream": {
+        "path": "example_workflows/2.5/LTX-2.5_T2V_I2V_Two_Stage_Distilled.json",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": null,
+        "revisionNote": "Upstream revision not recorded when the fork was derived. The repository's licence text is pinned at b9446f5972d33ebeda7d970eb89b80b687db7626 and 15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d (third-party-licenses/UPSTREAM_LICENSE_SOURCES.json) and is unchanged at master as of 2026-11-12."
+      }
+    },
+    "ltx-v2v-ic-lora": {
+      "attributions": [],
+      "evidence": [
+        "lib/comfy/ltx25-ic-lora-packages.ts:40-42",
+        "lib/comfy/workflow-catalog-manifest.ts:1544",
+        "lib/comfy/workflow-catalog-manifest.ts:1669",
+        "THIRD_PARTY_NOTICES.md:47"
+      ],
+      "licence": "LTX-2-Community-License",
+      "relation": "API forks of the V2V IC-LoRA Visual Workflow with pinned loaders, per-effect model bindings, source-clip geometry and audio, and encoder variants; the Lab pixel upscaler is a fork of the CRF-12 upscaler.",
+      "upstream": {
+        "path": "example_workflows/2.5/LTX-2.5_V2V_ICLoRA_Single_Stage_Distilled.json",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+        "revision": "b9446f5972d33ebeda7d970eb89b80b687db7626"
+      }
+    },
+    "repository-ltx-lab-method": {
+      "attributions": [
+        "Apache-2.0"
+      ],
+      "evidence": [
+        "lib/comfy/ltx25-lab-retake-package.ts:125",
+        "lib/comfy/ltx25-lab-retake-package.ts:315",
+        "lib/comfy/ltx25-lab-extend-package.ts:420",
+        "lib/comfy/ltx25-retake-package.ts:10",
+        "https://github.com/Lightricks/ComfyUI-LTXVideo/tree/220e1d45aa0469f518e982102fca4dca92a61862/example_workflows"
+      ],
+      "licence": "AGPL-3.0-only",
+      "relation": "Built in this repository from installed ComfyUI-LTXVideo nodes (named by class, as any graph names them); the method follows Apache-2.0 Lightricks/LTX-2 at daa6b16fc7f0f1628f2c9e36a303e3312b333cc6 (retake.py, chunks/operators.py), and the ManualSigmas list is that repository's DISTILLED_SIGMA_VALUES, kept under its Apache-2.0 notice. D4 check, 2026-12-06: Lightricks/ComfyUI-LTXVideo at 220e1d45aa0469f518e982102fca4dca92a61862 publishes no retake or extend example workflow, and no file there other than latents.py (the node's definition) names LTXVSetAudioVideoMaskByTime, so these graphs cannot carry a Lightricks example workflow's retake or extend structure. Their loader and sampler chain is the generic ComfyUI one.",
+      "upstream": null
+    },
+    "repository-qwen-image-edit": {
+      "attributions": [],
+      "evidence": [
+        "templates/qwen-image-edit.json:1-6",
+        "lib/comfy/workflow-catalog-manifest.ts:700-713"
+      ],
+      "licence": "AGPL-3.0-only",
+      "relation": "Built in this repository with hand-named nodes; catalogued canonical and unverified.",
+      "upstream": null
+    }
+  },
+  "templates": [
+    {
+      "attributions": [],
+      "byteLength": 6479,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-4b-edit-three-reference.json",
+      "sha256": "9ba12b57b2d8981d681cf892ebb8bc9db51a458fdb445307a6470b68f8c5de9a"
+    },
+    {
+      "attributions": [],
+      "byteLength": 5608,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-4b-edit-two-reference.json",
+      "sha256": "6f3b35e4dd131b067bb6caf0848a256fbc6f158816eb6569e13e164531274d58"
+    },
+    {
+      "attributions": [],
+      "byteLength": 4388,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-4b-edit.json",
+      "sha256": "28fd1d70c0f5f561012026ed357954c04239c56e774f0cf6b728903617a73503"
+    },
+    {
+      "attributions": [],
+      "byteLength": 3184,
+      "family": "comfyorg-flux2-klein-text-to-image",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-4b.json",
+      "sha256": "89fd1f9500b792bd6c57eee65b768b14eda96e842a1e6cf0c792716afdc914a1"
+    },
+    {
+      "attributions": [],
+      "byteLength": 6595,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-base-4b-card-edit-three-reference.json",
+      "sha256": "2ce491508224ca7497dbdbdd52d1ae6c9fe373ada1c431109a843ba71dc6574d"
+    },
+    {
+      "attributions": [],
+      "byteLength": 5731,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-base-4b-card-edit-two-reference.json",
+      "sha256": "173fc1b731b29861bbc43a9a50444ee869fcea4eb2c848c9ca95cf756e832f9c"
+    },
+    {
+      "attributions": [],
+      "byteLength": 4492,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-base-4b-card-edit.json",
+      "sha256": "1565d7b029789faa0eb86e9deb342d563558329f040834c7c09c4c4ef50dd226"
+    },
+    {
+      "attributions": [],
+      "byteLength": 3269,
+      "family": "comfyorg-flux2-klein-text-to-image",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-base-4b-card.json",
+      "sha256": "aa426efab62e6773cb7592945b4b3688e088ba1e8fa41396f73dbf3d31071040"
+    },
+    {
+      "attributions": [],
+      "byteLength": 6510,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-base-4b-edit-three-reference.json",
+      "sha256": "b163829d54438fb86cd4c3dc3ce45a3173b2cb4fc774a48ad1eac2cbfb9f54a3"
+    },
+    {
+      "attributions": [],
+      "byteLength": 5639,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-base-4b-edit-two-reference.json",
+      "sha256": "f469b8e31e4490a55f991c5ecf9928afa89557c13a973625be23a83ad800c000"
+    },
+    {
+      "attributions": [],
+      "byteLength": 4419,
+      "family": "comfyorg-flux2-klein-image-edit",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-base-4b-edit.json",
+      "sha256": "aa1c16b97976feb30dbe0e67884a511fd332417bedf908050b62aa9577da95f9"
+    },
+    {
+      "attributions": [],
+      "byteLength": 3215,
+      "family": "comfyorg-flux2-klein-text-to-image",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/flux2-klein-base-4b.json",
+      "sha256": "48bbb443ef48ba3f5900e4b8d91939a52ec4f63e7a78d318a222d49df82746bc"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8782,
+      "family": "ltx-audio-to-video-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-a2v-crf12.json",
+      "sha256": "74557e3062bb140cca7e31662c090f5f72f1d5006554b511022d9bfa18d89045"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8713,
+      "family": "ltx-audio-to-video-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-a2v.json",
+      "sha256": "5fc1a285a21504f0343e126c0084041755310449a6e8c74910d5e33321c268ce"
+    },
+    {
+      "attributions": [
+        "Apache-2.0"
+      ],
+      "byteLength": 13215,
+      "family": "repository-ltx-lab-method",
+      "licence": "AGPL-3.0-only",
+      "path": "templates/ltx25-extend.json",
+      "sha256": "7499741b5a10ca27fcf3936e5bbfec8208153d10863cb14d678ebfb0a29b2e12"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 7767,
+      "family": "ltx-first-last-frame-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-bridge-crf12.json",
+      "sha256": "0bfe2601396f2dec94cf116aa75b3a46624330dad3276ba4e280f6837e5fecf7"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 7704,
+      "family": "ltx-first-last-frame-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-bridge.json",
+      "sha256": "3644c75fd27408bd519592abea70693c6d43ee0dbc7bfdcaabd51798c8bedabe"
+    },
+    {
+      "attributions": [],
+      "byteLength": 4917,
+      "family": "ltx-single-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-cinemagraph-crf12.json",
+      "sha256": "fd3697da2399d5992f6ee983713b0cdd52b16a2fdc18d1ee2238dbfb92a90c54"
+    },
+    {
+      "attributions": [],
+      "byteLength": 4854,
+      "family": "ltx-single-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-cinemagraph.json",
+      "sha256": "8957eb6674cc4944d07a7ff3d75d81adb82395136891c0e9d3b9af761be6bc8e"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 7164,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-speed-crf12.json",
+      "sha256": "6a1a134d6089cccc0a94b27a69537938fdd9c1fdf50aed47f80f436ccbc2d739"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 7101,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-speed.json",
+      "sha256": "536f7efa06364c4d3b371a5f67347f8c2075311920d43ca5778da869bdd4dbb2"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8230,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-two-stage-adapter-crf12.json",
+      "sha256": "8fac4ead7c53cf4b1abb8d191e765b8a6b75fea8ff664dafec398e55a690acab"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8161,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-two-stage-adapter.json",
+      "sha256": "c107f56d95c0064b35ae88c4ade21172e52452048706617e716b8533709a8061"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 7925,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-two-stage-bf16.json",
+      "sha256": "0c642f5a240ac3cd2ad6138b03b535dc41b95ab2d634d95359ccae0edd69f615"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8022,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-two-stage-crf12.json",
+      "sha256": "30c0085c2614c9062012a5335f1ef93a085c448491f062c59dcc78f792bbefe0"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8815,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-two-stage-temporal-crf12.json",
+      "sha256": "b1d29dace1412277a5c6a0ebde75850db1cea15cff525862e7755c447a937da4"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8746,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-two-stage-temporal.json",
+      "sha256": "fcf37c42736065a4dc18b75189ac82680771030049fe46d04b9f0754905d4a23"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 7953,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v-two-stage.json",
+      "sha256": "8f73a4775d885623d7b7e1f34d7c9dcad27f441612e724cfafc84acd72133dfa"
+    },
+    {
+      "attributions": [],
+      "byteLength": 4655,
+      "family": "ltx-single-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-i2v.json",
+      "sha256": "f5c6b71a40a134b12912cb0e929e985404d6750754208d5e887969eb3ceabf37"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7749,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-clean-plate-crf12.json",
+      "sha256": "6c5bd2583d858c6fb7becead94ddab7c177a8cede061c186247f7b25a82e0467"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7680,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-clean-plate.json",
+      "sha256": "451224e24d4d96c007a0cefd554d48847b834f68fce3654b316f58e8742a8d3d"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7752,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-colorization-crf12.json",
+      "sha256": "d8a7798fe2fadeab34bce1a2be85422b86a9c1449ae06f16c019b3febb031cb7"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7683,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-colorization.json",
+      "sha256": "92badfdb7958203089b885aa39d0684414cb58ed1a8abaccceb93632580d03c3"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7752,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-day-to-night-crf12.json",
+      "sha256": "87c2feecf832a838900c2e90d88484f18c6f185b0a8a41a4cbe2354e1339f19f"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7683,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-day-to-night.json",
+      "sha256": "d7616047fbf7f494334555ac5b876c8a2a2595a8b41422163fb7cf188df167d6"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7734,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-deblur-crf12.json",
+      "sha256": "7831112ce7517d1bc696bb97b9c30e0d0429ca02c2b0ed4e06a26d7c9ef8c10a"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7665,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-deblur.json",
+      "sha256": "a1e35aceb746cee37e0ebf7a97e36d421d143f7d1a0389d4eb844ecdfb946c64"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7755,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-decompression-crf12.json",
+      "sha256": "1b2a5d9e9768f7298a940381976ddfff5cc40e4a19d66c6b89c5ea8f62d541d1"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7686,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-decompression.json",
+      "sha256": "d3c25f1c74003c742e5f49934374ef6001af2043d8bad5dc8c7ddf45af3a1450"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7783,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-pixel-upscaler-x2-crf12.json",
+      "sha256": "0313c2a88f3e88e73cc6c21c2713ada76c7167a4b712841a944ca99f03aa0370"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7714,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-pixel-upscaler-x2.json",
+      "sha256": "cbc8a2834e2a0b570a4a5b1c62a8a8c41739446d9f134e4805944a375b73d87a"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7764,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-water-simulation-crf12.json",
+      "sha256": "e717bb1137a47c5c0c1ca58937941076732d54f91ed11be21dd11336e31ad114"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7695,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ic-lora-water-simulation.json",
+      "sha256": "047b2a308e1f645ee78c30963545b5be7e6257acb0b23d264f8ab3a8aa3d8ff7"
+    },
+    {
+      "attributions": [],
+      "byteLength": 6489,
+      "family": "ltx-ingredients-reference-only",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ingredients-reference-only.json",
+      "sha256": "de651ebd422b68e1bcdff2d114ec2e501dee7d7460edb8b7c01ea6f094e5629d"
+    },
+    {
+      "attributions": [],
+      "byteLength": 6965,
+      "family": "ltx-single-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-ingredients.json",
+      "sha256": "4397d083cf24e7d999632e45ec98f49a6afab19eadfc0faeeeb1b290aad1ca23"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8921,
+      "family": "ltx-audio-to-video-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-a2v-adapter.json",
+      "sha256": "834929ffcde83b3ea94d313e5a59c3c15b55f360f0ce08af398a117486ca4bdb"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8922,
+      "family": "ltx-audio-to-video-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-a2v-modality.json",
+      "sha256": "0ddf93a41874d9c847bdc6d2d129678fd3fed145dc4dbd133fa3a3536b763b14"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8707,
+      "family": "ltx-dev-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-dev-i2v-two-stage.json",
+      "sha256": "0fa1849a45b4b7ba9e584dc5fac4c9e5eaf239a35b00e870a00a886b3377c242"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8975,
+      "family": "ltx-dev-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-dev-t2v-two-stage-adapter.json",
+      "sha256": "41aba3fb9005daa44f7eba32af97e36066ea971840732171c251518df18c35ea"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8767,
+      "family": "ltx-dev-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-dev-t2v-two-stage.json",
+      "sha256": "4adb05786b989303ce8f4bfe2d8cc3f8a0b180667dc8ee35bdaab7a35bce6918"
+    },
+    {
+      "attributions": [
+        "Apache-2.0"
+      ],
+      "byteLength": 13213,
+      "family": "repository-ltx-lab-method",
+      "licence": "AGPL-3.0-only",
+      "path": "templates/ltx25-lab-extend.json",
+      "sha256": "3c1e22333eea1822988c1c6d9eb917d9868bf13a254de1d82de9010ad4baa1bc"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 7704,
+      "family": "ltx-native-multishot",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-i2v-multishot-2.json",
+      "sha256": "0a40986c5f3d5965c0d953e1f8752adb4264c955ac87908b1995463bb8761d2e"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8356,
+      "family": "ltx-native-multishot",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-i2v-multishot-3.json",
+      "sha256": "47c6bf8a6c667c9e5ec18e229314231b0509167e575f1a359c8583e4df79bd48"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 9008,
+      "family": "ltx-native-multishot",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-i2v-multishot-4.json",
+      "sha256": "3eb149353b7058a8f8389e9f46ea79e7e968fc58d2d6db6b2ad4dfc0995fecf4"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8345,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-i2v-two-stage-adapter.json",
+      "sha256": "4c59210117cacf4b0057190b4a72576e9e297f12076f9a9763dd73368b0db4b9"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8317,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-i2v-two-stage-bf16-adapter.json",
+      "sha256": "29686e46c84dea854df2a1f54b796651300deabf37908f78f656088d05781d9f"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8109,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-i2v-two-stage-bf16.json",
+      "sha256": "aa56c12876ba4ec9fa82713edba2ac53225723de24a3276208e44476eea14d06"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8137,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-i2v-two-stage.json",
+      "sha256": "28543b136e54d476288be13e3e14d95dd0e3413c7454118fa9c45f531387e454"
+    },
+    {
+      "attributions": [],
+      "byteLength": 7774,
+      "family": "ltx-v2v-ic-lora",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-pixel-upscaler-x2.json",
+      "sha256": "cdcc20649bb758c7db48cbad61c0675a5dead76fca5220627042b2e3db07f9b0"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11782,
+      "family": "ltx-audio-to-video-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-a2v-breaktest.json",
+      "sha256": "61cdc11333accd02b0e75416e1713cfac2aa477b1768b71aeb9ec0e07e04e540"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11712,
+      "family": "ltx-audio-to-video-two-stage",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-a2v.json",
+      "sha256": "52d9b7f3b831983c60e757d8f8d3ac215ddaf39ad3667d6d40a02a03a4904667"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11994,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-attention-t2v-adapter-v1-comfy-v045.json",
+      "sha256": "d13a15cc227971f7af855e9faa434373419fc6f65092ea8249fb7e1fe15b9732"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11994,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-attention-t2v-adapter-v1.json",
+      "sha256": "e96fe7352169fe5769b6eaea296fd91b943dcc8c6ff5f037f26651d769a5d476"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11994,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-attention-t2v-adapter-v2-comfy-v045.json",
+      "sha256": "f3d5e0b65f6ad932f06b28b107cb22abdc2827c3b553cd92fc849e4f9e7e277f"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11994,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-attention-t2v-adapter-v2.json",
+      "sha256": "cfb7ad47c54cf1f45c707f32abdb28282c68515c117ac96210f61d204fe54d54"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11994,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-attention-t2v-adapter-v3-comfy-v045.json",
+      "sha256": "b6ee406b15056b0594e82ebe5b3d9f03bc804c60a0f48e57f4d452651abceba2"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11994,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-attention-t2v-adapter-v3.json",
+      "sha256": "4f053085c71d8122c8453bf1779cabcb8e5127dad4aef8283b8d06addc4de0aa"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11994,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-attention-t2v-adapter-v4-comfy-v045.json",
+      "sha256": "488a3c3c91fedaa3e8cfdb42f320c6bf0882cf90ac665b5c83bbaf91762fc283"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11994,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-attention-t2v-adapter-v4.json",
+      "sha256": "ddb8f9b2b7b8561e2d410960da3a08ae05aee3809ab6369b5b46184444767ec6"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11206,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-i2v-two-stage-breaktest.json",
+      "sha256": "e27ebde0ee8a60cfe781cdc289c484e62eca966d2c51953cf48bd431fca3308a"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11136,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-i2v-two-stage.json",
+      "sha256": "4907ff40dfe393d62df216b1a7ff858d3a7186bfd15be6bde1eb0f7f5373dfb1"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11474,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-t2v-two-stage-adapter-breaktest.json",
+      "sha256": "319f15b2109f6fdd5a886d8503d8f3cb9512984855d16ac96bf5ebc38fcf5cff"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11404,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-t2v-two-stage-adapter.json",
+      "sha256": "9a1c7815f0ab6fe291e48850f2dd4e1dbc0ce6f84cee00457f11e217c3e7887e"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11266,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-t2v-two-stage-breaktest.json",
+      "sha256": "76bb33a89ef34b4f8a0ba69bea74654a98e43ee44ab5e3e8c015e8520c831e99"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 11196,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-prism-t2v-two-stage.json",
+      "sha256": "b29c86415a3cd2232273dc00e79c3004b37ccac5ddbae5393004dd3be16608cb"
+    },
+    {
+      "attributions": [
+        "Apache-2.0"
+      ],
+      "byteLength": 9796,
+      "family": "repository-ltx-lab-method",
+      "licence": "AGPL-3.0-only",
+      "path": "templates/ltx25-lab-retake.json",
+      "sha256": "76d30e5b07644b7bb41a14163394753c311e5ed2333724de8a6f31708249b06b"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8405,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-t2v-two-stage-adapter.json",
+      "sha256": "c2e0d637ac161c6369667089afa522f3c2f588b659f6ca03d30402655428b510"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8377,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-t2v-two-stage-bf16-adapter.json",
+      "sha256": "bd63d90c6d91ada052898fd55e10028b39e6d155b5f47c1dc81111582c199c49"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8169,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-t2v-two-stage-bf16.json",
+      "sha256": "580faa3e8ba0bb0105b8c24d838608c99c7c28632223934dcebc823cbf12bec8"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 8197,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-lab-t2v-two-stage.json",
+      "sha256": "c2fbf89b7700a5545655fc8afff5416c0f51aac654fd0bdd6739299528e8aede"
+    },
+    {
+      "attributions": [],
+      "byteLength": 6799,
+      "family": "ltx-single-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-msr-i2v.json",
+      "sha256": "2ba5ef5697572a87491c25032a57d79f08595dee38012605476f6187b2db37fb"
+    },
+    {
+      "attributions": [
+        "MIT-ComfyOrg-workflow-templates"
+      ],
+      "byteLength": 10042,
+      "family": "ltx-two-stage-distilled",
+      "licence": "LTX-2-Community-License",
+      "path": "templates/ltx25-msr-two-stage.json",
+      "sha256": "6753ff9578b6aac4c749088a459173d0d65b5aff91bae77cc45ee86af043f4e6"
+    },
+    {
+      "attributions": [
+        "Apache-2.0"
+      ],
+      "byteLength": 9798,
+      "family": "repository-ltx-lab-method",
+      "licence": "AGPL-3.0-only",
+      "path": "templates/ltx25-retake.json",
+      "sha256": "62c1943b6ea4ecca570a6d5a8cd99cf69a209df2aa0fd1716830160822006159"
+    },
+    {
+      "attributions": [],
+      "byteLength": 3761,
+      "family": "comfyorg-qwen-image-edit-2511",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/qwen-image-edit-2511-official-full-three-reference.json",
+      "sha256": "d8a35ed05449a76129477ece8e98b6eb5d52f82bf944cd2ee71d41224b486a48"
+    },
+    {
+      "attributions": [],
+      "byteLength": 3862,
+      "family": "comfyorg-qwen-image-edit-2511",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/qwen-image-edit-2511-official-full-two-reference.json",
+      "sha256": "badce7e8a099156878bddf192fbdbbc5a8913dead8ca58671346066ae897aad1"
+    },
+    {
+      "attributions": [],
+      "byteLength": 3355,
+      "family": "comfyorg-qwen-image-edit-2511",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/qwen-image-edit-2511-official-full.json",
+      "sha256": "14aafed3e72330601e904423bba13afaa2201d91a6a80767172b5cb65897a55a"
+    },
+    {
+      "attributions": [],
+      "byteLength": 4036,
+      "family": "comfyorg-qwen-image-edit-2511",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/qwen-image-edit-2511-project-keyframe-two-reference.json",
+      "sha256": "105fdebb42b943d2e23ce1be446a3a650dd6f98bcb4665e488a43055ddfa5933"
+    },
+    {
+      "attributions": [],
+      "byteLength": 3405,
+      "family": "comfyorg-qwen-image-edit-2511",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/qwen-image-edit-2511-project-keyframe.json",
+      "sha256": "a307513d15c8bf13ad681c6d7f4b78eeccccd9c4951ba786d5676fa7ad48f9e7"
+    },
+    {
+      "attributions": [],
+      "byteLength": 3547,
+      "family": "repository-qwen-image-edit",
+      "licence": "AGPL-3.0-only",
+      "path": "templates/qwen-image-edit.json",
+      "sha256": "1be94316fa205f6f5aa661fcfee47beac829ba9c224432b7958bc61e23242146"
+    },
+    {
+      "attributions": [],
+      "byteLength": 2302,
+      "family": "comfyorg-z-image",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/z-image-base.json",
+      "sha256": "92fb6fa28d7f28a09df02e13ab28da5607b9b0957f81ab13197579b96c3b7523"
+    },
+    {
+      "attributions": [],
+      "byteLength": 2475,
+      "family": "comfyorg-z-image-turbo",
+      "licence": "MIT-ComfyOrg-workflow-templates",
+      "path": "templates/z-image-turbo.json",
+      "sha256": "3574754a502ca891c59a6eee51e029ef3eabe83c74516b31de57f7fab6f366c4"
+    }
+  ]
+}

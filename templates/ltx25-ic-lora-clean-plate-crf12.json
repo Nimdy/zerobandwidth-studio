@@ -1,0 +1,457 @@
+{
+  "9": {
+    "inputs": {
+      "filename_prefix": "video/ltx25-ic-lora-clean-plate",
+      "format": "auto",
+      "codec": "h264",
+      "codec.encoding": "re-encode",
+      "codec.encoding.crf": 12,
+      "video": [
+        "3052",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  },
+  "3001": {
+    "inputs": {
+      "file": ""
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "Source clip"
+    }
+  },
+  "3002": {
+    "inputs": {
+      "video": [
+        "3001",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "Get Video Components"
+    }
+  },
+  "3003": {
+    "inputs": {
+      "resize_type": "scale shorter dimension",
+      "resize_type.shorter_size": 544,
+      "scale_method": "lanczos",
+      "input": [
+        "3002",
+        0
+      ]
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Resize to the generation size"
+    }
+  },
+  "3004": {
+    "inputs": {
+      "image": [
+        "3005",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "3010": {
+    "inputs": {
+      "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "3011": {
+    "inputs": {
+      "model": [
+        "3010",
+        0
+      ],
+      "lora_name": "ltx-2.5-22b-ic-lora-clean-plate-1.0.safetensors",
+      "strength_model": 1.0
+    },
+    "class_type": "LTXICLoRALoaderModelOnly",
+    "_meta": {
+      "title": "Clean-Plate IC-LoRA"
+    }
+  },
+  "3012": {
+    "inputs": {
+      "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Video VAE"
+    }
+  },
+  "3013": {
+    "inputs": {
+      "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Audio VAE"
+    }
+  },
+  "3014": {
+    "inputs": {
+      "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "3020": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "3014",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive prompt"
+    }
+  },
+  "3021": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "3014",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative prompt (empty)"
+    }
+  },
+  "3022": {
+    "inputs": {
+      "frame_rate": [
+        "3002",
+        2
+      ],
+      "positive": [
+        "3020",
+        0
+      ],
+      "negative": [
+        "3021",
+        0
+      ]
+    },
+    "class_type": "LTXVConditioning",
+    "_meta": {
+      "title": "LTXV Conditioning"
+    }
+  },
+  "3030": {
+    "inputs": {
+      "width": [
+        "3004",
+        0
+      ],
+      "height": [
+        "3004",
+        1
+      ],
+      "length": [
+        "3004",
+        2
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLTXVLatentVideo",
+    "_meta": {
+      "title": "Empty LTXV Latent Video"
+    }
+  },
+  "3031": {
+    "inputs": {
+      "positive": [
+        "3022",
+        0
+      ],
+      "negative": [
+        "3022",
+        1
+      ],
+      "vae": [
+        "3012",
+        0
+      ],
+      "latent": [
+        "3030",
+        0
+      ],
+      "image": [
+        "3003",
+        0
+      ],
+      "frame_idx": 0,
+      "strength": 1,
+      "latent_downscale_factor": [
+        "3011",
+        1
+      ],
+      "crop": "disabled",
+      "use_tiled_encode": false,
+      "tile_size": 256,
+      "tile_overlap": 64
+    },
+    "class_type": "LTXAddVideoICLoRAGuide",
+    "_meta": {
+      "title": "Add the source clip as the IC-LoRA guide"
+    }
+  },
+  "3032": {
+    "inputs": {
+      "audio": [
+        "3002",
+        1
+      ],
+      "vae": [
+        "3013",
+        0
+      ]
+    },
+    "class_type": "VAEEncodeAudio",
+    "_meta": {
+      "title": "Encode source audio"
+    }
+  },
+  "3033": {
+    "inputs": {
+      "positive": [
+        "3022",
+        0
+      ],
+      "negative": [
+        "3022",
+        1
+      ],
+      "audio_latent": [
+        "3032",
+        0
+      ]
+    },
+    "class_type": "LTXVSetAudioRefTokens",
+    "_meta": {
+      "title": "Freeze source audio"
+    }
+  },
+  "3034": {
+    "inputs": {
+      "video_latent": [
+        "3031",
+        2
+      ],
+      "audio_latent": [
+        "3033",
+        2
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "LTXV Concat AV Latent"
+    }
+  },
+  "3040": {
+    "inputs": {
+      "noise_seed": 42
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "3041": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "3011",
+        0
+      ],
+      "positive": [
+        "3031",
+        0
+      ],
+      "negative": [
+        "3031",
+        1
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "3042": {
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "3043": {
+    "inputs": {
+      "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "Distilled sigmas (8 steps)"
+    }
+  },
+  "3044": {
+    "inputs": {
+      "noise": [
+        "3040",
+        0
+      ],
+      "guider": [
+        "3041",
+        0
+      ],
+      "sampler": [
+        "3042",
+        0
+      ],
+      "sigmas": [
+        "3043",
+        0
+      ],
+      "latent_image": [
+        "3034",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "3045": {
+    "inputs": {
+      "av_latent": [
+        "3044",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "LTXV Separate AV Latent"
+    }
+  },
+  "3046": {
+    "inputs": {
+      "positive": [
+        "3031",
+        0
+      ],
+      "negative": [
+        "3031",
+        1
+      ],
+      "latent": [
+        "3045",
+        0
+      ]
+    },
+    "class_type": "LTXVCropGuides",
+    "_meta": {
+      "title": "Crop the guide frames out"
+    }
+  },
+  "3050": {
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 128,
+      "temporal_overlap": 32,
+      "samples": [
+        "3046",
+        2
+      ],
+      "vae": [
+        "3012",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": {
+      "title": "VAE Decode (Tiled)"
+    }
+  },
+  "3051": {
+    "inputs": {
+      "samples": [
+        "3045",
+        1
+      ],
+      "audio_vae": [
+        "3013",
+        0
+      ]
+    },
+    "class_type": "LTXVAudioVAEDecode",
+    "_meta": {
+      "title": "Decode audio"
+    }
+  },
+  "3052": {
+    "inputs": {
+      "fps": [
+        "3002",
+        2
+      ],
+      "bit_depth": 8,
+      "images": [
+        "3050",
+        0
+      ],
+      "audio": [
+        "3051",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video"
+    }
+  },
+  "3005": {
+    "inputs": {
+      "resize_type": "scale to multiple",
+      "resize_type.multiple": 32,
+      "scale_method": "lanczos",
+      "input": [
+        "3003",
+        0
+      ]
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Crop to the latent's 32-pixel lattice"
+    }
+  }
+}

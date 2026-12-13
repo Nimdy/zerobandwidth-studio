@@ -1,0 +1,20 @@
+# App-side audio/QA roots. InsightFace is installed separately without
+# dependencies so its `opencv-python` metadata cannot shadow the one qualified
+# cv2 provider below. Its complete non-cv2 dependency closure is explicit here.
+librosa==0.11.0
+soundfile==0.14.0
+numpy==2.4.6
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+torchaudio==2.8.0+cu128
+demucs==4.0.1
+opencv-python-headless==4.10.0.84
+easyocr==1.7.2
+faster-whisper==1.2.1
+onnxruntime==1.27.0
+imageio-ffmpeg==0.6.0
+onnx
+requests
+scikit-image
+scipy
+tqdm

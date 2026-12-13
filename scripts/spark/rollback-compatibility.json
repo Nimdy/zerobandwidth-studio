@@ -1,0 +1,82 @@
+{
+ "schema": "zb-rollback-compatibility/v1",
+ "about": "Standing, recorded verifications that a build may run on a database written by a NEWER schema revision. scripts/spark/activate-next-slot.py reads this file: a rollback that crossed a schema change keeps the current database by policy (after a verified recovery snapshot) only when a record matches (targetSchemaRevision = the revision of the build rolled back to, currentSchemaRevision = the revision that wrote the database, targetSources when given) AND the database only gained objects; an activation of an older-revision build needs the same match or the owner's --owner-decision keep-database. restore-snapshot is never chosen by policy. Owner decision 2026-12-01: 'For any future rollback to deploy 243, prefer retaining the current database if compatibility is verified. Take a recovery snapshot first. Never silently restore an older database over newer user data.' A record is evidence, never edited to fit: a new pair is a new record.",
+ "records": [
+  {
+   "id": "deploy-243-under-2026120104",
+   "targetSchemaRevision": 2026112501,
+   "currentSchemaRevision": 2026120104,
+   "targetSources": [
+    "ccc957cf"
+   ],
+   "targetBuilds": [
+    "Zhg7qwleQT8u0Qu3kbHr4"
+   ],
+   "verdict": "compatible",
+   "basis": "additive-only",
+   "verifiedAt": "2026-12-01T20:40:00Z",
+   "verifiedBy": "storage-reconciliation builder (Claude), 2026-12-01",
+   "evidence": [
+    "Structural: revisions 2026120101-2026120104 (lib/server/sqlite.ts history; lib/riemann/schema-sql.ts) only CREATE tables, indexes and triggers IF NOT EXISTS for riemann_* objects plus one partial unique index on cockpit_jobs restricted to kind = 'riemann-task' rows, which deploy 243's code never writes; no existing table is altered and no existing row is rewritten (ledger P02-T02, tests/riemann-store.test.mjs 'an upgraded (pre-Riemann) database gains the tables ... no existing row is rewritten').",
+    "Live, 2026-12-01 15:17-15:28 UTC (deploy 244 attempt 1, Spark <private development evidence>): the 2026120104 build served the live database (GET /api/system answered before its probe failed), then deploy 243's build Zhg7qwleQT8u0Qu3kbHr4 served that same migrated database again from 15:24 to 15:27:57; its only failed check was the deleted probe project (a handled 404, the same the 2026120104 build gave). No riemann-task rows existed yet then (the first live one is 15:29:29Z).",
+    "Candidate verification, 2026-12-01 20:04-20:45 UTC (Spark <private development evidence>; private candidate on a fresh data directory, released afterwards): develop 2e461efc (revision 2026120104) created the database and ran one zeta-zeros computation (count 100) through the worker: a succeeded riemann-task job, 108 Riemann schema objects, 115 Riemann rows (A-develop-2026120104.json). Deploy 243's code ccc957cf (tree 9d62cb20), built from the repository, then served that same database: /api/health, /api/system, /api/queue, /api/projects, /, /projects, /director, /rnd and /api/director/turns all 200 (its own Riemann routes 404: they do not exist in 243), no error in its journal, and after its worker idled the schema fingerprint (b54d1dc4...), all 415 schema objects, the Riemann rows' SHA-256 (e444592f...) and the riemann-task job row were unchanged (B-deploy243-ccc957cf.json, C-deploy243-after-idle.json)."
+   ],
+   "limits": [
+    "Deploy 243's code does not read Riemann tables; 'compatible' means it serves and writes its own tables on the newer database and leaves the Riemann objects and rows untouched, not that it shows Riemann data.",
+    "A rollback still waits for an idle /api/queue, so no active riemann-task row is ever handed to deploy 243's worker; terminal riemann-task rows are history its readers list under their kind.",
+    "A further schema revision (2026120105 or later) is NOT covered: a rollback or activation across it refuses until it has its own record."
+   ]
+  },
+  {
+   "id": "deploy-249-under-2026120106",
+   "targetSchemaRevision": 2026120104,
+   "currentSchemaRevision": 2026120106,
+   "targetSources": [
+    "a2568646"
+   ],
+   "targetBuilds": [
+    "LbwK1IU8wcgYKXXntTwNr"
+   ],
+   "verdict": "compatible",
+   "basis": "additive-only",
+   "verifiedAt": "2026-12-01T22:46:16Z",
+   "verifiedBy": "lead integrator (Claude), P17-T04 rollout/rollback rehearsal, 2026-12-01",
+   "evidence": [
+    "Structural: revisions 2026120105 (riemann_profile_decisions, riemann_profile_artifacts) and 2026120106 (riemann_attempt_cleanups) only CREATE tables, append-only triggers and indexes IF NOT EXISTS (lib/riemann/schema-sql.ts; lib/server/sqlite.ts revision history); no existing table is altered and no row is rewritten. Deploy 249's code reads none of the three tables.",
+    "Candidate rehearsal, 2026-12-01 22:40-22:47 UTC (Spark <private development evidence>; private candidate zb-riemann-r on a FRESH data directory, released afterwards): develop 9d706a14 (revision 2026120106) created the database and ran, through the worker, a zeta-zeros computation (count 100), a lean-export-check fixture run (new kind, progress unit 'checks', report riemann-lean-report/v1), an upload -> zstd/v1@3 pack -> restore round trip and two operator cleanups of settled runs (A-drive, A2-cont, B-develop-9d706a14.json: 4 succeeded riemann-task jobs, 429 schema objects, 169 Riemann rows).",
+    "Deploy 249's code a2568646 (tree 0696faab), built from the repository, then served that same database: every Studio page and Riemann read route probed answered without a server error (0 responses >= 500), including each rehearsal run's view and events; its Riemann routes absent in 249 (/profiles, /storage) are 404. After its worker idled the schema fingerprint (cf0e0f77...), all 429 objects and the Riemann rows' SHA-256 (1aa8f3b0..., 169 rows) were unchanged (C-deploy249-a2568646.json, D-deploy249-after-idle.json)."
+   ],
+   "limits": [
+    "Deploy 249's code refuses to serve a report whose schema it does not know: the Lean check run's report answers 409 SOURCE_CHANGED report_unverifiable on 249 (served 200 on develop). The run itself and its events still list; nothing is rewritten.",
+    "249 has no adaptive-pcm/v1 reader, no storage report or cleanup route and no Lean lane: a .zrap made after 250 cannot be restored by 249's code, and profile decisions/cleanup records are invisible to it until 250 or later serves again.",
+    "No profile decision or cleanup row was present in the rehearsal database (the cleanups found nothing to remove); those tables were empty, but no 249 code path reads them.",
+    "A rollback still waits for an idle /api/queue. A schema revision after 2026120106 is NOT covered: a rollback or activation across it refuses until it has its own record."
+   ]
+  },
+  {
+   "id": "deploy-b87f04a-under-2026120201",
+   "targetSchemaRevision": 2026120106,
+   "currentSchemaRevision": 2026120201,
+   "targetSources": [
+    "b87f04ac"
+   ],
+   "targetBuilds": [
+    "FBvK8t1NBVYGPI7KMrskp"
+   ],
+   "verdict": "compatible",
+   "basis": "additive-only",
+   "verifiedAt": "2026-12-03T01:00:02Z",
+   "verifiedBy": "age-mlkem768x25519/v1 builder (Claude), 2026-12-03; owner approved the additive migration",
+   "evidence": [
+    "Structural: revision 2026120201 (lib/server/sqlite.ts revision history; lib/riemann/schema-sql.ts) only CREATEs the table riemann_pq_recipients, its three triggers (insert guard, write-once guard, no delete) and one index IF NOT EXISTS. No existing table, column, CHECK, trigger or index is altered and no row is rewritten. The table did not exist at 2026120106, so no code at that revision names it.",
+    "Code-level rehearsal on the DGX Spark, 2026-12-03 00:59-01:00 UTC, on a DISPOSABLE database in a temporary directory (removed afterwards; no live data): (1) develop's code (revision 2026120201, the branch carrying this record) migrated a fresh database and registered one hybrid age1pq1 recipient and one X25519 recipient through lib/riemann/recipients-server.ts: 434 schema objects. (2) main b87f04ac's code (revision 2026120106, the build live at the time: slot-a, BUILD_ID FBvK8t1NBVYGPI7KMrskp) opened that database. Its migration ran and left all 434 objects present with byte-identical SQL, added none and dropped none. The riemann_pq_recipients row was identical. Its recipients-server ignored the table: getRecipient(hybrid id) returned null and listRecipients listed only the X25519 row. It registered and retired an X25519 recipient of its own. (3) develop's code reopened the database: the hybrid row was unchanged, all three recipients listed, the old build's retirement stood, and all 434 objects were unchanged."
+   ],
+   "limits": [
+    "What the previous build does with the extra table: it ignores it. It never reads, writes or drops riemann_pq_recipients; hybrid recipients are invisible to it and cannot be selected, and no 2026120106 code path can make or restore an age-mlkem768x25519/v1 export.",
+    "A run frozen with envelope.profileId age-mlkem768x25519/v1 and left queued would be executed by b87f04a's worker as if it were age-x25519/v1: recipient validation refuses the hybrid recipients (RECIPIENT_INVALID) and nothing is published. A rollback already waits for an idle /api/queue, so no such run is handed over.",
+    "This is a code-level rehearsal against the database, not a served-build rehearsal: no Studio page or route of b87f04a was served on the migrated database. Before relying on this record for a real rollback, the lead may add that probe as further evidence.",
+    "Only source b87f04ac (build FBvK8t1NBVYGPI7KMrskp) is covered. Another 2026120106 build, or a schema revision after 2026120201, needs its own record."
+   ]
+  }
+ ]
+}

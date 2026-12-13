@@ -1,0 +1,2329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zerobandwidth:forensics:audio-inspection:v1:shared-draft",
+  "title": "F10.1 closed TS/Python shared contract draft",
+  "x-status": "FROZEN_CONTRACT_BEFORE_NATIVE_VALIDATION",
+  "x-analyzer": {
+    "id": "audio-inspection",
+    "version": "1",
+    "method": "audio-inspection/v1"
+  },
+  "x-default-policy": {
+    "version": "audio-inspection/v1",
+    "streamIndex": 0,
+    "startSample": 0,
+    "sampleCount": 262144,
+    "videoStreamIndex": null
+  },
+  "x-artifact-names": {
+    "header": "command-01.stdout",
+    "frameProbe": "command-02.stdout",
+    "packetProbe": "command-03.stdout",
+    "decoderLog": "command-04.stderr",
+    "prefixRaw": "audio-01-prefix.raw",
+    "selectedRaw": "audio-02-selected.raw",
+    "preview": "audio-03-preview.wav",
+    "config": "audio-input.json",
+    "report": "report.json"
+  },
+  "x-artifact-adoption": "Report/config/log/probe/prefix/selected outputs bind all original experiment inputs. Only this analyzer's exact audio-03-preview.wav may bind its same-attempt adopted audio-02-selected.raw as sole native parent; verify byte-identical WAV data. No generic derived-artifact permissions.",
+  "x-command-observation-contract": {
+    "count": 5,
+    "order": [
+      "ffprobe header",
+      "ffprobe selected audio frame prefix",
+      "ffprobe initial packet sample",
+      "ffmpeg bounded native prefix serialization",
+      "owned audio_inspection measurement/selection/WAV"
+    ],
+    "measurementVersionOutput": "audio-inspection/v1; owned stdlib-only exact decoded-audio measurements",
+    "measurementPrimaryInput": "audio-01-prefix.raw",
+    "measurementAdditionalInputs": [
+      "audio-input.json",
+      "command-01.stdout",
+      "command-02.stdout",
+      "command-03.stdout",
+      "command-04.stderr"
+    ],
+    "measurementNormalizedArguments": [
+      "-I",
+      "-B",
+      "-S",
+      "{tool-script}",
+      "{source}",
+      "{source:0}",
+      "{source:1}",
+      "{source:2}",
+      "{source:3}",
+      "{source:4}",
+      "{outputs}"
+    ],
+    "measurementChildCannotReadEncodedOriginal": true,
+    "commandLogs": "command-01 through command-05 stdout/stderr; every normalized argv, returnCode, executable SHA and owned-script SHA retained in existing execution.service",
+    "note": "Actual frozen FFprobe/FFmpeg argv builder is source-owned and must satisfy the semantic invariants below, then pass focused installed-6.1.1 native controls before activation. No request-supplied CLI/path/filter expression.",
+    "retainedProbeBytes": "Use the existing command-01/02/03.stdout artifacts directly; no duplicate metadata copy files or uncounted scratch outputs."
+  },
+  "x-canonical-wav-wrapper": {
+    "byteOrder": "little-endian",
+    "riffHeaderBytes": 12,
+    "fmtChunkBytes": 48,
+    "factChunkBytes": 12,
+    "dataChunkHeaderBytes": 8,
+    "dataOffset": 80,
+    "formatTag": 65534,
+    "fmtChunkSize": 40,
+    "cbSize": 22,
+    "validBits": "equal scalarBits;never source bits_per_raw_sample inference",
+    "channelMask": 0,
+    "integerSubFormatGuidHex": "0100000000001000800000aa00389b71",
+    "floatSubFormatGuidHex": "0300000000001000800000aa00389b71",
+    "factSampleLength": "selected sampleCount per channel",
+    "blockAlign": "channelCount*scalarBits/8",
+    "byteRate": "sampleRate*blockAlign",
+    "riffSize": "72+dataByteLength",
+    "data": "exact audio-02-selected.raw bytes;no normalization/rematrixing/padding/rate-or-width conversion",
+    "browserPlaybackUnavailable": "show explicit unavailable preview;never modify native measurement domain"
+  },
+  "x-semantic-invariants": [
+    "All defined object properties are required; additional fields, unsafe integers, nonfinite JSON, negative zero JSON, duplicate JSON keys and noncanonical decimal strings refuse. Optional unknown observations are explicit null only where the schema permits; never omit or zero-fill them.",
+    "Only complete APPLICABLE measurement reports use Report. Unsupported/malformed/incomplete/refused/cancelled outcomes retain normal failed/partial receipts without fabricated successful native report or WAV.",
+    "input exactly matches one acquired encoded-original ExperimentSpec input (same case, evidence ID, SHA, byte length), and all adopted output/report/raw relationships rejoin its original specification and receipt. No metadata camera/speaker/device attribution.",
+    "Policy startSample+sampleCount<=2880000. If videoStreamIndex is non-null it differs from audio streamIndex and identifies an actual video stream; a wrong stream refuses, not automatic substitution.",
+    "Source declaration fields are retained tool declarations, not independently measured duration/count/physical sampling rate. Missing declarations stay null; observed native frames supply the supported measurement domain.",
+    "Native format scalar mapping: s16/s16p=>s16le,16bits,D=32768; s32/s32p=>s32le,32bits,D=2147483648; flt/fltp=>f32le,32bits,D=2^149. Native channelLabels length equals channelCount; unsupported labels remain null. No layout guessing or invented physical channel names.",
+    "All native frames have stable native format/rate/channel count/order/layout matching native. Frame ordinals and probe ordinals are consecutive from zero; firstSampleOrdinal is the cumulative previous frame sampleCount; bytes use C*B interleaved stride.",
+    "Whole retained prefix ends at the last complete covering AVFrame, covers the requested selection, and satisfies end<=min(2880000,60*sampleRate). Frame record count<=16384, every AVFrame sampleCount<=65536, native prefix byteLength=end*C*B<=92160000.",
+    "Prefix raw byteLength equals every source/packed ashowinfo count and serialized scalar byte total. Input/packed observed record counts and frames must join without sorting timestamps. FFmpeg -frames:a exit0 alone never establishes this.",
+    "Reconstruct whole native planes per frame from stored packed bytes. nativePlaneChecksums count is C for planar inputs or1 for packed; use Adler32 seed0 per plane, exclude alignment bytes, combine planes in order. Verify all native checksums and packed whole-frame checksums. Adler is not cryptographic acquisition identity; hash all raw artifacts with SHA256.",
+    "selectionMap consists exactly of all intersections of [start,start+N) with native AVFrame sample intervals, in order, with no gap/overlap/substitution. selectedRaw is the byte-exact prefix slice [start*C*B:(start+N)*C*B]; selectedMap byte offsets/counts agree with its hash/length.",
+    "Retained artifact basenames exactly match x-artifact-names; each SHA/byteLength matches adopted same-attempt artifacts and fixed artifact byte ceiling. Complete scratch admission sums staged input if any, all probes/logs/config/raw/WAV/report outputs under256MiB with unchanged2GiB/oneCPU/120s profile.",
+    "Signed Tick values additionally fit int64 [-2^63,2^63-1]. TimeBase numerator/denominator are positive reduced integers <=2147483647. Every Rational is reduced by positive gcd, denominator>0, zero is0/1. Counts/normalized fractions with nonnegative semantics must not be negative.",
+    "Primary probe presentationTime is rawPts*probe timeBase only when both exist; bestEffortTimestamp and packetDts remain separate and never replace missing primary PTS. Source filter timebase comes from one exact observed named abuffer verbose config, never an assumption of1/rate.",
+    "sourceFilterClock and packedFilterClock are separate domains. If a filter timebase is unavailable, its presentationTime staysnull even if rawPts exists. Ambiguous/reconfigured graph metadata refuses its time association. Never asetpts/asettb/rebase/copy missing timestamp from another clock.",
+    "Probe origin and sourceFilter origin are their own first observed source frame presentation times ornull. Selected start/end use the corresponding native frame start time plus explicit offset/sampleRate; source-relative starts subtract their own available origin. Missing origins do not become0. Capture time UNKNOWN.",
+    "Timing frameIntervals are consecutive frames, length frames.length-1. expectedSeconds=current.sampleCount/sampleRate. deltaSeconds=next presentation-current presentation within each clock; residual=delta-expected. Classification sign=>AGREES/GAP/OVERLAP, otherwiseUNKNOWN with null values. No sorting, filling, duplicate removal or cause inference.",
+    "Every channel measurement has channelIndex in exact native order0..C-1 and sampleCountN equal coverage. For integer formats q is the signed native integer. For finite IEEEfloat32 E0:q=sign*M; E1..254:q=sign*(2^23+M)*2^(E-1),D=2^149. E255 in selected samples refuses. +0/-0 bothzero numerically; negativeZeroCount records -0 bits, and is0 for integer domain.",
+    "Recompute perchannel extrema,sumQ,sumSquaresQ,zero count/runs/endpoints,peak/mean/meanSquare and maxstep from selected raw, never WAV/browser samples. peak=maxabsQ/D,mean=sumQ/(N*D),meanSquare=sumSquaresQ/(N*D^2),zeroFraction=zeroCount/N.",
+    "rmsApprox is finite, nonnegative, approximate sqrt(exact meanSquare), not an independent exact scalar or acoustic level. For exact zero meanSquare require rmsApprox=0. For positive meanSquare require abs(rmsApprox-expectedSqrt)<=1e-12*expectedSqrt, without an absolute1 floor that would erase subnormal observations. Never use it for exact arithmetic or verdicts.",
+    "Zero runs are maximal within the selected window, use absolute decoder sample ordinals, and first32 in ascending order with exact count/max length/truncation. Boundary flags true only for zero runs touching that selection boundary; do not assert a full run length outside inspected coverage.",
+    "Integer digitalLimits only integer min/max code counts non-null; float counterparts null. Float digitalLimits only exact±1 and beyond-unity counts non-null, integer counterparts null. Legitimate above-unity finite float values remain eligible. These are digital representation observations, not confirmed clipping.",
+    "MaximumStep covers N-1 adjacent decoder-output sample pairs. maximumQ is exact maximum abs(q[i+1]-q[i]); maximumExact=maximumQ/D; occurrenceCount counts all ties including zero maximum; first32 sorted absolute ordinal pairs and truncated flag agree. Do not bridge channels. A pair within one native frame is SAME_NATIVE_FRAME. A cross-frame pair uses that frameIntervals entry sourceFilter.classification only, or UNKNOWN; no probe-clock fallback, threshold or editing inference.",
+    "First packet means first observed demux packet for the explicitly selected stream in the bounded initial packet list, not minimumPTS or first later packet with availablePTS. Preserve raw PTS,DTS,duration declaration and timebase separately. If both first packet PTS clock values are available, delta=audio presentation-video presentation,statusAVAILABLE,reasonnull; otherwiseUNAVAILABLE,nonempty reason,deltanull. No DTS/start_time/zero fallback.",
+    "WAV is exactly the canonical80-byte extensible header plus selected packed bytes. Match SHA/length/format/rate/channels/bits/fact sample count/data offset/data SHA/native selected parent. channelMask0 records unspecified speaker mapping; no invented layout. DataSha==sourceSelectedSha==retained.selectedRaw.sha256.",
+    "commandRecipe.tools/order/version are exact; owned child source SHA equals report methodSourceSha and native script pin in execution.service. FFmpeg/FFprobe executable SHA/version pins equal decoder. No seek, implicit conversion, precision/rate/channel changes, async/first_pts/dither/rematrix/normalization/padding or untrusted request-supplied command fields.",
+    "Preview is a separately identified display-proxy; browser receives only governed bounded WAV artifact URLs, never original audio/video. Timestamp gaps are not filled; playback is concatenated selected decoder output, not elapsed source timeline or measurement clock.",
+    "All inferences are exact UNKNOWN constants; scientificStatus is descriptive only. No HUMAN KEEP, independent capture, speaker/device attribution, clipping-cause, editing, voice-clone or authenticity qualification is manufactured.",
+    "Existing case/receipt/export owners retain original specification, tool metadata, raw artifacts, all command logs and failure states. Standalone offline verifier recomputes exact selected raw metrics and WAV data identity without decoder, external model, exported source import or network."
+  ],
+  "$defs": {
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "UUID": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "Decimal": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^(0|-?[1-9][0-9]*)$"
+    },
+    "UnsignedDecimal": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "PositiveDecimal": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "Tick": {
+      "type": "string",
+      "maxLength": 20,
+      "pattern": "^(0|-?[1-9][0-9]{0,18})$"
+    },
+    "Rational": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "numerator": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "denominator": {
+          "$ref": "#/$defs/PositiveDecimal"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ]
+    },
+    "TimeBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "numerator": {
+          "$ref": "#/$defs/PositiveDecimal"
+        },
+        "denominator": {
+          "$ref": "#/$defs/PositiveDecimal"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator"
+      ]
+    },
+    "Checksum": {
+      "type": "string",
+      "pattern": "^[0-9A-F]{8}$"
+    },
+    "Policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "audio-inspection/v1"
+        },
+        "streamIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "startSample": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2879998
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 262144
+        },
+        "videoStreamIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "streamIndex",
+        "startSample",
+        "sampleCount",
+        "videoStreamIndex"
+      ]
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidenceId": {
+          "$ref": "#/$defs/UUID"
+        },
+        "sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 134217728
+        }
+      },
+      "required": [
+        "evidenceId",
+        "sha256",
+        "byteLength"
+      ]
+    },
+    "DecoderPins": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ffmpegSha256": {
+          "const": "dbb8cc21c4b4e0e9bbb750cf74f7af6b023199e1b311eb2f6aec31c9722ceb88"
+        },
+        "ffprobeSha256": {
+          "const": "94aeaba8eb9cd72e48310674718fef2a71d0c57c1f592612e90e252c515d9d6c"
+        },
+        "ffmpegVersionFirstLine": {
+          "const": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+        },
+        "ffprobeVersionFirstLine": {
+          "const": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers"
+        },
+        "byteOrder": {
+          "const": "little-endian"
+        }
+      },
+      "required": [
+        "ffmpegSha256",
+        "ffprobeSha256",
+        "ffmpegVersionFirstLine",
+        "ffprobeVersionFirstLine",
+        "byteOrder"
+      ]
+    },
+    "ChildInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "forensic-audio-inspection-input/v1"
+        },
+        "input": {
+          "$ref": "#/$defs/Source"
+        },
+        "policy": {
+          "$ref": "#/$defs/Policy"
+        },
+        "decoder": {
+          "$ref": "#/$defs/DecoderPins"
+        },
+        "methodSourceSha256": {
+          "$ref": "#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "schema",
+        "input",
+        "policy",
+        "decoder",
+        "methodSourceSha256"
+      ]
+    },
+    "ContainerDeclarations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formatName": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startTime": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "formatName",
+        "startTime",
+        "duration",
+        "size"
+      ]
+    },
+    "AudioDeclarations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "streamIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "codecName": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "codecLongName": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sampleFormat": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sampleRate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channels": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channelLayout": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bitsPerSample": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bitsPerRawSample": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeBase": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startPts": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startTime": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "durationTs": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nbFrames": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "streamIndex",
+        "codecName",
+        "codecLongName",
+        "sampleFormat",
+        "sampleRate",
+        "channels",
+        "channelLayout",
+        "bitsPerSample",
+        "bitsPerRawSample",
+        "timeBase",
+        "startPts",
+        "startTime",
+        "durationTs",
+        "duration",
+        "nbFrames"
+      ]
+    },
+    "VideoDeclarations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "streamIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "codecName": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeBase": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startPts": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startTime": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "durationTs": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nbFrames": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "streamIndex",
+        "codecName",
+        "timeBase",
+        "startPts",
+        "startTime",
+        "durationTs",
+        "duration",
+        "nbFrames"
+      ]
+    },
+    "Declarations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "container": {
+          "$ref": "#/$defs/ContainerDeclarations"
+        },
+        "audio": {
+          "$ref": "#/$defs/AudioDeclarations"
+        },
+        "video": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VideoDeclarations"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interpretation": {
+          "const": "retained-tool-declarations;not-independent-duration-count-or-capture-verification"
+        }
+      },
+      "required": [
+        "container",
+        "audio",
+        "video",
+        "interpretation"
+      ]
+    },
+    "NativeDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nativeSampleFormat": {
+          "enum": [
+            "s16",
+            "s16p",
+            "s32",
+            "s32p",
+            "flt",
+            "fltp"
+          ]
+        },
+        "storedSampleFormat": {
+          "enum": [
+            "s16le",
+            "s32le",
+            "f32le"
+          ]
+        },
+        "scalarBits": {
+          "enum": [
+            16,
+            32
+          ]
+        },
+        "sampleRate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 192000
+        },
+        "channelCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "channelLayout": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channelLabels": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "channelOrder": {
+          "const": "native-decoder-order"
+        },
+        "byteOrder": {
+          "const": "little-endian"
+        },
+        "scalarScaleDenominator": {
+          "$ref": "#/$defs/PositiveDecimal"
+        },
+        "conversion": {
+          "const": "same-width-native-to-packed-le/v1"
+        }
+      },
+      "required": [
+        "nativeSampleFormat",
+        "storedSampleFormat",
+        "scalarBits",
+        "sampleRate",
+        "channelCount",
+        "channelLayout",
+        "channelLabels",
+        "channelOrder",
+        "byteOrder",
+        "scalarScaleDenominator",
+        "conversion"
+      ]
+    },
+    "Retained": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "basename": {
+              "const": "command-01.stdout"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "byteLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            }
+          },
+          "required": [
+            "basename",
+            "sha256",
+            "byteLength"
+          ]
+        },
+        "frameProbe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "basename": {
+              "const": "command-02.stdout"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "byteLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8388608
+            }
+          },
+          "required": [
+            "basename",
+            "sha256",
+            "byteLength"
+          ]
+        },
+        "packetProbe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "basename": {
+              "const": "command-03.stdout"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "byteLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4194304
+            }
+          },
+          "required": [
+            "basename",
+            "sha256",
+            "byteLength"
+          ]
+        },
+        "decoderLog": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "basename": {
+              "const": "command-04.stderr"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "byteLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4194304
+            }
+          },
+          "required": [
+            "basename",
+            "sha256",
+            "byteLength"
+          ]
+        },
+        "prefixRaw": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "basename": {
+              "const": "audio-01-prefix.raw"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "byteLength": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 92160000
+            }
+          },
+          "required": [
+            "basename",
+            "sha256",
+            "byteLength"
+          ]
+        },
+        "selectedRaw": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "basename": {
+              "const": "audio-02-selected.raw"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Sha256"
+            },
+            "byteLength": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 8388608
+            }
+          },
+          "required": [
+            "basename",
+            "sha256",
+            "byteLength"
+          ]
+        }
+      },
+      "required": [
+        "header",
+        "frameProbe",
+        "packetProbe",
+        "decoderLog",
+        "prefixRaw",
+        "selectedRaw"
+      ]
+    },
+    "ProbeClock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rawPts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bestEffortTimestamp": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "packetDts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeBase": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeBase"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "presentationTime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rawPts",
+        "bestEffortTimestamp",
+        "packetDts",
+        "timeBase",
+        "presentationTime"
+      ]
+    },
+    "FilterClock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rawPts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeBase": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeBase"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "presentationTime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rawPts",
+        "timeBase",
+        "presentationTime"
+      ]
+    },
+    "NativeFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frameOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        },
+        "probeFrameOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        },
+        "firstSampleOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2879999
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "nativeSampleFormat": {
+          "enum": [
+            "s16",
+            "s16p",
+            "s32",
+            "s32p",
+            "flt",
+            "fltp"
+          ]
+        },
+        "packedSampleFormat": {
+          "enum": [
+            "s16",
+            "s32",
+            "flt"
+          ]
+        },
+        "sampleRate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 192000
+        },
+        "channelCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "channelLayout": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "probeClock": {
+          "$ref": "#/$defs/ProbeClock"
+        },
+        "sourceFilterClock": {
+          "$ref": "#/$defs/FilterClock"
+        },
+        "packedFilterClock": {
+          "$ref": "#/$defs/FilterClock"
+        },
+        "nativeChecksum": {
+          "$ref": "#/$defs/Checksum"
+        },
+        "nativePlaneChecksums": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Checksum"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "packedChecksum": {
+          "$ref": "#/$defs/Checksum"
+        },
+        "packedPlaneChecksums": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Checksum"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "prefixByteOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 92160000
+        },
+        "prefixByteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2097152
+        }
+      },
+      "required": [
+        "frameOrdinal",
+        "probeFrameOrdinal",
+        "firstSampleOrdinal",
+        "sampleCount",
+        "nativeSampleFormat",
+        "packedSampleFormat",
+        "sampleRate",
+        "channelCount",
+        "channelLayout",
+        "probeClock",
+        "sourceFilterClock",
+        "packedFilterClock",
+        "nativeChecksum",
+        "nativePlaneChecksums",
+        "packedChecksum",
+        "packedPlaneChecksums",
+        "prefixByteOffset",
+        "prefixByteLength"
+      ]
+    },
+    "SelectionPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sourceFrameOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        },
+        "firstSelectedSampleOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2879999
+        },
+        "offsetInSourceFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "prefixByteOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 92160000
+        },
+        "selectedByteOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8388608
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2097152
+        }
+      },
+      "required": [
+        "sourceFrameOrdinal",
+        "firstSelectedSampleOrdinal",
+        "offsetInSourceFrame",
+        "sampleCount",
+        "prefixByteOffset",
+        "selectedByteOffset",
+        "byteLength"
+      ]
+    },
+    "Coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requestedStartSample": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2879998
+        },
+        "requestedSampleCount": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 262144
+        },
+        "actualStartSample": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2879998
+        },
+        "actualSampleCount": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 262144
+        },
+        "decodedPrefixStartSample": {
+          "const": 0
+        },
+        "decodedPrefixEndSampleExclusive": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 2880000
+        },
+        "decodedPrefixAVFrameCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "selectionComplete": {
+          "const": true
+        },
+        "sourceEndOfStream": {
+          "const": "UNKNOWN"
+        },
+        "outsideSelection": {
+          "const": "uninspected"
+        },
+        "prefixObservation": {
+          "const": "identity-and-timing-only;not-selected-sample-measurements"
+        }
+      },
+      "required": [
+        "requestedStartSample",
+        "requestedSampleCount",
+        "actualStartSample",
+        "actualSampleCount",
+        "decodedPrefixStartSample",
+        "decodedPrefixEndSampleExclusive",
+        "decodedPrefixAVFrameCount",
+        "selectionComplete",
+        "sourceEndOfStream",
+        "outsideSelection",
+        "prefixObservation"
+      ]
+    },
+    "ClockInterval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "deltaSeconds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expectedSeconds": {
+          "$ref": "#/$defs/Rational"
+        },
+        "residualSeconds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "enum": [
+            "AGREES",
+            "GAP",
+            "OVERLAP",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "deltaSeconds",
+        "expectedSeconds",
+        "residualSeconds",
+        "classification"
+      ]
+    },
+    "FrameInterval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fromFrameOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16382
+        },
+        "toFrameOrdinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16383
+        },
+        "probe": {
+          "$ref": "#/$defs/ClockInterval"
+        },
+        "sourceFilter": {
+          "$ref": "#/$defs/ClockInterval"
+        }
+      },
+      "required": [
+        "fromFrameOrdinal",
+        "toFrameOrdinal",
+        "probe",
+        "sourceFilter"
+      ]
+    },
+    "SelectedTimes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "probeStart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "probeEndExclusive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filterStart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filterEndExclusive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceRelativeProbeStart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceRelativeFilterStart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "occupiedDurationSeconds": {
+          "$ref": "#/$defs/Rational"
+        },
+        "captureTime": {
+          "const": "UNKNOWN"
+        }
+      },
+      "required": [
+        "probeStart",
+        "probeEndExclusive",
+        "filterStart",
+        "filterEndExclusive",
+        "sourceRelativeProbeStart",
+        "sourceRelativeFilterStart",
+        "occupiedDurationSeconds",
+        "captureTime"
+      ]
+    },
+    "Timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primaryPts": {
+          "const": "ffprobe-frame-pts;no-best-effort-or-dts-substitution"
+        },
+        "sourceFilterPts": {
+          "const": "ffmpeg-source-filter-pts;observed-buffer-source-timebase"
+        },
+        "packedFilterPts": {
+          "const": "separately-recorded;not-a-source-clock-substitute"
+        },
+        "sampleOrder": {
+          "const": "continuous-decoder-output-sample-order-from-source-start"
+        },
+        "sourceProbeOrigin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceFilterOrigin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frameIntervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FrameInterval"
+          },
+          "minItems": 0,
+          "maxItems": 16383
+        },
+        "selected": {
+          "$ref": "#/$defs/SelectedTimes"
+        }
+      },
+      "required": [
+        "primaryPts",
+        "sourceFilterPts",
+        "packedFilterPts",
+        "sampleOrder",
+        "sourceProbeOrigin",
+        "sourceFilterOrigin",
+        "frameIntervals",
+        "selected"
+      ]
+    },
+    "ZeroRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startSampleOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2879999
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262144
+        },
+        "openAtWindowStart": {
+          "type": "boolean"
+        },
+        "openAtWindowEnd": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "startSampleOrdinal",
+        "sampleCount",
+        "openAtWindowStart",
+        "openAtWindowEnd"
+      ]
+    },
+    "ZeroRuns": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 262144
+        },
+        "longestSampleCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 262144
+        },
+        "firstLocations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ZeroRun"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "locationsTruncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "count",
+        "longestSampleCount",
+        "firstLocations",
+        "locationsTruncated"
+      ]
+    },
+    "DigitalLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "integerMinimumCodeCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262144
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "integerMaximumCodeCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262144
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "floatMinusOneCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262144
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "floatPlusOneCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262144
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "floatBeyondMinusOneCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262144
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "floatBeyondPlusOneCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 262144
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interpretation": {
+          "const": "digital-code-or-full-volume-observations;physical-clipping-UNKNOWN"
+        }
+      },
+      "required": [
+        "integerMinimumCodeCount",
+        "integerMaximumCodeCount",
+        "floatMinusOneCount",
+        "floatPlusOneCount",
+        "floatBeyondMinusOneCount",
+        "floatBeyondPlusOneCount",
+        "interpretation"
+      ]
+    },
+    "StepLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fromSampleOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2879998
+        },
+        "toSampleOrdinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2879999
+        },
+        "crossesAVFrameBoundary": {
+          "type": "boolean"
+        },
+        "timestampRelation": {
+          "enum": [
+            "SAME_NATIVE_FRAME",
+            "AGREES",
+            "GAP",
+            "OVERLAP",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "fromSampleOrdinal",
+        "toSampleOrdinal",
+        "crossesAVFrameBoundary",
+        "timestampRelation"
+      ]
+    },
+    "MaximumStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pairCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262143
+        },
+        "maximumQ": {
+          "$ref": "#/$defs/UnsignedDecimal"
+        },
+        "maximumExact": {
+          "$ref": "#/$defs/Rational"
+        },
+        "occurrenceCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262143
+        },
+        "firstLocations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StepLocation"
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "locationsTruncated": {
+          "type": "boolean"
+        },
+        "interpretation": {
+          "const": "adjacent-decoder-output-sample-difference;cause-UNKNOWN"
+        }
+      },
+      "required": [
+        "pairCount",
+        "maximumQ",
+        "maximumExact",
+        "occurrenceCount",
+        "firstLocations",
+        "locationsTruncated",
+        "interpretation"
+      ]
+    },
+    "ChannelMeasurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "channelIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "channelLabel": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 262144
+        },
+        "scaleDenominator": {
+          "$ref": "#/$defs/PositiveDecimal"
+        },
+        "minimumQ": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "maximumQ": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "sumQ": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "sumSquaresQ": {
+          "$ref": "#/$defs/UnsignedDecimal"
+        },
+        "zeroCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 262144
+        },
+        "negativeZeroCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 262144
+        },
+        "zeroFraction": {
+          "$ref": "#/$defs/Rational"
+        },
+        "zeroRuns": {
+          "$ref": "#/$defs/ZeroRuns"
+        },
+        "digitalLimits": {
+          "$ref": "#/$defs/DigitalLimits"
+        },
+        "peakExact": {
+          "$ref": "#/$defs/Rational"
+        },
+        "meanExact": {
+          "$ref": "#/$defs/Rational"
+        },
+        "meanSquareExact": {
+          "$ref": "#/$defs/Rational"
+        },
+        "rmsApprox": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4e+38
+        },
+        "rmsInterpretation": {
+          "const": "approximate-sqrt-of-exact-mean-square;not-acoustic-level"
+        },
+        "maximumStep": {
+          "$ref": "#/$defs/MaximumStep"
+        }
+      },
+      "required": [
+        "channelIndex",
+        "channelLabel",
+        "sampleCount",
+        "scaleDenominator",
+        "minimumQ",
+        "maximumQ",
+        "sumQ",
+        "sumSquaresQ",
+        "zeroCount",
+        "negativeZeroCount",
+        "zeroFraction",
+        "zeroRuns",
+        "digitalLimits",
+        "peakExact",
+        "meanExact",
+        "meanSquareExact",
+        "rmsApprox",
+        "rmsInterpretation",
+        "maximumStep"
+      ]
+    },
+    "Packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "streamIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "demuxOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383
+        },
+        "rawPts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rawDts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "durationDeclaration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeBase": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeBase"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "presentationTime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decodeTime": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "streamIndex",
+        "demuxOrdinal",
+        "rawPts",
+        "rawDts",
+        "durationDeclaration",
+        "timeBase",
+        "presentationTime",
+        "decodeTime"
+      ]
+    },
+    "PacketAlignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "audioStreamIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "videoStreamIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstAudioPacket": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Packet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstVideoPacket": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Packet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deltaSeconds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Rational"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observedPacketCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "completeSource": {
+          "const": false
+        },
+        "basis": {
+          "const": "first-observed-demuxed-packet-pts;not-audible-or-capture-synchronization"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "audioStreamIndex",
+        "videoStreamIndex",
+        "firstAudioPacket",
+        "firstVideoPacket",
+        "deltaSeconds",
+        "observedPacketCount",
+        "completeSource",
+        "basis"
+      ]
+    },
+    "Preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "basename": {
+          "const": "audio-03-preview.wav"
+        },
+        "sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 84,
+          "maximum": 8388688
+        },
+        "container": {
+          "const": "RIFF/WAVE_FORMAT_EXTENSIBLE"
+        },
+        "scalarSubFormat": {
+          "enum": [
+            "PCM_INTEGER",
+            "IEEE_FLOAT"
+          ]
+        },
+        "sampleRate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 192000
+        },
+        "channelCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "scalarBits": {
+          "enum": [
+            16,
+            32
+          ]
+        },
+        "channelMask": {
+          "const": 0
+        },
+        "dataOffset": {
+          "const": 80
+        },
+        "dataByteLength": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 8388608
+        },
+        "dataSha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "sourceSelectedSha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "displayOnly": {
+          "const": true
+        },
+        "conversion": {
+          "const": "byte-identical-selected-pcm-wav-wrapper/v1"
+        },
+        "timing": {
+          "const": "concatenated-decoder-output-samples;timestamp-gaps-not-filled"
+        }
+      },
+      "required": [
+        "basename",
+        "sha256",
+        "byteLength",
+        "container",
+        "scalarSubFormat",
+        "sampleRate",
+        "channelCount",
+        "scalarBits",
+        "channelMask",
+        "dataOffset",
+        "dataByteLength",
+        "dataSha256",
+        "sourceSelectedSha256",
+        "displayOnly",
+        "conversion",
+        "timing"
+      ]
+    },
+    "Limits": {
+      "const": {
+        "maxInputBytes": 134217728,
+        "maxChannels": 8,
+        "maxSampleRate": 192000,
+        "maxSelectedSampleFrames": 262144,
+        "maxDecodedSampleFrames": 2880000,
+        "maxDecodedSeconds": 60,
+        "maxNativeFrameSamples": 65536,
+        "maxNativeFrameRecords": 16384,
+        "maxProbePackets": 16384,
+        "maxPrefixBytes": 92160000,
+        "maxSelectedBytes": 8388608,
+        "maxPreviewBytes": 8388688,
+        "maxHeaderBytes": 1048576,
+        "maxFrameProbeBytes": 8388608,
+        "maxPacketProbeBytes": 4194304,
+        "maxDecoderLogBytes": 4194304,
+        "maxReportBytes": 4194304,
+        "maxConfigBytes": 131072,
+        "maxIntegerDigits": 256,
+        "maxRunLocations": 32,
+        "maxStepLocations": 32,
+        "maxScratchBytes": 268435456,
+        "maxRamBytes": 2147483648,
+        "threads": 1,
+        "timeoutSeconds": 120,
+        "gpu": false
+      }
+    },
+    "CommandRecipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "audio-inspection-command-recipe/v1"
+        },
+        "tools": {
+          "const": [
+            "ffprobe",
+            "ffprobe",
+            "ffprobe",
+            "ffmpeg",
+            "audio_inspection"
+          ]
+        },
+        "sourceDecode": {
+          "const": "continuous-from-source-start;complete-bounded-prefix;no-seek"
+        },
+        "sourceTimestampPolicy": {
+          "const": "copyts;no-start_at_zero;source-filter-clock-retained"
+        },
+        "implicitConversionFilters": {
+          "const": false
+        },
+        "packing": {
+          "enum": [
+            "packed-native-no-scalar-conversion",
+            "planar-to-packed-same-width-rate-channel-order"
+          ]
+        },
+        "padding": {
+          "const": "none"
+        },
+        "sampleRateConversion": {
+          "const": "none"
+        },
+        "precisionConversion": {
+          "const": "none"
+        },
+        "channelRemapping": {
+          "const": "none"
+        },
+        "decoderChecksum": {
+          "const": "ashowinfo-adler32-seed-zero;whole-native-planes;not-cryptographic-acquisition-proof"
+        }
+      },
+      "required": [
+        "version",
+        "tools",
+        "sourceDecode",
+        "sourceTimestampPolicy",
+        "implicitConversionFilters",
+        "packing",
+        "padding",
+        "sampleRateConversion",
+        "precisionConversion",
+        "channelRemapping",
+        "decoderChecksum"
+      ]
+    },
+    "Inferences": {
+      "const": {
+        "editedAudio": "UNKNOWN",
+        "speakerIdentity": "UNKNOWN",
+        "voiceCloning": "UNKNOWN",
+        "authenticity": "UNKNOWN",
+        "physicalClipping": "UNKNOWN",
+        "captureTime": "UNKNOWN",
+        "captureAvSynchronization": "UNKNOWN",
+        "missingAudioCause": "UNKNOWN",
+        "wholeRecordingVerification": "UNKNOWN"
+      }
+    },
+    "Report": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "forensic-audio-inspection/v1"
+        },
+        "method": {
+          "const": "audio-inspection/v1"
+        },
+        "methodSourceSha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "applicability": {
+          "const": "APPLICABLE"
+        },
+        "reason": {
+          "const": null
+        },
+        "scientificStatus": {
+          "const": "DESCRIPTIVE_ONLY — NOT AN EDITING OR AUTHENTICITY VERDICT"
+        },
+        "input": {
+          "$ref": "#/$defs/Source"
+        },
+        "policy": {
+          "$ref": "#/$defs/Policy"
+        },
+        "decoder": {
+          "$ref": "#/$defs/DecoderPins"
+        },
+        "declarations": {
+          "$ref": "#/$defs/Declarations"
+        },
+        "native": {
+          "$ref": "#/$defs/NativeDomain"
+        },
+        "retained": {
+          "$ref": "#/$defs/Retained"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NativeFrame"
+          },
+          "minItems": 1,
+          "maxItems": 16384
+        },
+        "selectionMap": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SelectionPart"
+          },
+          "minItems": 1,
+          "maxItems": 16384
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChannelMeasurements"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "timing": {
+          "$ref": "#/$defs/Timing"
+        },
+        "packetAlignment": {
+          "$ref": "#/$defs/PacketAlignment"
+        },
+        "preview": {
+          "$ref": "#/$defs/Preview"
+        },
+        "commandRecipe": {
+          "$ref": "#/$defs/CommandRecipe"
+        },
+        "inferences": {
+          "$ref": "#/$defs/Inferences"
+        },
+        "limits": {
+          "$ref": "#/$defs/Limits"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "schema",
+        "method",
+        "methodSourceSha256",
+        "applicability",
+        "reason",
+        "scientificStatus",
+        "input",
+        "policy",
+        "decoder",
+        "declarations",
+        "native",
+        "retained",
+        "coverage",
+        "frames",
+        "selectionMap",
+        "channels",
+        "timing",
+        "packetAlignment",
+        "preview",
+        "commandRecipe",
+        "inferences",
+        "limits",
+        "limitations"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Policy"
+    },
+    {
+      "$ref": "#/$defs/ChildInput"
+    },
+    {
+      "$ref": "#/$defs/Report"
+    }
+  ],
+  "x-prevalidation-method-draft-sha256": "fdee01a8f8144714e99dba3bcb27f46eff5879ecdfc58febe84eca57005bd6a9"
+}

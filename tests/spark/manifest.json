@@ -1,0 +1,40 @@
+{
+  "schema": "zb-spark-qualification-lane/v1",
+  "about": "The mandatory Spark qualification lane (npm run test:spark, scripts/run-spark-suite.mjs): the tests that need the pinned Forensics geometry interpreter, pycolmap 3.13.0 from forensics-server/geometry-tool-lock.json (conda-forge linux-aarch64). A machine without it, such as the x86_64 public CI, cannot run them, and the suite forbids skips (scripts/scan-test-skips.mjs), so they live in tests/spark/, outside the portable npm test (the non-recursive glob tests/*.test.mjs), and this lane runs them under the same CPU fence, node options and loader. Every release qualification on a DGX Spark runs both: npm test and npm run test:spark. The lane refuses to start without the pinned interpreter; it never skips. tests/spark-lane-manifest.test.mjs (in npm test) holds the closed set: every tests/spark/*.test.mjs is listed here or in a sibling tests/spark/*.manifest.json, every listed file exists, and every test outside the lane that reads FORENSICS_TEST_PYTHON is listed under portable with the reason it runs on a plain python3.",
+  "interpreter": {
+    "env": "FORENSICS_TEST_PYTHON",
+    "defaultRootEnv": "FORENSICS_GEOMETRY_DIR",
+    "defaultRoot": "~/.local/share/zerobandwidth/forensics-geometry-v1",
+    "python": "env/bin/python3.12",
+    "lock": "forensics-server/geometry-tool-lock.json",
+    "packages": ["python", "numpy", "pillow", "pycolmap"]
+  },
+  "tests": [
+    {
+      "file": "tests/spark/forensics-geometry-localize.test.mjs",
+      "needs": "scene-geometry-localize/v1 science (forensics-server/tests/geometry_localize_science.py): registers held-back views against a frozen pycolmap model; 30 named Python tests."
+    },
+    {
+      "file": "tests/spark/forensics-python-geometry.test.mjs",
+      "needs": "The geometry share of forensics-server/tests (geometry-interpreter.json): the science modules that import pycolmap."
+    }
+  ],
+  "portableWhy": "Each portable entry reads FORENSICS_TEST_PYTHON to run its Python on the production interpreter when one is set, falls back to python3, and imports nothing beyond the standard library, NumPy and Pillow. Measured 2026-12-12: all of them pass in a public candidate under the x86_64 CI recipe (CPython with NumPy 2.4.4 and Pillow 12.3.0, FORENSICS_TEST_PYTHON unset).",
+  "portable": [
+    { "file": "tests/da3-base-provider.test.mjs", "why": "forensics-server/providers/da3_base/test_da3_provider.py; asserts none skipped." },
+    { "file": "tests/forensic-capacity-inputs-results.test.mjs", "why": "The capacity CPU script." },
+    { "file": "tests/forensic-d3-inputs-results.test.mjs", "why": "The D3 CPU script." },
+    { "file": "tests/forensic-oracle-init-history-writer.test.mjs", "why": "The oracle-init history writer." },
+    { "file": "tests/forensic-oracle-init-inputs-results.test.mjs", "why": "The oracle-init CPU script." },
+    { "file": "tests/forensic-oracle-reconciliation-writer-boundary.test.mjs", "why": "The oracle-init writer boundary." },
+    { "file": "tests/forensic-topology-inputs-results.test.mjs", "why": "The topology CPU script." },
+    { "file": "tests/forensics-geometry-controls-runner.test.mjs", "why": "geometry_controls_http_test.py; requires a bare unittest OK." },
+    { "file": "tests/forensics-geometry-point-errors.test.mjs", "why": "Loads the exporter functions from geometry_child.py by name, so pycolmap is never imported." },
+    { "file": "tests/forensics-geometry-qualification-runner.test.mjs", "why": "geometry_http_qualification_test.py; requires a bare unittest OK." },
+    { "file": "tests/forensics-python-service.test.mjs", "why": "The service share (python3) and the science share; the geometry share, which imports pycolmap, is in this lane." },
+    { "file": "tests/forensics-spatial-boundaries.test.mjs", "why": "The spatial boundary scripts." },
+    { "file": "tests/forensics-syn1-lego-runner.test.mjs", "why": "syn1_lego_http_test.py; requires a bare unittest OK." },
+    { "file": "tests/forensics-syn1b-lego-runner.test.mjs", "why": "syn1b_lego_http_test.py; requires a bare unittest OK." },
+    { "file": "tests/recon-eval-harness.test.mjs", "why": "scripts/recon-eval/test_recon_eval.py; asserts none skipped." }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "authored": "Builder INTENT, final round 2026-11-27 ~19:50 UTC: written before this round's code changes; reviewer wordings are kept separately as dev regressions",
+  "recall": [
+    "Which take of shot 6 did I flag as the keeper?",
+    "Is the dawn pitch the one the film is built on?",
+    "What's my verdict on the opening still?",
+    "Was the second cut of the music my pick?",
+    "Which grade is the film using now?",
+    "Is the cast locked in?",
+    "Did the notes get my approval?",
+    "Which outfit did I settle on for her?",
+    "Was the dusk draft rejected?",
+    "What decision did I make about the title card?"
+  ],
+  "nonrecall": [
+    "Did we lose the boat in the second shot?",
+    "Did I pick the wrong grade for the night scenes?",
+    "Which look works better, the one I chose or the new one?",
+    "Did I fade out shot 4 already?",
+    "Did we move the jetty shot earlier in the cut?",
+    "Did I make the ending too long?",
+    "Was the music too loud on shot 2?",
+    "Did I export the cut last night?",
+    "Have I muted shot 7's sound?",
+    "Is the opening shot strong enough?"
+  ],
+  "edit": [
+    "Fade out shot 4 as he closes the door.",
+    "Trim shot 5 so it ends when she sits down.",
+    "Shorten shot 2 so the camera pan isn't cut off.",
+    "Make shot 6 two seconds shorter.",
+    "Cut shot 8 entirely.",
+    "Slide shot 3 earlier by 6 frames."
+  ],
+  "retract": [
+    "Skip the fade for now.",
+    "Forget the trim on shot 5.",
+    "Fade shot 4 out. Actually no, leave it.",
+    "Trim the ending, though I'm not sure about it."
+  ]
+}

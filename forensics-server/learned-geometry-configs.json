@@ -1,0 +1,31 @@
+{
+ "schema": "forensic-learned-geometry-registry/v1",
+ "configs": {
+  "da3-base-images-only/v1": {
+   "id": "da3-base-images-only/v1",
+   "schema": "forensic-learned-geometry-config/v1",
+   "recipeId": "learned-geometry-da3-base/v1",
+   "condition": "images-only",
+   "views": {"min": 2, "max": 16},
+   "source": {"maxWidth": 640, "maxHeight": 480},
+   "processRes": 504,
+   "refViewStrategy": "first",
+   "provider": {"sourceCommit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4", "sourceArchiveSha256": "98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b", "weightsRevision": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e", "modelSha256": "e01067dc1659613083d9145a9a2547ccdbe6ccbbf83c4fe7b3e8a4e2bdae78b5", "modelBytes": 541518028, "configSha256": "5e34115ebc17bd2d8d43033c5f72e9446ac8833fd61d3fa160b7e67e0bb5b7b5", "configBytes": 1205},
+   "caps": {"deviceMemoryBytes": 12884901888, "wallSeconds": 600, "forwardPasses": 1, "retries": 0},
+   "approval": "Owner-approved caps (2026-12-11): at most 12 GiB device memory, at most 10 minutes per subset, one forward pass per subset, no retries; images only. Registration is not an approval to run: each governed run is queued by an explicit request."
+  },
+  "da3-base-smoke-synthetic/v1": {
+   "id": "da3-base-smoke-synthetic/v1",
+   "schema": "forensic-learned-geometry-config/v1",
+   "recipeId": "learned-geometry-da3-base/v1",
+   "condition": "images-only",
+   "views": {"min": 2, "max": 2},
+   "source": {"maxWidth": 160, "maxHeight": 120},
+   "processRes": 504,
+   "refViewStrategy": "first",
+   "provider": {"sourceCommit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4", "sourceArchiveSha256": "98aa2dd53ab44b96cef5190ae4841c6ae51797d099b784e08e12a1a55bd3a69b", "weightsRevision": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e", "modelSha256": "e01067dc1659613083d9145a9a2547ccdbe6ccbbf83c4fe7b3e8a4e2bdae78b5", "modelBytes": 541518028, "configSha256": "5e34115ebc17bd2d8d43033c5f72e9446ac8833fd61d3fa160b7e67e0bb5b7b5", "configBytes": 1205},
+   "caps": {"deviceMemoryBytes": 12884901888, "wallSeconds": 600, "forwardPasses": 1, "retries": 0},
+   "approval": "Engineering smoke only (owner, 2026-12-11): two synthetic photographs, one forward pass, inside the same caps. Not an evaluation."
+  }
+ }
+}

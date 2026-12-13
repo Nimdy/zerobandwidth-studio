@@ -1,0 +1,395 @@
+{
+  "1001": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "filename_prefix": "video/ltx25-ingredients-reference-only",
+      "format": "auto",
+      "codec": "auto",
+      "video": [
+        "1029",
+        0
+      ]
+    }
+  },
+  "1002": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "1003": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+    }
+  },
+  "1004": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+    }
+  },
+  "1005": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    }
+  },
+  "1006": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "frame_rate": [
+        "1011",
+        0
+      ],
+      "positive": [
+        "1007",
+        0
+      ],
+      "negative": [
+        "1008",
+        0
+      ]
+    }
+  },
+  "1007": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "1005",
+        0
+      ]
+    }
+  },
+  "1008": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "1005",
+        0
+      ]
+    }
+  },
+  "1009": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": [
+        "1013",
+        1
+      ]
+    }
+  },
+  "1011": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": [
+        "1014",
+        0
+      ]
+    }
+  },
+  "1012": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": [
+        "1015",
+        0
+      ]
+    }
+  },
+  "1013": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "1 + floor(a*b/8)*8",
+      "values.a": [
+        "1011",
+        0
+      ],
+      "values.b": [
+        "1012",
+        0
+      ]
+    }
+  },
+  "1014": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": 24
+    }
+  },
+  "1015": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": 5
+    }
+  },
+  "1016": {
+    "class_type": "EmptyLTXVLatentVideo",
+    "inputs": {
+      "width": 960,
+      "height": 544,
+      "length": [
+        "1009",
+        0
+      ],
+      "batch_size": 1
+    }
+  },
+  "1019": {
+    "class_type": "LTXVEmptyLatentAudio",
+    "inputs": {
+      "frames_number": [
+        "1009",
+        0
+      ],
+      "frame_rate": [
+        "1021",
+        0
+      ],
+      "batch_size": 1,
+      "audio_vae": [
+        "1003",
+        0
+      ]
+    }
+  },
+  "1020": {
+    "class_type": "LTXVConcatAVLatent",
+    "inputs": {
+      "video_latent": [
+        "2002",
+        2
+      ],
+      "audio_latent": [
+        "1019",
+        0
+      ]
+    }
+  },
+  "1021": {
+    "class_type": "LTXFloatToInt",
+    "inputs": {
+      "a": [
+        "1011",
+        0
+      ]
+    }
+  },
+  "1022": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "2001",
+        0
+      ],
+      "positive": [
+        "2002",
+        0
+      ],
+      "negative": [
+        "2002",
+        1
+      ]
+    }
+  },
+  "1023": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "1025",
+        0
+      ],
+      "guider": [
+        "1022",
+        0
+      ],
+      "sampler": [
+        "1024",
+        0
+      ],
+      "sigmas": [
+        "1027",
+        0
+      ],
+      "latent_image": [
+        "1020",
+        0
+      ]
+    }
+  },
+  "1024": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler_ancestral_cfg_pp"
+    }
+  },
+  "1025": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "1026": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "1023",
+        0
+      ]
+    }
+  },
+  "1027": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    }
+  },
+  "1028": {
+    "class_type": "LTXVAudioVAEDecode",
+    "inputs": {
+      "samples": [
+        "1026",
+        1
+      ],
+      "audio_vae": [
+        "1003",
+        0
+      ]
+    }
+  },
+  "1029": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "fps": [
+        "1011",
+        0
+      ],
+      "bit_depth": 8,
+      "images": [
+        "1030",
+        0
+      ],
+      "audio": [
+        "1028",
+        0
+      ]
+    }
+  },
+  "1030": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 128,
+      "temporal_overlap": 32,
+      "samples": [
+        "2003",
+        2
+      ],
+      "vae": [
+        "1004",
+        0
+      ]
+    }
+  },
+  "2000": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": ""
+    },
+    "_meta": {
+      "title": "Ingredients reference sheet"
+    }
+  },
+  "2001": {
+    "class_type": "LTXICLoRALoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1002",
+        0
+      ],
+      "lora_name": "ltx-2.5-22b-ic-lora-ingredients-0.9.safetensors",
+      "strength_model": 1.3
+    },
+    "_meta": {
+      "title": "Ingredients IC-LoRA (2.3 adapter on the 2.5 transformer)"
+    }
+  },
+  "2002": {
+    "class_type": "LTXAddVideoICLoRAGuide",
+    "inputs": {
+      "positive": [
+        "1006",
+        0
+      ],
+      "negative": [
+        "1006",
+        1
+      ],
+      "vae": [
+        "1004",
+        0
+      ],
+      "latent": [
+        "1016",
+        0
+      ],
+      "image": [
+        "2004",
+        0
+      ],
+      "frame_idx": 0,
+      "strength": 1,
+      "latent_downscale_factor": 1,
+      "crop": "disabled",
+      "use_tiled_encode": false,
+      "tile_size": 256,
+      "tile_overlap": 64
+    },
+    "_meta": {
+      "title": "Add reference-sheet guide"
+    }
+  },
+  "2003": {
+    "class_type": "LTXVCropGuides",
+    "inputs": {
+      "positive": [
+        "2002",
+        0
+      ],
+      "negative": [
+        "2002",
+        1
+      ],
+      "latent": [
+        "1026",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Crop the guide frames back out"
+    }
+  },
+  "2004": {
+    "class_type": "RepeatImageBatch",
+    "inputs": {
+      "image": [
+        "2000",
+        0
+      ],
+      "amount": [
+        "1009",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Repeat the reference sheet for the requested frame count"
+    }
+  }
+}

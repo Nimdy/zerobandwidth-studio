@@ -1,0 +1,610 @@
+{
+  "version": 2,
+  "about": "WHICH MACHINE RUNS EACH WORKFLOW PACKAGE. A package listed here runs only on the named first-party hardware profiles; every package not listed runs on every machine. The one source every gate, picker, default and Doctor reads, so the DGX Spark setup and the 5090 setup are two declared sets a conformance test checks (tests/hardware-workflow-conformance.test.mjs).",
+  "packages": {
+    "ltx25-i2v-two-stage-bf16": {
+      "template": "ltx25-i2v-two-stage-bf16.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The official BF16 LTX 2.5 transformer and Gemma exist only on the DGX Spark; the 5090 runs the INT8 two-stage package and never needs these files."
+    },
+    "flux2-klein-4b": {
+      "template": "flux2-klein-4b.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "A sketch comparison arm (#165) installed only on the DGX Spark; the 5090 draws sketches with Z-Image Turbo and never needs these files."
+    },
+    "flux2-klein-base-4b": {
+      "template": "flux2-klein-base-4b.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "A sketch comparison arm (#165) installed only on the DGX Spark; the 5090 draws sketches with Z-Image Turbo and never needs these files."
+    },
+    "z-image-base": {
+      "template": "z-image-base.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The sketch comparison's control arm (#165), installed only on the DGX Spark; the 5090 draws sketches with Z-Image Turbo and never needs this file."
+    },
+    "flux2-klein-4b-edit": {
+      "template": "flux2-klein-4b-edit.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The still arm of the klein comparison (#165), installed only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files."
+    },
+    "flux2-klein-4b-edit-two-reference": {
+      "template": "flux2-klein-4b-edit-two-reference.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The still arm of the klein comparison (#165), installed only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files."
+    },
+    "flux2-klein-base-4b-edit": {
+      "template": "flux2-klein-base-4b-edit.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The still arm of the klein comparison (#165), installed only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files."
+    },
+    "flux2-klein-base-4b-edit-two-reference": {
+      "template": "flux2-klein-base-4b-edit-two-reference.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The still arm of the klein comparison (#165), installed only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files."
+    },
+    "ltx25-ic-lora-deblur": {
+      "template": "ltx25-ic-lora-deblur.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Creative Lab Deblur IC-LoRA clip effect needs a Creative Lab LoRA installed only on the DGX Spark; the 5090 has no clip effects and never needs that file."
+    },
+    "ltx25-ic-lora-decompression": {
+      "template": "ltx25-ic-lora-decompression.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Creative Lab Decompression IC-LoRA clip effect needs a Creative Lab LoRA installed only on the DGX Spark; the 5090 has no clip effects and never needs that file."
+    },
+    "ltx25-ic-lora-colorization": {
+      "template": "ltx25-ic-lora-colorization.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Creative Lab Colorization IC-LoRA clip effect needs a Creative Lab LoRA installed only on the DGX Spark; the 5090 has no clip effects and never needs that file."
+    },
+    "ltx25-ic-lora-day-to-night": {
+      "template": "ltx25-ic-lora-day-to-night.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Creative Lab Day-To-Night IC-LoRA clip effect needs a Creative Lab LoRA installed only on the DGX Spark; the 5090 has no clip effects and never needs that file."
+    },
+    "ltx25-ic-lora-clean-plate": {
+      "template": "ltx25-ic-lora-clean-plate.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Creative Lab Clean-Plate IC-LoRA clip effect needs a Creative Lab LoRA installed only on the DGX Spark; the 5090 has no clip effects and never needs that file."
+    },
+    "ltx25-ic-lora-water-simulation": {
+      "template": "ltx25-ic-lora-water-simulation.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Creative Lab Water-Simulation IC-LoRA clip effect needs a Creative Lab LoRA installed only on the DGX Spark; the 5090 has no clip effects and never needs that file."
+    },
+    "ltx25-ic-lora-pixel-upscaler-x2": {
+      "template": "ltx25-ic-lora-pixel-upscaler-x2.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Creative Lab Pixel-Spatial-Upscaler x2 IC-LoRA clip effect needs a Creative Lab LoRA installed only on the DGX Spark; the 5090 has no clip effects and never needs that file."
+    },
+    "ltx25-i2v-cinemagraph": {
+      "template": "ltx25-i2v-cinemagraph.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Creative Lab Cinemagraph LoRA is installed only on the DGX Spark; the 5090 offers no Cinemagraph motion method and never needs that file."
+    },
+    "flux2-klein-4b-edit-three-reference": {
+      "template": "flux2-klein-4b-edit-three-reference.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The still arm of the klein comparison (#165), installed only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files."
+    },
+    "flux2-klein-base-4b-edit-three-reference": {
+      "template": "flux2-klein-base-4b-edit-three-reference.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The still arm of the klein comparison (#165), installed only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files."
+    },
+    "flux2-klein-base-4b-card": {
+      "template": "flux2-klein-base-4b-card.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The klein-base card revision (50 steps, CFG 4 from the FLUX.2-klein-base-4B model card; the edit graphs also resample references with lanczos like the vendor diffusers pipeline). It loads exactly the klein base weights, which exist only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files. Offered on the Spark beside the pinned 20-step graphs, not the default until the owner has seen the side-by-side."
+    },
+    "flux2-klein-base-4b-card-edit": {
+      "template": "flux2-klein-base-4b-card-edit.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The klein-base card revision (50 steps, CFG 4 from the FLUX.2-klein-base-4B model card; the edit graphs also resample references with lanczos like the vendor diffusers pipeline). It loads exactly the klein base weights, which exist only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files. Offered on the Spark beside the pinned 20-step graphs, not the default until the owner has seen the side-by-side."
+    },
+    "flux2-klein-base-4b-card-edit-two-reference": {
+      "template": "flux2-klein-base-4b-card-edit-two-reference.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The klein-base card revision (50 steps, CFG 4 from the FLUX.2-klein-base-4B model card; the edit graphs also resample references with lanczos like the vendor diffusers pipeline). It loads exactly the klein base weights, which exist only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files. Offered on the Spark beside the pinned 20-step graphs, not the default until the owner has seen the side-by-side."
+    },
+    "flux2-klein-base-4b-card-edit-three-reference": {
+      "template": "flux2-klein-base-4b-card-edit-three-reference.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The klein-base card revision (50 steps, CFG 4 from the FLUX.2-klein-base-4B model card; the edit graphs also resample references with lanczos like the vendor diffusers pipeline). It loads exactly the klein base weights, which exist only on the DGX Spark; the 5090 draws stills with Qwen-Image-Edit and Z-Image Turbo and never needs these files. Offered on the Spark beside the pinned 20-step graphs, not the default until the owner has seen the side-by-side."
+    },
+    "ltx25-i2v-bridge": {
+      "template": "ltx25-i2v-bridge.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "First-and-last-frame conditioning (#172), measured on the DGX Spark only. #172 requires each new package to be measured on BOTH machines before it is offered on either, and #147 walls off the 5090, so it is declared here rather than silently inheriting the 5090 set. It needs no model the two-stage lane does not already require.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-i2v-speed": {
+      "template": "ltx25-i2v-speed.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Lightricks' Slow Motion Control LoRA is installed and byte-verified on the Spark only, and the speed lane has never run anywhere. Scoped here until it is qualified, exactly as the Cinemagraph and Creative Lab adapters are.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-a2v": {
+      "template": "ltx25-a2v.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Audio-to-video: the project's song is encoded through the LTX 2.5 audio VAE and frozen through both stages, so the take is generated against the music. Measured on the DGX Spark only, and host-scoped there by the owner's 2026-09-22 decision that the 5090 is out of scope and \"measured on both machines\" is not a gate. The weights are the two-stage lane's own INT8 pair, which the 5090 also runs; the scope is about where this lane is measured and supported, not about a file the other machine lacks.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-i2v-two-stage-adapter": {
+      "template": "ltx25-i2v-two-stage-adapter.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The shot lane with one trained adapter (a LoRA trained and registered here, #181 Phase 9) on both guiders: a Film shot of a cast member with an available adapter renders here. Adapters are trained and registered on the DGX Spark only, and the 5090 swim lane is out of scope (owner, 2026-09-22).",
+      "offHost": "trained adapters are trained, registered and rendered on the DGX Spark only, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "qwen-image-edit-2511-project-keyframe": {
+      "template": "qwen-image-edit-2511-project-keyframe.json",
+      "profiles": [
+        "rtx5090",
+        "generic-nvidia"
+      ],
+      "why": "The owner's instruction, 2026-09-23: remove ALL Qwen from DGX pipelines. Qwen-Image-Edit is the 5090's still engine; the Spark has klein (flux2-klein / flux2-klein-base) and z-image, and the measured comparison on the Spark \u2014 same shot, same accepted direction \u2014 is Qwen 13.2 min a keyframe against klein base at 4 min 21 s, with better skin texture and a truer depth of field. The danger was always that Qwen is reached SILENTLY: a cast shot with no accepted still direction cannot enter the klein lane at all and falls through to Qwen regardless of the engine written on it. That cost hours on 2026-09-19 (thirty-odd keyframes across five arms) and again on 2026-09-23 (five cast shots of a 37-shot film, every shot carrying stillEngine: flux2-klein-base). Both found by eye, neither by a gate. Scoping is the structural fix: the Spark refuses every Qwen package by name. Other NVIDIA machines (generic-nvidia) keep the RTX 5090's configuration (the owner, 2026-09-28: \"the 5090 rigs and below stay with the 5090 configurations\").",
+      "offHost": "the owner took every Qwen-Image-Edit lane off the DGX Spark on 2026-09-23, where FLUX.2 klein draws instead (a decision, not a missing file)"
+    },
+    "qwen-image-edit-2511-project-keyframe-two-reference": {
+      "template": "qwen-image-edit-2511-project-keyframe-two-reference.json",
+      "profiles": [
+        "rtx5090",
+        "generic-nvidia"
+      ],
+      "why": "The owner's instruction, 2026-09-23: remove ALL Qwen from DGX pipelines. Qwen-Image-Edit is the 5090's still engine; the Spark has klein (flux2-klein / flux2-klein-base) and z-image, and the measured comparison on the Spark \u2014 same shot, same accepted direction \u2014 is Qwen 13.2 min a keyframe against klein base at 4 min 21 s, with better skin texture and a truer depth of field. The danger was always that Qwen is reached SILENTLY: a cast shot with no accepted still direction cannot enter the klein lane at all and falls through to Qwen regardless of the engine written on it. That cost hours on 2026-09-19 (thirty-odd keyframes across five arms) and again on 2026-09-23 (five cast shots of a 37-shot film, every shot carrying stillEngine: flux2-klein-base). Both found by eye, neither by a gate. Scoping is the structural fix: the Spark refuses every Qwen package by name. Other NVIDIA machines (generic-nvidia) keep the RTX 5090's configuration (the owner, 2026-09-28: \"the 5090 rigs and below stay with the 5090 configurations\").",
+      "offHost": "the owner took every Qwen-Image-Edit lane off the DGX Spark on 2026-09-23, where FLUX.2 klein draws instead (a decision, not a missing file)"
+    },
+    "qwen-image-edit": {
+      "template": "qwen-image-edit.json",
+      "profiles": [
+        "rtx5090",
+        "generic-nvidia"
+      ],
+      "why": "The owner's instruction, 2026-09-23: remove ALL Qwen from DGX pipelines. Qwen-Image-Edit is the 5090's still engine; the Spark has klein (flux2-klein / flux2-klein-base) and z-image, and the measured comparison on the Spark \u2014 same shot, same accepted direction \u2014 is Qwen 13.2 min a keyframe against klein base at 4 min 21 s, with better skin texture and a truer depth of field. The danger was always that Qwen is reached SILENTLY: a cast shot with no accepted still direction cannot enter the klein lane at all and falls through to Qwen regardless of the engine written on it. That cost hours on 2026-09-19 (thirty-odd keyframes across five arms) and again on 2026-09-23 (five cast shots of a 37-shot film, every shot carrying stillEngine: flux2-klein-base). Both found by eye, neither by a gate. Scoping is the structural fix: the Spark refuses every Qwen package by name. Other NVIDIA machines (generic-nvidia) keep the RTX 5090's configuration (the owner, 2026-09-28: \"the 5090 rigs and below stay with the 5090 configurations\").",
+      "offHost": "the owner took every Qwen-Image-Edit lane off the DGX Spark on 2026-09-23, where FLUX.2 klein draws instead (a decision, not a missing file)"
+    },
+    "qwen-image-edit-2511-official-full": {
+      "template": "qwen-image-edit-2511-official-full.json",
+      "profiles": [
+        "rtx5090",
+        "generic-nvidia"
+      ],
+      "why": "The owner's instruction, 2026-09-23: remove ALL Qwen from DGX pipelines. Qwen-Image-Edit is the 5090's still engine; the Spark has klein (flux2-klein / flux2-klein-base) and z-image, and the measured comparison on the Spark \u2014 same shot, same accepted direction \u2014 is Qwen 13.2 min a keyframe against klein base at 4 min 21 s, with better skin texture and a truer depth of field. The danger was always that Qwen is reached SILENTLY: a cast shot with no accepted still direction cannot enter the klein lane at all and falls through to Qwen regardless of the engine written on it. That cost hours on 2026-09-19 (thirty-odd keyframes across five arms) and again on 2026-09-23 (five cast shots of a 37-shot film, every shot carrying stillEngine: flux2-klein-base). Both found by eye, neither by a gate. Scoping is the structural fix: the Spark refuses every Qwen package by name. Other NVIDIA machines (generic-nvidia) keep the RTX 5090's configuration (the owner, 2026-09-28: \"the 5090 rigs and below stay with the 5090 configurations\").",
+      "offHost": "the owner took every Qwen-Image-Edit lane off the DGX Spark on 2026-09-23, where FLUX.2 klein draws instead (a decision, not a missing file)"
+    },
+    "qwen-image-edit-2511-official-full-two-reference": {
+      "template": "qwen-image-edit-2511-official-full-two-reference.json",
+      "profiles": [
+        "rtx5090",
+        "generic-nvidia"
+      ],
+      "why": "The owner's instruction, 2026-09-23: remove ALL Qwen from DGX pipelines. Qwen-Image-Edit is the 5090's still engine; the Spark has klein (flux2-klein / flux2-klein-base) and z-image, and the measured comparison on the Spark \u2014 same shot, same accepted direction \u2014 is Qwen 13.2 min a keyframe against klein base at 4 min 21 s, with better skin texture and a truer depth of field. The danger was always that Qwen is reached SILENTLY: a cast shot with no accepted still direction cannot enter the klein lane at all and falls through to Qwen regardless of the engine written on it. That cost hours on 2026-09-19 (thirty-odd keyframes across five arms) and again on 2026-09-23 (five cast shots of a 37-shot film, every shot carrying stillEngine: flux2-klein-base). Both found by eye, neither by a gate. Scoping is the structural fix: the Spark refuses every Qwen package by name. Other NVIDIA machines (generic-nvidia) keep the RTX 5090's configuration (the owner, 2026-09-28: \"the 5090 rigs and below stay with the 5090 configurations\").",
+      "offHost": "the owner took every Qwen-Image-Edit lane off the DGX Spark on 2026-09-23, where FLUX.2 klein draws instead (a decision, not a missing file)"
+    },
+    "qwen-image-edit-2511-official-full-three-reference": {
+      "template": "qwen-image-edit-2511-official-full-three-reference.json",
+      "profiles": [
+        "rtx5090",
+        "generic-nvidia"
+      ],
+      "why": "The owner's instruction, 2026-09-23: remove ALL Qwen from DGX pipelines. Qwen-Image-Edit is the 5090's still engine; the Spark has klein (flux2-klein / flux2-klein-base) and z-image, and the measured comparison on the Spark \u2014 same shot, same accepted direction \u2014 is Qwen 13.2 min a keyframe against klein base at 4 min 21 s, with better skin texture and a truer depth of field. The danger was always that Qwen is reached SILENTLY: a cast shot with no accepted still direction cannot enter the klein lane at all and falls through to Qwen regardless of the engine written on it. That cost hours on 2026-09-19 (thirty-odd keyframes across five arms) and again on 2026-09-23 (five cast shots of a 37-shot film, every shot carrying stillEngine: flux2-klein-base). Both found by eye, neither by a gate. Scoping is the structural fix: the Spark refuses every Qwen package by name. Other NVIDIA machines (generic-nvidia) keep the RTX 5090's configuration (the owner, 2026-09-28: \"the 5090 rigs and below stay with the 5090 configurations\").",
+      "offHost": "the owner took every Qwen-Image-Edit lane off the DGX Spark on 2026-09-23, where FLUX.2 klein draws instead (a decision, not a missing file)"
+    },
+    "ltx25-i2v-two-stage-crf12": {
+      "template": "ltx25-i2v-two-stage-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The DGX Spark's CRF-12 master encode of the default two-stage lane: the same graph with SaveVideo re-encoding H.264 at CRF 12 instead of x264's CRF-23 default. The RTX 5090 keeps ltx25-i2v-two-stage byte for byte and never selects this revision.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-i2v-bridge-crf12": {
+      "template": "ltx25-i2v-bridge-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The DGX Spark's CRF-12 master encode of the bridge (first-and-last frame) lane: the same graph with SaveVideo re-encoding H.264 at CRF 12 instead of x264's CRF-23 default. The RTX 5090 keeps ltx25-i2v-bridge byte for byte and never selects this revision.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-i2v-speed-crf12": {
+      "template": "ltx25-i2v-speed-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The DGX Spark's CRF-12 master encode of the slow-motion lane: the same graph with SaveVideo re-encoding H.264 at CRF 12 instead of x264's CRF-23 default. The RTX 5090 keeps ltx25-i2v-speed byte for byte and never selects this revision.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-a2v-crf12": {
+      "template": "ltx25-a2v-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The DGX Spark's CRF-12 master encode of the cut-to-the-song lane: the same graph with SaveVideo re-encoding H.264 at CRF 12 instead of x264's CRF-23 default. The RTX 5090 keeps ltx25-a2v byte for byte and never selects this revision.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-i2v-cinemagraph-crf12": {
+      "template": "ltx25-i2v-cinemagraph-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The DGX Spark's CRF-12 master encode of the Cinemagraph lane: the same graph with SaveVideo re-encoding H.264 at CRF 12 instead of x264's CRF-23 default. The RTX 5090 keeps ltx25-i2v-cinemagraph byte for byte and never selects this revision.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-i2v-two-stage-temporal-crf12": {
+      "template": "ltx25-i2v-two-stage-temporal-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The DGX Spark's CRF-12 master encode of the temporal 2x lane: the same graph with SaveVideo re-encoding H.264 at CRF 12 instead of x264's CRF-23 default. The RTX 5090 keeps ltx25-i2v-two-stage-temporal byte for byte and never selects this revision.",
+      "offHost": "it is measured and supported on the DGX Spark, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-i2v-two-stage-adapter-crf12": {
+      "template": "ltx25-i2v-two-stage-adapter-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The DGX Spark's CRF-12 master encode of the trained-adapter shot lane (2026-11-20): the same graph with SaveVideo re-encoding H.264 at CRF 12 instead of x264's CRF-23 default, so an adapter shot saves like the two-stage shots of its film on the opted-in Spark. Its lane is Spark-only too; the 5090 swim lane is out of scope.",
+      "offHost": "trained adapters are trained, registered and rendered on the DGX Spark only, and the RTX 5090 keeps its own lane (a scope, not a missing file)"
+    },
+    "ltx25-ic-lora-deblur-crf12": {
+      "template": "ltx25-ic-lora-deblur-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The CRF-12 master encode of the Creative Lab deblur IC-LoRA clip effect, whose LoRA is installed only on the DGX Spark; the 5090 has no clip effects and never needs it."
+    },
+    "ltx25-ic-lora-decompression-crf12": {
+      "template": "ltx25-ic-lora-decompression-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The CRF-12 master encode of the Creative Lab decompression IC-LoRA clip effect, whose LoRA is installed only on the DGX Spark; the 5090 has no clip effects and never needs it."
+    },
+    "ltx25-ic-lora-colorization-crf12": {
+      "template": "ltx25-ic-lora-colorization-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The CRF-12 master encode of the Creative Lab colorization IC-LoRA clip effect, whose LoRA is installed only on the DGX Spark; the 5090 has no clip effects and never needs it."
+    },
+    "ltx25-ic-lora-day-to-night-crf12": {
+      "template": "ltx25-ic-lora-day-to-night-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The CRF-12 master encode of the Creative Lab day-to-night IC-LoRA clip effect, whose LoRA is installed only on the DGX Spark; the 5090 has no clip effects and never needs it."
+    },
+    "ltx25-ic-lora-clean-plate-crf12": {
+      "template": "ltx25-ic-lora-clean-plate-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The CRF-12 master encode of the Creative Lab clean-plate IC-LoRA clip effect, whose LoRA is installed only on the DGX Spark; the 5090 has no clip effects and never needs it."
+    },
+    "ltx25-ic-lora-water-simulation-crf12": {
+      "template": "ltx25-ic-lora-water-simulation-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The CRF-12 master encode of the Creative Lab water-simulation IC-LoRA clip effect, whose LoRA is installed only on the DGX Spark; the 5090 has no clip effects and never needs it."
+    },
+    "ltx25-ic-lora-pixel-upscaler-x2-crf12": {
+      "template": "ltx25-ic-lora-pixel-upscaler-x2-crf12.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The CRF-12 master encode of the Creative Lab pixel-upscaler-x2 IC-LoRA clip effect, whose LoRA is installed only on the DGX Spark; the 5090 has no clip effects and never needs it."
+    },
+    "ltx25-lab-i2v-two-stage": {
+      "template": "ltx25-lab-i2v-two-stage.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's image-to-video fork of the two-stage lane, with its quality levers as Declared Slots; the Lab is a DGX Spark tool and the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-i2v-two-stage-bf16": {
+      "template": "ltx25-lab-i2v-two-stage-bf16.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's BF16 image-to-video fork; the BF16 LTX transformer and Gemma exist only on the DGX Spark."
+    },
+    "ltx25-lab-pixel-upscaler-x2": {
+      "template": "ltx25-lab-pixel-upscaler-x2.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's x2 upscaler (10-bit windows) loads the Creative Lab pixel-upscaler IC-LoRA, installed only on the DGX Spark; the 5090 has no clip effects and never needs it."
+    },
+    "ltx25-lab-retake": {
+      "template": "ltx25-lab-retake.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's retake (one stretch of a clip regenerated) runs one full-size LTX 2.5 pass over the whole clip and is offered by the Lab alone, which runs on the DGX Spark; the 5090 swimlane is not touched."
+    },
+    "ltx25-lab-extend": {
+      "template": "ltx25-lab-extend.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's extend (new seconds after a clip's last frame) runs one full-size LTX 2.5 pass over the clip's last seconds and the new ones and is offered by the Lab alone, which runs on the DGX Spark; the 5090 swimlane is not touched."
+    },
+    "ltx25-extend": {
+      "template": "ltx25-extend.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Making a shot's take longer is the R&D Lab's measured Extend graph, one full-size LTX 2.5 distilled pass over the clip's last seconds and the new ones; it runs where that graph was measured, the DGX Spark, and the 5090 swimlane is not touched (owner, 2026-09-22)."
+    },
+    "ltx25-retake": {
+      "template": "ltx25-retake.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Retaking a stretch of a shot's take is the R&D Lab's measured Retake graph, one full-size LTX 2.5 distilled pass over the whole clip; it runs where that graph was measured, the DGX Spark, and the 5090 swimlane is not touched (owner, 2026-09-22)."
+    },
+    "ltx25-lab-t2v-two-stage": {
+      "template": "ltx25-lab-t2v-two-stage.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's text-to-video fork (the vendor's bypass switch); the Lab is a DGX Spark tool and the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-t2v-two-stage-bf16": {
+      "template": "ltx25-lab-t2v-two-stage-bf16.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's BF16 text-to-video fork; the BF16 LTX transformer and Gemma exist only on the DGX Spark."
+    },
+    "ltx25-lab-dev-i2v-two-stage": {
+      "template": "ltx25-lab-dev-i2v-two-stage.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "R&D Lab dev (guided) fork; the dev transformer and distilled LoRA are installed only on the DGX Spark (models.tsv group ltx25-dev)"
+    },
+    "ltx25-lab-dev-t2v-two-stage": {
+      "template": "ltx25-lab-dev-t2v-two-stage.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "R&D Lab dev (guided) fork; the dev transformer and distilled LoRA are installed only on the DGX Spark (models.tsv group ltx25-dev)"
+    },
+    "ltx25-lab-prism-i2v-two-stage": {
+      "template": "ltx25-lab-prism-i2v-two-stage.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's Counterfactual Prism on the image-to-video fork: its guiders are the cockpit-taps node pack, which studio-ensure installs only into the DGX Spark's ComfyUI, and the Lab is a DGX Spark tool (owner, 2026-09-22 and 2026-09-27)."
+    },
+    "ltx25-lab-prism-i2v-two-stage-breaktest": {
+      "template": "ltx25-lab-prism-i2v-two-stage-breaktest.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Prism's parity-gate break-test (the real pass batched on purpose); it needs the cockpit-taps node pack, installed only on the DGX Spark, and exists only to prove the gate can fail there."
+    },
+    "ltx25-lab-prism-a2v": {
+      "template": "ltx25-lab-prism-a2v.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's Counterfactual Prism on the audio-to-video lane: cockpit-taps is installed only into the DGX Spark's ComfyUI, and ltx25-a2v itself runs only there."
+    },
+    "ltx25-lab-prism-a2v-breaktest": {
+      "template": "ltx25-lab-prism-a2v-breaktest.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The Prism's audio-to-video parity-gate break-test (the real pass batched on purpose); it needs the cockpit-taps node pack, installed only on the DGX Spark, and exists only to prove the a2v lane's gate can fail there."
+    },
+    "ltx25-lab-i2v-two-stage-adapter": {
+      "template": "ltx25-lab-i2v-two-stage-adapter.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's image-to-video fork with one registered adapter (a LoRA trained here, #181) on both guiders; adapters are trained and registered on the DGX Spark, the Lab is a DGX Spark tool, and the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-i2v-two-stage-bf16-adapter": {
+      "template": "ltx25-lab-i2v-two-stage-bf16-adapter.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The BF16 twin of the R&D Lab's adapter fork; the BF16 LTX transformer and Gemma exist only on the DGX Spark."
+    },
+    "ltx25-lab-t2v-two-stage-adapter": {
+      "template": "ltx25-lab-t2v-two-stage-adapter.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's text-to-video fork with one registered adapter (a LoRA trained here, #181) on both guiders; adapters are trained and registered on the DGX Spark, the Lab is a DGX Spark tool, and the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-t2v-two-stage-bf16-adapter": {
+      "template": "ltx25-lab-t2v-two-stage-bf16-adapter.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The BF16 twin of the R&D Lab's text-to-video adapter fork; the BF16 LTX transformer and Gemma exist only on the DGX Spark."
+    },
+    "ltx25-lab-dev-t2v-two-stage-adapter": {
+      "template": "ltx25-lab-dev-t2v-two-stage-adapter.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's dev (guided) text-to-video fork with one registered adapter, where an adapter trained on the dev transformer is judged; the dev transformer and distilled LoRA are installed only on the DGX Spark (models.tsv group ltx25-dev), and adapters are trained and registered there."
+    },
+    "ltx25-lab-i2v-multishot-2": {
+      "template": "ltx25-lab-i2v-multishot-2.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's native multi-shot take (2026-12-09): the production first-and-last bridge with each shot's still written in place at its start frame. Offered by the Lab alone, which runs on the DGX Spark; unmeasured; the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-i2v-multishot-3": {
+      "template": "ltx25-lab-i2v-multishot-3.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's native multi-shot take, three shots (2026-12-09): the production first-and-last bridge with each shot's still written in place at its start frame. Offered by the Lab alone, which runs on the DGX Spark; unmeasured; the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-i2v-multishot-4": {
+      "template": "ltx25-lab-i2v-multishot-4.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's native multi-shot take, four shots (2026-12-09): the production first-and-last bridge with each shot's still written in place at its start frame. Offered by the Lab alone, which runs on the DGX Spark; unmeasured; the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-a2v-modality": {
+      "template": "ltx25-lab-a2v-modality.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's audio-to-video fork with ComfyUI v0.45's core cross-modal (modality) guidance on stage 1, Lightricks' documented lip-sync control (lip-sync U4, 2026-11-23). Its parent ltx25-a2v is measured and supported on the DGX Spark only, the node exists only in the Spark's ComfyUI v0.45 build, the Lab is a DGX Spark tool, and the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-a2v-adapter": {
+      "template": "ltx25-lab-a2v-adapter.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The R&D Lab's audio-to-video fork with one registered adapter (a LoRA trained here, #181) on both guiders, so a supplied line can be spoken by a character with a trained adapter (lip-sync U5, 2026-11-23). Adapters are trained and registered on the DGX Spark, its parent ltx25-a2v runs only there, and the 5090 swim lane is out of scope (owner, 2026-09-22)."
+    },
+    "ltx25-lab-prism-t2v-two-stage": {
+      "template": "ltx25-lab-prism-t2v-two-stage.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Lab-only text-to-video Prism observation. Uses the pinned Spark LTX stack; each lane requires its own parity proof."
+    },
+    "ltx25-lab-prism-t2v-two-stage-breaktest": {
+      "template": "ltx25-lab-prism-t2v-two-stage-breaktest.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Lab-only text-to-video Prism observation. Uses the pinned Spark LTX stack; each lane requires its own parity proof."
+    },
+    "ltx25-lab-prism-t2v-two-stage-adapter": {
+      "template": "ltx25-lab-prism-t2v-two-stage-adapter.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Lab-only text-to-video Prism observation. Uses the pinned Spark LTX stack and a registered per-Run adapter; each lane requires its own parity proof."
+    },
+    "ltx25-lab-prism-t2v-two-stage-adapter-breaktest": {
+      "template": "ltx25-lab-prism-t2v-two-stage-adapter-breaktest.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Lab-only text-to-video Prism observation. Uses the pinned Spark LTX stack and a registered per-Run adapter; each lane requires its own parity proof."
+    },
+    "ltx25-lab-prism-attention-t2v-adapter-v1": {
+      "template": "ltx25-lab-prism-attention-t2v-adapter-v1.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Explicit sparse picture-to-text attention research with registered adapter and separately pinned sidecar; DGX only, no inherited Prism parity."
+    },
+    "ltx25-lab-prism-attention-t2v-adapter-v2": {
+      "template": "ltx25-lab-prism-attention-t2v-adapter-v2.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Explicit sparse picture-to-text attention research with registered adapter and separately pinned sidecar; DGX only, no inherited Prism parity."
+    },
+    "ltx25-lab-prism-attention-t2v-adapter-v3": {
+      "template": "ltx25-lab-prism-attention-t2v-adapter-v3.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Explicit sparse picture-to-text attention research with registered adapter and separately pinned sidecar; DGX only, no inherited Prism parity."
+    },
+    "ltx25-lab-prism-attention-t2v-adapter-v4": {
+      "template": "ltx25-lab-prism-attention-t2v-adapter-v4.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "Explicit sparse picture-to-text attention research with registered adapter and separately pinned sidecar; DGX only, no inherited Prism parity."
+    },
+    "ltx25-lab-prism-attention-t2v-adapter-v1-comfy-v045": {
+      "template": "ltx25-lab-prism-attention-t2v-adapter-v1-comfy-v045.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The v1 sparse attention instrument expecting its ComfyUI v0.45.0 port and the v0.45.0 cockpit-taps; DGX only, no inherited Prism parity."
+    },
+    "ltx25-lab-prism-attention-t2v-adapter-v2-comfy-v045": {
+      "template": "ltx25-lab-prism-attention-t2v-adapter-v2-comfy-v045.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The v2 sparse attention instrument expecting its ComfyUI v0.45.0 port and the v0.45.0 cockpit-taps; DGX only, no inherited Prism parity."
+    },
+    "ltx25-lab-prism-attention-t2v-adapter-v3-comfy-v045": {
+      "template": "ltx25-lab-prism-attention-t2v-adapter-v3-comfy-v045.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The v3 sparse attention instrument expecting its ComfyUI v0.45.0 port and the v0.45.0 cockpit-taps; DGX only, no inherited Prism parity."
+    },
+    "ltx25-lab-prism-attention-t2v-adapter-v4-comfy-v045": {
+      "template": "ltx25-lab-prism-attention-t2v-adapter-v4-comfy-v045.json",
+      "profiles": [
+        "dgx-spark"
+      ],
+      "why": "The v4 sparse attention instrument expecting its ComfyUI v0.45.0 port and the v0.45.0 cockpit-taps; DGX only, no inherited Prism parity."
+    }
+  }
+}

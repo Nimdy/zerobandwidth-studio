@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-s16-mono-smooth.selected",
+  "recipe": "wav-s16-mono-smooth",
+  "description": "s16 mono, 3,000 frames: a slow triangle (period 400) plus ±1 noise",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    3930,
+    2674,
+    1181,
+    1760,
+    1206
+  ],
+  "source_bytes": 6044,
+  "source_sha256": "22e86c49638bd5cc51302441e33c3ae490f195c8910ced97a1c7abdd6761d195",
+  "candidate_index": 2,
+  "candidate_name": "delta",
+  "sampled_bytes": 6044,
+  "adapter_mode": "adapted",
+  "stream_bytes": 6063,
+  "stream_sha256": "e8889b5974b212fb8b419b1f8b8070c1155ec6e356efc260b074e230010f9469",
+  "file_bytes": 1969,
+  "file_sha256": "d77f448e6a75e5564184df15977dd847cb9688c211dccb13f30d37ed6652ced7"
+}

@@ -1,0 +1,1345 @@
+{
+ "createdAt": "2026-11-11T19:22:04.748Z",
+ "finishedAt": "2026-11-11T19:25:10.309Z",
+ "floors": {
+  "engine": "ltx",
+  "engineMinFreeBytes": 25769803776,
+  "engineRule": "the dgx-spark profile's LTX floor",
+  "hostMinAvailableGb": 12,
+  "hostRule": "HOST_MIN_AVAILABLE_GB, set by COCKPIT_RENDER_MIN_AVAILABLE_GB when present: below it a load waits",
+  "note": "The guardian's floors as this build computes them for this Run's load; they are not a record of what the build of the Run's day enforced.",
+  "profile": "dgx-spark"
+ },
+ "manifest": {
+  "artifacts": [
+   {
+    "byteLength": 21504034224,
+    "file": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+    "nodeIds": [
+     "1002"
+    ],
+    "role": "ltx-transformer",
+    "sha256": "c4279eeff115cbeaca494bd2183e7d768c38fe85a184dc6afbb7159157c44334"
+   },
+   {
+    "byteLength": 995778752,
+    "file": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+    "nodeIds": [
+     "1104"
+    ],
+    "role": "latent-spatial-upscaler",
+    "sha256": "eb5a71fe4068ee87ccdb1c3aa635e547ca76bd2d30ae20ae889f2c325c0677e8"
+   },
+   {
+    "byteLength": 15372969374,
+    "file": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+    "nodeIds": [
+     "1005"
+    ],
+    "role": "text-encoder",
+    "sha256": "6ce688a0aa98a5fa36a9f1e6c3f42152a498cc2b53ee8c15674c64244f91487f"
+   },
+   {
+    "byteLength": 364866540,
+    "file": "ltx-2.5-audio-vae-bf16.safetensors",
+    "nodeIds": [
+     "1003"
+    ],
+    "role": "audio-vae",
+    "sha256": "c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5"
+   },
+   {
+    "byteLength": 1472223346,
+    "file": "ltx-2.5-video-vae-bf16.safetensors",
+    "nodeIds": [
+     "1004"
+    ],
+    "role": "video-vae",
+    "sha256": "847e14ca7f3355debca0cea4eaa24ac0fbcdf0061da054ac89ca638a869ddba3"
+   },
+   {
+    "byteLength": 327318439,
+    "file": "27f4f7ba552d3bf7273dd817291123a5934f17e7698ca9cd8945b079a5358393.safetensors",
+    "nodeIds": [
+     "2201"
+    ],
+    "role": "subject-adapter",
+    "sha256": "27f4f7ba552d3bf7273dd817291123a5934f17e7698ca9cd8945b079a5358393"
+   }
+  ],
+  "sha256": "3d021426818ecb3037a6589c626790cf7fc46395a8e8022ee57267402e386cec",
+  "totalBytes": 40037190675
+ },
+ "memoryPolicy": {
+  "argv": "--listen 127.0.0.1 --port 8188 --disable-cuda-malloc --gpu-only --enable-cors-header http://localhost:3000",
+  "id": "studio"
+ },
+ "mode": "t2v",
+ "model": {
+  "bindings": [
+   {
+    "slot": "prompt",
+    "value": "zbacceptance A small luminous glass sphere floating above a dark reflective surface, gentle blue light, slow camera movement."
+   },
+   {
+    "slot": "negativePrompt",
+    "value": ""
+   },
+   {
+    "slot": "seed",
+    "value": 424242
+   },
+   {
+    "slot": "width",
+    "value": 768
+   },
+   {
+    "slot": "height",
+    "value": 448
+   },
+   {
+    "slot": "durationSeconds",
+    "value": 3
+   },
+   {
+    "slot": "fps",
+    "value": 24
+   },
+   {
+    "slot": "stage2Ladder",
+    "value": "0.85, 0.7250, 0.4219, 0.0"
+   },
+   {
+    "slot": "stage2Seed",
+    "value": 42
+   },
+   {
+    "slot": "stage2Sampler",
+    "value": "euler_ancestral"
+   },
+   {
+    "slot": "saveCrf",
+    "value": 23
+   },
+   {
+    "slot": "bitDepth",
+    "value": 8
+   },
+   {
+    "slot": "outputPrefix",
+    "value": "video/lab/8f690971-d422-483b-ac01-9561bc186793"
+   },
+   {
+    "slot": "adapter",
+    "value": "cockpit/27f4f7ba552d3bf7273dd817291123a5934f17e7698ca9cd8945b079a5358393.safetensors"
+   },
+   {
+    "slot": "adapterStrength",
+    "value": 0
+   },
+   {
+    "slot": "prismArmDeaf",
+    "value": 0
+   },
+   {
+    "slot": "prismArmMute",
+    "value": 0
+   },
+   {
+    "slot": "prismArmUnprompted",
+    "value": 0
+   },
+   {
+    "slot": "prismArmNegative",
+    "value": 0
+   },
+   {
+    "slot": "prismArmProbe",
+    "value": 0
+   },
+   {
+    "slot": "attentionSpans",
+    "value": "[{\"text\": \"sphere\", \"startUtf16\": 36, \"endUtf16\": 42}, {\"text\": \"light\", \"startUtf16\": 97, \"endUtf16\": 102}]"
+   },
+   {
+    "slot": "attentionStage1Block",
+    "value": 29
+   },
+   {
+    "slot": "attentionStage1Callback",
+    "value": 2
+   },
+   {
+    "slot": "attentionStage1Rows",
+    "value": "[0, 7, 120]"
+   },
+   {
+    "slot": "attentionStage2Block",
+    "value": 29
+   },
+   {
+    "slot": "attentionStage2Callback",
+    "value": 1
+   },
+   {
+    "slot": "attentionStage2Rows",
+    "value": "[8, 64]"
+   }
+  ],
+  "createVideo": {
+   "bitDepth": 8,
+   "fps": 24,
+   "nodeId": "1029"
+  },
+  "decode": {
+   "classType": "VAEDecodeTiled",
+   "id": "1030",
+   "links": {
+    "samples": {
+     "node": "1112",
+     "slot": 0
+    },
+    "vae": {
+     "node": "1004",
+     "slot": 0
+    }
+   },
+   "literals": {
+    "overlap": 64,
+    "temporal_overlap": 16,
+    "temporal_size": 64,
+    "tile_size": 512
+   },
+   "title": null
+  },
+  "frames": 73,
+  "graphSha256": "6cd319411c93d8066a918b6b6fffc6eccd86952d4db05b230500337138958b08",
+  "graphSource": "executed",
+  "nodes": [
+   {
+    "classType": "EmptyImage",
+    "id": "1000",
+    "links": {},
+    "literals": {
+     "batch_size": 1,
+     "color": 0,
+     "height": 64,
+     "width": 64
+    },
+    "title": null
+   },
+   {
+    "classType": "SaveVideo",
+    "id": "1001",
+    "links": {
+     "video": {
+      "node": "1029",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "codec": "h264",
+     "codec.encoding": "re-encode",
+     "codec.encoding.crf": 23,
+     "filename_prefix": "video/lab/8f690971-d422-483b-ac01-9561bc186793",
+     "format": "auto"
+    },
+    "title": null
+   },
+   {
+    "classType": "UNETLoader",
+    "id": "1002",
+    "links": {},
+    "literals": {
+     "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+     "weight_dtype": "default"
+    },
+    "title": null
+   },
+   {
+    "classType": "VAELoader",
+    "id": "1003",
+    "links": {},
+    "literals": {
+     "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+    },
+    "title": null
+   },
+   {
+    "classType": "VAELoader",
+    "id": "1004",
+    "links": {},
+    "literals": {
+     "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+    },
+    "title": null
+   },
+   {
+    "classType": "CLIPLoader",
+    "id": "1005",
+    "links": {},
+    "literals": {
+     "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+     "device": "default",
+     "type": "ltxv"
+    },
+    "title": null
+   },
+   {
+    "classType": "CockpitAttentionConditioningV4",
+    "id": "1006",
+    "links": {
+     "frame_rate": {
+      "node": "1011",
+      "slot": 0
+     },
+     "negative": {
+      "node": "1008",
+      "slot": 0
+     },
+     "positive": {
+      "node": "1007",
+      "slot": 0
+     },
+     "ticket": {
+      "node": "1007",
+      "slot": 1
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "CockpitAttentionEncodeV4",
+    "id": "1007",
+    "links": {
+     "clip": {
+      "node": "1005",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "spans_json": "[{\"text\": \"sphere\", \"startUtf16\": 36, \"endUtf16\": 42}, {\"text\": \"light\", \"startUtf16\": 97, \"endUtf16\": 102}]",
+     "text": "zbacceptance A small luminous glass sphere floating above a dark reflective surface, gentle blue light, slow camera movement."
+    },
+    "title": null
+   },
+   {
+    "classType": "CLIPTextEncode",
+    "id": "1008",
+    "links": {
+     "clip": {
+      "node": "1005",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "text": ""
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveInt",
+    "id": "1009",
+    "links": {
+     "value": {
+      "node": "1013",
+      "slot": 1
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "ResizeImageMaskNode",
+    "id": "1010",
+    "links": {
+     "input": {
+      "node": "1000",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "resize_type": "scale longer dimension",
+     "resize_type.longer_size": 1536,
+     "scale_method": "lanczos"
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveFloat",
+    "id": "1011",
+    "links": {
+     "value": {
+      "node": "1014",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "PrimitiveFloat",
+    "id": "1012",
+    "links": {
+     "value": {
+      "node": "1015",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "ComfyMathExpression",
+    "id": "1013",
+    "links": {
+     "values.a": {
+      "node": "1011",
+      "slot": 0
+     },
+     "values.b": {
+      "node": "1012",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expression": "1 + floor(a*b/8)*8"
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveFloat",
+    "id": "1014",
+    "links": {},
+    "literals": {
+     "value": 24
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveFloat",
+    "id": "1015",
+    "links": {},
+    "literals": {
+     "value": 3
+    },
+    "title": null
+   },
+   {
+    "classType": "EmptyLTXVLatentVideo",
+    "id": "1016",
+    "links": {
+     "height": {
+      "node": "1103",
+      "slot": 1
+     },
+     "length": {
+      "node": "1009",
+      "slot": 0
+     },
+     "width": {
+      "node": "1102",
+      "slot": 1
+     }
+    },
+    "literals": {
+     "batch_size": 1
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVImgToVideoInplace",
+    "id": "1017",
+    "links": {
+     "image": {
+      "node": "1018",
+      "slot": 0
+     },
+     "latent": {
+      "node": "1016",
+      "slot": 0
+     },
+     "vae": {
+      "node": "1004",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "bypass": true,
+     "strength": 0.7
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVPreprocess",
+    "id": "1018",
+    "links": {
+     "image": {
+      "node": "1010",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "img_compression": 18
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVEmptyLatentAudio",
+    "id": "1019",
+    "links": {
+     "audio_vae": {
+      "node": "1003",
+      "slot": 0
+     },
+     "frame_rate": {
+      "node": "1021",
+      "slot": 0
+     },
+     "frames_number": {
+      "node": "1009",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "batch_size": 1
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVConcatAVLatent",
+    "id": "1020",
+    "links": {
+     "audio_latent": {
+      "node": "1019",
+      "slot": 0
+     },
+     "video_latent": {
+      "node": "1017",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "LTXFloatToInt",
+    "id": "1021",
+    "links": {
+     "a": {
+      "node": "1011",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "CockpitAttentionGuiderV4",
+    "id": "1022",
+    "links": {
+     "arm_deaf": {
+      "node": "1215",
+      "slot": 2
+     },
+     "arm_mute": {
+      "node": "1216",
+      "slot": 2
+     },
+     "arm_negative": {
+      "node": "1218",
+      "slot": 2
+     },
+     "arm_probe": {
+      "node": "1219",
+      "slot": 2
+     },
+     "arm_unprompted": {
+      "node": "1217",
+      "slot": 2
+     },
+     "model": {
+      "node": "2201",
+      "slot": 0
+     },
+     "negative": {
+      "node": "1006",
+      "slot": 1
+     },
+     "positive": {
+      "node": "1006",
+      "slot": 0
+     },
+     "ticket": {
+      "node": "1007",
+      "slot": 1
+     },
+     "unprompted": {
+      "node": "1221",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "block_index": 29,
+     "callback_index": 2,
+     "cfg": 1,
+     "label": "stage1",
+     "probe_blocks": "29",
+     "query_rows_json": "[0, 7, 120]",
+     "real_pass": "alone",
+     "record_real": true
+    },
+    "title": null
+   },
+   {
+    "classType": "SamplerCustomAdvanced",
+    "id": "1023",
+    "links": {
+     "guider": {
+      "node": "1201",
+      "slot": 0
+     },
+     "latent_image": {
+      "node": "1020",
+      "slot": 0
+     },
+     "noise": {
+      "node": "1025",
+      "slot": 0
+     },
+     "sampler": {
+      "node": "1024",
+      "slot": 0
+     },
+     "sigmas": {
+      "node": "1027",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "KSamplerSelect",
+    "id": "1024",
+    "links": {},
+    "literals": {
+     "sampler_name": "euler_ancestral"
+    },
+    "title": null
+   },
+   {
+    "classType": "RandomNoise",
+    "id": "1025",
+    "links": {},
+    "literals": {
+     "noise_seed": 424242
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVSeparateAVLatent",
+    "id": "1026",
+    "links": {
+     "av_latent": {
+      "node": "1023",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "ManualSigmas",
+    "id": "1027",
+    "links": {},
+    "literals": {
+     "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVAudioVAEDecode",
+    "id": "1028",
+    "links": {
+     "audio_vae": {
+      "node": "1003",
+      "slot": 0
+     },
+     "samples": {
+      "node": "1112",
+      "slot": 1
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "CreateVideo",
+    "id": "1029",
+    "links": {
+     "audio": {
+      "node": "1028",
+      "slot": 0
+     },
+     "fps": {
+      "node": "1011",
+      "slot": 0
+     },
+     "images": {
+      "node": "1030",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "bit_depth": 8
+    },
+    "title": null
+   },
+   {
+    "classType": "VAEDecodeTiled",
+    "id": "1030",
+    "links": {
+     "samples": {
+      "node": "1112",
+      "slot": 0
+     },
+     "vae": {
+      "node": "1004",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "overlap": 64,
+     "temporal_overlap": 16,
+     "temporal_size": 64,
+     "tile_size": 512
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveInt",
+    "id": "1100",
+    "links": {},
+    "literals": {
+     "value": 768
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveInt",
+    "id": "1101",
+    "links": {},
+    "literals": {
+     "value": 448
+    },
+    "title": null
+   },
+   {
+    "classType": "ComfyMathExpression",
+    "id": "1102",
+    "links": {
+     "values.a": {
+      "node": "1100",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expression": "a/2"
+    },
+    "title": null
+   },
+   {
+    "classType": "ComfyMathExpression",
+    "id": "1103",
+    "links": {
+     "values.a": {
+      "node": "1101",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expression": "a/2"
+    },
+    "title": null
+   },
+   {
+    "classType": "LatentUpscaleModelLoader",
+    "id": "1104",
+    "links": {},
+    "literals": {
+     "model_name": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVLatentUpsampler",
+    "id": "1105",
+    "links": {
+     "samples": {
+      "node": "1026",
+      "slot": 0
+     },
+     "upscale_model": {
+      "node": "1104",
+      "slot": 0
+     },
+     "vae": {
+      "node": "1004",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "LTXVImgToVideoInplace",
+    "id": "1106",
+    "links": {
+     "image": {
+      "node": "1018",
+      "slot": 0
+     },
+     "latent": {
+      "node": "1105",
+      "slot": 0
+     },
+     "vae": {
+      "node": "1004",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "bypass": true,
+     "strength": 1
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVConcatAVLatent",
+    "id": "1107",
+    "links": {
+     "audio_latent": {
+      "node": "1026",
+      "slot": 1
+     },
+     "video_latent": {
+      "node": "1106",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "ManualSigmas",
+    "id": "1108",
+    "links": {},
+    "literals": {
+     "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+    },
+    "title": null
+   },
+   {
+    "classType": "RandomNoise",
+    "id": "1109",
+    "links": {},
+    "literals": {
+     "noise_seed": 42
+    },
+    "title": null
+   },
+   {
+    "classType": "CockpitAttentionGuiderV4",
+    "id": "1110",
+    "links": {
+     "arm_deaf": {
+      "node": "1215",
+      "slot": 2
+     },
+     "arm_mute": {
+      "node": "1216",
+      "slot": 2
+     },
+     "arm_negative": {
+      "node": "1218",
+      "slot": 2
+     },
+     "arm_probe": {
+      "node": "1219",
+      "slot": 2
+     },
+     "arm_unprompted": {
+      "node": "1217",
+      "slot": 2
+     },
+     "model": {
+      "node": "2201",
+      "slot": 0
+     },
+     "negative": {
+      "node": "1006",
+      "slot": 1
+     },
+     "positive": {
+      "node": "1006",
+      "slot": 0
+     },
+     "ticket": {
+      "node": "1007",
+      "slot": 1
+     },
+     "unprompted": {
+      "node": "1221",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "block_index": 29,
+     "callback_index": 1,
+     "cfg": 1,
+     "label": "stage2",
+     "probe_blocks": "29",
+     "query_rows_json": "[8, 64]",
+     "real_pass": "alone",
+     "record_real": true
+    },
+    "title": null
+   },
+   {
+    "classType": "SamplerCustomAdvanced",
+    "id": "1111",
+    "links": {
+     "guider": {
+      "node": "1202",
+      "slot": 0
+     },
+     "latent_image": {
+      "node": "1107",
+      "slot": 0
+     },
+     "noise": {
+      "node": "1109",
+      "slot": 0
+     },
+     "sampler": {
+      "node": "1113",
+      "slot": 0
+     },
+     "sigmas": {
+      "node": "1108",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "LTXVSeparateAVLatent",
+    "id": "1112",
+    "links": {
+     "av_latent": {
+      "node": "1111",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "KSamplerSelect",
+    "id": "1113",
+    "links": {},
+    "literals": {
+     "sampler_name": "euler_ancestral"
+    },
+    "title": null
+   },
+   {
+    "classType": "CockpitLatentTap",
+    "id": "1201",
+    "links": {
+     "guider": {
+      "node": "1022",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "label": "stage1"
+    },
+    "title": null
+   },
+   {
+    "classType": "CockpitLatentTap",
+    "id": "1202",
+    "links": {
+     "guider": {
+      "node": "1110",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "label": "stage2"
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveInt",
+    "id": "1210",
+    "links": {},
+    "literals": {
+     "value": 0
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveInt",
+    "id": "1211",
+    "links": {},
+    "literals": {
+     "value": 0
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveInt",
+    "id": "1212",
+    "links": {},
+    "literals": {
+     "value": 0
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveInt",
+    "id": "1213",
+    "links": {},
+    "literals": {
+     "value": 0
+    },
+    "title": null
+   },
+   {
+    "classType": "PrimitiveInt",
+    "id": "1214",
+    "links": {},
+    "literals": {
+     "value": 0
+    },
+    "title": null
+   },
+   {
+    "classType": "ComfyMathExpression",
+    "id": "1215",
+    "links": {
+     "values.a": {
+      "node": "1210",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expression": "a"
+    },
+    "title": null
+   },
+   {
+    "classType": "ComfyMathExpression",
+    "id": "1216",
+    "links": {
+     "values.a": {
+      "node": "1211",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expression": "a"
+    },
+    "title": null
+   },
+   {
+    "classType": "ComfyMathExpression",
+    "id": "1217",
+    "links": {
+     "values.a": {
+      "node": "1212",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expression": "a"
+    },
+    "title": null
+   },
+   {
+    "classType": "ComfyMathExpression",
+    "id": "1218",
+    "links": {
+     "values.a": {
+      "node": "1213",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expression": "a"
+    },
+    "title": null
+   },
+   {
+    "classType": "ComfyMathExpression",
+    "id": "1219",
+    "links": {
+     "values.a": {
+      "node": "1214",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expression": "a"
+    },
+    "title": null
+   },
+   {
+    "classType": "CLIPTextEncode",
+    "id": "1220",
+    "links": {
+     "clip": {
+      "node": "1005",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "text": ""
+    },
+    "title": null
+   },
+   {
+    "classType": "LTXVConditioning",
+    "id": "1221",
+    "links": {
+     "frame_rate": {
+      "node": "1011",
+      "slot": 0
+     },
+     "negative": {
+      "node": "1220",
+      "slot": 0
+     },
+     "positive": {
+      "node": "1220",
+      "slot": 0
+     }
+    },
+    "literals": {},
+    "title": null
+   },
+   {
+    "classType": "CockpitAttentionManifestV4",
+    "id": "1230",
+    "links": {
+     "samples": {
+      "node": "1111",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "expected_parent_sha256": "d51515ad8f74fb7407c5f89720e864954189d376f460bcdf8d9561291d9e6fb1",
+     "expected_sidecar_sha256": "e803161b207136346e6cbfd4b1724dfe4b639939224a7108508648f3daee6afb"
+    },
+    "title": null
+   },
+   {
+    "classType": "LoraLoaderModelOnly",
+    "id": "2201",
+    "links": {
+     "model": {
+      "node": "1002",
+      "slot": 0
+     }
+    },
+    "literals": {
+     "lora_name": "cockpit/27f4f7ba552d3bf7273dd817291123a5934f17e7698ca9cd8945b079a5358393.safetensors",
+     "strength_model": 0
+    },
+    "title": null
+   }
+  ],
+  "prompt": {
+   "nodeId": "1007",
+   "text": "zbacceptance A small luminous glass sphere floating above a dark reflective surface, gentle blue light, slow camera movement."
+  },
+  "save": {
+   "classType": "SaveVideo",
+   "id": "1001",
+   "links": {
+    "video": {
+     "node": "1029",
+     "slot": 0
+    }
+   },
+   "literals": {
+    "codec": "h264",
+    "codec.encoding": "re-encode",
+    "codec.encoding.crf": 23,
+    "filename_prefix": "video/lab/8f690971-d422-483b-ac01-9561bc186793",
+    "format": "auto"
+   },
+   "title": null
+  },
+  "stages": [
+   {
+    "after": null,
+    "grid": {
+     "detail": "EmptyLTXVLatentVideo node 1016: 384 x 224, 73 frames, evaluated from the graph's own nodes",
+     "frames": 73,
+     "height": 7,
+     "latentFrames": 10,
+     "pixelHeight": 224,
+     "pixelWidth": 384,
+     "positions": 840,
+     "source": "graph",
+     "width": 12
+    },
+    "guider": {
+     "classType": "CockpitLatentTap",
+     "literals": {
+      "label": "stage1"
+     },
+     "nodeId": "1201"
+    },
+    "index": 1,
+    "keyframe": {
+     "bypass": true,
+     "nodeId": "1017",
+     "slab0Mask": null,
+     "strength": 0.7
+    },
+    "ladder": {
+     "classType": "ManualSigmas",
+     "kind": "literal",
+     "nodeId": "1027",
+     "sigmas": [
+      1,
+      0.99375,
+      0.9875,
+      0.98125,
+      0.975,
+      0.909375,
+      0.725,
+      0.421875,
+      0
+     ],
+     "text": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    },
+    "samplerClassType": "SamplerCustomAdvanced",
+    "samplerName": "euler_ancestral",
+    "samplerNodeId": "1023",
+    "seed": {
+     "nodeId": "1025",
+     "value": 424242
+    },
+    "steps": 8,
+    "upsampler": null
+   },
+   {
+    "after": "1023",
+    "grid": {
+     "detail": "stage 1 grid x 2, the factor the upsampler's model file names (ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors)",
+     "frames": 73,
+     "height": 14,
+     "latentFrames": 10,
+     "pixelHeight": 448,
+     "pixelWidth": 768,
+     "positions": 3360,
+     "source": "upsampled",
+     "width": 24
+    },
+    "guider": {
+     "classType": "CockpitLatentTap",
+     "literals": {
+      "label": "stage2"
+     },
+     "nodeId": "1202"
+    },
+    "index": 2,
+    "keyframe": {
+     "bypass": true,
+     "nodeId": "1106",
+     "slab0Mask": null,
+     "strength": 1
+    },
+    "ladder": {
+     "classType": "ManualSigmas",
+     "kind": "literal",
+     "nodeId": "1108",
+     "sigmas": [
+      0.85,
+      0.725,
+      0.4219,
+      0
+     ],
+     "text": "0.85, 0.7250, 0.4219, 0.0"
+    },
+    "samplerClassType": "SamplerCustomAdvanced",
+    "samplerName": "euler_ancestral",
+    "samplerNodeId": "1111",
+    "seed": {
+     "nodeId": "1109",
+     "value": 42
+    },
+    "steps": 3,
+    "upsampler": {
+     "factor": 2,
+     "modelName": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+     "nodeId": "1105"
+    }
+   }
+  ]
+ },
+ "output": {
+  "byteLength": 193643,
+  "mediaKind": "video",
+  "probe": {
+   "audioCodec": "aac",
+   "fps": 24,
+   "frames": 73,
+   "height": 448,
+   "pixelFormat": "yuv420p",
+   "videoCodec": "h264",
+   "width": 768
+  },
+  "probeError": null,
+  "sha256": "c252c86dbac57da268f7fb28b585df55627815806be802960ffa37e2d954d84c"
+ },
+ "packageId": "ltx25-lab-prism-attention-t2v-adapter-v4-comfy-v045",
+ "receiptWindow": {
+  "acceptedAt": "2026-11-11T19:22:50.673Z",
+  "ms": 138896,
+  "terminalAt": "2026-11-11T19:25:09.569Z"
+ },
+ "revisionId": "ltx25-lab-prism-attention-t2v-adapter-v4-comfy-v045@sha256:488a3c3c91fedaa3e8cfdb42f320c6bf0882cf90ac665b5c83bbaf91762fc283",
+ "runId": "8f690971-d422-483b-ac01-9561bc186793",
+ "runSeed": 424242,
+ "startedAt": "2026-11-11T19:22:04.800Z",
+ "status": "succeeded",
+ "telemetry": {
+  "engine": {
+   "argv": "--listen 127.0.0.1 --port 8188 --disable-cuda-malloc --gpu-only --enable-cors-header http://localhost:3000",
+   "comfyuiVersion": "0.45.0",
+   "device": "cuda:0 NVIDIA GB10 : native",
+   "pythonVersion": "3.12.3",
+   "pytorchVersion": "2.11.0+cu130"
+  },
+  "memory": {
+   "drawdownMb": 72890,
+   "memorySamples": 69,
+   "minMemAvailableMb": 41949,
+   "minMemFreeMb": 2101,
+   "minSwapFreeMb": 7090,
+   "peakInUseMb": 122410,
+   "peaksAreBoxWide": true,
+   "preSubmitMemAvailableMb": 114839
+  },
+  "source": "telemetry_render_attempts.context_json (gpu, engine)"
+ }
+}

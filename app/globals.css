@@ -1,0 +1,1672 @@
+@import "tailwindcss";
+
+/*
+ * ZeroBandwidth Studio — dark control-room theme.
+ * Official ZeroBandwidth palette: midnight ocean, chrome white, electric cyan,
+ * violet/magenta wave energy, and a restrained sunrise-gold signal.
+ */
+/* Default theme: ZEROBANDWIDTH — drawn from the logo: indigo night sky,
+ * electric cyan + violet wave energy, chrome wordmark, sunrise-gold signal. */
+@theme {
+  --color-bg: #050821;
+  --color-panel: #0a1030;
+  --color-panel-2: #121a44;
+  --color-line: #272e63;
+  --color-line-strong: #4a55b4;
+  --color-muted: #9aa6d8;
+  --color-fg: #f5f7ff;
+  --color-accent: #22ccff;
+  --color-accent-soft: #3d6bff;
+  --color-warm: #e8c47f;
+  --color-danger: #ff4f8b;
+  --color-good: #2cefc7;
+  --color-brand-magenta: #c05cff;
+  --color-brand-violet: #8b5cf6;
+  --color-brand-chrome: #f5f7ff;
+  --color-brand-deep: #050821;
+  /* Themable ambient glows (body gradients + grid). */
+  --glow-left: rgba(34, 204, 255, 0.09);
+  --glow-right: rgba(160, 92, 255, 0.12);
+  --glow-warm: rgba(232, 196, 127, 0.05);
+  --grid-line: rgba(34, 204, 255, 0.03);
+  --sheen: rgba(139, 92, 246, 0.07);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code",
+    Menlo, Consolas, monospace;
+
+  /* Micro type ramp, the only sizes below text-xs. The 1,650 one-off 9, 10 and 11px sizes became
+     these on 2026-09-27 (tests/text-size-tokens.test.mjs keeps the one-offs out). 9px is for
+     uppercase chips only; a running sentence is never below 11px (text-meta). */
+  --text-3xs: 0.5625rem; /* 9px  */
+  --text-2xs: 0.625rem;  /* 10px */
+  --text-meta: 0.6875rem; /* 11px: metadata and dense sentences */
+
+  /* Motion tokens — shared timing so overlays/toasts/transitions feel like one system. */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+/* Elevation / z-index ladder (documented so layering stops being guessed per component):
+   header 40 · dropdown/popover 80 · modal 90 · toast 60 · confirm/topmost 100.
+   New overlays use the Modal primitive (z-[90]); ConfirmHost renders through it. */
+
+/* Second theme: MIDNIGHT OCEAN — the cockpit's original palette. */
+[data-theme="midnight"] {
+  --color-bg: #020617;
+  --color-panel: #061126;
+  --color-panel-2: #0a1a35;
+  --color-line: #17345a;
+  --color-line-strong: #2e6bb4;
+  --color-muted: #8ba4c9;
+  --color-fg: #f7f9ff;
+  --color-accent: #00c8ff;
+  --color-accent-soft: #1465ff;
+  --color-warm: #f7c778;
+  --color-brand-magenta: #d85cff;
+  --color-brand-violet: #7b5cff;
+  --color-brand-chrome: #f7f9ff;
+  --color-brand-deep: #020617;
+  --glow-left: rgba(0, 200, 255, 0.08);
+  --glow-right: rgba(216, 92, 255, 0.08);
+  --glow-warm: rgba(247, 199, 120, 0.045);
+  --grid-line: rgba(0, 200, 255, 0.035);
+  --sheen: rgba(123, 92, 255, 0.055);
+}
+
+html {
+  height: 100%;
+}
+/* NOT body{height:100%}: <body> is the sticky header's containing block, and pinned to the
+   viewport it ended one screen down (1920x1080, 2026-09-26: header top -79px at scroll 1100,
+   -979px at 2000; body 1080px in a 3271px page). <body> keeps `min-h-full flex flex-col`. */
+
+/* Every sticky element reads these; never a literal top-4 / top-20. The artist workspace
+   raises --sticky-top past its stage tabs at xl. */
+:root {
+  /* First paint only: components/header-height.tsx writes the header's MEASURED height here. Since
+     the header overhaul (2026-11-16) it is one row (60px) from 1280px and two (100px) below, with the
+     nav on its own row; its content still decides, so the measurer stays (2026-09-27: the tabs pinned
+     at 59px hid under a 100px header at 1440). */
+  --header-h: 3.75rem;
+  --stage-nav-h: 3.25rem; /* workspace stage tabs, fixed height at xl */
+  --transport-h: 2.5rem;  /* fixed radio bar */
+  --sticky-top: calc(var(--header-h) + 0.75rem);
+  /* The main column's bottom padding (app/layout.tsx), which clears the fixed radio bar: at a page's scroll end its
+     last box sits this far above the window's bottom. A held column that reaches lower than that is pushed up under
+     the header over the last of the scroll (the Visualize stage, 2026-09-27: 44 px, its readout line hidden). */
+  --page-end: 4rem;
+}
+
+/*
+ * A HELD STAGE THAT FITS THE SCREEN (the Visualize stage, 2026-09-27). The owner at ~1520 wide: "this window
+ * needs ui adjustments its always trying to scroll and resizing". The stage column was STICKY_MEDIA (a max height,
+ * overflow-y auto) around a picture sized from its width alone, so its content height depended on whether it had a
+ * scrollbar. Within a scrollbar's width of the max height every relayout flipped it: no scrollbar, the picture
+ * wider and taller, too tall, a scrollbar, narrower, fits, no scrollbar (1520x884 headless: the box 887 <-> 897 px
+ * nine times in 12 s, 112 ResizeObserver callbacks, the canvas reallocated each time). Taller than that, a wheel
+ * over the stage scrolled the column's own 23 px and not the page. Under this variant the column is a FIXED height
+ * (the space between the header and the page's end, --page-end, which clears the radio bar) and the picture is the
+ * one thing in it that gives: as wide as the column or as tall as what the controls leave, whichever is smaller, so
+ * the content never outgrows the column and nothing in it depends on a scrollbar. Under a picture at its floor the
+ * column scrolls instead: its rows are ONE flex column (the wrappers between are display: contents), so no row can
+ * shrink under its own content and paint over the next. Below 43rem of height the stage is in the page's flow
+ * instead, the picture the column's width: under a 100 px header its controls take about 240 px of the column
+ * (Block's cuts 70 more), and at 40rem the held picture measured 297x169 in Block view with its readouts across it.
+ * At 43rem Develop keeps about 270 px of height (1280x688, ending at --page-end), Block about 205. A 1366x768
+ * laptop's window (about 657 px) is in the flow.
+ */
+@custom-variant stage-fit (@media (width >= 80rem) and (height >= 43rem));
+
+/* Edit is a work surface: picture above, the complete cut below. Panels share
+   one bounded area; opening a source or evidence never pushes transport away.
+   The monitor and timeline rows split what is left by the separator's share (--monitor-share, 70fr by default). Their
+   floors must leave that split room at the workspace's own minimum height (610px less padding, gaps, toolbar, separator
+   and footer: about 500px): at 250px + 272px both rows sat at their floors at every documented viewport, the share and
+   most of the separator's travel did nothing, and the Program picture opened 149px tall (U5, 2026-11-27). 190px keeps
+   the monitor's header, transport and a picture; 128px keeps the timeline's toolbar and ruler, and its lanes scroll. */
+.sequence-workspace {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(190px, var(--monitor-share, 70fr)) 6px minmax(128px, var(--timeline-share, 30fr)) auto;
+  gap: 6px;
+  height: max(610px, calc(100dvh - var(--sequence-top, 190px) - var(--transport-h) - 12px));
+  min-width: 0;
+  padding: 10px;
+}
+/* No rule here moves the page's own top on Edit (2026-11-22): `main:has(.sequence-workspace)` used to take its padding
+   to 16px, so the project header and the reel sat 16px higher on Edit than on every other stage and visibly jumped when
+   the artist switched to it. The header is one layout on every stage; folding it is what gives the cut its room. */
+body:has(.sequence-workspace) > header [aria-controls="system-monitor-details"] { width: 224px; }
+body:has(.sequence-workspace) > header .studio-connection-endpoint { display: none; }
+/* THE DIRECTOR'S EDIT (2026-12-07): the plain player fills the screen under the header as the editor does; the picture takes what
+   the shot strip and its presses leave, so they are always on screen. */
+.sequence-guided { display: flex; flex-direction: column; gap: 12px; height: max(520px, calc(100dvh - var(--sequence-top, 190px) - var(--transport-h) - 12px)); min-width: 0; padding: 10px; }
+.sequence-toolbar { min-height: 40px; }
+.sequence-upper { display: flex; gap: 10px; min-width: 0; min-height: 0; }
+.sequence-upper > :first-child { flex: 1; }
+.sequence-inspector { display: flex; flex-direction: column; min-height: 0; width: 260px; flex: 0 0 260px; overflow: hidden; }
+.sequence-inspector-heading { flex: none; padding: 10px 12px; border-bottom: 1px solid var(--color-line); }
+.sequence-inspector-body { min-height: 0; flex: 1; overflow-y: auto; scrollbar-gutter: stable; }
+.sequence-inspector-actions { flex: none; border-top: 1px solid var(--color-line); background: var(--color-panel); }
+.sequence-companion { flex: none; min-height: 0; }
+.sequence-companion > * { height: 100%; }
+/* Sources take a column of their own beside the monitor, as the inspector does on the right: open, the monitor shrinks
+   and nothing covers Program or its transport (owner, 2026-11-22; it was drawn over the monitor's left edge). */
+.sequence-upper > .sequence-source-bin { flex: 0 1 280px; min-width: 180px; min-height: 0; overflow-y: auto; }
+.sequence-source-bin[hidden] { display: none; }
+.sequence-row-resize { display: flex; align-items: center; justify-content: center; cursor: row-resize; touch-action: none; }
+.sequence-row-resize > span { height: 3px; width: 64px; border-radius: 2px; background: var(--color-line); }
+.sequence-row-resize:hover > span, .sequence-row-resize:focus-visible > span { background: var(--color-accent); }
+.sequence-timeline { display: flex; flex-direction: column; min-height: 0; }
+.sequence-timeline-toolbar { flex: none; min-height: 34px; padding-block: 2px; }
+.sequence-timeline-toolbar button { height: 28px; }
+/* ONE vertical scroller for the tracks (2026-11-27): stretched to the viewport's height, the lanes column (overflow-x:
+   auto, so also its own vertical scroller) was clipped to it and scrolled alone under a wheel, while the labels spilled
+   past it; scrolling the viewport then carried the whole lanes box out of view and left labels over an empty strip. At
+   their content height both columns move together, and the tracks can open at the spine (editTimelineOpeningLane). The
+   lanes' horizontal scrollbar sits under the last lane. */
+.sequence-track-viewport { overscroll-behavior: contain; align-items: flex-start; }
+.sequence-track-viewport > * { min-height: 100%; }
+.sequence-track-labels { width: 184px; padding-top: 24px; background: var(--color-panel); }
+.sequence-track-label, .sequence-track-lane { height: 32px; }
+.sequence-track-label[data-track-kind="video"], .sequence-track-lane[data-track-kind="video"] { height: 48px; }
+.sequence-track-label[data-track-kind="audio"] { display: flex; align-items: center; gap: 6px; }
+.sequence-track-label[data-track-kind="audio"] > span { flex: 1; min-width: 0; }
+.sequence-track-label button { height: 19px; min-width: 18px; padding: 0 3px; font-size: var(--text-2xs); }
+.sequence-time-ruler { height: 24px; }
+.sequence-timeline-help { min-height: 18px; padding-block: 0; font-size: var(--text-meta); }
+.sequence-track-lane[data-track-kind="audio"] svg[aria-label="Decoded source waveform"] { height: 18px; }
+.sequence-clip { border-radius: 5px; border-color: color-mix(in srgb, var(--color-accent) 36%, var(--color-line)); transition: box-shadow .1s; }
+.sequence-track-lane[data-track-kind="audio"] .sequence-clip { border-color: color-mix(in srgb, var(--color-good) 45%, var(--color-line)); }
+.sequence-clip-selected { border-color: var(--color-accent) !important; box-shadow: inset 0 0 0 1px var(--color-accent), 0 0 0 1px var(--color-accent); z-index: 10; }
+.sequence-track-lane[data-track-kind="audio"] .sequence-clip-selected { border-color: var(--color-good) !important; box-shadow: inset 0 0 0 1px var(--color-good), 0 0 0 1px var(--color-good); }
+.sequence-filmstrip { background: color-mix(in srgb, var(--color-accent) 18%, var(--color-panel)); }
+.sequence-filmstrip img { opacity: .85; }
+.sequence-clip-caption { background: linear-gradient(#070b18e6, #070b18b0); color: #e8f4ff; font-size: var(--text-meta); line-height: 16px; }
+.sequence-track-lane[data-track-kind="audio"] .sequence-clip-caption { color: var(--color-good); background: transparent; }
+.sequence-trim-handle { opacity: .35; background: #06101ac0; border-inline: 2px solid transparent; }
+.sequence-clip:hover .sequence-trim-handle, .sequence-clip-selected .sequence-trim-handle { opacity: 1; border-inline-color: var(--color-accent); }
+.sequence-transition { background: repeating-linear-gradient(135deg, #f7c7781c 0 5px, #111528c9 5px 10px); border-radius: 3px; }
+.sequence-playhead { width: 2px; background: var(--color-accent); box-shadow: 0 0 5px #000b; }
+.sequence-footer { min-height: 20px; }
+.sequence-history-content { position: absolute; z-index: 50; inset: auto 10px 38px; max-height: 75%; overflow: auto; box-shadow: 0 0 60px #000a; }
+.sequence-workspace > [role="alert"] { position: absolute; z-index: 55; top: 54px; left: 16px; right: 16px; padding: 12px; border: 1px solid var(--color-danger); border-radius: 6px; background: var(--color-panel); }
+@media (width < 1500px) {
+  .sequence-inspector { width: 230px; flex-basis: 230px; }
+  .sequence-upper > .sequence-source-bin { flex-basis: 240px; }
+  .sequence-toolbar button { padding-inline: 8px; }
+}
+@media (width < 900px) {
+  .sequence-workspace { height: auto; min-height: 650px; grid-template-rows: auto 320px 6px 330px auto; }
+  .sequence-inspector { width: 210px; flex-basis: 210px; }
+  .sequence-upper > .sequence-source-bin { flex-basis: 200px; min-width: 160px; }
+}
+
+body {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg) 96%, black) 0%,
+      color-mix(in srgb, var(--color-bg) 98%, #0a1a35) 45%,
+      var(--color-bg) 100%
+    ),
+    linear-gradient(90deg, var(--glow-left), transparent 23%, transparent 76%, var(--glow-right)),
+    linear-gradient(0deg, var(--glow-warm), transparent 28%),
+    var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--grid-line) 0,
+      var(--grid-line) 1px,
+      transparent 1px,
+      transparent 96px
+    ),
+    linear-gradient(135deg, transparent 0 42%, var(--sheen) 48%, transparent 54% 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 72%);
+}
+
+/* Thin cockpit scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-accent), var(--color-brand-magenta));
+  border-radius: 8px;
+}
+
+/* Focus ring for inputs/buttons */
+.focusable:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* Header status ticker: each rotating stat slides up + fades in. */
+@keyframes ticker-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-ticker-in {
+  animation: ticker-in 0.35s ease;
+}
+
+/* Zoomable renders: the global lightbox opens any img[data-zoom] at full scale. */
+img[data-zoom] {
+  cursor: zoom-in;
+}
+
+/*
+ * THE STORYBOARD SHEET PRINTS (#110): one landscape page per nine panels, the
+ * app's chrome hidden, the dark ground kept. Named page so the rule reaches
+ * only the sheet and nothing else in the app acquires a landscape default.
+ */
+.sheet-page {
+  page: storyboard-sheet;
+}
+@page storyboard-sheet {
+  size: A4 landscape;
+  margin: 6mm;
+}
+@media print {
+  header,
+  nav,
+  canvas,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #050821 !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .storyboard-sheet,
+  .storyboard-sheet * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .sheet-page {
+    break-after: page;
+    page-break-after: always;
+    aspect-ratio: auto !important;
+    width: 100% !important;
+  }
+  .sheet-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
+/* The Select primitive's chevron: two themed triangles, so it follows the theme's muted ink. */
+@utility select-chevron {
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
+    linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
+  background-position: calc(100% - 1.125rem) 50%, calc(100% - 0.8125rem) 50%;
+  background-size: 0.3125rem 0.3125rem;
+  background-repeat: no-repeat;
+}
+
+/* A SIDEWAYS SCROLLER'S EDGE FADE (the design language, 2026-09-26: anything that scrolls sideways gets an edge
+   fade). An edge fades only while there is more to scroll that way: a scroll-driven animation moves the two fades
+   with the scroll position, and a box with nothing to scroll has an inactive timeline, so it draws no fade at all
+   (a table that fits is drawn whole). A browser without scroll timelines draws no fade; the box still scrolls. */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade-x {
+  0% {
+    --fade-start: 0px;
+    --fade-end: 2rem;
+  }
+  8% {
+    --fade-start: 2rem;
+  }
+  92% {
+    --fade-end: 2rem;
+  }
+  100% {
+    --fade-start: 2rem;
+    --fade-end: 0px;
+  }
+}
+@utility scroll-fade-x {
+  overflow-x: auto;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  animation: scroll-fade-x linear both;
+  animation-timeline: scroll(self inline);
+}
+
+/* zb-about */
+/* THE ABOUT PAGE (owner, 2026-11-16: "make it just cutting edge... just stupid like oh thats cool its a about page a flex
+   page"). Its hero is rows of the studio's own film running past at a tilt, its wordmark carries a slow light, its
+   sections rise in as they scroll into view, a light runs along each step's flow, numbers roll and a receipt's caret
+   blinks. Paint and motion only: every position is the element's own utility
+   (tests/studio-css-keeps-utility-positions.test.mjs). Written as longhands, as zb-home explains, so a utility's
+   [animation-delay:...] on the same element survives (the aurora's -9s never did under the old shorthand). Every motion
+   here stops under prefers-reduced-motion, and the scroll-driven reveals run only where the browser has scroll
+   timelines; elsewhere everything is simply there. */
+@keyframes zb-about-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes zb-about-aurora {
+  0%, 100% { transform: translate3d(-6%, -3%, 0) scale(1); }
+  50% { transform: translate3d(6%, 4%, 0) scale(1.08); }
+}
+@keyframes zb-about-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes zb-about-sheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+@keyframes zb-about-reveal {
+  from { opacity: 0; transform: translate3d(0, 3rem, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-about-ink {
+  from { color: color-mix(in oklab, var(--color-muted) 70%, transparent); }
+  to { color: color-mix(in oklab, var(--color-fg) 88%, transparent); }
+}
+@keyframes zb-about-swap {
+  from { opacity: 0; transform: translate3d(0, 0.75rem, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-about-flow {
+  from { background-position: -60% 0, 0 0; }
+  to { background-position: 160% 0, 0 0; }
+}
+@keyframes zb-about-ring {
+  from { opacity: 0.7; transform: scale(0.55); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+@keyframes zb-about-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes zb-about-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.zb-about-bar { transform-origin: bottom; animation-name: zb-about-bar; animation-duration: 1.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.zb-about-aurora { animation-name: zb-about-aurora; animation-duration: 18s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+/* The hero's film, tilted away like a wall of monitors seen from the side. */
+.zb-about-wall { transform: perspective(1800px) rotateX(16deg) rotateY(-14deg) rotateZ(-7deg) scale(1.08); transform-origin: 65% 45%; }
+.zb-about-marquee { animation-name: zb-about-marquee; animation-duration: 150s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.zb-about-marquee[data-reverse] { animation-direction: reverse; }
+/* A strip of film's perforations along both edges of a row. */
+.zb-about-sprockets {
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.16) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgb(255 255 255 / 0.16) 1.6px, transparent 2.2px);
+  background-size: 14px 8px, 14px 8px;
+  background-repeat: repeat-x, repeat-x;
+  background-position: 0 3px, 0 calc(100% - 3px);
+}
+/* Film grain over the hero, so the wall reads as projected light rather than a grid of thumbnails. */
+.zb-about-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+}
+/* The wordmark: the brand's gradient with a slow light travelling through it. */
+.zb-about-wordmark {
+  background-image: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft) 22%, var(--color-brand-violet) 45%, var(--color-brand-magenta) 65%, var(--color-accent) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation-name: zb-about-sheen; animation-duration: 14s; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+/* Chrome outline type: the word's edge in the page's ink, its body empty. */
+.zb-about-outline {
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-fg) 78%, transparent);
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+/* The page's glass: the header chips' surface (zb-hdr-chip), deeper, for its monitor, panels and cards. */
+.zb-about-glass {
+  border: 1px solid color-mix(in oklab, var(--color-line) 85%, transparent);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--color-panel-2) 70%, transparent), color-mix(in oklab, var(--color-panel) 55%, transparent) 60%, color-mix(in oklab, var(--color-bg) 50%, transparent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 30px 80px -40px rgb(0 0 0 / 0.95);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+:is(a, button).zb-about-glass:hover { border-color: color-mix(in oklab, var(--color-accent) 50%, var(--color-line)); }
+/* The receipt's terminal: the page's night with a hairline. */
+.zb-about-terminal {
+  border: 1px solid color-mix(in oklab, var(--color-line) 90%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-bg) 92%, black), color-mix(in oklab, var(--color-bg) 80%, black));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 40px 90px -50px color-mix(in oklab, var(--color-accent) 50%, transparent);
+}
+/* A light running along a step's flow, from what goes in to what comes out. */
+.zb-about-flow {
+  background-image: linear-gradient(90deg, transparent, var(--color-accent), transparent), linear-gradient(90deg, var(--color-line-strong), var(--color-line-strong));
+  background-size: 45% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation-name: zb-about-flow; animation-duration: 2.4s; animation-timing-function: var(--ease-emphasized); animation-iteration-count: infinite;
+}
+.zb-about-ring { animation-name: zb-about-ring; animation-duration: 3.6s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+.zb-about-pulse { animation-name: zb-about-pulse; animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.zb-about-caret { animation-name: zb-about-caret; animation-duration: 1.1s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+.zb-about-swap { animation-name: zb-about-swap; animation-duration: 420ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .zb-about-reveal {
+      animation-name: zb-about-reveal; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .zb-about-ink {
+      animation-name: zb-about-ink; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: view(); animation-range: entry 30% cover 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-about-bar, .zb-about-aurora, .zb-about-marquee, .zb-about-wordmark, .zb-about-flow, .zb-about-ring, .zb-about-pulse, .zb-about-caret, .zb-about-swap { animation: none; }
+}
+
+/* zb-ws */
+/* THE PROJECT WORKSPACE (owner, 2026-11-16: "make this … thing cutting edge ... the one area that people will be
+   making an feeling alive"). The hero's film backdrop drifts like a slow push-in, the reel's next frame breathes, and the
+   reel carries sprocket holes along both edges so the seven steps read as frames of one film. Decoration only: every
+   motion here stops under prefers-reduced-motion, and none of it carries meaning a still page lacks. */
+@keyframes zb-ws-drift {
+  0%, 100% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+  50% { transform: scale(1.16) translate3d(1.5%, 1%, 0); }
+}
+@keyframes zb-ws-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); }
+  60% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-accent) 0%, transparent); }
+}
+@keyframes zb-ws-glow {
+  0%, 100% { opacity: 0.55; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.9; transform: translate3d(-4%, 3%, 0) scale(1.06); }
+}
+.zb-ws-drift { animation: zb-ws-drift 48s ease-in-out infinite; transform-origin: 60% 40%; }
+.zb-ws-breathe { animation: zb-ws-breathe 2.6s ease-out infinite; }
+.zb-ws-glow { animation: zb-ws-glow 14s ease-in-out infinite; }
+/* The reel's sprocket holes: two rows of small rounded perforations, inset from the strip's edges. */
+.zb-ws-reel::before, .zb-ws-reel::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 4px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-muted) 30%, transparent) 0 7px, transparent 7px 17px);
+  border-radius: 2px;
+}
+.zb-ws-reel::before { top: 5px; }
+.zb-ws-reel::after { bottom: 5px; }
+/* THE HEADER FOLDS (owner, 2026-11-22: "we should be able to collapse this section anytime yeah?"). The hero's slot
+   closes on its own transition (components/artist-workspace.tsx); the reel's pinned height, --stage-nav-h, eases from
+   the reel's 4rem to the bar's 3rem with it, so what pins below (--sticky-top) moves with the bar instead of jumping;
+   and the bar, or the reel opened again, fades in where the other was. Only on the artist's press, never on a restore,
+   and not at all under reduced motion. A registered length, so it can be eased. */
+@property --stage-nav-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 3.25rem;
+}
+@keyframes zb-ws-swap-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.zb-ws-head { transition-property: --stage-nav-h; transition-duration: 300ms; transition-timing-function: var(--ease-emphasized); }
+.zb-ws-swap-in { animation-name: zb-ws-swap-in; animation-duration: 260ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+/* Before the workspace has read a folded viewer's choice, the page is the server's, expanded: the no-flash script in
+   app/layout.tsx marks <html>, and the hero is not drawn and the reel keeps the bar's height unseen, so the bar takes its
+   place on hydration without the page jumping. Nothing here applies once the choice is read. */
+:root[data-zb-ws-head="collapsed"] main[data-ws-head-pending] { --stage-nav-h: 3rem; }
+:root[data-zb-ws-head="collapsed"] main[data-ws-head-pending] [data-workspace-head-slot] { display: none; }
+:root[data-zb-ws-head="collapsed"] main[data-ws-head-pending] .zb-ws-reel { visibility: hidden; }
+/* The Director thinking (components/director/director-thinking.tsx): "Thinking…" carries a light that runs across
+   its letters, and a caret blinks where the next thought lands. Longhands, as zb-home explains. Under reduced motion
+   the word is plain text in its own colour and the caret stays lit. */
+@keyframes zb-ws-think {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+@keyframes zb-ws-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.zb-ws-think {
+  background-image: linear-gradient(90deg, var(--color-muted) 0%, var(--color-muted) 38%, var(--color-fg) 50%, var(--color-muted) 62%, var(--color-muted) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation-name: zb-ws-think; animation-duration: 2.2s; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+.zb-ws-caret { animation-name: zb-ws-caret; animation-duration: 1.1s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .zb-ws-drift, .zb-ws-breathe, .zb-ws-glow, .zb-ws-think, .zb-ws-caret, .zb-ws-swap-in { animation: none; }
+  .zb-ws-head { transition: none; }
+  .zb-ws-think { background-image: none; -webkit-text-fill-color: currentColor; }
+}
+
+/* zb-home — the studio home (/projects) and Start a piece (/projects/new). The light drifts, a still breathes (Ken
+   Burns), the current step pulses, cards rise in, a film reel runs and a song's bars beat, and a filmstrip carries its
+   perforations. Written as longhands, never the `animation` shorthand: these rules sit outside Tailwind's layers, so a
+   shorthand here would reset a utility's [animation-delay:...] or [animation-play-state:...] on the same element.
+   All of it stops under reduced motion; the sprockets are a still pattern. */
+@keyframes zb-home-drift {
+  0%, 100% { transform: translate3d(-5%, -3%, 0) scale(1); }
+  50% { transform: translate3d(5%, 4%, 0) scale(1.1); }
+}
+@keyframes zb-home-kenburns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+}
+@keyframes zb-home-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 55%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 0%, transparent); }
+}
+@keyframes zb-home-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes zb-home-rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-home-reel {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes zb-home-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.zb-home-drift { animation-name: zb-home-drift; animation-duration: 20s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.zb-home-kenburns { animation-name: zb-home-kenburns; animation-duration: 22s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; transform-origin: 60% 40%; }
+.zb-home-pulse { animation-name: zb-home-pulse; animation-duration: 2.2s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+.zb-home-shimmer {
+  background-image: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--color-accent) 85%, transparent) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation-name: zb-home-shimmer; animation-duration: 2.6s; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+.zb-home-rise { animation-name: zb-home-rise; animation-duration: 600ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-home-reel { animation-name: zb-home-reel; animation-duration: 14s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.zb-home-bar { transform-origin: bottom; animation-name: zb-home-bar; animation-duration: 1.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.zb-home-sprockets {
+  background-image:
+    radial-gradient(circle, color-mix(in oklab, var(--color-line-strong) 75%, transparent) 1.1px, transparent 1.6px),
+    radial-gradient(circle, color-mix(in oklab, var(--color-line-strong) 75%, transparent) 1.1px, transparent 1.6px);
+  background-size: 9px 5px, 9px 5px;
+  background-repeat: repeat-x, repeat-x;
+  background-position: 0 1px, 0 calc(100% - 1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .zb-home-drift, .zb-home-kenburns, .zb-home-pulse, .zb-home-shimmer, .zb-home-rise, .zb-home-reel, .zb-home-bar { animation: none; }
+}
+/* zb-prod */
+/* The production room (Still, Motion, Edit; components/production/): a light runs across a frame or the render deck
+   while work is in flight, a live dot pulses, and the filmstrip's frames carry sprocket holes. Both motions stop under
+   prefers-reduced-motion. */
+@keyframes zb-prod-scan {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(300%); }
+}
+@keyframes zb-prod-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+.zb-prod-scan { animation: zb-prod-scan 1.8s linear infinite; }
+.zb-prod-pulse { animation: zb-prod-pulse 1.2s ease-in-out infinite; }
+.zb-prod-sprockets {
+  background-image: repeating-linear-gradient(to right, transparent 0 6px, rgb(255 255 255 / 0.22) 6px 12px, transparent 12px 18px);
+  background-size: 18px 5px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+}
+.zb-prod-strip { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .zb-prod-scan, .zb-prod-pulse { animation: none; }
+  .zb-prod-scan { opacity: 0.5; }
+}
+/* zb-hdr */
+/* THE APP HEADER (owner, 2026-11-16: "we need to overhaul the header as well ... we jsut goota make sure everything follows
+   this branding"). Glass over the page with a signal line along its foot; the header's chips (search, the machine,
+   ComfyUI, the theme orb) share one glass surface; its menus and panels rise in. Paint only: every position is the
+   element's own utility (tests/studio-css-keeps-utility-positions.test.mjs). The signal line carries a slow light only
+   while the machine renders (the chip says so in data-machine), so the header is still when nothing is working. Every
+   motion here stops under prefers-reduced-motion, the header ticker's slide included. */
+@keyframes zb-hdr-pop {
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-hdr-run {
+  from { transform: translate3d(-40vw, 0, 0); }
+  to { transform: translate3d(140vw, 0, 0); }
+}
+@keyframes zb-hdr-halo {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0; transform: scale(2.2); }
+}
+.zb-hdr-chip {
+  border: 1px solid color-mix(in oklab, var(--color-line) 90%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-panel-2) 72%, transparent), color-mix(in oklab, var(--color-panel) 60%, transparent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -18px rgb(0 0 0 / 0.9);
+  transition-property: border-color, box-shadow, color;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-emphasized);
+}
+:is(button, a, summary).zb-hdr-chip:hover,
+.zb-hdr-chip[aria-expanded="true"] {
+  border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-line));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 10px 30px -16px color-mix(in oklab, var(--color-accent) 55%, transparent);
+}
+.zb-hdr-chip[data-tone="danger"] { border-color: color-mix(in oklab, var(--color-danger) 50%, var(--color-line)); }
+.zb-hdr-tip {
+  border: 1px solid var(--color-line);
+  background: color-mix(in oklab, var(--color-panel) 94%, transparent);
+  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.02);
+}
+/* A 3px strip that clips its own light (overflow-hidden on the element), with the 1px line drawn through its middle. */
+.zb-hdr-signal {
+  background-image: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-accent) 60%, transparent) 18%, color-mix(in oklab, var(--color-brand-violet) 55%, transparent) 50%, color-mix(in oklab, var(--color-brand-magenta) 55%, transparent) 82%, transparent);
+  background-size: 100% 1px;
+  background-position: 0 50%;
+  background-repeat: no-repeat;
+}
+.zb-hdr-signal::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18rem;
+  height: 3px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-accent) 90%, white), transparent);
+  opacity: 0;
+}
+body > header:has([data-machine="rendering"]) .zb-hdr-signal::after {
+  opacity: 1;
+  animation-name: zb-hdr-run;
+  animation-duration: 4.8s;
+  animation-timing-function: var(--ease-emphasized);
+  animation-iteration-count: infinite;
+}
+.zb-hdr-pop { animation-name: zb-hdr-pop; animation-duration: var(--dur-base); animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; transform-origin: top right; }
+.zb-hdr-halo { animation-name: zb-hdr-halo; animation-duration: 2.4s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+/* A full-width screen has room for every ticker line ("brain online · AI suggest & chat") with no ellipsis. Here and not
+   as a utility: Tailwind emits an arbitrary min-[1900px] before the named 2xl, so 2xl:w-80 would always win. The Edit
+   room's rule above is more specific and still narrows the chip there. */
+@media (width >= 1900px) {
+  .zb-hdr-chip[aria-controls="system-monitor-details"] { width: 22rem; }
+}
+/* The Edit room's narrower machine chip (above): its words keep the room, the sparkline steps aside. */
+body:has(.sequence-workspace) > header .zb-hdr-spark { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .zb-hdr-pop, .zb-hdr-halo, .animate-ticker-in { animation: none; }
+  body > header:has([data-machine="rendering"]) .zb-hdr-signal::after { animation: none; opacity: 0; }
+  .zb-hdr-chip { transition: none; }
+}
+/* zb-ftr */
+/* THE FOOTER, ZB RADIO (owner, 2026-11-16: "can we give the same love the header got to the footer"). The header's
+   glass and signal line, mirrored: the line runs along the footer's top edge (zb-hdr-signal paints it) and carries a
+   slow light while the station plays (data-radio on the footer). The play button glows while it plays, the deck rises
+   in, the little EQ bars move, the visualizer's edges fade, and the sliders are the studio's: a gradient fill to the
+   value and a lit thumb. Paint only, never a position (tests/studio-css-keeps-utility-positions.test.mjs); every motion
+   stops under prefers-reduced-motion. */
+@keyframes zb-ftr-eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes zb-ftr-rise {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.zb-ftr-eq { transform-origin: bottom; animation-name: zb-ftr-eq; animation-duration: 0.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+/* A steady glow while playing: a box-shadow that pulsed repainted the bar every frame beside the visualizer (2026-11-16). */
+.zb-ftr-glow { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 22%, transparent), 0 0 18px -3px var(--color-accent); }
+.zb-ftr-rise { animation-name: zb-ftr-rise; animation-duration: 240ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+[data-radio="playing"] > .zb-ftr-signal::after {
+  opacity: 0.9;
+  animation-name: zb-hdr-run;
+  animation-duration: 9s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.zb-ftr-list { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+/* The sliders (seek and volume): a 4px track filled to the value (--fill, set by the component, for WebKit; Firefox draws
+   its own progress), and a chrome thumb with the accent's light that grows under the pointer or keyboard. */
+.zb-ftr-range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.zb-ftr-range:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 9999px; }
+.zb-ftr-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-brand-violet)) 0 0 / var(--fill, 0%) 100% no-repeat, color-mix(in oklab, var(--color-line) 90%, transparent);
+}
+.zb-ftr-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: var(--color-brand-chrome);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 30%, transparent), 0 0 10px color-mix(in oklab, var(--color-accent) 70%, transparent);
+  transition: transform var(--dur-fast) var(--ease-emphasized);
+}
+.zb-ftr-range::-moz-range-track { height: 4px; border-radius: 9999px; background: color-mix(in oklab, var(--color-line) 90%, transparent); }
+.zb-ftr-range::-moz-range-progress { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, var(--color-accent), var(--color-brand-violet)); }
+.zb-ftr-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-brand-chrome);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 30%, transparent), 0 0 10px color-mix(in oklab, var(--color-accent) 70%, transparent);
+  transition: transform var(--dur-fast) var(--ease-emphasized);
+}
+.zb-ftr-range:hover::-webkit-slider-thumb, .zb-ftr-range:focus-visible::-webkit-slider-thumb { transform: scale(1.25); }
+.zb-ftr-range:hover::-moz-range-thumb, .zb-ftr-range:focus-visible::-moz-range-thumb { transform: scale(1.25); }
+@media (prefers-reduced-motion: reduce) {
+  .zb-ftr-eq, .zb-ftr-rise { animation: none; }
+  [data-radio="playing"] > .zb-ftr-signal::after { animation: none; opacity: 0; }
+  /* One rule per engine: a selector list holding a pseudo-element one browser does not know is dropped whole. */
+  .zb-ftr-range::-webkit-slider-thumb { transition: none; }
+  .zb-ftr-range::-moz-range-thumb { transition: none; }
+}
+
+/* zb-styles */
+/* THE STYLES PAGE (owner, 2026-11-17: "put a agent on the styles page and overhaul this as well with our new branding
+   expectations and cutting edge look and feel"). The studio is lit by its own picture, which drifts; the empty stage's
+   light breathes; a new picture on the stage fades in; the look book's posters rise in one after another, and a poster's
+   still leans in under the pointer or the keyboard. Transform and opacity only, and never a position: every position is
+   the element's own utility (tests/studio-css-keeps-utility-positions.test.mjs). Longhands, as zb-home explains, so a
+   utility's [animation-delay:...] on the same element survives. Every motion stops under prefers-reduced-motion. */
+@keyframes zb-styles-drift {
+  0%, 100% { transform: scale(1.2) translate3d(-3%, -2%, 0); }
+  50% { transform: scale(1.32) translate3d(3%, 2%, 0); }
+}
+@keyframes zb-styles-glow {
+  0%, 100% { opacity: 0.6; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(-4%, 3%, 0) scale(1.08); }
+}
+@keyframes zb-styles-rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-styles-reveal {
+  from { opacity: 0; transform: scale(1.015); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-styles-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.zb-styles-drift { animation-name: zb-styles-drift; animation-duration: 46s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.zb-styles-glow { animation-name: zb-styles-glow; animation-duration: 16s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.zb-styles-rise { animation-name: zb-styles-rise; animation-duration: 640ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-styles-reveal { animation-name: zb-styles-reveal; animation-duration: 520ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-styles-pulse { animation-name: zb-styles-pulse; animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+/* A poster's still leans in while the pointer or the keyboard is on its card; the card itself never moves, so its More
+   menu is never caught in a moving card's stacking context. */
+.zb-styles-zoom { transition-property: transform; transition-duration: 1.2s; transition-timing-function: var(--ease-emphasized); }
+.zb-styles-poster:hover .zb-styles-zoom,
+.zb-styles-poster:focus-within .zb-styles-zoom { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .zb-styles-drift, .zb-styles-glow, .zb-styles-rise, .zb-styles-reveal, .zb-styles-pulse { animation: none; }
+  .zb-styles-zoom { transition: none; }
+  .zb-styles-poster:hover .zb-styles-zoom,
+  .zb-styles-poster:focus-within .zb-styles-zoom { transform: none; }
+}
+
+/* zb-system */
+/* THE SYSTEM PAGE (owner, 2026-11-17: "the Systems Page as well overhaul and redesign ... its need cutting edge look and
+   feel and aamzing UX"). The machine's hero, its instruments, the services' stack and the panels below share one glass,
+   the About page's without its backdrop blur (nothing scrolls behind these cards); a hero that needs you or cannot be
+   read edges its glass in that tone (data-tone). A meter reads as a row of lit segments: the 2px gaps are a still mask
+   over a fill that only slides (transform), and a trend slides one reading left as the next arrives, as a scope does.
+   The hero's light, its status halo and the busy scan reuse zb-home-drift, zb-hdr-halo and zb-prod-scan. Paint and
+   motion only, never a position (tests/studio-css-keeps-utility-positions.test.mjs); nothing here animates a shadow,
+   filter or background, and every motion stops under prefers-reduced-motion. */
+@keyframes zb-sys-scroll {
+  from { transform: translate3d(var(--zb-sys-step, 0px), 0, 0); }
+  to { transform: none; }
+}
+.zb-sys-glass {
+  border: 1px solid color-mix(in oklab, var(--color-line) 88%, transparent);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--color-panel-2) 58%, transparent), color-mix(in oklab, var(--color-panel) 62%, transparent) 55%, color-mix(in oklab, var(--color-bg) 55%, transparent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 28px 70px -44px rgb(0 0 0 / 0.95);
+}
+.zb-sys-glass[data-tone="warm"] { border-color: color-mix(in oklab, var(--color-warm) 38%, var(--color-line)); }
+.zb-sys-glass[data-tone="danger"] { border-color: color-mix(in oklab, var(--color-danger) 45%, var(--color-line)); }
+.zb-sys-segments {
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+}
+.zb-sys-fill { transition-property: transform; transition-duration: 900ms; transition-timing-function: var(--ease-emphasized); }
+.zb-sys-scroll { animation-name: zb-sys-scroll; animation-duration: 900ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+@media (prefers-reduced-motion: reduce) {
+  .zb-sys-fill { transition: none; }
+  .zb-sys-scroll { animation: none; }
+}
+
+/* zb-templates */
+/* THE TEMPLATES PAGE (owner, 2026-11-17: "while its good its really needs a overhaul too"). The catalog reads as the
+   steps of a film: the chosen step's bar carries a running light, the open template's graph has a slow light passing
+   over it and its output nodes glow, and a light runs from what goes in to what comes out. Transform and opacity only,
+   never a position: every position is the element's own utility (tests/studio-css-keeps-utility-positions.test.mjs).
+   Longhands, as zb-home explains. Every motion here stops under prefers-reduced-motion, and the lights are not drawn. */
+@keyframes zb-templates-sweep {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(400%, 0, 0); }
+}
+@keyframes zb-templates-run {
+  0% { transform: translate3d(-100%, 0, 0); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translate3d(100%, 0, 0); opacity: 0; }
+}
+@keyframes zb-templates-twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.zb-templates-sweep { animation-name: zb-templates-sweep; animation-duration: 7s; animation-timing-function: var(--ease-emphasized); animation-iteration-count: infinite; }
+.zb-templates-run { animation-name: zb-templates-run; animation-duration: 2.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+/* An SVG node scales about its own centre. */
+.zb-templates-twinkle { transform-box: fill-box; transform-origin: center; animation-name: zb-templates-twinkle; animation-duration: 2.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .zb-templates-sweep, .zb-templates-run, .zb-templates-twinkle { animation: none; }
+  .zb-templates-sweep, .zb-templates-run { opacity: 0; }
+  /* A card's lift, a disclosure's turning chevron and a graph brightening under the pointer: nothing on the page eases. */
+  [data-templates] * { transition: none; }
+}
+
+/* zb-telemetry */
+/* THE TELEMETRY PAGE (owner, 2026-11-17: "a completely overhaul and redesign of the telemtry page its need cutting edge
+   look and feel and aamzing UX"). The rest is the studio's own classes (zb-hdr-chip glass, zb-about-ring and -pulse,
+   zb-ws-glow, zb-home-rise, zb-prod-scan); this block adds the render chart's series colours and four motions: a dot
+   settles into its place as the chart draws, a bar grows from its baseline, a tooltip rises in, and a disclosure's
+   caret turns. The series colours are the chart's three engine slots and its recessive "other", validated as a set
+   against the panel surface (OKLCH lightness in the dark band, every pair apart for colour-blind readers); a theme may
+   restate them. Paint and motion only, on transform and opacity: every position is the element's own utility
+   (tests/studio-css-keeps-utility-positions.test.mjs). Every motion stops under prefers-reduced-motion. */
+:root {
+  --zb-tel-series-1: #0d9fd2;
+  --zb-tel-series-2: #8b5cf6;
+  --zb-tel-series-3: #e06a5a;
+  --zb-tel-series-other: #7c84ad;
+}
+@keyframes zb-tel-pop {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-tel-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+@keyframes zb-tel-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes zb-tel-tip {
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.zb-tel-pop { animation-name: zb-tel-pop; animation-duration: 520ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-tel-grow-y { transform-origin: bottom; animation-name: zb-tel-grow-y; animation-duration: 700ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-tel-grow-x { transform-origin: left; animation-name: zb-tel-grow-x; animation-duration: 700ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-tel-tip { animation-name: zb-tel-tip; animation-duration: var(--dur-base); animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+/* A disclosure's caret turns as it opens; the summary drops the browser's own marker. */
+.zb-tel-disclosure > summary { list-style: none; }
+.zb-tel-disclosure > summary::-webkit-details-marker { display: none; }
+.zb-tel-disclosure .zb-tel-caret { transition: transform var(--dur-base) var(--ease-emphasized); }
+.zb-tel-disclosure[open] > summary .zb-tel-caret { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .zb-tel-pop, .zb-tel-grow-y, .zb-tel-grow-x, .zb-tel-tip { animation: none; }
+  .zb-tel-disclosure .zb-tel-caret { transition: none; }
+}
+
+/* zb-models */
+/* THE MODELS PAGE (owner, 2026-11-17: "put a agent on the models page and give it a overhaul as well"). The rest is the
+   studio's own classes (zb-sys-glass and zb-home-drift for the answer, zb-about-glass and zb-about-swap for the open
+   model, zb-templates-sweep for its light, zb-sys-segments for a model's weight, zb-home-rise for the cards, zb-hdr-halo
+   for the status dot); this block adds two motions: a bar grows from its left edge to the share it stands for (the
+   storage map, a card's weight), and a light passes along the storage map. Transform and opacity only, never a
+   position: every position is the element's own utility (tests/studio-css-keeps-utility-positions.test.mjs).
+   Longhands, as zb-home explains, so a utility's animation-delay on the same element survives. Every motion here
+   stops under prefers-reduced-motion, and the light is not drawn. */
+@keyframes zb-models-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes zb-models-shine {
+  0% { transform: translate3d(-100%, 0, 0); opacity: 0; }
+  15%, 70% { opacity: 1; }
+  100% { transform: translate3d(500%, 0, 0); opacity: 0; }
+}
+.zb-models-grow { transform-origin: left; animation-name: zb-models-grow; animation-duration: 900ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-models-shine { animation-name: zb-models-shine; animation-duration: 6s; animation-timing-function: var(--ease-emphasized); animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .zb-models-grow, .zb-models-shine { animation: none; }
+  .zb-models-shine { opacity: 0; }
+  /* A card's lift, a disclosure's turning chevron, a glow brightening under the pointer: nothing on the page eases. */
+  [data-models] * { transition: none; }
+}
+
+/* zb-loc-studio */
+/* A LOCATION'S VIEWS STUDIO (owner, 2026-11-18: "this should be a experience were new users are having fun generating
+   differnet views and finding that right one ... maybe a mini game too while we wait"). The studio's surface is the
+   System page's glass (zb-sys-glass) and its waiting dot zb-ws-breathe; this block adds five motions: a finished view
+   fades and rises in, a light passes over the drawing on the GPU, the sampler ring eases to its step (or turns while the
+   model loads), and a guess pings where it was tapped. Transform, opacity and a stroke only, never a position: every
+   position is the element's own utility (tests/studio-css-keeps-utility-positions.test.mjs). Longhands, as zb-home
+   explains. Every motion stops under prefers-reduced-motion, where the light and the ping are not drawn. */
+@keyframes zb-loc-studio-arrive {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-loc-studio-scan {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(300%, 0, 0); }
+}
+@keyframes zb-loc-studio-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes zb-loc-studio-ping {
+  0% { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+.zb-loc-studio-arrive { animation-name: zb-loc-studio-arrive; animation-duration: 560ms; animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-loc-studio-scan { animation-name: zb-loc-studio-scan; animation-duration: 2.4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+/* An SVG arc turns about its own centre. */
+.zb-loc-studio-spin { transform-box: fill-box; transform-origin: center; animation-name: zb-loc-studio-spin; animation-duration: 1.1s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.zb-loc-studio-ping { animation-name: zb-loc-studio-ping; animation-duration: 1.6s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+.zb-loc-studio-ring { transition-property: stroke-dashoffset; transition-duration: 500ms; transition-timing-function: var(--ease-emphasized); }
+@media (prefers-reduced-motion: reduce) {
+  .zb-loc-studio-arrive, .zb-loc-studio-scan, .zb-loc-studio-spin, .zb-loc-studio-ping { animation: none; }
+  .zb-loc-studio-scan, .zb-loc-studio-ping { opacity: 0; }
+  .zb-loc-studio-ring { transition: none; }
+}
+
+/* zb-ft */
+/* THE FILM TIMELINE ON BOARD (owner, 2026-11-18: "a scene and shot timeline at the top that is the film";
+   components/timeline/film-timeline.tsx). The deck is the cockpit's glass with a cyan horizon along its top edge; each
+   scene ribbon is a band of the brand's cyan-to-violet light (brighter when chosen), the song's lane a row of magenta bars,
+   and the playhead a cyan line with a restrained glow (time is cyan, motion magenta). A popover rises in, a slot still loading shimmers, and the build
+   panel is lit for a moment when the next-step card presses it. Paint and motion only, never a position: every position
+   is the element's own utility (tests/studio-css-keeps-utility-positions.test.mjs). Longhands, as zb-home explains.
+   Every motion stops under prefers-reduced-motion. */
+@keyframes zb-ft-rise {
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes zb-ft-shimmer {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.8; }
+}
+@keyframes zb-ft-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 70%, transparent); }
+  70% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.zb-ft-deck {
+  background-image:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 55%, transparent) 30%, color-mix(in srgb, var(--color-brand-violet) 55%, transparent) 70%, transparent),
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-panel-2) 55%, var(--color-panel)), var(--color-panel));
+  background-size: 100% 1px, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 24px 60px -40px rgb(0 0 0 / 0.95);
+}
+.zb-ft-strip { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+/* Each scene's colour on the strip (a ribbon and its slots' top edge carry it as --sc): five categorical hues, none of them
+   the playhead's cyan or motion's magenta. A theme may restate them. */
+:root {
+  --zb-ft-scene-1: #4f7cff;
+  --zb-ft-scene-2: #9a6bff;
+  --zb-ft-scene-3: #e06a5a;
+  --zb-ft-scene-4: #e8c47f;
+  --zb-ft-scene-5: #2cefc7;
+}
+.zb-ft-ribbon {
+  border: 1px solid color-mix(in oklab, var(--sc, var(--color-accent)) 55%, transparent);
+  background-image: linear-gradient(180deg, color-mix(in oklab, var(--sc, var(--color-accent)) 30%, var(--color-panel)), color-mix(in oklab, var(--sc, var(--color-accent)) 14%, var(--color-panel)));
+}
+.zb-ft-ribbon::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--sc, var(--color-accent));
+  box-shadow: 0 0 12px var(--sc, var(--color-accent));
+}
+.zb-ft-ribbon:hover { box-shadow: 0 0 0 1px var(--sc, var(--color-accent)), 0 0 24px -8px var(--sc, var(--color-accent)); }
+.zb-ft-ribbon[data-on] { box-shadow: 0 0 26px -6px var(--sc, var(--color-accent)); }
+.zb-ft-wave {
+  background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-brand-magenta) 55%, transparent) 0 2px, transparent 2px 4px);
+  background-color: color-mix(in srgb, var(--color-brand-magenta) 10%, transparent);
+}
+.zb-ft-playhead { box-shadow: 0 0 8px var(--color-accent), 0 0 2px rgb(0 0 0 / 0.8); }
+.zb-ft-playhead > svg { filter: drop-shadow(0 0 6px var(--color-accent)); }
+.zb-ft-shimmer { animation-name: zb-ft-shimmer; animation-duration: 1.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.zb-ft-pop { animation-name: zb-ft-rise; animation-duration: var(--dur-base); animation-timing-function: var(--ease-emphasized); animation-fill-mode: both; }
+.zb-ft-flash { animation-name: zb-ft-flash; animation-duration: 1.2s; animation-timing-function: ease-out; animation-iteration-count: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .zb-ft-shimmer, .zb-ft-pop, .zb-ft-flash { animation: none; }
+  .zb-ft-flash { box-shadow: 0 0 0 2px var(--color-accent); }
+}
+
+/* ── The film, docked on Still and Motion (P4, 2026-11-18) ─────────────────────────────────────────────────────────────
+   The Board's strip at a stage's lens (components/production/production-filmstrip.tsx): the deck's ground, quieter,
+   so the stage's own screen leads. The dock's own ribbons (shots the plan does not place, a film with no plan) are drawn
+   as an aside, not a scene. Paint only: no position, the component's utilities own the layout. */
+.zb-dock {
+  background-image:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 40%, transparent) 35%, color-mix(in srgb, var(--color-brand-violet) 40%, transparent) 65%, transparent),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-panel-2) 40%, var(--color-panel)), var(--color-panel));
+  background-size: 100% 1px, 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 18px 44px -36px rgb(0 0 0 / 0.9);
+}
+.zb-dock-aside {
+  border-style: dashed;
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--color-line-strong) 35%, transparent) 6px 7px);
+}
+
+/* ── The plan draft (P2, 2026-11-18) ───────────────────────────────────────────────────────────────────────────────────
+   A rearranged plan before it is accepted (components/timeline/film-plan-draft.tsx): the tray and Review in the warm
+   "proposed" ink, a moved or re-timed slot with a striped draft edge, the insertion bar a dragged shot will land on, and
+   a scene ribbon that can take a dragged scene. Paint only: no position; the component's utilities own the layout. */
+.zb-draft-tray {
+  border-color: color-mix(in srgb, var(--color-warm) 45%, var(--color-line));
+  background-image: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--color-warm) 7%, transparent) 10px 11px);
+}
+.zb-draft-review {
+  border-color: color-mix(in srgb, var(--color-warm) 30%, var(--color-line));
+  background-color: var(--color-panel);
+}
+.zb-draft-band {
+  background-image: repeating-linear-gradient(135deg, var(--color-warm) 0 5px, color-mix(in srgb, var(--color-warm) 25%, transparent) 5px 9px);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-warm) 60%, transparent);
+}
+.zb-draft-drop {
+  background-color: var(--color-warm);
+  box-shadow: 0 0 10px var(--color-warm);
+}
+.zb-draft-tools {
+  background-color: color-mix(in srgb, var(--color-warm) 6%, transparent);
+}
+[data-draft-drop] {
+  outline: 2px dashed color-mix(in srgb, var(--color-warm) 70%, transparent);
+  outline-offset: -2px;
+}
+
+/* ── The Edit surface and Editor mode (P5, 2026-11-18) ──────────────────────────────────────────────────────────────────
+   components/editor/*: the cut at Tracks density (the scenes riding above the picture track, the spine marked, the trim
+   zones, the handles drawn as ghosts with their frame counts, the drop bar of the magnetic spine and the two-up trim
+   monitor) and Editor mode's full-screen layer with its lens bar. The layer is the cockpit's night glass with a cyan
+   horizon along its bar; time and selection stay cyan, motion magenta, warm marks a snap or an update waiting. Paint,
+   size and motion only: every position is the element's own utility (tests/studio-css-keeps-utility-positions.test.mjs).
+   Every motion stops under prefers-reduced-motion. */
+@keyframes zb-ed-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.zb-ed-layer {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 96%, black) 0%, var(--color-bg) 100%),
+    var(--color-bg);
+  background-image:
+    linear-gradient(90deg, var(--glow-left), transparent 23%, transparent 76%, var(--glow-right)),
+    linear-gradient(0deg, var(--glow-warm), transparent 28%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 96%, black) 0%, var(--color-bg) 100%);
+  color: var(--color-fg);
+}
+.zb-ed-bar {
+  border-bottom: 1px solid color-mix(in oklab, var(--color-line) 85%, transparent);
+  background-image:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 55%, transparent) 30%, color-mix(in srgb, var(--color-brand-violet) 55%, transparent) 70%, transparent),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-panel-2) 55%, transparent), color-mix(in oklab, var(--color-panel) 70%, transparent));
+  background-size: 100% 1px, 100% 100%;
+  background-position: 0 100%, 0 0;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 18px 40px -30px rgb(0 0 0 / 0.9);
+}
+.zb-ed-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+}
+.zb-ed-lenses, .zb-ed-tools {
+  border: 1px solid color-mix(in oklab, var(--color-line) 80%, transparent);
+  background: color-mix(in oklab, var(--color-bg) 55%, transparent);
+}
+.zb-ed-tool[aria-pressed="true"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 14px -6px var(--color-accent); }
+.sequence-workspace.zb-ed-fill { height: 100%; min-height: 0; }
+.zb-ed-fill .sequence-track-label[data-track-kind="video"], .zb-ed-fill .sequence-track-lane[data-track-kind="video"] { height: 64px; }
+.zb-ed-fill .sequence-track-label[data-track-kind="audio"], .zb-ed-fill .sequence-track-lane[data-track-kind="audio"] { height: 40px; }
+.zb-ed-empty-layer { height: 100%; overflow-y: auto; }
+.sequence-upper > .zb-ed-aside { flex: 0 0 300px; width: 300px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-line); border-radius: 10px; background: color-mix(in oklab, var(--color-panel-2) 45%, var(--color-panel)); }
+.sequence-upper > .zb-ed-monitor { flex: 1 1 0%; }
+.zb-ed-fill .sequence-inspector { width: 300px; flex-basis: 300px; }
+.zb-ed-aside-start { border: 1px solid var(--color-line); border-radius: 10px; background: color-mix(in oklab, var(--color-panel-2) 45%, var(--color-panel)); }
+.zb-ed-lens { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+.zb-ed-takes ol { flex-wrap: wrap; overflow-x: visible; }
+/* The scenes ride above the tracks: each run of a scene its own colour (the Board strip's five), split where the cut breaks it. */
+.zb-ed-scene-label, .zb-ed-scene-lane { height: 26px; }
+.zb-ed-scene {
+  border: 1px solid color-mix(in oklab, var(--sc, var(--color-accent)) 55%, transparent);
+  background-image: linear-gradient(180deg, color-mix(in oklab, var(--sc, var(--color-accent)) 32%, var(--color-panel)), color-mix(in oklab, var(--sc, var(--color-accent)) 14%, var(--color-panel)));
+  box-shadow: inset 3px 0 0 var(--sc, var(--color-accent));
+  color: var(--color-fg);
+}
+.sequence-track-lane[data-spine] { background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 5%, transparent), transparent); }
+/* The trim zones: the roll grip straddles a cut, the edges either side ripple. */
+.zb-ed-roll::after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 100%;
+  margin: 0 auto;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--color-warm) 40%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+.sequence-track-lane:hover .zb-ed-roll::after, .zb-ed-roll:hover::after { opacity: 1; background: var(--color-warm); box-shadow: 0 0 8px var(--color-warm); }
+[data-timeline-tool="roll"] .zb-ed-roll::after { opacity: 0.8; }
+/* The take's handles, drawn as ghosts beyond the clip with their native frame counts. */
+.zb-ed-ghost {
+  border: 1px dashed color-mix(in srgb, var(--color-accent) 45%, transparent);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 10%, transparent) 0 5px, transparent 5px 10px);
+  color: color-mix(in srgb, var(--color-accent) 85%, var(--color-fg));
+}
+.zb-ed-marks {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  border-inline: 2px solid var(--color-accent);
+}
+.zb-ed-drop { background: var(--color-warm); box-shadow: 0 0 12px var(--color-warm); }
+.zb-ed-drop-tag { background: var(--color-warm); color: var(--color-bg); }
+.zb-ed-twoup { background: rgb(0 0 0 / 0.92); }
+.zb-ed-twoup-caption { background: rgb(4 6 18 / 0.8); color: #eaf3ff; }
+/* An update waiting for the artist: warm, never an alarm. */
+.zb-ed-update {
+  border: 1px solid color-mix(in srgb, var(--color-warm) 55%, transparent);
+  background: color-mix(in srgb, var(--color-warm) 10%, var(--color-panel));
+  color: var(--color-warm);
+}
+.zb-ed-update:hover { box-shadow: 0 0 18px -8px var(--color-warm); }
+.zb-ed-update-dot { background: var(--color-warm); animation-name: zb-ed-glow; animation-duration: 1.8s; animation-iteration-count: infinite; }
+.zb-ed-start { background-image: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 60%); }
+.zb-ed-start-shot { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-line) 90%, transparent); }
+.zb-ed-start-shot[data-start-shot="clip"] { box-shadow: inset 0 2px 0 var(--color-brand-magenta), inset 0 0 0 1px color-mix(in oklab, var(--color-line) 90%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .zb-ed-update-dot { animation: none; }
+  .zb-ed-roll::after { transition: none; }
+}
+
+/* ── The Shot order and the "Out of the film" bin (P3, 2026-11-18) ─────────────────────────────────────────────────────
+   A change to the film's built Shots before the artist accepts it (components/timeline/shot-order.tsx, the generalised
+   card in components/director/reorder-proposal-card.tsx): the card in the magenta "proposed" ink, a Shot leaving the film
+   struck warm and one arriving lit, the chosen Shot's order tools, the bin's kept Shots on a dashed ground (kept, not
+   playing), and a Film's offer to let its Shots follow the plan. Paint only: no position; the utilities own the layout. */
+.zb-bin-proposal {
+  border-color: color-mix(in srgb, var(--color-brand-magenta) 40%, var(--color-line));
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-magenta) 6%, transparent), transparent 3rem);
+}
+.zb-bin-leaving > td {
+  background-color: color-mix(in srgb, var(--color-warm) 7%, transparent);
+}
+.zb-bin-leaving > td:first-child > span:first-child {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--color-warm) 70%, transparent);
+}
+.zb-bin-arriving > td {
+  background-color: color-mix(in srgb, var(--color-accent) 7%, transparent);
+}
+.zb-bin-tools {
+  background-color: color-mix(in srgb, var(--color-brand-magenta) 5%, transparent);
+}
+.zb-bin {
+  border-style: dashed;
+  background-image: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--color-line-strong) 25%, transparent) 8px 9px);
+}
+.zb-bin-card {
+  background-color: var(--color-panel);
+}
+.zb-bin-thumb {
+  filter: grayscale(0.6) brightness(0.85);
+}
+.zb-bin-follow {
+  border-color: color-mix(in srgb, var(--color-warm) 45%, var(--color-line));
+}
+
+/* ── P7 · The AI operations in the cut (zb-aiop). A popover per gesture: magenta is GPU work, warm a limit said before the
+   press. Boxes use the shared surfaces (overlaySurface, WELL); these classes only colour them. ── */
+.zb-aiop { box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.75), 0 0 0 1px color-mix(in srgb, var(--color-brand-magenta) 22%, transparent); }
+.zb-aiop-head { background-image: linear-gradient(120deg, color-mix(in srgb, var(--color-brand-magenta) 12%, transparent), transparent 55%); }
+.zb-aiop-kicker { color: color-mix(in srgb, var(--color-brand-magenta) 70%, var(--color-fg)); }
+.zb-aiop-foot { background: color-mix(in oklab, var(--color-panel-2) 55%, var(--color-panel)); }
+.zb-aiop-frame { box-shadow: inset 0 0 0 1px var(--color-line), inset 0 2px 0 var(--color-accent); }
+.zb-aiop-frame-end { box-shadow: inset 0 0 0 1px var(--color-line), inset 0 2px 0 var(--color-brand-magenta); }
+.zb-aiop-arrow { color: var(--color-brand-magenta); text-shadow: 0 0 10px color-mix(in srgb, var(--color-brand-magenta) 60%, transparent); }
+.zb-aiop-badge-good { color: var(--color-good); background: color-mix(in srgb, var(--color-good) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-good) 40%, transparent); }
+.zb-aiop-badge-warm { color: var(--color-warm); background: color-mix(in srgb, var(--color-warm) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-warm) 40%, transparent); }
+.zb-aiop-badge-muted { color: var(--color-muted); background: color-mix(in oklab, var(--color-panel-2) 70%, transparent); box-shadow: inset 0 0 0 1px var(--color-line); }
+.zb-aiop-press { border-top: 1px dashed color-mix(in srgb, var(--color-brand-magenta) 30%, var(--color-line)); }
+.zb-aiop-trigger { color: color-mix(in srgb, var(--color-brand-magenta) 75%, var(--color-fg)); }
+.zb-aiop-chip {
+  color: color-mix(in srgb, var(--color-brand-magenta) 80%, var(--color-fg));
+  background: color-mix(in srgb, var(--color-brand-magenta) 10%, var(--color-panel-2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand-magenta) 40%, transparent);
+}
+.zb-aiop-chip:active { cursor: grabbing; }
+/* The bridge knob on a cut of the picture track: quiet until the lane is hovered, lit when it is. */
+.zb-aiop-knob {
+  color: var(--color-bg);
+  background: color-mix(in srgb, var(--color-brand-magenta) 70%, var(--color-panel));
+  box-shadow: 0 0 0 1px var(--color-bg);
+  opacity: 0.55;
+  transition: opacity var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.sequence-track-lane:hover .zb-aiop-knob, .zb-aiop-knob:focus-visible { opacity: 1; box-shadow: 0 0 0 1px var(--color-bg), 0 0 10px var(--color-brand-magenta); }
+@media (prefers-reduced-motion: reduce) {
+  .zb-aiop-knob { transition: none; }
+}
+
+/* ── P6 · audio, titles and playback in the cut (zb-aud-*) ───────────────────────────────────────────────────────────
+   Paint only, never place: positions come from the utilities on each element. */
+.zb-aud-presses { border-inline: 1px solid var(--color-line); padding-inline: 0.25rem; }
+.zb-aud-pop { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+/* The beat grid: a warm tick on the ruler and a faint line through the music track, never louder than a cut. */
+.zb-aud-beat { background: color-mix(in srgb, var(--color-warm) 75%, transparent); }
+.zb-aud-beat-line { background: color-mix(in srgb, var(--color-warm) 22%, transparent); }
+/* A title on its picture track: the panel's ink with the title's own colour as its swatch and edge. */
+.zb-aud-title {
+  border: 1px solid color-mix(in srgb, var(--title-ink, var(--color-fg)) 45%, var(--color-line));
+  background: color-mix(in oklab, var(--color-panel-2) 82%, var(--title-ink, var(--color-fg)) 18%);
+  box-shadow: inset 3px 0 0 var(--title-ink, var(--color-fg));
+  color: var(--color-fg);
+}
+.zb-aud-title:hover { border-color: color-mix(in srgb, var(--title-ink, var(--color-fg)) 70%, var(--color-line)); }
+.zb-aud-title-selected { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.zb-aud-title-swatch { background: var(--title-ink, var(--color-fg)); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45); }
+.zb-aud-swatch { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35), 0 0 0 1px var(--color-line); }
+.zb-aud-swatch-on { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35), 0 0 0 2px var(--color-accent); }
+.zb-aud-shuttle { background: color-mix(in srgb, var(--color-accent) 18%, transparent); color: var(--color-accent); }
+.zb-aud-file:hover { border-color: var(--color-line-strong); color: var(--color-fg); }
+
+/* ── P8 · the cut's exports (zb-export-*). The table of outputs in Export ▸: each row says what it writes and how long it
+   may take beside its press. Boxes use the shared surfaces (WELL, PILL, PANEL_2); these classes only paint them. ── */
+.zb-export-head { background-image: linear-gradient(120deg, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 60%); }
+.zb-export-table { border-top: 1px solid var(--color-line); }
+.zb-export-row { border-bottom: 1px solid var(--color-line); }
+.zb-export-row:hover { background: color-mix(in oklab, var(--color-panel-2) 45%, transparent); }
+.zb-export-kind { letter-spacing: 0.01em; }
+.zb-export-row[data-export-row="master"] .zb-export-kind { color: var(--color-accent); }
+.zb-export-cost { color: var(--color-muted); white-space: nowrap; }
+.zb-export-row[data-export-row="aspect"] .zb-export-cost { color: var(--color-good); }
+.zb-export-running { color: var(--color-warm); }
+.zb-export-record + .zb-export-record { border-top: 1px dashed var(--color-line); padding-top: 0.5rem; }
+
+/* ── P9 · Editor mode's lens, Compare and the film's lanes (zb-edm-*) ───────────────────────────────────────────────────
+   components/editor/film-lanes.tsx, take-compare.tsx, take-receipts.tsx and editor-lens-panels.tsx. The lanes keep the
+   strip's language: cyan is the chosen shot, magenta a clip or work on the GPU, warm a still, a sketch to redraw or a cut
+   playing an earlier take, green in the cut. A and B wear their own two inks everywhere they are named. Paint and size only:
+   every position is the element's own utility, and every motion stops under prefers-reduced-motion. */
+.zb-edm-lanes {
+  border: 1px solid color-mix(in oklab, var(--color-line) 85%, transparent);
+  background-color: var(--color-panel);
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 35%, transparent) 30%, color-mix(in srgb, var(--color-brand-magenta) 35%, transparent) 70%, transparent);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 18px 44px -36px rgb(0 0 0 / 0.9);
+}
+.zb-edm-cell {
+  border: 1px solid color-mix(in oklab, var(--color-line) 90%, transparent);
+  background-color: color-mix(in oklab, var(--color-panel-2) 55%, var(--color-bg));
+  transition: box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.zb-edm-cell:hover { border-color: var(--color-line-strong); }
+.zb-edm-cell[data-cell-state="missing"] { border-style: dashed; background-color: color-mix(in oklab, var(--color-bg) 70%, transparent); }
+.zb-edm-cell[data-cell-state="unbuilt"] {
+  border-style: dashed;
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--color-line-strong) 30%, transparent) 6px 7px);
+}
+.zb-edm-cell[data-cell-state="done"][data-lane-cell="still"] { box-shadow: inset 0 2px 0 var(--color-warm); }
+.zb-edm-cell[data-cell-state="done"][data-lane-cell="clip"] { box-shadow: inset 0 2px 0 var(--color-brand-magenta); }
+.zb-edm-cell[data-cell-state="done"][data-lane-cell="cut"] { box-shadow: inset 0 2px 0 var(--color-good); }
+.zb-edm-cell[data-cell-state="queued"], .zb-edm-cell[data-cell-state="rendering"] {
+  border-color: color-mix(in srgb, var(--color-brand-magenta) 55%, var(--color-line));
+  background-color: color-mix(in srgb, var(--color-brand-magenta) 10%, var(--color-bg));
+}
+.zb-edm-cell[data-cell-state="queued"] { border-style: dashed; }
+.zb-edm-cell[data-cell-state="failed"] { border-color: color-mix(in srgb, var(--color-danger) 55%, var(--color-line)); background-color: color-mix(in srgb, var(--color-danger) 10%, var(--color-bg)); }
+.zb-edm-cell[data-cell-state="redraw"], .zb-edm-cell[data-cell-state="older"] { border-color: color-mix(in srgb, var(--color-warm) 60%, var(--color-line)); box-shadow: inset 0 2px 0 var(--color-warm); }
+.zb-edm-cell-on, .zb-edm-cell-on:hover {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent), 0 0 18px -6px var(--color-accent);
+}
+.zb-edm-progress { background: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-magenta) 45%, transparent), color-mix(in srgb, var(--color-brand-magenta) 25%, transparent)); }
+.zb-edm-compare { background-image: radial-gradient(110% 80% at 0% 0%, color-mix(in srgb, var(--color-accent) 6%, transparent), transparent 60%); }
+.zb-edm-receipts { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+.zb-edm-tag { background: rgb(4 6 18 / 0.78); }
+.zb-edm-tag-a { color: var(--color-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent); }
+.zb-edm-tag-b { color: var(--color-warm); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-warm) 55%, transparent); }
+.zb-edm-wipe { background: var(--color-accent); box-shadow: 0 0 10px var(--color-accent); }
+.zb-edm-director { height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .zb-edm-cell { transition: none; }
+}
+
+/* ── P10 · Editor mode's main view, the whole film (zb-fe-*) ────────────────────────────────────────────────────────────
+   components/editor/film-editor*: the approved prototype's language on the studio's tokens. Glass panels over the shared
+   PANEL_1 surface, pictures that keep the night's ink, the state chip (a dot and a word), cyan for time and selection,
+   magenta for motion and anything proposed, warm for stills, out-of-date marks and the snap guide, and the five scene
+   hues. Paint, size and motion only: every element's position is its own utility, never set here
+   (tests/studio-css-keeps-utility-positions.test.mjs). Every motion stops under prefers-reduced-motion. */
+@keyframes zb-fe-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+@keyframes zb-fe-halo { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0; transform: scale(2.2); } }
+@keyframes zb-fe-run { from { transform: translate3d(-40vw, 0, 0); } to { transform: translate3d(140vw, 0, 0); } }
+@keyframes zb-fe-scan { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(300%, 0, 0); } }
+@keyframes zb-fe-rise { from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes zb-fe-breathe { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); } 60% { box-shadow: 0 0 0 7px transparent; } }
+.zb-fe {
+  --fe-pic-ink: #eaf3ff; --fe-pic-scrim: rgb(4 6 18 / 0.74); --fe-pic-cyan: #22ccff; --fe-pic-magenta: #d26bff; --fe-pic-warm: #e8c47f; --fe-pic-muted: #b3bce4;
+  --fe-solid: rgb(10 16 48 / 0.96);
+}
+.zb-fe-glass {
+  border-color: color-mix(in oklab, var(--color-line) 88%, transparent);
+  border-radius: 16px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--color-panel-2) 58%, transparent), color-mix(in oklab, var(--color-panel) 62%, transparent) 55%, color-mix(in oklab, var(--color-bg) 55%, transparent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 28px 70px -44px rgb(0 0 0 / 0.92);
+}
+.zb-fe-eyebrow { display: flex; align-items: center; gap: 10px; letter-spacing: 0.3em; }
+.zb-fe-eyebrow::before { content: ""; width: 22px; height: 1px; flex: none; background: linear-gradient(90deg, currentColor, transparent); }
+/* The header: the reel of lenses, the GPU chip whose halo breathes while the ledger has work, the switches. */
+.zb-fe-hdr { background: color-mix(in oklab, var(--color-bg) 80%, transparent); }
+.zb-fe-signal {
+  background-image: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-accent) 60%, transparent) 18%, color-mix(in oklab, var(--color-brand-violet) 55%, transparent) 50%, color-mix(in oklab, var(--color-brand-magenta) 55%, transparent) 82%, transparent);
+  background-size: 100% 1px; background-position: 0 50%; background-repeat: no-repeat; overflow: hidden;
+}
+.zb-fe-signal::after { content: ""; position: absolute; width: 18rem; height: 3px; border-radius: 999px; opacity: 0; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-accent) 90%, white), transparent); }
+[data-gpu="busy"] .zb-fe-signal::after { opacity: 1; animation: zb-fe-run 4.8s var(--ease-emphasized) infinite; }
+.zb-fe-reel { max-width: 780px; height: 38px; border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-panel); scrollbar-width: none; }
+.zb-fe-reel-chip { height: 100%; color: var(--color-muted); background: transparent; border: 0; }
+.zb-fe-reel-chip:hover { color: var(--color-fg); background: color-mix(in oklab, var(--color-panel-2) 60%, transparent); }
+.zb-fe-reel-chip[aria-current="step"] { color: var(--color-accent); background: color-mix(in oklab, var(--color-accent) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 40%, transparent); }
+.zb-fe-dot { background: color-mix(in oklab, var(--color-line-strong) 60%, transparent); }
+.zb-fe-dot-done { background: var(--color-good); }
+.zb-fe-dot-next { background: var(--color-accent); animation: zb-fe-breathe 2.6s ease-out infinite; }
+.zb-fe-dot-motion { background: var(--color-brand-magenta); }
+.zb-fe-gpu {
+  border: 1px solid color-mix(in oklab, var(--color-line) 90%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-panel-2) 72%, transparent), color-mix(in oklab, var(--color-panel) 60%, transparent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -18px rgb(0 0 0 / 0.92);
+}
+.zb-fe-halo i, .zb-fe-halo b { background: var(--color-good); }
+[data-gpu="busy"] .zb-fe-halo i, [data-gpu="busy"] .zb-fe-halo b { background: var(--color-brand-magenta); }
+[data-gpu="busy"] .zb-fe-halo i { animation: zb-fe-halo 2.4s ease-out infinite; }
+.zb-fe-seg { border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-bg) 55%, transparent); }
+.zb-fe-seg-btn { border: 0; background: transparent; color: var(--color-muted); white-space: nowrap; }
+.zb-fe-seg-btn:hover { color: var(--color-fg); }
+.zb-fe-seg-btn[aria-pressed="true"], .zb-fe-seg-btn[aria-checked="true"], .zb-fe-seg-btn[data-on] { background: color-mix(in oklab, var(--color-accent) 15%, transparent); color: var(--color-accent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 45%, transparent); }
+.zb-fe-seg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.zb-fe-pop { animation: zb-fe-rise var(--dur-base) var(--ease-emphasized) both; }
+/* The workspace: the Cut panel, the stage and the inspector over the timeline, the prototype's columns. */
+.zb-fe-work { grid-template-columns: 280px minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "outline stage inspector" "tl tl tl"; }
+.zb-fe-outline { grid-area: outline; }
+.zb-fe-stage { grid-area: stage; }
+.zb-fe-inspector { grid-area: inspector; }
+.zb-fe-timeline, .zb-fe-tl-slot { grid-area: tl; }
+@media (max-width: 1499px) {
+  .zb-fe-work { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "stage inspector" "tl tl"; }
+  .zb-fe-outline { display: none; }
+}
+@media (max-width: 1099px) {
+  .zb-fe-work { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "stage" "tl" "inspector"; overflow-y: auto; }
+}
+/* The Cut panel. */
+.zb-fe-ol-head { border-bottom: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent); }
+.zb-fe-tally { background: color-mix(in oklab, var(--color-line) 40%, transparent); }
+.zb-fe-tally-scene { background: var(--sc); }
+.zb-fe-ol-bar { background: var(--sc); box-shadow: 0 0 10px var(--sc); }
+.zb-fe-ol-shots { border-left: 1px solid color-mix(in oklab, var(--sc) 35%, transparent); }
+.zb-fe-ol-scenes, .zb-fe-ins-scroll { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+.zb-fe-ol-shot { border: 0; background: transparent; color: var(--color-fg); }
+.zb-fe-ol-shot:hover { background: color-mix(in oklab, var(--color-panel-2) 60%, transparent); }
+.zb-fe-ol-shot[aria-current="true"] { background: color-mix(in oklab, var(--color-accent) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 40%, transparent); }
+.zb-fe-thumb { background: #05070f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.zb-fe-sketch { filter: saturate(0.75) contrast(1.05); }
+.zb-fe-blank { background: linear-gradient(135deg, #070b1f, #0d1433); color: var(--fe-pic-muted); }
+.zb-fe-tag-stale { color: var(--color-warm); border: 1px solid color-mix(in oklab, var(--color-warm) 60%, transparent); line-height: 1; }
+.zb-fe-tag-moved { color: var(--color-brand-magenta); border: 1px dashed color-mix(in oklab, var(--color-brand-magenta) 70%, transparent); line-height: 1; }
+/* The state chip and dot: a word and a dot, never colour alone. */
+[data-film-state] { --tone: var(--fe-pic-muted); }
+[data-film-state="still"] { --tone: var(--fe-pic-warm); }
+[data-film-state="clip"], [data-film-state="rendering"] { --tone: var(--fe-pic-magenta); }
+[data-film-state="queued"] { --tone: var(--fe-pic-cyan); }
+[data-film-state="plan"] { --tone: color-mix(in oklab, var(--fe-pic-muted) 60%, transparent); }
+.zb-fe-chip { background: var(--fe-pic-scrim); color: var(--fe-pic-ink); border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent); line-height: 1; backdrop-filter: blur(4px); }
+.zb-fe-chip-dot, .zb-fe-sdot { background: var(--tone); }
+[data-film-state="queued"] .zb-fe-chip-dot, .zb-fe-sdot[data-film-state="queued"] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tone); }
+[data-film-state="rendering"] .zb-fe-chip-dot, [data-film-state="queued"] .zb-fe-chip-dot { animation: zb-fe-pulse 1.2s ease-in-out infinite; }
+/* The monitor and its transport. */
+.zb-fe-monitor-wrap { container-type: size; }
+.zb-fe-monitor { width: min(100cqw, calc(100cqh * 16 / 9)); background: #000; box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-line) 80%, transparent), 0 40px 90px -50px color-mix(in oklab, var(--color-accent) 55%, transparent); }
+.zb-fe-mon-vig { background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55)); }
+.zb-fe-mon-scan::before { content: ""; position: absolute; top: 0; bottom: 0; left: -50%; width: 50%; background: linear-gradient(90deg, transparent, rgb(210 107 255 / 0.22), transparent); animation: zb-fe-scan 2.4s ease-in-out infinite; }
+.zb-fe-mon-guides::before { content: ""; position: absolute; inset: 5%; border: 1px dashed rgb(234 243 255 / 0.35); border-radius: 4px; }
+.zb-fe-mon-guides {
+  background: linear-gradient(90deg, transparent calc(33.33% - 0.5px), rgb(234 243 255 / 0.2) calc(33.33% - 0.5px) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px) calc(66.66% - 0.5px), rgb(234 243 255 / 0.2) calc(66.66% - 0.5px) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px)),
+    linear-gradient(180deg, transparent calc(33.33% - 0.5px), rgb(234 243 255 / 0.2) calc(33.33% - 0.5px) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px) calc(66.66% - 0.5px), rgb(234 243 255 / 0.2) calc(66.66% - 0.5px) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+}
+.zb-fe-hud { transition: opacity 400ms var(--ease-emphasized); }
+.zb-fe-playing .zb-fe-hud { opacity: 0.35; }
+.zb-fe-playing:hover .zb-fe-hud { opacity: 1; }
+.zb-fe-hud-scene { color: rgb(234 243 255 / 0.8); text-shadow: 0 1px 6px #000; }
+.zb-fe-hud-sc { background: var(--sc); }
+.zb-fe-hud-shot { color: #fff; text-shadow: 0 1px 8px #000; }
+.zb-fe-hud-take, .zb-fe-hud-rel, .zb-fe-num { color: var(--fe-pic-ink); background: var(--fe-pic-scrim); }
+.zb-fe-num { color: var(--fe-pic-cyan); }
+.zb-fe-hud-note { background: var(--fe-pic-scrim); border: 1px solid rgb(234 243 255 / 0.2); color: var(--fe-pic-ink); backdrop-filter: blur(6px); }
+.zb-fe-hud-shuttle { color: var(--fe-pic-cyan); background: var(--fe-pic-scrim); }
+.zb-fe-hud-proposed { color: var(--fe-pic-magenta); background: var(--fe-pic-scrim); border: 1px dashed var(--fe-pic-magenta); }
+.zb-fe-tbtn { border: 1px solid transparent; background: transparent; color: var(--color-muted); }
+.zb-fe-tbtn:hover { background: color-mix(in oklab, var(--color-panel-2) 70%, transparent); color: var(--color-fg); }
+.zb-fe-tbtn[aria-pressed="true"] { color: var(--color-accent); background: color-mix(in oklab, var(--color-accent) 12%, transparent); }
+.zb-fe-play { background: var(--color-accent); color: var(--color-bg); box-shadow: 0 0 18px rgb(34 204 255 / 0.35); border: 0; }
+.zb-fe-play:hover { filter: brightness(1.12); }
+.zb-fe-play-on { box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 22%, transparent), 0 0 18px -3px var(--color-accent); }
+.zb-fe-kbtn { border: 1px solid var(--color-line); border-bottom-width: 2px; background: var(--color-panel-2); color: var(--color-fg); }
+.zb-fe-kbtn:hover { border-color: var(--color-line-strong); }
+.zb-fe-kbtn-on { border-color: var(--color-accent); color: var(--color-accent); }
+.zb-fe-sep { background: var(--color-line); }
+/* The inspector. */
+.zb-fe-ins-pic { background: #05070f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.zb-fe-ins-scene { color: var(--sc); }
+.zb-fe-ins-sec { border-top: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent); }
+.zb-fe-stale { border: 1px solid color-mix(in oklab, var(--color-warm) 45%, var(--color-line)); background: color-mix(in oklab, var(--color-warm) 8%, transparent); }
+.zb-fe-bound { border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-bg) 60%, transparent); white-space: pre-wrap; overflow-wrap: anywhere; }
+.zb-fe-draft { border: 1px solid color-mix(in oklab, var(--color-warm) 50%, var(--color-line)); background: var(--fe-solid); box-shadow: 0 -10px 30px -16px rgb(0 0 0 / 0.92); animation: zb-fe-rise var(--dur-base) var(--ease-emphasized) both; }
+.zb-fe-cc { border: 1px solid var(--color-line); color: var(--color-muted); background: color-mix(in oklab, var(--color-bg) 45%, transparent); line-height: 1; }
+.zb-fe-cc-gpu { color: var(--color-brand-magenta); border-color: color-mix(in oklab, var(--color-brand-magenta) 45%, transparent); background: color-mix(in oklab, var(--color-brand-magenta) 10%, transparent); }
+.zb-fe-cc-host { color: var(--color-accent); border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); }
+.zb-fe-coming { color: var(--color-warm); border: 1px dashed color-mix(in oklab, var(--color-warm) 60%, transparent); }
+/* The still step's outfit row, hosted in the narrow inspector: its words and its press each take a line. */
+.zb-fe-outfit [data-film-outfit] > div:first-child > span { flex-basis: 100%; }
+/* A slot too narrow for both keeps the take count and the length apart: the stack's icon goes first. */
+@container (max-width: 120px) { .zb-fe-clip-takes svg { display: none; } }
+/* The timeline: its toolbar, the overview, the lanes. */
+.zb-fe-tl-toolbar { border-bottom: 1px solid color-mix(in oklab, var(--color-line) 65%, transparent); }
+.zb-fe-tool { border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-panel-2) 60%, transparent); color: var(--color-muted); white-space: nowrap; }
+.zb-fe-tool:hover { color: var(--color-fg); border-color: var(--color-line-strong); }
+.zb-fe-tool[aria-pressed="true"] { color: var(--color-accent); border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-line)); background: color-mix(in oklab, var(--color-accent) 10%, transparent); }
+.zb-fe-zoom { accent-color: var(--color-accent); }
+.zb-fe-ov-track { background: #04060f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); touch-action: none; }
+.zb-fe-ov-scene { background: var(--sc); box-shadow: 0 0 8px var(--sc); }
+.zb-fe-ov-thumb { background: #05070f; border-right: 1px solid #000; }
+.zb-fe-ov-window { border: 1.5px solid var(--fe-pic-cyan); background: rgb(34 204 255 / 0.08); box-shadow: 0 0 0 999px rgb(2 4 12 / 0.45), 0 0 16px -4px var(--fe-pic-cyan); }
+.zb-fe-ov-head { background: var(--fe-pic-ink); box-shadow: 0 0 6px var(--fe-pic-cyan); }
+.zb-fe-labels { border-right: 1px solid color-mix(in oklab, var(--color-line) 60%, transparent); }
+.zb-fe-tag { color: var(--color-accent); border: 1px solid color-mix(in oklab, var(--color-accent) 35%, transparent); letter-spacing: 0; }
+.zb-fe-scroll { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; overscroll-behavior-x: contain; }
+.zb-fe-ruler { border-bottom: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent); background-repeat: repeat-x; touch-action: none; }
+.zb-fe-mark { color: var(--color-accent); }
+.zb-fe-range { background: color-mix(in oklab, var(--color-accent) 9%, transparent); border-inline: 1px solid color-mix(in oklab, var(--color-accent) 65%, transparent); }
+.zb-fe-scene {
+  container-type: inline-size; touch-action: none; cursor: grab;
+  border: 1px solid color-mix(in oklab, var(--sc) 55%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--sc) 30%, var(--color-panel)), color-mix(in oklab, var(--sc) 14%, var(--color-panel)));
+  color: var(--color-fg);
+  transition: box-shadow var(--dur-base) var(--ease-emphasized);
+}
+.zb-fe-scene::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--sc); box-shadow: 0 0 12px var(--sc); }
+.zb-fe-scene:hover { box-shadow: 0 0 0 1px var(--sc), 0 0 24px -8px var(--sc); }
+.zb-fe-scene-dragging { cursor: grabbing; box-shadow: 0 18px 36px -12px rgb(0 0 0 / 0.92), 0 0 0 2px var(--color-accent); }
+.zb-fe-scene-moved { outline: 2px dashed var(--color-brand-magenta); outline-offset: -2px; }
+.zb-fe-sb-num { color: var(--sc); }
+.zb-fe-sb-grip { width: 8px; height: 14px; flex: none; opacity: 0.55; background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 4px 4px; }
+@container (max-width: 360px) { .zb-fe-sb-gpu { display: none; } }
+@container (max-width: 180px) { .zb-fe-sb-meta { display: none; } }
+@container (max-width: 72px) { .zb-fe-sb-title, .zb-fe-sb-grip { display: none; } }
+.zb-fe-band { background: color-mix(in oklab, var(--sc) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sc) 26%, transparent); }
+.zb-fe-clip { container-type: inline-size; background: #05070f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); touch-action: pan-x pan-y; }
+.zb-fe-clip-film { background-repeat: repeat-x; background-position: 0 0; }
+.zb-fe-clip-film::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--tile) - 2px), rgb(0 0 0 / 0.6) calc(var(--tile) - 2px) var(--tile)); }
+.zb-fe-clip[data-film-state="sketch"] .zb-fe-clip-film { filter: saturate(0.7); }
+.zb-fe-clip[data-film-state="queued"] .zb-fe-clip-film { opacity: 0.6; }
+.zb-fe-clip-shade { background: linear-gradient(180deg, rgb(3 5 14 / 0.5), transparent 34%, transparent 52%, rgb(3 5 14 / 0.8)); }
+.zb-fe-clip-scan::before { content: ""; position: absolute; top: 0; bottom: 0; left: -50%; width: 50%; background: linear-gradient(90deg, transparent, rgb(210 107 255 / 0.42), transparent); animation: zb-fe-scan 1.8s linear infinite; }
+.zb-fe-clip-grip { cursor: grab; touch-action: none; background: rgb(0 0 0 / 0.62) repeating-linear-gradient(90deg, transparent 0 5px, rgb(255 255 255 / 0.26) 5px 10px, transparent 10px 15px) 0 50% / 15px 4px repeat-x; }
+.zb-fe-clip-stripe { background: var(--sc); box-shadow: 0 0 8px var(--sc); }
+.zb-fe-clip-name { color: var(--fe-pic-ink); text-shadow: 0 1px 3px #000; }
+.zb-fe-clip-stale { background: var(--fe-pic-scrim); border: 1px solid color-mix(in srgb, var(--fe-pic-warm) 60%, transparent); color: var(--fe-pic-warm); line-height: 1; }
+.zb-fe-clip-job { background: var(--fe-pic-scrim); border: 1px solid color-mix(in srgb, var(--fe-pic-magenta) 55%, transparent); color: var(--fe-pic-ink); line-height: 1; }
+.zb-fe-clip[data-film-state="queued"] .zb-fe-clip-job { border-color: color-mix(in srgb, var(--fe-pic-cyan) 55%, transparent); }
+.zb-fe-job-x { background: rgb(255 255 255 / 0.14); color: var(--fe-pic-ink); border: 0; line-height: 1; }
+.zb-fe-job-x:hover { background: var(--fe-pic-magenta); color: #050821; }
+.zb-fe-clip-takes { border: 1px solid rgb(255 255 255 / 0.2); background: var(--fe-pic-scrim); color: var(--fe-pic-ink); line-height: 1; }
+.zb-fe-clip-takes:hover, .zb-fe-clip-takes[aria-expanded="true"] { border-color: var(--fe-pic-cyan); color: #fff; }
+.zb-fe-clip-dur { background: var(--fe-pic-scrim); color: var(--fe-pic-ink); line-height: 1; }
+.zb-fe-clip-progress { background: rgb(255 255 255 / 0.12); }
+.zb-fe-progress-fill { transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--fe-pic-cyan), var(--fe-pic-magenta)); transition: transform 120ms linear; }
+.zb-fe-clip[data-film-state="queued"] .zb-fe-clip-frame { border: 1.5px dashed color-mix(in srgb, var(--fe-pic-cyan) 75%, transparent); }
+/* A take's covered tail, under the next shot's start: hatched in its own scene's tone, never played. */
+.zb-fe-clip-tail { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--sc) 75%, transparent) 0 3px, rgb(3 5 14 / 0.55) 3px 6px); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--sc) 90%, transparent); opacity: 0.9; }
+.zb-fe-clip-lead { background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--sc) 80%, transparent) 0 2px, rgb(3 5 14 / 0.55) 2px 5px); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--sc) 90%, transparent); opacity: 0.9; }
+.zb-fe-clip-edge { cursor: ew-resize; touch-action: none; }
+.zb-fe-clip-edge::after { content: ""; position: absolute; top: 24%; bottom: 24%; width: 3px; border-radius: 2px; background: var(--fe-pic-ink); opacity: 0; transition: opacity var(--dur-fast); }
+.zb-fe-clip-edge-l::after { left: 2px; }
+.zb-fe-clip-edge-r::after { right: 2px; }
+.zb-fe-clip:hover .zb-fe-clip-edge::after { opacity: 0.45; }
+.zb-fe-clip-edge:hover::after, .zb-fe-clip-trimming .zb-fe-clip-edge::after { opacity: 1; background: var(--fe-pic-cyan); box-shadow: 0 0 8px var(--fe-pic-cyan); }
+.zb-fe-clip-selected { box-shadow: 0 0 0 2px var(--color-accent), 0 0 22px -4px var(--color-accent); }
+.zb-fe-clip-moved::before { content: ""; position: absolute; inset: 0; z-index: 7; border-radius: inherit; border: 2px dashed var(--fe-pic-magenta); pointer-events: none; }
+.zb-fe-clip-dragging { cursor: grabbing; box-shadow: 0 22px 40px -12px rgb(0 0 0 / 0.9), 0 0 0 2px var(--color-accent), 0 0 30px -6px var(--color-accent); opacity: 0.92; }
+@container (max-width: 150px) { .zb-fe-clip-name { display: none; } }
+@container (max-width: 104px) { .zb-fe-clip-state .zb-fe-chip-word, .zb-fe-clip-stale-word, .zb-fe-clip-job-words { display: none; } }
+@container (max-width: 70px) { .zb-fe-clip-dur, .zb-fe-clip-state, .zb-fe-clip-stale { display: none; } }
+@container (max-width: 44px) { .zb-fe-clip-takes, .zb-fe-clip-num, .zb-fe-clip-job { display: none; } }
+.zb-fe-ghost { border: 1.5px dashed color-mix(in srgb, var(--fe-pic-magenta) 80%, transparent); background: repeating-linear-gradient(135deg, rgb(210 107 255 / 0.16) 0 6px, rgb(210 107 255 / 0.05) 6px 12px); }
+.zb-fe-ghost-tag { background: var(--fe-pic-scrim); color: var(--fe-pic-ink); }
+.zb-fe-tip { border: 1px solid color-mix(in oklab, var(--color-line) 90%, transparent); background: var(--fe-solid); color: var(--color-fg); box-shadow: 0 12px 30px -16px rgb(0 0 0 / 0.9); }
+.zb-fe-insert { background: var(--color-accent); box-shadow: 0 0 12px var(--color-accent), 0 0 3px #fff; }
+.zb-fe-insert-tag { background: var(--color-accent); color: var(--color-bg); }
+.zb-fe-insert-blocked { background: var(--color-warm); box-shadow: 0 0 12px var(--color-warm); }
+.zb-fe-insert-blocked .zb-fe-insert-tag { background: var(--color-warm); }
+.zb-fe-snap { border-left: 1px dashed var(--color-warm); }
+.zb-fe-snap-tag { background: var(--color-warm); color: #1a1205; }
+.zb-fe-playhead::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--color-accent); box-shadow: 0 0 8px var(--color-accent), 0 0 2px rgb(0 0 0 / 0.8); }
+.zb-fe-ph-head { color: var(--color-accent); border: 0; background: transparent; cursor: ew-resize; touch-action: none; filter: drop-shadow(0 0 6px var(--color-accent)); }
+.zb-fe-title-card { border: 1px solid color-mix(in oklab, var(--color-brand-violet) 45%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--color-brand-violet) 22%, var(--color-panel)), color-mix(in oklab, var(--color-brand-violet) 12%, var(--color-panel))); color: var(--color-fg); }
+.zb-fe-title-kind { color: var(--color-brand-violet); }
+.zb-fe-music { border: 1px solid color-mix(in oklab, var(--color-good) 40%, transparent); background: color-mix(in oklab, var(--color-good) 7%, var(--color-panel)); }
+.zb-fe-music-empty { border: 1px dashed color-mix(in oklab, var(--color-line-strong) 60%, transparent); color: var(--color-muted); }
+.zb-fe-beat { background: color-mix(in oklab, var(--color-good) 55%, transparent); }
+.zb-fe-bar { background: color-mix(in oklab, var(--color-good) 80%, transparent); }
+/* A1 · Clip sound: a frame in its shot's scene tone under each clip, its take's waveform in the sound colour; dimmed while a song or a voiceover is the film's sound. */
+.zb-fe-sound { border: 1px solid color-mix(in oklab, var(--sc, var(--color-line-strong)) 30%, transparent); background: color-mix(in oklab, var(--sc, var(--color-panel)) 6%, transparent); color: var(--color-muted); }
+.zb-fe-sound-wave { color: var(--color-good); }
+[data-film-sound-lane="muted"] .zb-fe-sound-wave { opacity: 0.4; }
+/* With a cut: a speaker at each clip's head keeps or mutes its sound there; a muted one is hatched, its waveform faint. */
+.zb-fe-sound[data-film-sound-cut="muted"], .zb-fe-sound[data-film-sound-cut="part-muted"] { color: var(--color-warm); background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--color-warm) 12%, transparent) 0 4px, transparent 4px 9px); }
+.zb-fe-sound-wave[data-film-sound-cut="muted"] { opacity: 0.16; }
+.zb-fe-sound-wave[data-film-sound-cut="part-muted"] { opacity: 0.5; }
+.zb-fe-sound-toggle { border: 1px solid color-mix(in oklab, var(--color-good) 50%, transparent); background: var(--fe-solid); color: var(--color-good); line-height: 1; }
+.zb-fe-sound-toggle:hover:not(:disabled) { border-color: var(--color-good); box-shadow: 0 0 10px -2px var(--color-good); }
+.zb-fe-sound-toggle[aria-pressed="false"], .zb-fe-sound-toggle[aria-pressed="mixed"] { color: var(--color-warm); border-color: color-mix(in oklab, var(--color-warm) 60%, transparent); }
+.zb-fe-sound-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Listen: plays a clip's sound as the cut froze it, at full level, muted or not; lit while it plays. A line on A5 reads in the accent. */
+.zb-fe-sound-listen { border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent); background: var(--fe-solid); color: var(--color-accent); line-height: 1; }
+.zb-fe-sound-listen:hover, .zb-fe-sound-listen[aria-pressed="true"] { border-color: var(--color-accent); box-shadow: 0 0 10px -2px var(--color-accent); }
+.zb-fe-sound[data-film-sound-cut="line"] { color: var(--color-accent); }
+/* The proposed change: a reorder, a trim or a blade waits here for the artist's accept. */
+.zb-fe-proposal {
+  border: 1px solid color-mix(in oklab, var(--color-brand-magenta) 55%, var(--color-line)); background: var(--fe-solid);
+  box-shadow: 0 22px 50px -20px rgb(0 0 0 / 0.92), 0 0 44px -14px color-mix(in oklab, var(--color-brand-magenta) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(18px) saturate(140%); animation: zb-fe-rise 280ms var(--ease-emphasized) both;
+}
+.zb-fe-pp-icon { color: var(--color-brand-magenta); background: color-mix(in oklab, var(--color-brand-magenta) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-brand-magenta) 40%, transparent); }
+.zb-fe-strip-cell { background: var(--sc); color: #050821; }
+.zb-fe-strip-moved { outline: 2px dashed var(--color-brand-magenta); outline-offset: 1px; }
+/* Take stacks and the bridge. */
+.zb-fe-take { border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-panel-2) 40%, transparent); color: var(--color-fg); }
+.zb-fe-take:hover { border-color: var(--color-line-strong); }
+.zb-fe-take-pinned { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent), 0 0 22px -8px var(--color-accent); }
+.zb-fe-take-pin { background: var(--fe-pic-cyan); color: #050821; }
+.zb-fe-op { border: 1px solid var(--color-line); background: color-mix(in oklab, var(--color-panel-2) 35%, transparent); transition: border-color var(--dur-base) var(--ease-emphasized); }
+.zb-fe-op:hover, .zb-fe-op-open { border-color: color-mix(in oklab, var(--color-brand-magenta) 45%, var(--color-line)); }
+.zb-fe-op-coming { border-style: dashed; background: transparent; }
+.zb-fe-knob { border: 1.5px solid var(--color-brand-magenta); background: var(--fe-solid); color: var(--color-brand-magenta); box-shadow: 0 0 16px -4px var(--color-brand-magenta); }
+.zb-fe-knob-off { border-color: var(--color-line-strong); color: var(--color-muted); box-shadow: none; cursor: not-allowed; }
+.zb-fe-bf { background: #05070f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+.zb-fe-bf-off { filter: grayscale(1) brightness(0.55); }
+@media (prefers-reduced-motion: reduce) {
+  .zb-fe-dot-next, [data-gpu="busy"] .zb-fe-halo i, .zb-fe-chip-dot, .zb-fe-pop, .zb-fe-draft, .zb-fe-proposal { animation: none; }
+  .zb-fe-signal::after, .zb-fe-mon-scan::before, .zb-fe-clip-scan::before { display: none; animation: none; }
+  .zb-fe-hud, .zb-fe-progress-fill, .zb-fe-scene, .zb-fe-op { transition: none; }
+}

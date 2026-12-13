@@ -1,0 +1,59 @@
+# Derived from ComfyUI 12d5279438bfefc058a269eae805ceab6047777f (tag v0.34.0) and
+# ComfyUI-LTXVideo 15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d (master @ 2026-08-20).
+# Re-resolved 2026-09-03 with uv 0.11.26 after the runtime was promoted from
+# v0.33.1 on a watched render (ComfyUI/update-runtime.sh).
+# Manager, controlnet_aux, DWPose, brain, VLM, and voice are intentionally absent.
+#
+# CUDA 13.0 wheels, not 12.8. ComfyUI's comfy/quant_ops.py disables the entire
+# comfy-kitchen CUDA backend when torch.version.cuda < (13,), which drops
+# int8-convrot and nvfp4 to an eager PyTorch path. Both cu130 cp312 wheels are
+# published as manylinux_2_28_x86_64.
+#
+# Root versions below are taken verbatim from v0.34.0's requirements.txt.
+comfyui-frontend-package==1.49.6
+comfyui-workflow-templates==0.11.48
+comfyui-embedded-docs==0.5.10
+torch==2.11.0+cu130
+torchsde
+torchvision==0.26.0+cu130
+torchaudio==2.11.0+cu130
+numpy>=1.25.0
+einops
+transformers[timm]>=4.50.3
+tokenizers>=0.13.3
+sentencepiece
+safetensors>=0.4.2
+aiohttp>=3.11.8
+yarl>=1.18.0
+pyyaml
+Pillow
+scipy
+tqdm
+psutil
+alembic
+SQLAlchemy>=2.0.0
+filelock
+av>=17.0.0
+comfy-kitchen==0.2.31
+comfy-aimdo==0.4.15
+requests
+simpleeval>=1.0.0
+blake3
+kornia==0.7.4
+spandrel
+pydantic~=2.0
+pydantic-settings~=2.0
+PyOpenGL>=3.1.8
+comfy-angle
+diffusers
+huggingface_hub>=0.25.2
+ninja~=1.11.1.4
+
+# ONE OWNER FOR THESE TWO. The bootstrap lock (installed first into the same
+# venv) pins packaging 26.2 and setuptools 70.2.0; every other lock agrees. The
+# cu130 resolve of 2026-08-14 let them float to 26.3 / 81.0.0, so setup.sh's
+# exact check of both locks against one venv failed on a fresh install -- found
+# by rehearsing one in a disposable venv on 2026-09-03. Held here so the two
+# locks cannot disagree again.
+packaging==26.2
+setuptools==70.2.0

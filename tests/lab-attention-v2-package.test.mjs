@@ -1,0 +1,86 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import path from 'node:path';
+assert.ok(process.env.COCKPIT_DB_PATH?.startsWith('/tmp/'),'disposable root before registry imports');
+const v1=await import('@/lib/comfy/ltx25-lab-attention-package');
+const v2=await import('@/lib/comfy/ltx25-lab-attention-v2-package');
+const {LTX25_LAB_ATTENTION_DECLARATION:oldDeclaration}=await import('@/lib/comfy/ltx25-lab-attention-declaration');
+const {labPackageBinding,labPackageHouseValues,labModeOffers}=await import('@/lib/lab/lab-package-bindings');
+const {resolveLabSlotValues}=await import('@/lib/lab/lab-modes');
+const {parseLabRunSourceSnapshot,createLabRunPayload,labRunSourceSha256,parseLabRunRequest}=await import('@/lib/lab/lab-run-contract');
+const {labRunBindings}=await import('@/lib/lab/lab-run-bindings');
+const {sha256Hex,stableJsonSha256}=await import('@/lib/comfy/template-parity');
+const {compileWorkflowPackage}=await import('@/lib/comfy/workflow-package-server');
+const {deriveAttentionV2TemplateText}=await import('../scripts/derive-lab-attention-v2-template.mjs');
+const {insertAdapter}=await import('@/lib/adapters/adapter-store');
+const {isLabAttentionPackageId,attentionSlotStringLimit}=await import('@/lib/lab/lab-attention-slots');
+const OLD=v1.LTX25_LAB_ATTENTION_PACKAGE_ID,NEW=v2.LTX25_LAB_ATTENTION_V2_PACKAGE_ID;
+const prompt='  probe walks\r\n😀  ',spans=' [{ "text":"probe", "startUtf16":2,"endUtf16":7 }] ';
+const chosen={attentionSpans:spans,attentionStage1Block:0,attentionStage1Callback:0,attentionStage1Rows:' [0, 7] ',attentionStage2Block:47,attentionStage2Callback:2,attentionStage2Rows:'[8]'};
+const adapterSha='cd'.repeat(32),adapter=`cockpit/${adapterSha}.safetensors`;
+insertAdapter({sha256:adapterSha,byteLength:100,locator:`loras/${adapter}`,subject:'synthetic v2 fixture',engineFamily:'ltx25-22b',baseSha256:'2edbdb4465cd6c3b532cd67a31ddb38a63e97dcad20be3729675e2a4e8caf92b',trigger:'probe',licence:'ltx-2.x-community',state:'candidate',stateReason:'test',stateChangedAt:'2026-09-30T00:00:00Z',provenance:{path:'synthetic',trainingRunId:'fixture',checkpointStep:1,datasetSha256:null,recipeSha256:null},header:{headerLength:1,tensors:1,ranks:[1],dtypes:['BF16'],targets:1,audioTargets:0,metadata:{}},keyMap:{source:'fixture',bases:[]},importedAt:'2026-09-30T00:00:00Z'});
+const values={width:1920,height:1088,durationSeconds:5,fps:24,adapter,adapterStrength:1,...chosen};
+function fixture(id){const binding=labPackageBinding('t2v',id).binding;assert.ok(binding);const scope={declaredSlotIds:binding.declaredSlots.map(x=>x.id),engineId:binding.engine.id,houseValues:labPackageHouseValues('t2v',id),prompt};const checked=resolveLabSlotValues('t2v',values,scope);assert.ok(checked.values,checked.refusal);return {binding,scope,source:{version:1,kind:'lab-run',runId:'55555555-2222-4333-8444-555555555555',mode:'t2v',packageId:id,expectedRevision:binding.revisionId,prompt,negativePrompt:null,inputs:[],slotValues:checked.values,seed:77,parentRunId:null,relation:null,variedKnob:null}};}
+const compile=payload=>compileWorkflowPackage({artifactId:payload.package.artifactId,expectedRevisionId:payload.package.expectedRevisionId,bindings:payload.bindings});
+function changes(a,b,p=[]){if(JSON.stringify(a)===JSON.stringify(b))return[];if(a&&b&&typeof a==='object'&&typeof b==='object')return [...new Set([...Object.keys(a),...Object.keys(b)])].flatMap(k=>changes(a[k],b[k],[...p,k]));return[p.join('.')];}
+
+test('v2 is six explicit graph edits beside byte-frozen v1 and pins only the new sidecar',()=>{
+ const raw=readFileSync(path.resolve('templates',v1.LTX25_LAB_ATTENTION_PACKAGES[0].relativePath),'utf8');
+ const fresh=readFileSync(path.resolve('templates',v2.LTX25_LAB_ATTENTION_V2_PACKAGES[0].relativePath),'utf8');
+ assert.equal(sha256Hex(raw),'e96fe7352169fe5769b6eaea296fd91b943dcc8c6ff5f037f26651d769a5d476');
+ assert.equal(oldDeclaration.packageId,OLD);assert.equal(oldDeclaration.rawSourceSha256,sha256Hex(raw));assert.equal(oldDeclaration.runtime.name,'cockpit-attention-v1');assert.equal(oldDeclaration.runtime.sha256,'d73cba4290d7e2a968ae4823737d8c466188c09dc34a36f0a33a35c62f08b5dd');
+ assert.equal(fresh,deriveAttentionV2TemplateText(raw));assert.throws(()=>deriveAttentionV2TemplateText(raw+' '),/parent bytes differ/);
+ assert.equal(sha256Hex(fresh),v2.LTX25_LAB_ATTENTION_V2_SOURCE_SHA256);assert.equal(stableJsonSha256(JSON.parse(fresh)),v2.LTX25_LAB_ATTENTION_V2_SOURCE_GRAPH_SHA256);
+ assert.deepEqual(changes(JSON.parse(raw),JSON.parse(fresh)).sort(),['1006.class_type','1007.class_type','1022.class_type','1110.class_type','1230.class_type','1230.inputs.expected_sidecar_sha256'].sort());
+ for(const [node,role]of [['1007','Encode'],['1006','Conditioning'],['1022','Guider'],['1110','Guider'],['1230','Manifest']])assert.equal(JSON.parse(fresh)[node].class_type,`CockpitAttention${role}V2`);
+ assert.equal(JSON.parse(fresh)['1230'].inputs.expected_sidecar_sha256,v2.LTX25_LAB_ATTENTION_V2_SIDECAR_SHA256);assert.notEqual(v2.LTX25_LAB_ATTENTION_V2_SIDECAR_SHA256,v1.LTX25_LAB_ATTENTION_SIDECAR_SHA256);
+ assert.equal(JSON.parse(fresh)['1230'].inputs.expected_parent_sha256,v1.LTX25_LAB_ATTENTION_PARENT_PACK_SHA256);
+ assert.deepEqual(v2.LTX25_LAB_ATTENTION_V2_PACKAGES[0].declaredSlots,v1.LTX25_LAB_ATTENTION_PACKAGES[0].declaredSlots);
+});
+
+test('v1 remains exact-addressable and v2 has an independent DGX-only offered revision',()=>{
+ const old=fixture(OLD),fresh=fixture(NEW);assert.notEqual(old.binding.engine.id,fresh.binding.engine.id);assert.notEqual(old.binding.revisionId,fresh.binding.revisionId);
+ assert.equal(old.binding.revisionId,`${OLD}@sha256:e96fe7352169fe5769b6eaea296fd91b943dcc8c6ff5f037f26651d769a5d476`);
+ for(const id of [OLD,NEW])for(const host of ['dgx-spark','rtx5090'])assert.equal(labModeOffers(host).find(x=>x.mode==='t2v').engines.find(e=>e.packages.some(p=>p?.packageId===id)).offeredHere,host==='dgx-spark');
+ assert.match(labPackageBinding('i2v',NEW).refusal,/does not offer/);
+ assert.throws(()=>createLabRunPayload({...fresh.source,expectedRevision:old.binding.revisionId}),/revision/i);
+ assert.throws(()=>createLabRunPayload({...old.source,expectedRevision:fresh.binding.revisionId}),/revision/i);
+ assert.equal(isLabAttentionPackageId(OLD),true);assert.equal(isLabAttentionPackageId(NEW),true);assert.equal(isLabAttentionPackageId(NEW+'-foreign'),false);
+ assert.equal(attentionSlotStringLimit(NEW+'-foreign','attentionSpans'),512);
+});
+
+test('both exact source versions preserve prompt and seven raw selections through the actual compiler',async()=>{
+ for(const id of [OLD,NEW]){const {source,binding}=fixture(id);assert.deepEqual(parseLabRunSourceSnapshot(source),source);assert.equal(labRunSourceSha256(source),stableJsonSha256(source));
+ const payload=createLabRunPayload(source),base=(await compile(payload)).workflow;assert.deepEqual(labRunBindings(source,binding),payload.bindings);assert.equal(payload.bindings.length,27);
+ assert.equal(base['1007'].inputs.text,prompt);assert.equal(base['1007'].inputs.spans_json,spans);assert.equal(base['2201'].inputs.lora_name,adapter);
+ const edits={attentionSpans:'[{"text":"walks","startUtf16":8,"endUtf16":13}]',attentionStage1Block:1,attentionStage1Callback:1,attentionStage1Rows:'[1]',attentionStage2Block:46,attentionStage2Callback:1,attentionStage2Rows:'[9]'};
+ for(const [key,value]of Object.entries(edits)){const changed=(await compile(createLabRunPayload({...source,slotValues:{...source.slotValues,[key]:value}}))).workflow;assert.deepEqual(changes(base,changed),[binding.declaredSlots.find(s=>s.id===key).path.join('.')],id+':'+key);}
+ }
+});
+
+test('v2 direct source and binding boundaries reject missing, stale, over-ladder and invalid Unicode selections',()=>{
+ const {source,scope,binding}=fixture(NEW);
+ for(const key of Object.keys(chosen)){const partial={...values};delete partial[key];assert.match(resolveLabSlotValues('t2v',partial,{...scope,houseValues:{...scope.houseValues,...chosen}}).refusal,/explicitly/);}
+ for(const change of [{attentionSpans:'[{"text":"wrong","startUtf16":2,"endUtf16":7}]'},{attentionStage2Callback:31},{attentionStage1Rows:'[0,0]'}]){const bad={...source,slotValues:{...source.slotValues,...change}};assert.throws(()=>parseLabRunSourceSnapshot(bad));assert.throws(()=>labRunBindings(bad,binding));}
+ assert.throws(()=>parseLabRunSourceSnapshot({...source,prompt:'x'+prompt}),/exact prompt/);assert.throws(()=>labRunBindings({...source,prompt:'x'+prompt},binding),/exact prompt/);
+ assert.throws(()=>parseLabRunSourceSnapshot({...source,prompt:'\ud800'+prompt}),/Unicode|surrogate/);
+ const long='q'.repeat(600),raw=JSON.stringify([{text:long,startUtf16:0,endUtf16:600}]);assert.equal(parseLabRunSourceSnapshot({...source,prompt:long,slotValues:{...source.slotValues,attentionSpans:raw}}).slotValues.attentionSpans,raw);
+ assert.throws(()=>parseLabRunSourceSnapshot({...source,prompt:long,slotValues:{...source.slotValues,ordinarySlot:raw}}),/slot values/);
+});
+
+test('v2 uses existing tap adoption but cannot inherit a v1 or ordinary Prism certificate',async()=>{
+ const {isLabPrismPackageId,labPrismGateFor}=await import('@/lib/comfy/ltx25-lab-prism-packages');const {labPrismCertification}=await import('@/lib/lab/prism-parity-verdicts');const {hasLabPrismPreview}=await import('@/lib/lab/lab-prism-preview');
+ for(const id of [OLD,NEW]){assert.equal(isLabPrismPackageId(id),true);assert.equal(labPrismGateFor(id),null);assert.equal(hasLabPrismPreview(id),false);const result=labPrismCertification({packageId:id,revisionId:fixture(id).binding.revisionId,tapsPackSha256:v1.LTX25_LAB_ATTENTION_PARENT_PACK_SHA256,tapsVerified:true,arms:[],memoryPolicy:'studio'});assert.notEqual(result.video.standing,'observational');assert.notEqual(result.audio.standing,'observational');}
+});
+
+test('isolated real admission/reproduction retain the selected version and refuse absent controls before enqueue',async()=>{
+ const {admitLabRuns,reproduceLabRun}=await import('@/lib/lab/lab-run-server');const jobs=await import('@/lib/projects/gpu-job-store');const {cockpitDbPath}=await import('@/lib/server/sqlite');assert.equal(cockpitDbPath(),process.env.COCKPIT_DB_PATH);
+ const noKick={hardwareProfileId:()=> 'dgx-spark',ensureWorker:()=>undefined};const ids=[];
+ try{for(const id of [OLD,NEW]){const {binding}=fixture(id);const request=v=>parseLabRunRequest({mode:'t2v',packageId:id,expectedRevision:binding.revisionId,prompt,negativePrompt:null,inputs:[],slotValues:v,seeds:[77]});
+ const count=jobs.listActiveWorkflowPackageJobs().length;const bad={...values};delete bad.attentionSpans;await assert.rejects(admitLabRuns(request(bad),noKick),/explicitly/);assert.equal(jobs.listActiveWorkflowPackageJobs().length,count);
+ const [admitted]=await admitLabRuns(request(values),noKick);ids.push(admitted.runId);const first=jobs.getJob(admitted.runId).payload.resource.sourceSnapshot;
+ const repeated=await reproduceLabRun(admitted.runId,noKick);ids.push(repeated.runId);const saved=jobs.getJob(repeated.runId).payload.resource.sourceSnapshot;
+ assert.equal(saved.packageId,id);assert.equal(saved.expectedRevision,binding.revisionId);assert.equal(saved.prompt,prompt);assert.deepEqual(saved.slotValues,first.slotValues);
+ }}finally{for(const id of ids)jobs.failWorkflowPackageJobAdmission({id,resourceType:'lab-run',resourceId:id},'isolated fixture complete');}
+});

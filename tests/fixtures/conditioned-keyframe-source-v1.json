@@ -1,0 +1,119 @@
+{
+  "characterAuthority": {
+    "characterId": "85aaf30e-6a7f-4318-ac8e-244a19d2d861",
+    "kind": "qwen-image-edit-source-artifact",
+    "origin": "shot",
+    "snapshot": {
+      "characterId": "85aaf30e-6a7f-4318-ac8e-244a19d2d861",
+      "description": "late 20s woman, olive skin, black hair, brown eyes",
+      "image": {
+        "filename": "upload-headshot-1787611581157.png",
+        "subfolder": "character-library/85aaf30e-6a7f-4318-ac8e-244a19d2d861",
+        "type": "output"
+      },
+      "name": "Bandwidth",
+      "sourceArtifact": {
+        "artifactId": "sha256:193e1e028bf7819d331130c5f78eca71241ae6255a2d0b2c11f61554f1682839",
+        "artifactSha256": "193e1e028bf7819d331130c5f78eca71241ae6255a2d0b2c11f61554f1682839",
+        "byteLength": 860066,
+        "provenance": "source-upload",
+        "ref": {
+          "filename": "upload-headshot-1787611581157.png",
+          "subfolder": "character-library/85aaf30e-6a7f-4318-ac8e-244a19d2d861",
+          "type": "output"
+        },
+        "selectedAt": "2026-08-24T22:46:43.597Z",
+        "selectedFrom": {
+          "kind": "managed-view",
+          "view": "headshot"
+        }
+      }
+    }
+  },
+  "claimState": {
+    "error": null,
+    "keyframePromptId": null,
+    "promptId": null,
+    "stage": "idle",
+    "status": "draft"
+  },
+  "height": 864,
+  "lane": "project-keyframe-character-qwen",
+  "planningFacts": {
+    "colorWorld": "midnight ocean, chrome white logo glow, electric cyan and violet-magenta audio waves, restrained sunrise gold",
+    "direction": null,
+    "energy": "medium",
+    "mood": "hypnotic, emotional, premium, atmospheric",
+    "negativePolicy": {
+      "projectCustomNegative": "",
+      "projectPreset": "abstract",
+      "shotOverride": "",
+      "useProjectNegative": true
+    },
+    "runtime": {
+      "legacyLtxProse": null,
+      "legacyLtxProseSource": null,
+      "method": "motion",
+      "mode": "t2v",
+      "motionEngine": null,
+      "projectContinuity": null,
+      "projectLtxAudioDefault": null,
+      "projectRenderQuality": "draft",
+      "refineSeed": 543011559,
+      "shotLtxAudio": null,
+      "shotRenderQuality": null
+    },
+    "shotIdentity": {
+      "label": "1a Close",
+      "sceneNumber": 1,
+      "section": ""
+    },
+    "submission": "not-submitted",
+    "timeline": {
+      "audioEndSeconds": null,
+      "audioStartSeconds": null,
+      "durationSeconds": 6,
+      "fps": 24
+    },
+    "visualRule": "no text, no logos, no cheap AI, no sudden random scene changes"
+  },
+  "priorMedia": {
+    "clip": {
+      "ref": null,
+      "runId": null
+    },
+    "enhancedClip": null,
+    "joinQa": null,
+    "keyframe": {
+      "ref": null,
+      "runId": null
+    },
+    "keyframeSource": null,
+    "originalClip": {
+      "ref": null,
+      "runId": null
+    },
+    "output": null,
+    "qa": null,
+    "takes": []
+  },
+  "projectId": "f2836988-f31b-4e85-9ab7-2cca2854b74f",
+  "promptAuthorshipPointer": null,
+  "rawPrompt": "Preserve the exact person's identity and appearance from image 1. A close waist-up shot of the same person, neon waves beach at night, driftwood bonfire, dark glowing ocean, star-field, no buildings, amber-gold and deep blue.",
+  "seed": 184615819,
+  "shotId": "42cd467a-4b39-452b-8f98-4cf9b1a98bdf",
+  "unsupportedControls": {
+    "cameraMove": null,
+    "effectiveLocation": null,
+    "ingredientsGuide": false,
+    "legacyProjectDesignAssetIds": [],
+    "loraBinding": null,
+    "pose": null,
+    "projectItemIds": [],
+    "promptEnhance": false,
+    "separateReferenceImage": null,
+    "shotDesignAssetIds": []
+  },
+  "version": 1,
+  "width": 1536
+}

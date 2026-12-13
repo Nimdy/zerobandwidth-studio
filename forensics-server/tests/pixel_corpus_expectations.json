@@ -1,0 +1,26 @@
+{
+  "schema": "forensics-pixel-corpus-truth/v1",
+  "declaredBeforeEncoding": true,
+  "measurementImplementationImported": false,
+  "source": {"width":128,"height":96,"mode":"L","formula":"(13*x+7*y+73*((x//8+y//6)%2))%256","kind":"owned synthetic code-value raster; not a camera capture"},
+  "resampling": {"up":[256,192],"down":[64,48],"filters":["NEAREST","BILINEAR","BICUBIC"],"reducing_gap":null},
+  "cropTranslation": {"cropBox":[11,9,107,73],"destinationSize":[128,96],"pasteOrigin":[3,5],"fill":0},
+  "constant": {"width":128,"height":96,"value":117,"expectedEnergies":0,"expectedVariance":0,"expectedAutocorrelation":"NOT_APPLICABLE; null at every fixed lag"},
+  "jpeg": {"mode":"L","initialTables":"explicit Annex K/IJG luma scaled by20percent, min1","recompressionTables":"explicit Annex K/IJG luma base table","optimize":false,"progressive":false,"interpretation":"Known construction history only; measured inference remains UNKNOWN"},
+  "fixtures": {
+    "source.png":{"parent":null,"width":128,"height":96,"operation":"lossless PNG of exact owned source raster"},
+    "nearest-up.png":{"parent":"source.png","width":256,"height":192,"operation":"NEAREST resize"},
+    "nearest-down.png":{"parent":"source.png","width":64,"height":48,"operation":"NEAREST resize"},
+    "bilinear-up.png":{"parent":"source.png","width":256,"height":192,"operation":"BILINEAR resize"},
+    "bilinear-down.png":{"parent":"source.png","width":64,"height":48,"operation":"BILINEAR resize"},
+    "bicubic-up.png":{"parent":"source.png","width":256,"height":192,"operation":"BICUBIC resize"},
+    "bicubic-down.png":{"parent":"source.png","width":64,"height":48,"operation":"BICUBIC resize"},
+    "crop-translated.png":{"parent":"source.png","width":128,"height":96,"operation":"exact crop then translated paste; no interpolation"},
+    "jpeg-initial.jpg":{"parent":"source.png","width":128,"height":96,"operation":"grayscale JPEG encode with explicit scaled luma table"},
+    "jpeg-recompressed.jpg":{"parent":"jpeg-initial.jpg","width":128,"height":96,"operation":"decode initial owned JPEG then encode with explicit base luma table"},
+    "constant.png":{"parent":null,"width":128,"height":96,"operation":"owned constant low-texture code-value control117"},
+    "malformed.png":{"parent":"source.png","operation":"retain exactly first17bytes of source PNG; incomplete IHDR header","expectedOutcome":"bounded refusal/failure; original retained"}
+  },
+  "analyticalUnitOracles": ["0/255 checkerboard: energies1; rhoH(k)=(-1)^k*(W-k)/W; rhoV analogous", "constant117: zero energies/variance, autocorrelation unavailable", "horizontal unit-step ramp: horizontal normalized energy1/65025, vertical0"],
+  "scientificLimit": "Deterministic mathematical/processing controls, not independent capture nulls or real-world detection-rate evidence"
+}

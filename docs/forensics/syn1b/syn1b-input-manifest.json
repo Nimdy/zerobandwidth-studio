@@ -1,0 +1,86 @@
+{
+  "experimentId": "syn1b-lego-30k-dense-arc/v1",
+  "images": [
+    {
+      "byteLength": 400271,
+      "file": "r_71.png",
+      "sha256": "f9c81e01609df62e79b435e4eba2e7dd0d19274fec8bcd88f124617ba6dc3b70"
+    },
+    {
+      "byteLength": 375206,
+      "file": "r_75.png",
+      "sha256": "02599fd7cea6e4d642db292b06cd50e791fcde22aaf506730feda5d0c7684795"
+    },
+    {
+      "byteLength": 385331,
+      "file": "r_79.png",
+      "sha256": "3a7bd05418b9c4b5232a453a7ed65f2f41ba00ebe221dc6a663a7528078e22a4"
+    },
+    {
+      "byteLength": 396962,
+      "file": "r_83.png",
+      "sha256": "ca3cbaf6c3bb801fa9d0df89998b71c93d5767af23d4d34a1823d8093ebe2121"
+    },
+    {
+      "byteLength": 389947,
+      "file": "r_87.png",
+      "sha256": "6bf97c4b7cdbaeb1c3c435d4b3fdc989f6879c2eecf20934fe176f339ea2da05"
+    },
+    {
+      "byteLength": 356019,
+      "file": "r_91.png",
+      "sha256": "d139a2c994178c0bc395e1a8c3e850e4df1eaa9c0c6514d0376c87b9d9ada9ad"
+    },
+    {
+      "byteLength": 307673,
+      "file": "r_95.png",
+      "sha256": "fa1c8d6852608e8183f28f43a39dee68c7a55040fa77d1b4bc1628c238e9d895"
+    },
+    {
+      "byteLength": 245984,
+      "file": "r_99.png",
+      "sha256": "4df39f6078d0989f682733c4fb9b7d1491b24633504da6fc83b201e3f15603ea"
+    },
+    {
+      "byteLength": 270013,
+      "file": "r_103.png",
+      "sha256": "e97b6ceeff563519e1e2245fc23bfec9a48af09af5723787edfc56f8f3f2d7f7"
+    },
+    {
+      "byteLength": 317661,
+      "file": "r_107.png",
+      "sha256": "f57195a055826a20fd9d970285570faefe844224a9392c99a924eeb1d2a7e0cc"
+    },
+    {
+      "byteLength": 347139,
+      "file": "r_111.png",
+      "sha256": "472cc48809f8c416a5d43e5fd280934afd2234214c2559ae6203b06d7a5e57b0"
+    },
+    {
+      "byteLength": 357997,
+      "file": "r_115.png",
+      "sha256": "71e56c9cd25ff2036d79d56c14fae0601c4685326e810e6a2a433ce0c0305df1"
+    },
+    {
+      "byteLength": 358109,
+      "file": "r_119.png",
+      "sha256": "fe23d899ccfbf3f382f8273bc8b099790f9271f1a73591a5412f709089543a3b"
+    },
+    {
+      "byteLength": 346195,
+      "file": "r_123.png",
+      "sha256": "f8831089ba69ae8a031f7bd0a39df3403ad558c7b67c6c7cbff7b643ac205b0c"
+    },
+    {
+      "byteLength": 350590,
+      "file": "r_127.png",
+      "sha256": "9a05660309128a3270102c7917ccd674bc3792517be71effaa191735727a888c"
+    },
+    {
+      "byteLength": 389463,
+      "file": "r_131.png",
+      "sha256": "42b9a722c7026b9d5ba8ac2a5f19d3eb631090fd80dc616d71ac6643f026cfb2"
+    }
+  ],
+  "schema": "forensic-syn1-input-manifest/v1"
+}

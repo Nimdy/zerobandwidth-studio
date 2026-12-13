@@ -1,0 +1,36 @@
+name: Trademark use
+description: Ask permission to use the ZeroBandwidth names or logos, or the Zero and Bandwidth characters.
+title: "Trademark use: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not post confidential details or personal contact information. The project owner replies here and arranges a private conversation if one is needed. There is no trademark email address.
+
+        The software's licence does not grant any right to the ZeroBandwidth names, logos or the Zero and Bandwidth characters. TRADEMARKS.md says what you may do without asking.
+  - type: input
+    id: who
+    attributes:
+      label: Who is asking
+      description: A person or organisation name you are happy to make public.
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What you want to use, and how
+      description: Which name, logo or character, and what it would appear on or in.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where people would see it
+      description: A public link if one exists already, or a short description.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you submit
+      options:
+        - label: I understand this issue is public and I have left out confidential details.
+          required: true
