@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "packageId": "ltx25-ingredients-reference-only",
+  "upstream": {
+    "url": "https://raw.githubusercontent.com/Lightricks/ComfyUI-LTXVideo/b9446f5972d33ebeda7d970eb89b80b687db7626/example_workflows/2.5/LTX-2.5_ICLoRA_Ingredients_Single_Stage_Distilled.json",
+    "revision": "b9446f5972d33ebeda7d970eb89b80b687db7626",
+    "sha256": "afb34052b0569ffaa7930bfa2c854798b8121ce72240306eb7f49724efbe1f72",
+    "byteLength": 146052,
+    "format": "ComfyUI visual workflow"
+  },
+  "local": {
+    "path": "templates/ltx25-ingredients-reference-only.json",
+    "sha256": "ab6a3e334955749418de7c3f547d4236ab0f4afdb4116748bc3d2ed1c0385da0",
+    "sourceGraphSha256": "6d540fa0351cc6ad2d734e0efaf1a812ad87f3c1273380acbd60a0d4cce3f1b4",
+    "format": "ComfyUI API workflow"
+  },
+  "retainedSemantics": [
+    "Empty video latent; no opening-image conditioning.",
+    "Reference sheet repeated to the requested frame count and bound into LTXAddVideoICLoRAGuide.",
+    "Ingredients adapter strength 1.3 (effective upstream Load Models node 5004), guide strength 1, latent downscale factor 1, crop disabled.",
+    "Distilled eight-step euler_ancestral_cfg_pp sampling at CFG 1 (effective upstream Sampler node 5516), then CropGuides and joint audio/video decode.",
+    "Effective upstream Decode node 5518 and local decode both use spatial 512/64 and temporal 128/32; inner subgraph widget defaults are overridden by the top-level controls."
+  ],
+  "explicitAdaptations": [
+    "API graph expressed with existing Cockpit node IDs; not an upstream-exact export.",
+    "Installed int8 convrot distilled transformer and Gemma encoder replace the upstream BF16 variants. The same existing Ingredients adapter, video VAE and audio VAE remain hash-pinned.",
+    "Local CLIPTextEncode receives exact submitted text. The optional upstream API encoding/enhancement branch is omitted; no prompt enhancement or hidden text wrapper is executed.",
+    "Declared 960x544 default width and height require a prepared reference sheet at that geometry rather than the upstream scale-shorter-dimension-to-544 resize and image-derived output geometry. The guarded input owner verifies dimensions.",
+    "Existing Cockpit timing expression computes 1 + floor(fps * durationSeconds / 8) * 8, shared by video, audio and guide repetition.",
+    "Default duration is 5 seconds rather than upstream 10 seconds, at the same 24 fps; this bounds the initial control to 121 frames. Existing decode and resource policy are unchanged."
+  ],
+  "defaults": {
+    "width": 960,
+    "height": 544,
+    "fps": 24,
+    "durationSeconds": 5,
+    "frames": 121,
+    "batchSize": 1
+  },
+  "modelManifest": "lib/comfy/ltx25-ingredients-package.ts:LTX25_INGREDIENTS_MODEL_MANIFEST",
+  "modelPresence": {
+    "checkedAt": "2026-09-08",
+    "result": "All five declared model locators exist locally and their lengths match the existing manifest. No new full-file hash scan was performed in this package preparation."
+  },
+  "limitations": [
+    "Experimental and visually unqualified. No GPU job was run for this package preparation.",
+    "No opening still, FLF, uploaded audio conditioning, spatial upscale or temporal upscale.",
+    "Negative prompt is declared for exact evidence but CFG 1 makes negative guidance ineffective.",
+    "Upstream notes mention bypass/img_compression inputs, but those inputs have no executable consumers in the pinned visual graph. They are not exposed here."
+  ],
+  "effectiveUpstreamControls": {
+    "samplerNode": 5516,
+    "sampler": "euler_ancestral_cfg_pp",
+    "adapterNode": 5004,
+    "adapterStrength": 1.3,
+    "decodeNode": 5518,
+    "decode": [
+      512,
+      64,
+      128,
+      32
+    ]
+  }
+}

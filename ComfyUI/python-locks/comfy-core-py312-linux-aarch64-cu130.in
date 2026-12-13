@@ -1,0 +1,81 @@
+# DGX Spark ComfyUI environment: linux aarch64, CPython 3.12.3, CUDA 13.0.
+# Installed by scripts/spark/bootstrap-comfy.sh. Never use it on the 5090, and
+# never apply the linux-x86_64 locks on the Spark.
+#
+# Roots are taken verbatim from the requirements.txt of the pinned sources:
+# ComfyUI 989d93d0d968e704c589ce0146bb18c77f6b50cc (v0.45.0),
+# ComfyUI-LTXVideo 220e1d45aa0469f518e982102fca4dca92a61862 and
+# ComfyUI-KJNodes ab72eda7ffad6280422d71ab7d54d3fb87c0ba18. The fourth source,
+# ComfyUI-LTX2.5-MSR, has no Python requirements. ComfyUI's unpinned torch
+# triplet, kornia and comfy-kitchen take exact pins: torch, torchvision and
+# torchaudio stay at the qualified 2.11.0+cu130 builds (ComfyUI v0.38 dropped its
+# own torchaudio requirement; the triplet is held as one unit), and comfy-kitchen
+# takes ComfyUI's own pin.
+#
+# Resolved 2026-11-11 with uv 0.11.28 over the previous lock as the preferred
+# output, so every distribution the new roots do not move keeps its qualified
+# version. See README.md for the qualification and its one upstream limitation.
+
+# ComfyUI 989d93d requirements.txt (v0.45.0)
+comfyui-frontend-package==1.58.5
+comfyui-workflow-templates==0.11.105
+comfyui-embedded-docs==0.5.16
+torch==2.11.0+cu130
+torchsde
+torchvision==0.26.0+cu130
+torchaudio==2.11.0+cu130
+numpy>=1.25.0
+einops
+transformers>=4.50.3
+tokenizers>=0.13.3
+sentencepiece
+safetensors>=0.4.2
+aiohttp>=3.11.8
+yarl>=1.18.0
+pyyaml
+Pillow>=10.1.0
+scipy
+tqdm
+psutil
+alembic
+SQLAlchemy>=2.0.0
+filelock
+av>=17.0.0
+comfy-aimdo==0.6.0
+comfy-kitchen==0.2.41
+requests
+simpleeval>=1.0.0
+blake3
+# ComfyUI asks for kornia>=0.7.1; 0.8.x removed the pyramid pad import that
+# LTXVideo used, so the bootstrap has always held 0.7.4.
+kornia==0.7.4
+spandrel
+pydantic~=2.0
+pydantic-settings~=2.0
+PyOpenGL>=3.1.8
+comfy-angle
+
+# ComfyUI-LTXVideo 220e1d4 requirements.txt
+# Required for HDR primaries (same as ltx-core); no baked-matrix fallback.
+colour-science>=0.4.4
+diffusers
+einops
+# Also supplies the `hf` command that scripts/spark/fetch-models.sh requires.
+huggingface_hub>=0.25.2
+kornia
+ninja~=1.11.1.4
+# Required for HDR EXR read/write (same as ltx-pipelines); no OpenCV EXR fallback.
+openimageio
+transformers>=4.50.0
+
+# ComfyUI-KJNodes ab72eda requirements.txt
+pillow>=10.3.0
+color-matcher
+matplotlib
+mss
+opencv-python-headless
+
+# Installer tooling, held at the reference environment's versions.
+pip==26.2.1
+setuptools==78.1.0
+wheel==0.48.0

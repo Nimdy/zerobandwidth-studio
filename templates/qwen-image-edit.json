@@ -1,0 +1,69 @@
+{
+  "q_unet": {
+    "class_type": "UNETLoader",
+    "inputs": { "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors", "weight_dtype": "default" },
+    "_meta": { "title": "Stage 1 · Qwen-Image-Edit (identity + composition)" }
+  },
+  "q_clip": {
+    "class_type": "CLIPLoader",
+    "inputs": { "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors", "type": "qwen_image", "device": "default" }
+  },
+  "q_vae": { "class_type": "VAELoader", "inputs": { "vae_name": "qwen_image_vae.safetensors" } },
+  "ref": {
+    "class_type": "LoadImage",
+    "inputs": { "image": "vocalist_ref.png" },
+    "_meta": { "title": "Character reference (identity)" }
+  },
+  "scale": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": { "image": ["ref", 0], "upscale_method": "lanczos", "megapixels": 1.0, "resolution_steps": 8 }
+  },
+  "q_pos": {
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "inputs": { "clip": ["q_clip", 0], "vae": ["q_vae", 0], "image1": ["scale", 0], "prompt": "this exact man, cinematic portrait, neon night" },
+    "_meta": { "title": "Positive — image1/2/3 = char/location/prop reference" }
+  },
+  "q_neg": {
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "inputs": { "clip": ["q_clip", 0], "prompt": "different person, distorted face" }
+  },
+  "q_lat": { "class_type": "EmptySD3LatentImage", "inputs": { "width": 1536, "height": 864, "batch_size": 1 } },
+  "q_ks": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 777, "steps": 30, "cfg": 4.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0,
+      "model": ["q_unet", 0], "positive": ["q_pos", 0], "negative": ["q_neg", 0], "latent_image": ["q_lat", 0]
+    },
+    "_meta": { "title": "Qwen sample (cfg 4.0 — identity + scene)" }
+  },
+  "q_dec": { "class_type": "VAEDecode", "inputs": { "samples": ["q_ks", 0], "vae": ["q_vae", 0] } },
+
+  "z_unet": {
+    "class_type": "UNETLoader",
+    "inputs": { "unet_name": "z_image_turbo_bf16.safetensors", "weight_dtype": "default" },
+    "_meta": { "title": "Stage 2 · z-image refine — ComfyUI unloads Qwen to load this (VRAM-safe)" }
+  },
+  "z_clip": { "class_type": "CLIPLoader", "inputs": { "clip_name": "qwen_3_4b.safetensors", "type": "lumina2", "device": "default" } },
+  "z_vae": { "class_type": "VAELoader", "inputs": { "vae_name": "ae.safetensors" } },
+  "z_enc": {
+    "class_type": "VAEEncode",
+    "inputs": { "pixels": ["q_dec", 0], "vae": ["z_vae", 0] },
+    "_meta": { "title": "Encode Qwen output for the refine pass" }
+  },
+  "z_pos": {
+    "class_type": "CLIPTextEncode",
+    "inputs": { "clip": ["z_clip", 0], "text": "photorealistic RAW photograph, natural skin texture with pores and stubble, subsurface scattering, film grain, 35mm, sharp focus, cinematic" }
+  },
+  "z_neg": { "class_type": "ConditioningZeroOut", "inputs": { "conditioning": ["z_pos", 0] } },
+  "z_msaf": { "class_type": "ModelSamplingAuraFlow", "inputs": { "model": ["z_unet", 0], "shift": 3 } },
+  "z_ks": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 33, "steps": 12, "cfg": 1, "sampler_name": "res_multistep", "scheduler": "simple", "denoise": 0.45,
+      "model": ["z_msaf", 0], "positive": ["z_pos", 0], "negative": ["z_neg", 0], "latent_image": ["z_enc", 0]
+    },
+    "_meta": { "title": "z-image i2i refine (denoise 0.45 — photoreal skin, keeps identity)" }
+  },
+  "z_dec": { "class_type": "VAEDecode", "inputs": { "samples": ["z_ks", 0], "vae": ["z_vae", 0] } },
+  "save": { "class_type": "SaveImage", "inputs": { "images": ["z_dec", 0], "filename_prefix": "qwen-edit" } }
+}

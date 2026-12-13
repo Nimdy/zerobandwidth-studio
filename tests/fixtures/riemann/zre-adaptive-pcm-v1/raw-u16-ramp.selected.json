@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "raw-u16-ramp.selected",
+  "recipe": "raw-u16-ramp",
+  "description": "not a WAV: 4,000 little-endian u16 words climbing slowly with noise in the low byte",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    7657,
+    388,
+    null,
+    null,
+    null
+  ],
+  "source_bytes": 8000,
+  "source_sha256": "7fb49699642992ad7ba070c842ec578bcb0da6de67c52809e31391f747b06608",
+  "candidate_index": 1,
+  "candidate_name": "shuffle",
+  "sampled_bytes": 8000,
+  "adapter_mode": null,
+  "stream_bytes": 8006,
+  "stream_sha256": "0830bbc38e06898cc0017bd601ace7b0b513612a9681eade9e767ab181e5784d",
+  "file_bytes": 1106,
+  "file_sha256": "ea1bcde24f4c75577377d8d0c78df6286cf927f8b0a574d05a18ec4d9f1a594c"
+}

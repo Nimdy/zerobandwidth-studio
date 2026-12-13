@@ -1,0 +1,120 @@
+{
+  "schema": "zerobandwidth-upstream-notice-sources/v1",
+  "recordedAt": "2026-10-24",
+  "engineeringSourceCommit": "8c695956de66da5b01e207bbff101bf98ea735ee",
+  "engineeringSourceTree": "d4cfe8126b36510bb4d840f701cd3ebf4a177f51",
+  "sources": [
+    {
+      "file": "ComfyUI-GPL-3.0.txt",
+      "upstreamUrl": "https://github.com/Comfy-Org/ComfyUI/blob/12d5279438bfefc058a269eae805ceab6047777f/LICENSE",
+      "upstreamGitBlob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained."
+    },
+    {
+      "file": "ComfyOrg-workflow-templates-MIT.txt",
+      "upstreamUrl": "https://github.com/Comfy-Org/workflow_templates/blob/8f6709b8f6ef808b0eccc47eff28ada4a58adbbe/LICENSE",
+      "upstreamGitBlob": "ec6ae8a4821329f417a3e74e6dd108f499d08290",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained."
+    },
+    {
+      "file": "LTX-2-Community-License.txt",
+      "upstreamUrl": "https://github.com/Lightricks/ComfyUI-LTXVideo/blob/b9446f5972d33ebeda7d970eb89b80b687db7626/LICENSE",
+      "upstreamGitBlob": "b0d79e2e318e8931fbdad112136372ec28603d2d",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained."
+    },
+    {
+      "file": "TAehv-MIT.txt",
+      "upstreamUrl": "https://github.com/madebyollin/taehv/blob/011dfc2112197741c540e0bdd5b7b67bcc930771/LICENSE",
+      "upstreamGitBlob": "6dc1edfbb0516416aa9ba7984116ec4281745d85",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained."
+    },
+    {
+      "file": "ai-toolkit-MIT.txt",
+      "upstreamUrl": "https://github.com/ostris/ai-toolkit/blob/ecee894ed2b1f3716d9d7326693061ec1a3105bb/LICENSE",
+      "upstreamGitBlob": "d72f95d548901698a309fcf56d64c086ddc264cf",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained."
+    },
+    {
+      "file": "gsplat-Apache-2.0.txt",
+      "upstreamUrl": "https://github.com/nerfstudio-project/gsplat/blob/512d366b67073d77ca099ede742683c165dfc23b/LICENSE",
+      "upstreamGitBlob": "1dc520ba6aa1ff169e95250cf0398beb3757590a",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained."
+    },
+    {
+      "file": "C2PA-MIT.txt",
+      "upstreamUrl": "https://github.com/contentauth/c2pa-rs/blob/b979441f403653af036ff37e811487a80a050460/LICENSE-MIT",
+      "upstreamGitBlob": "e1e3bd7e9efec69f22be9f88fb8c37f6649a99d3",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained."
+    },
+    {
+      "file": "LTX-2.x-Community-License.txt",
+      "upstreamUrl": "https://github.com/Lightricks/LTX-2/blob/daa6b16fc7f0f1628f2c9e36a303e3312b333cc6/LICENSE-2_x",
+      "upstreamGitBlob": "3f685b621ae5f96ff59e06df9d375400a96459df",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained. License date August 11, 2026, as amended November 11, 2026.",
+      "recordedAt": "2026-11-23"
+    },
+    {
+      "file": "Lightricks-LTX-2-Apache-2.0.txt",
+      "upstreamUrl": "https://github.com/Lightricks/LTX-2/blob/daa6b16fc7f0f1628f2c9e36a303e3312b333cc6/LICENSE",
+      "upstreamGitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained. The repository's code has carried this LICENSE since c1b4675863c07c59c92e502446cccdaedbe5889c (2026-11-03); at a95ab856bf29407b6b066ede0abe1846050db56c its LICENSE (blob d88acd7b74d853b614bbf90533bb74cbec62588e) named the LTX Community License Agreements instead.",
+      "recordedAt": "2026-11-23"
+    },
+    {
+      "file": "Spark-MIT.txt",
+      "upstreamUrl": "https://github.com/sparkjsdev/spark/blob/2e9c2e74a486b1ba3a31025a22b231b8e4fccde3/LICENSE",
+      "upstreamGitBlob": "ee2b4276c116e9df0127555c812dd11b29f0bb30",
+      "copy": "Complete upstream UTF-8 license text of the v2.3.1 tag; copyright and license wording retained. Convenience copy of docs/licenses/spark-MIT.txt, which is byte-identical.",
+      "recordedAt": "2026-11-23"
+    },
+    {
+      "file": "Nextjs-MIT.txt",
+      "upstreamUrl": "https://github.com/vercel/next.js/blob/51bfe3c1863b191f4b039bc230e8ed5c57b0baf3/license.md",
+      "upstreamGitBlob": "ec9dcd99d17b0151c0671888d4493f8d096af451",
+      "copy": "Complete upstream UTF-8 license text at the v15.0.0 tag, whose create-next-app templates ship app/favicon.ico (Git blob 718d6fea4835ec2d246af9800eddb7ffb276240c); copyright and license wording retained.",
+      "recordedAt": "2026-11-23"
+    },
+    {
+      "file": "sigsum-go-BSD-2-Clause.txt",
+      "upstreamUrl": "https://github.com/sigsum/sigsum-go/blob/c537b12e18bdc787b5ed300eea630f3cb4e988bf/LICENSE",
+      "upstreamGitBlob": "d7d27d809ea40e928a4959e92ee7033d02ccbc49",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained. Fetched 2026-12-02.",
+      "recordedAt": "2026-12-02"
+    },
+    {
+      "file": "age-BSD-3-Clause.txt",
+      "upstreamUrl": "https://github.com/FiloSottile/age/blob/b74dce4cdbe35b5e5f66c06d9612b72f89028758/LICENSE",
+      "upstreamGitBlob": "0080870bc29b23d7605816ac0a535a4eef9d1553",
+      "copy": "Complete upstream UTF-8 license text; copyright and license wording retained. Fetched 2026-12-02.",
+      "recordedAt": "2026-12-02"
+    },
+    {
+      "file": "NIST-ACVP-Server-notice.txt",
+      "upstreamUrl": "https://github.com/usnistgov/ACVP-Server/blob/c719d09ba78c58c8a2083f0967c23fafb2e088bc/README.md",
+      "upstreamReadmeGitBlob": "ab9fadddd98a464c7240794a906c2f7df5838b12",
+      "copy": "Verbatim excerpt: the README's License section (lines 292-296, trailing spaces trimmed) under a source and change-notice header. Governs tests/fixtures/riemann/pqc/acvp-ml-kem-*.json.",
+      "recordedAt": "2026-12-02"
+    },
+    {
+      "file": "mlkem-native-LICENSE.txt",
+      "upstreamUrl": "https://github.com/pq-code-package/mlkem-native/blob/4d69d6b0358e678e3a694ea1bb8404a41770f68e/LICENSE",
+      "upstreamGitBlob": "79c71b1fdcc53cc17b1df99a0f4d4d48121ac174",
+      "copy": "Complete upstream UTF-8 licence text at the v2.1.0 tag; copyright and licence wording retained. Governs the mlkem-native research provider built on the host (not redistributed by Studio).",
+      "recordedAt": "2026-12-02"
+    }
+  ],
+  "copyVerification": "Primary Git blob identities are pinned here. Native assembly verification must compare the complete retained license bytes with these blobs; no DEV runtime validation is claimed.",
+  "additionalSameLicenseRevisions": {
+    "ComfyOrgWorkflowTemplates": [
+      "04f33569dad7a1d277429bda9f35209dfa4d91cf",
+      "a861fcde234d5cda3095087c509858fb001a6093",
+      "d11b69157009227ad2a7d3a927a1eb68a3d5f281"
+    ],
+    "LTXVideo": [
+      "15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d"
+    ],
+    "KJNodesGPLv3": [
+      "3f20054214fec9f9234fd3841ae6f1e4287948f6"
+    ]
+  }
+}

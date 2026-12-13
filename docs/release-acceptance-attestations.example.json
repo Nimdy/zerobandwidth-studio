@@ -1,0 +1,52 @@
+{
+  "reviewer": "replace-with-local-reviewer-id",
+  "runtimeProfile": "public-alpha",
+  "provenance": {
+    "status": "not-run"
+  },
+  "doctor": {
+    "status": "not-run"
+  },
+  "steps": [
+    {
+      "id": "clone-clean-repository",
+      "status": "pending"
+    },
+    {
+      "id": "follow-published-setup",
+      "status": "pending"
+    },
+    {
+      "id": "run-public-alpha-doctor",
+      "status": "pending"
+    },
+    {
+      "id": "boot-localhost-services",
+      "status": "pending"
+    },
+    {
+      "id": "verify-no-private-fixtures",
+      "status": "pending"
+    },
+    {
+      "id": "run-sovereign-ltx-reference",
+      "status": "pending"
+    },
+    {
+      "id": "verify-generation-receipt",
+      "status": "pending"
+    },
+    {
+      "id": "restart-and-verify-persistence",
+      "status": "pending"
+    },
+    {
+      "id": "inspect-logs-and-telemetry",
+      "status": "pending"
+    },
+    {
+      "id": "tag-exact-accepted-commit",
+      "status": "pending"
+    }
+  ]
+}

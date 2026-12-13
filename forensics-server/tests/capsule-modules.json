@@ -1,0 +1,7 @@
+{
+ "schema": "forensics-test-interpreters/v1",
+ "description": "Service-share modules that run the installed Forensics tool capsule (forensics-runtime-v1/tool-capsule.json, written by provision.py: the pinned ExifTool and FFmpeg 6.1.1), which a machine without the Forensics runtime does not have; each says so loudly and is never skipped. They form the capsule share, on the service interpreter (system python3), which runs in the mandatory Spark qualification lane (tests/spark/forensics-python-capsule.test.mjs, npm run test:spark). The official CPU CI, on a runner with no Forensics runtime, failed exactly this module on 2026-12-13. interpreter_share.py reads this list.",
+ "modules": [
+  "test_photo_normalization"
+ ]
+}

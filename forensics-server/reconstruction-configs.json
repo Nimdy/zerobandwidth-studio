@@ -1,0 +1,224 @@
+{
+  "schema": "forensic-reconstruction-registry/v1",
+  "configs": {
+    "3dgs-tum-640x480-30k/v1": {
+      "schema": "forensic-reconstruction-config/v1",
+      "id": "3dgs-tum-640x480-30k/v1",
+      "recipeId": "gaussian-reconstruction/v1",
+      "purpose": "Owner-authorized TUM fr1/desk dense60 run (2026-12-10): 30,000 steps, seed 42, native 640x480.",
+      "steps": 30000,
+      "seed": 42,
+      "resolution": { "mode": "native", "width": 640, "height": 480 },
+      "shDegree": 3,
+      "shDegreeInterval": 1000,
+      "background": [0, 0, 0],
+      "init": { "kind": "sparse-points", "colour": "first-observing-frame", "opacity": "0.1", "scale": "1.0", "knn": 3 },
+      "learningRates": { "means": "1.6e-4", "meansFinalRatio": "0.01", "scales": "5e-3", "quats": "1e-3", "opacities": "5e-2", "sh0": "2.5e-3", "shN": "1.25e-4" },
+      "ssimLambda": "0.2",
+      "densify": {
+        "start": 500, "stop": 15000, "every": 100, "resetEvery": 3000,
+        "growGrad2d": "0.0002", "growScale3d": "0.01", "growScale2d": "0.05",
+        "pruneOpacity": "0.005", "pruneScale3d": "0.1", "pruneScale2d": "0.15",
+        "freezeAtGaussians": 1600000, "hardMaxGaussians": 2000000
+      },
+      "rasterizer": { "nearPlane": "0.01", "farPlane": "1e10", "eps2d": "0.3", "packed": false, "mode": "classic" },
+      "progressEvery": 100,
+      "softTimeCapSeconds": 10200,
+      "heldOut": "opened-only-after-final-step"
+    },
+    "3dgs-smoke-synthetic-200/v1": {
+      "schema": "forensic-reconstruction-config/v1",
+      "id": "3dgs-smoke-synthetic-200/v1",
+      "recipeId": "gaussian-reconstruction/v1",
+      "purpose": "Engineering smoke only: a procedurally generated scene, 200 steps, two-minute soft cap. Never a reconstruction result.",
+      "steps": 200,
+      "seed": 42,
+      "resolution": { "mode": "native", "width": 160, "height": 120 },
+      "shDegree": 3,
+      "shDegreeInterval": 50,
+      "background": [0, 0, 0],
+      "init": { "kind": "sparse-points", "colour": "first-observing-frame", "opacity": "0.1", "scale": "1.0", "knn": 3 },
+      "learningRates": { "means": "1.6e-4", "meansFinalRatio": "0.01", "scales": "5e-3", "quats": "1e-3", "opacities": "5e-2", "sh0": "2.5e-3", "shN": "1.25e-4" },
+      "ssimLambda": "0.2",
+      "densify": {
+        "start": 50, "stop": 150, "every": 25, "resetEvery": 100,
+        "growGrad2d": "0.0002", "growScale3d": "0.01", "growScale2d": "0.05",
+        "pruneOpacity": "0.005", "pruneScale3d": "0.1", "pruneScale2d": "0.15",
+        "freezeAtGaussians": 200000, "hardMaxGaussians": 400000
+      },
+      "rasterizer": { "nearPlane": "0.01", "farPlane": "1e10", "eps2d": "0.3", "packed": false, "mode": "classic" },
+      "progressEvery": 10,
+      "softTimeCapSeconds": 120,
+      "heldOut": "opened-only-after-final-step"
+    },
+    "3dgs-tum-640x480-30k-da3init/v1": {
+      "schema": "forensic-reconstruction-config/v1",
+      "id": "3dgs-tum-640x480-30k-da3init/v1",
+      "recipeId": "gaussian-reconstruction-da3-init/v1",
+      "purpose": "Owner-directed TUM fr1/desk sparse8 and sparse4 runs (2026-12-11): every hyperparameter of 3dgs-tum-640x480-30k/v1, initialized from the frozen DA3-BASE run's own dense geometry and cameras instead of a sparse model. Method frozen in docs/FORENSICS_RECONSTRUCTION_DA3_INIT_GSPLAT_TUM.md.",
+      "steps": 30000,
+      "seed": 42,
+      "resolution": { "mode": "native", "width": 640, "height": 480 },
+      "shDegree": 3,
+      "shDegreeInterval": 1000,
+      "background": [0, 0, 0],
+      "init": { "kind": "learned-dense", "source": "da3-geometry-per-pixel", "stride": 5, "offset": 2, "colour": "training-photograph-pixel", "confidenceFilter": "none", "opacity": "0.1", "scale": "1.0", "knn": 3 },
+      "learningRates": { "means": "1.6e-4", "meansFinalRatio": "0.01", "scales": "5e-3", "quats": "1e-3", "opacities": "5e-2", "sh0": "2.5e-3", "shN": "1.25e-4" },
+      "ssimLambda": "0.2",
+      "densify": {
+        "start": 500, "stop": 15000, "every": 100, "resetEvery": 3000,
+        "growGrad2d": "0.0002", "growScale3d": "0.01", "growScale2d": "0.05",
+        "pruneOpacity": "0.005", "pruneScale3d": "0.1", "pruneScale2d": "0.15",
+        "freezeAtGaussians": 1600000, "hardMaxGaussians": 2000000
+      },
+      "rasterizer": { "nearPlane": "0.01", "farPlane": "1e10", "eps2d": "0.3", "packed": false, "mode": "classic" },
+      "progressEvery": 100,
+      "softTimeCapSeconds": 10200,
+      "heldOut": "opened-only-after-final-step"
+    },
+    "3dgs-tum-640x480-30k-da3init-synthetic/v1": {
+      "schema": "forensic-reconstruction-config/v1",
+      "id": "3dgs-tum-640x480-30k-da3init-synthetic/v1",
+      "recipeId": "gaussian-reconstruction-da3-init/v1",
+      "purpose": "RESEARCH ONLY: every value of 3dgs-tum-640x480-30k-da3init/v1, plus synthetic (machine-generated, never evidence) intermediate views from one bound synthetic-view-bundle/v1 of any declared generator. Real and synthetic views alternate (real share 0.5); a synthetic view weighs 0.3 in the photometric loss, optionally masked per pixel, and never reaches the densification statistics. Refuses to run without a bundle; every other configuration refuses one.",
+      "steps": 30000,
+      "seed": 42,
+      "resolution": { "mode": "native", "width": 640, "height": 480 },
+      "shDegree": 3,
+      "shDegreeInterval": 1000,
+      "background": [0, 0, 0],
+      "init": { "kind": "learned-dense", "source": "da3-geometry-per-pixel", "stride": 5, "offset": 2, "colour": "training-photograph-pixel", "confidenceFilter": "none", "opacity": "0.1", "scale": "1.0", "knn": 3 },
+      "learningRates": { "means": "1.6e-4", "meansFinalRatio": "0.01", "scales": "5e-3", "quats": "1e-3", "opacities": "5e-2", "sh0": "2.5e-3", "shN": "1.25e-4" },
+      "ssimLambda": "0.2",
+      "densify": {
+        "start": 500, "stop": 15000, "every": 100, "resetEvery": 3000,
+        "growGrad2d": "0.0002", "growScale3d": "0.01", "growScale2d": "0.05",
+        "pruneOpacity": "0.005", "pruneScale3d": "0.1", "pruneScale2d": "0.15",
+        "freezeAtGaussians": 1600000, "hardMaxGaussians": 2000000
+      },
+      "rasterizer": { "nearPlane": "0.01", "farPlane": "1e10", "eps2d": "0.3", "packed": false, "mode": "classic" },
+      "progressEvery": 100,
+      "softTimeCapSeconds": 10200,
+      "heldOut": "opened-only-after-final-step",
+      "syntheticViews": { "bundleSchema": "synthetic-view-bundle/v1", "weight": "0.3", "densify": "real-only", "maxFrames": 64, "realStepShare": "0.5", "mask": "optional-per-frame" }
+    },
+    "3dgs-tum-640x480-30k-da3init/v2": {
+      "schema": "forensic-reconstruction-config/v1",
+      "id": "3dgs-tum-640x480-30k-da3init/v2",
+      "recipeId": "gaussian-reconstruction-da3-init/v1",
+      "purpose": "Every value of 3dgs-tum-640x480-30k-da3init/v1 except the seed: the request names one seed from the declared set (recorded in the request parameters, the spec hash and the report), to measure the photograph-only baseline's training variability. At seed 42 it trains as v1 does.",
+      "steps": 30000,
+      "seeds": [42, 4242, 424242],
+      "resolution": { "mode": "native", "width": 640, "height": 480 },
+      "shDegree": 3,
+      "shDegreeInterval": 1000,
+      "background": [0, 0, 0],
+      "init": { "kind": "learned-dense", "source": "da3-geometry-per-pixel", "stride": 5, "offset": 2, "colour": "training-photograph-pixel", "confidenceFilter": "none", "opacity": "0.1", "scale": "1.0", "knn": 3 },
+      "learningRates": { "means": "1.6e-4", "meansFinalRatio": "0.01", "scales": "5e-3", "quats": "1e-3", "opacities": "5e-2", "sh0": "2.5e-3", "shN": "1.25e-4" },
+      "ssimLambda": "0.2",
+      "densify": {
+        "start": 500, "stop": 15000, "every": 100, "resetEvery": 3000,
+        "growGrad2d": "0.0002", "growScale3d": "0.01", "growScale2d": "0.05",
+        "pruneOpacity": "0.005", "pruneScale3d": "0.1", "pruneScale2d": "0.15",
+        "freezeAtGaussians": 1600000, "hardMaxGaussians": 2000000
+      },
+      "rasterizer": { "nearPlane": "0.01", "farPlane": "1e10", "eps2d": "0.3", "packed": false, "mode": "classic" },
+      "progressEvery": 100,
+      "softTimeCapSeconds": 10200,
+      "heldOut": "opened-only-after-final-step"
+    },
+    "3dgs-tum-640x480-30k-da3init-synthetic/v2": {
+      "schema": "forensic-reconstruction-config/v1",
+      "id": "3dgs-tum-640x480-30k-da3init-synthetic/v2",
+      "recipeId": "gaussian-reconstruction-da3-init/v1",
+      "purpose": "RESEARCH ONLY: 3dgs-tum-640x480-30k-da3init/v2 (seed named from the declared set) with every training photograph update it makes, plus one synthetic (machine-generated, never evidence) view after each, from one bound synthetic-view-bundle/v1 of any declared generator: 60,000 steps. Steps 2k-1 are the photograph-only run's k-th update (same draw, weight 1, densification and opacity reset at k); steps 2k draw a synthetic view, weight 0.3, optionally masked per pixel, never in the densification statistics. Refuses to run without a bundle; every other configuration refuses one.",
+      "steps": 60000,
+      "seeds": [42, 4242, 424242],
+      "resolution": { "mode": "native", "width": 640, "height": 480 },
+      "shDegree": 3,
+      "shDegreeInterval": 1000,
+      "background": [0, 0, 0],
+      "init": { "kind": "learned-dense", "source": "da3-geometry-per-pixel", "stride": 5, "offset": 2, "colour": "training-photograph-pixel", "confidenceFilter": "none", "opacity": "0.1", "scale": "1.0", "knn": 3 },
+      "learningRates": { "means": "1.6e-4", "meansFinalRatio": "0.01", "scales": "5e-3", "quats": "1e-3", "opacities": "5e-2", "sh0": "2.5e-3", "shN": "1.25e-4" },
+      "ssimLambda": "0.2",
+      "densify": {
+        "start": 500, "stop": 15000, "every": 100, "resetEvery": 3000,
+        "growGrad2d": "0.0002", "growScale3d": "0.01", "growScale2d": "0.05",
+        "pruneOpacity": "0.005", "pruneScale3d": "0.1", "pruneScale2d": "0.15",
+        "freezeAtGaussians": 1600000, "hardMaxGaussians": 2000000
+      },
+      "rasterizer": { "nearPlane": "0.01", "farPlane": "1e10", "eps2d": "0.3", "packed": false, "mode": "classic" },
+      "progressEvery": 100,
+      "softTimeCapSeconds": 10200,
+      "heldOut": "opened-only-after-final-step",
+      "stepSchedule": { "kind": "primary-clock-paired", "primarySteps": 30000, "extraView": "synthetic-bundle", "extraWeight": "0.3", "extraDensify": "none" },
+      "syntheticViews": { "bundleSchema": "synthetic-view-bundle/v1", "weight": "0.3", "densify": "real-only", "maxFrames": 64, "realStepShare": "0.5", "mask": "optional-per-frame" }
+    },
+    "3dgs-tum-640x480-30k-da3init-compute-matched/v1": {
+      "schema": "forensic-reconstruction-config/v1",
+      "id": "3dgs-tum-640x480-30k-da3init-compute-matched/v1",
+      "recipeId": "gaussian-reconstruction-da3-init/v1",
+      "purpose": "Compute-matched photograph-only control for 3dgs-tum-640x480-30k-da3init-synthetic/v2: the same 60,000 steps and the same paired schedule, every step a training photograph. Steps 2k-1 are the photograph-only run's k-th update (same draw, weight 1, densification and opacity reset at k); steps 2k draw a training photograph from the second generator, weight 0.3, never in the densification statistics. Seed named from the declared set.",
+      "steps": 60000,
+      "seeds": [42, 4242, 424242],
+      "resolution": { "mode": "native", "width": 640, "height": 480 },
+      "shDegree": 3,
+      "shDegreeInterval": 1000,
+      "background": [0, 0, 0],
+      "init": { "kind": "learned-dense", "source": "da3-geometry-per-pixel", "stride": 5, "offset": 2, "colour": "training-photograph-pixel", "confidenceFilter": "none", "opacity": "0.1", "scale": "1.0", "knn": 3 },
+      "learningRates": { "means": "1.6e-4", "meansFinalRatio": "0.01", "scales": "5e-3", "quats": "1e-3", "opacities": "5e-2", "sh0": "2.5e-3", "shN": "1.25e-4" },
+      "ssimLambda": "0.2",
+      "densify": {
+        "start": 500, "stop": 15000, "every": 100, "resetEvery": 3000,
+        "growGrad2d": "0.0002", "growScale3d": "0.01", "growScale2d": "0.05",
+        "pruneOpacity": "0.005", "pruneScale3d": "0.1", "pruneScale2d": "0.15",
+        "freezeAtGaussians": 1600000, "hardMaxGaussians": 2000000
+      },
+      "rasterizer": { "nearPlane": "0.01", "farPlane": "1e10", "eps2d": "0.3", "packed": false, "mode": "classic" },
+      "progressEvery": 100,
+      "softTimeCapSeconds": 10200,
+      "heldOut": "opened-only-after-final-step",
+      "stepSchedule": { "kind": "primary-clock-paired", "primarySteps": 30000, "extraView": "training-photograph", "extraWeight": "0.3", "extraDensify": "none" }
+    }
+  },
+  "criteria": {
+    "reconstruction-evaluation/v1": {
+      "schema": "forensic-reconstruction-criteria/v1",
+      "id": "reconstruction-evaluation/v1",
+      "appearance": {
+        "metrics": ["psnrDb", "ssim"],
+        "ssim": "gaussian window 11, sigma 1.5, C1=0.01^2, C2=0.03^2, mean over RGB",
+        "views": "held-back photographs at their ESTIMATED poses (scene-geometry-localize/v1), and training photographs at their mapper poses",
+        "label": "appearance at estimated poses — not camera accuracy"
+      },
+      "registration": {
+        "reported": "every held-back photograph, registered or failed with its reason",
+        "label": "camera registration against the frozen incremental model; accuracy is not established by this job"
+      },
+      "geometry": {
+        "export": "camera-z expected depth (alpha-composited) per held-back view, float32 .npy members, for the recon-eval harness",
+        "label": "rendered depth, not measured geometry; relative scale"
+      },
+      "separation": "metric-scale, similarity-aligned (Sim3), appearance and physical-geometry figures are never mixed in one figure or one number; this job reports appearance and registration only, the harness owns metric and Sim3 evaluation"
+    },
+    "reconstruction-evaluation-da3init/v1": {
+      "schema": "forensic-reconstruction-criteria/v1",
+      "id": "reconstruction-evaluation-da3init/v1",
+      "appearance": {
+        "metrics": ["psnrDb", "ssim"],
+        "ssim": "gaussian window 11, sigma 1.5, C1=0.01^2, C2=0.03^2, mean over RGB",
+        "views": "held-back photographs at their ESTIMATED poses (scene-geometry-localize-da3/v1), and training photographs at their DA3-BASE poses",
+        "label": "appearance at estimated poses — not camera accuracy"
+      },
+      "registration": {
+        "reported": "every held-back photograph, registered or failed with its reason",
+        "label": "camera registration against the frozen DA3-BASE geometry (its input photographs' SIFT keypoints lifted through its own dense geometry); accuracy is not established by this job"
+      },
+      "geometry": {
+        "export": "camera-z expected depth (alpha-composited) per held-back view, float32 .npy members, for the recon-eval harness",
+        "label": "rendered depth, not measured geometry; relative scale"
+      },
+      "separation": "metric-scale, similarity-aligned (Sim3), appearance and physical-geometry figures are never mixed in one figure or one number; this job reports appearance and registration only, the harness owns metric and Sim3 evaluation"
+    }
+  }
+}

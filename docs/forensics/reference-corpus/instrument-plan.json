@@ -1,0 +1,89 @@
+{
+  "schema": "forensics-reference-corpus-instrument-plan/v1",
+  "policy": "A representative subset of the corpus run through the real registered native analyzers and sandbox. Each run states the question it answers. Parameters are Cockpit's own defaults (lib/forensics/analyzer-registry.ts parseForensicAnalyzerParameters(id, undefined)) unless a run names a different window, which it then says. Outcomes are recorded as observed; none establishes manipulation, authenticity, AI generation or device identity.",
+  "defaults": {
+    "metadata": {},
+    "container": {"maxPackets": 256},
+    "c2pa": {},
+    "jpeg-structure": {"version": "jpeg-structure/v1"},
+    "pixel-domain": {"version": "pixel-domain/v1", "streamIndex": 0, "frameOrdinals": [0]},
+    "video-timing": {"version": "video-timing/v1", "streamIndex": 0, "startOrdinal": 0, "frameCount": 16},
+    "video-inspection": {"version": "video-inspection/v1", "streamIndex": 0, "startOrdinal": 0, "frameCount": 8},
+    "video-navigation": {"version": "video-navigation/v1", "streamIndex": 0},
+    "audio-inspection": {"version": "audio-inspection/v1", "streamIndex": 0, "startSample": 0, "sampleCount": 262144, "videoStreamIndex": null},
+    "audio-navigation": {"version": "audio-navigation/v1", "streamIndex": 0, "startSample": 0, "sampleCount": 64000},
+    "native-frames": {"streamIndex": 0, "frameOrdinals": [0]}
+  },
+  "runs": [
+    {"entry": "c2pa-adobe-A", "analyzer": "c2pa", "question": "No manifest: does the reader report absence rather than a validation failure?"},
+    {"entry": "c2pa-adobe-C", "analyzer": "c2pa", "question": "Valid claim with an untrusted test certificate: are binding and signature reported separately from trust?"},
+    {"entry": "c2pa-adobe-CA", "analyzer": "c2pa", "question": "Claim with an ingredient: are the published codes reproduced?"},
+    {"entry": "c2pa-adobe-E-dat-CA", "analyzer": "c2pa", "question": "Hard-binding mismatch: is the binding failure reported?"},
+    {"entry": "c2pa-adobe-E-sig-CA", "analyzer": "c2pa", "question": "Invalid signature: is the signature failure reported?"},
+    {"entry": "c2pa-adobe-E-uri-CA", "analyzer": "c2pa", "question": "Assertion URI hash mismatch: is the assertion failure reported?"},
+    {"entry": "c2pa-adobe-XCA", "analyzer": "c2pa", "question": "Off-golden-path hash mismatch: are the published codes reproduced?"},
+    {"entry": "c2pa-nikon-building", "analyzer": "c2pa", "question": "Camera-produced manifest with a published claim-signature mismatch."},
+    {"entry": "c2pa-truepic-landscape", "analyzer": "c2pa", "question": "Camera capture manifest: are the published codes reproduced?"},
+    {"entry": "c2pa-truepic-zoetrope", "analyzer": "c2pa", "question": "MP4 manifest store: does the reader open BMFF and reproduce the published codes?"},
+    {"entry": "d-c2pa-C-scan-byte", "analyzer": "c2pa", "question": "One entropy-coded byte changed, manifest kept: does the hard binding now fail?"},
+    {"entry": "d-c2pa-C-truncated", "analyzer": "c2pa", "question": "Truncated file: what does the reader report?"},
+    {"entry": "d-truepic-landscape-reencode", "analyzer": "c2pa", "question": "Re-encoded without the manifest: absence, not a failure?"},
+    {"entry": "xiph-sintel-frame-png", "analyzer": "c2pa", "question": "PNG without a manifest: absence on a supported non-JPEG format?"},
+
+    {"entry": "c2pa-adobe-C", "analyzer": "jpeg-structure", "question": "Complete JPEG with an APP11 manifest: segment inventory."},
+    {"entry": "d-c2pa-C-truncated", "analyzer": "jpeg-structure", "question": "Truncation: is the missing EOI reported?"},
+    {"entry": "d-c2pa-C-scan-byte", "analyzer": "jpeg-structure", "question": "One entropy-coded byte changed: does the structure differ from the parent at all?"},
+    {"entry": "d-truepic-landscape-reencode", "analyzer": "jpeg-structure", "question": "ffmpeg re-encode: quantization tables and segments after recompression."},
+    {"entry": "exiftool-Canon", "analyzer": "jpeg-structure", "question": "Minimal camera-metadata JPEG."},
+    {"entry": "exiftool-PNG", "analyzer": "jpeg-structure", "question": "Non-JPEG under the byte bound: how does the instrument report it?"},
+
+    {"entry": "exiftool-Canon", "analyzer": "metadata", "question": "Embedded dates and MakerNotes as read."},
+    {"entry": "d-exiftool-canon-date-shift", "analyzer": "metadata", "question": "The +1 day shift: are the changed dates the only difference from the parent?"},
+    {"entry": "exiftool-GPS", "analyzer": "metadata", "question": "GPS fields as read."},
+    {"entry": "c2pa-truepic-landscape", "analyzer": "metadata", "question": "Full camera EXIF beside a C2PA manifest."},
+
+    {"entry": "c2pa-adobe-C", "analyzer": "metadata", "question": "Metadata of the C2PA original."},
+    {"entry": "d-c2pa-C-scan-byte", "analyzer": "metadata", "question": "One entropy-coded byte changed: is the embedded metadata identical to the parent's?"},
+    {"entry": "d-truepic-landscape-reencode", "analyzer": "metadata", "question": "Re-encoded without metadata: what remains?"},
+
+    {"entry": "c2pa-truepic-landscape", "analyzer": "native-frames", "question": "Decoded stored raster and governed display proxy of the camera original."},
+    {"entry": "d-truepic-landscape-reencode", "analyzer": "native-frames", "question": "Decoded raster of the re-encode, for side-by-side comparison."},
+    {"entry": "d-truepic-landscape-half", "analyzer": "native-frames", "question": "Decoded raster of the half-size control."},
+    {"entry": "c2pa-adobe-C", "analyzer": "native-frames", "question": "Decoded raster of the C2PA original."},
+    {"entry": "d-c2pa-C-scan-byte", "analyzer": "native-frames", "question": "Decoded raster after one entropy-coded byte change."},
+    {"entry": "xiph-sintel-frame-png", "analyzer": "native-frames", "question": "Decoded lossless frame."},
+    {"entry": "d-sintel-frame-half", "analyzer": "native-frames", "question": "Decoded half-size lossless frame."},
+
+    {"entry": "blender-sintel-trailer-mp4", "analyzer": "container", "question": "MP4 container facts and creation time."},
+    {"entry": "d-sintel-trailer-creation-time", "analyzer": "container", "question": "Stream copy with creation_time 2001-01-01: is the changed field visible?"},
+    {"entry": "d-sintel-trailer-corrupt", "analyzer": "container", "question": "Mid-file corruption with the header intact: what does a 256-packet read see?"},
+    {"entry": "exiftool-QuickTime", "analyzer": "container", "question": "Classic QuickTime with no ftyp box."},
+
+    {"entry": "d-truepic-landscape-half", "analyzer": "pixel-domain", "question": "Re-encoded half-size JPEG within the pixel limit."},
+    {"entry": "d-sintel-frame-2048x2048", "analyzer": "pixel-domain", "question": "Exactly 4,194,304 pixels: accepted and measured?"},
+    {"entry": "d-sintel-frame-half", "analyzer": "pixel-domain", "question": "Lossless resized PNG."},
+    {"entry": "exiftool-PNG", "analyzer": "pixel-domain", "question": "16x16, the minimum side."},
+
+    {"entry": "blender-sintel-trailer-mp4", "analyzer": "video-timing", "question": "24 fps source: measured presentation deltas over the default 16-frame window."},
+    {"entry": "d-sintel-trailer-frame-dup", "analyzer": "video-timing", "question": "48 fps duplication control: deltas and exact repeats in the default window."},
+    {"entry": "d-sintel-trailer-frame-dup", "analyzer": "video-timing", "parameters": {"version": "video-timing/v1", "streamIndex": 0, "startOrdinal": 224, "frameCount": 32}, "question": "Same control, the last reachable window (ordinals 224-255): is coverage reported per window?"},
+    {"entry": "d-sintel-trailer-frame-dup", "analyzer": "video-timing", "parameters": {"version": "video-timing/v1", "streamIndex": 0, "startOrdinal": 1200, "frameCount": 16}, "question": "A window at ordinal 1200, past the declared decoded-ordinal bound of 255: refused before decoding?"},
+    {"entry": "d-sintel-trailer-corrupt", "analyzer": "video-timing", "question": "Corrupted bytes outside the default window: does a clean window prove a clean stream? (It must not.)"},
+    {"entry": "d-sintel-trailer-vp9", "analyzer": "video-timing", "question": "VP9 in WebM."},
+    {"entry": "blender-bbb-trailer-ogg", "analyzer": "video-timing", "question": "Theora in Ogg."},
+    {"entry": "c2pa-truepic-zoetrope", "analyzer": "video-timing", "question": "1080p H.264 with a C2PA manifest store."},
+
+    {"entry": "blender-sintel-trailer-mp4", "analyzer": "video-inspection", "question": "Retained inspection window of 8 frames on the source."},
+    {"entry": "d-sintel-trailer-frame-dup", "analyzer": "video-inspection", "question": "Retained window on the duplication control: are duplicate pairs reported?"},
+
+    {"entry": "blender-sintel-trailer-mp4", "analyzer": "video-navigation", "question": "Whole-stream index: how many frames are navigable, and is that distinguished from measured?"},
+    {"entry": "d-sintel-trailer-frame-dup", "analyzer": "video-navigation", "question": "Whole-stream index of the 48 fps control."},
+
+    {"entry": "d-ed-segment-wav16", "analyzer": "audio-inspection", "question": "16-bit 44.1 kHz WAV: measured window of 262,144 samples."},
+    {"entry": "exiftool-RIFF-WAV", "analyzer": "audio-inspection", "question": "A 224-byte u8 WAV with fewer samples than the window."},
+    {"entry": "d-ed-segment-opus", "analyzer": "audio-inspection", "question": "Opus in Ogg: supported or reported unsupported?"},
+
+    {"entry": "d-ed-segment-wav16", "analyzer": "audio-navigation", "question": "Navigable PCM and the selected 64,000-sample window."},
+    {"entry": "xiph-elephants-dream-flac", "analyzer": "audio-navigation", "question": "A 15-minute FLAC: supported or refused, and why?"}
+  ]
+}

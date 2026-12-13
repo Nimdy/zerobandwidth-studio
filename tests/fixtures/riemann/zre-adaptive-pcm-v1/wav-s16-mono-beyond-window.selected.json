@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-s16-mono-beyond-window.selected",
+  "recipe": "wav-s16-mono-beyond-window",
+  "description": "s16 mono, 140,000 frames (280,044 bytes): longer than the 262,144-byte selection window",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    148404,
+    97588,
+    59685,
+    80789,
+    59602
+  ],
+  "source_bytes": 280044,
+  "source_sha256": "50d8de67b5d280457c4bf9054017e3a442f17f6c6294f6154073cb419853af91",
+  "candidate_index": 4,
+  "candidate_name": "modular",
+  "sampled_bytes": 262144,
+  "adapter_mode": "adapted",
+  "stream_bytes": 280217,
+  "stream_sha256": "5cdc90b896f98fe908be49c805732eb39dc8386df809da6ecd3e50b1fb478064",
+  "file_bytes": 63964,
+  "file_sha256": "51b49fd1efecb660ab7acc4fa64d323dca7c968d1a57865dcba420e319d7fa52"
+}

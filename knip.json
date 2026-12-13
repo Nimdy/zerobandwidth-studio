@@ -1,0 +1,27 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "app/**/{page,layout,route,not-found,error,loading,template,default}.tsx",
+    "app/**/{page,layout,route}.ts",
+    "next.config.ts",
+    "scripts/**/*.mjs",
+    "tests/**/*.test.mjs",
+    "lib/qa/*.py"
+  ],
+  "project": [
+    "lib/**/*.{ts,tsx}",
+    "components/**/*.{ts,tsx}",
+    "app/**/*.{ts,tsx}"
+  ],
+  "ignoreDependencies": [
+    "knip",
+    "playwright-core",
+    "tailwindcss"
+  ],
+  "ignore": [
+    "node_modules/**",
+    ".next/**",
+    "data/**",
+    "public/**"
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "9": {
+    "inputs": {
+      "filename_prefix": "video/shots/retake",
+      "format": "auto",
+      "codec": "h264",
+      "codec.encoding": "re-encode",
+      "codec.encoding.crf": 23,
+      "video": [
+        "4054",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  },
+  "4001": {
+    "inputs": {
+      "file": ""
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "Source clip"
+    }
+  },
+  "4002": {
+    "inputs": {
+      "video": [
+        "4001",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "The clip's pictures, sound and frame rate"
+    }
+  },
+  "4003": {
+    "inputs": {
+      "image": [
+        "4002",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "4004": {
+    "inputs": {
+      "expression": "a / b",
+      "values.a": [
+        "4003",
+        2
+      ],
+      "values.b": [
+        "4002",
+        2
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "The clip's length in seconds (frames / fps)"
+    }
+  },
+  "4005": {
+    "inputs": {
+      "duration": [
+        "4004",
+        0
+      ],
+      "sample_rate": 44100,
+      "channels": 2
+    },
+    "class_type": "EmptyAudio",
+    "_meta": {
+      "title": "Silence the clip's length"
+    }
+  },
+  "4006": {
+    "inputs": {
+      "audio1": [
+        "4002",
+        1
+      ],
+      "audio2": [
+        "4005",
+        0
+      ],
+      "merge_method": "add"
+    },
+    "class_type": "AudioMerge",
+    "_meta": {
+      "title": "The clip's sound, or silence when it has none"
+    }
+  },
+  "4007": {
+    "inputs": {
+      "expression": "(ceil(a * 44100 / 4096) + 1) * 4096 / 44100",
+      "values.a": [
+        "4004",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "The sound's encode length: the clip's length up to whole 4096-sample blocks at 44.1 kHz, plus one"
+    }
+  },
+  "4008": {
+    "inputs": {
+      "duration": [
+        "4007",
+        0
+      ],
+      "sample_rate": 44100,
+      "channels": 2
+    },
+    "class_type": "EmptyAudio",
+    "_meta": {
+      "title": "Silence of the encode length"
+    }
+  },
+  "4009": {
+    "inputs": {
+      "audio1": [
+        "4008",
+        0
+      ],
+      "audio2": [
+        "4006",
+        0
+      ],
+      "merge_method": "add"
+    },
+    "class_type": "AudioMerge",
+    "_meta": {
+      "title": "The clip's sound padded at its END, so the encoder's crop removes nothing from its start"
+    }
+  },
+  "4010": {
+    "inputs": {
+      "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "4012": {
+    "inputs": {
+      "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Video VAE"
+    }
+  },
+  "4013": {
+    "inputs": {
+      "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Audio VAE"
+    }
+  },
+  "4014": {
+    "inputs": {
+      "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "4020": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "4014",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive prompt"
+    }
+  },
+  "4021": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "4014",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative prompt (empty)"
+    }
+  },
+  "4022": {
+    "inputs": {
+      "frame_rate": [
+        "4002",
+        2
+      ],
+      "positive": [
+        "4020",
+        0
+      ],
+      "negative": [
+        "4021",
+        0
+      ]
+    },
+    "class_type": "LTXVConditioning",
+    "_meta": {
+      "title": "LTXV Conditioning"
+    }
+  },
+  "4030": {
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 500,
+      "temporal_overlap": 64,
+      "pixels": [
+        "4002",
+        0
+      ],
+      "vae": [
+        "4012",
+        0
+      ]
+    },
+    "class_type": "VAEEncodeTiled",
+    "_meta": {
+      "title": "Encode the clip's pictures"
+    }
+  },
+  "4031": {
+    "inputs": {
+      "audio": [
+        "4009",
+        0
+      ],
+      "vae": [
+        "4013",
+        0
+      ]
+    },
+    "class_type": "VAEEncodeAudio",
+    "_meta": {
+      "title": "Encode the clip's sound"
+    }
+  },
+  "4032": {
+    "inputs": {
+      "video_latent": [
+        "4030",
+        0
+      ],
+      "audio_latent": [
+        "4031",
+        0
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "LTXV Concat AV Latent"
+    }
+  },
+  "4033": {
+    "inputs": {
+      "value": "replace_audio_and_video"
+    },
+    "class_type": "PrimitiveString",
+    "_meta": {
+      "title": "Retake mode"
+    }
+  },
+  "4034": {
+    "inputs": {
+      "string": [
+        "4033",
+        0
+      ],
+      "substring": "video",
+      "case_sensitive": true
+    },
+    "class_type": "StringContains",
+    "_meta": {
+      "title": "Retake the pictures?"
+    }
+  },
+  "4035": {
+    "inputs": {
+      "string": [
+        "4033",
+        0
+      ],
+      "substring": "audio",
+      "case_sensitive": true
+    },
+    "class_type": "StringContains",
+    "_meta": {
+      "title": "Retake the sound?"
+    }
+  },
+  "4036": {
+    "inputs": {
+      "av_latent": [
+        "4032",
+        0
+      ],
+      "positive": [
+        "4022",
+        0
+      ],
+      "negative": [
+        "4022",
+        1
+      ],
+      "model": [
+        "4010",
+        0
+      ],
+      "vae": [
+        "4012",
+        0
+      ],
+      "audio_vae": [
+        "4013",
+        0
+      ],
+      "start_time": 0.0,
+      "end_time": 2.0,
+      "video_fps": [
+        "4002",
+        2
+      ],
+      "mask_video": [
+        "4034",
+        0
+      ],
+      "mask_audio": [
+        "4035",
+        0
+      ],
+      "mask_init_value_video": 0.0,
+      "mask_init_value_audio": 0.0,
+      "slope_len": 3
+    },
+    "class_type": "LTXVSetAudioVideoMaskByTime",
+    "_meta": {
+      "title": "Mark the stretch to regenerate"
+    }
+  },
+  "4040": {
+    "inputs": {
+      "noise_seed": 42
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "4041": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "4010",
+        0
+      ],
+      "positive": [
+        "4036",
+        0
+      ],
+      "negative": [
+        "4036",
+        1
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "4042": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "4043": {
+    "inputs": {
+      "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "Distilled sigmas (8 steps)"
+    }
+  },
+  "4044": {
+    "inputs": {
+      "noise": [
+        "4040",
+        0
+      ],
+      "guider": [
+        "4041",
+        0
+      ],
+      "sampler": [
+        "4042",
+        0
+      ],
+      "sigmas": [
+        "4043",
+        0
+      ],
+      "latent_image": [
+        "4036",
+        2
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "4045": {
+    "inputs": {
+      "av_latent": [
+        "4044",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "LTXV Separate AV Latent"
+    }
+  },
+  "4050": {
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 16,
+      "samples": [
+        "4045",
+        0
+      ],
+      "vae": [
+        "4012",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": {
+      "title": "VAE Decode (Tiled)"
+    }
+  },
+  "4051": {
+    "inputs": {
+      "samples": [
+        "4045",
+        1
+      ],
+      "audio_vae": [
+        "4013",
+        0
+      ]
+    },
+    "class_type": "LTXVAudioVAEDecode",
+    "_meta": {
+      "title": "Decode audio"
+    }
+  },
+  "4052": {
+    "inputs": {
+      "switch": [
+        "4034",
+        0
+      ],
+      "on_true": [
+        "4050",
+        0
+      ],
+      "on_false": [
+        "4002",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Pictures: the decoded retake, or the clip's own when only the sound is retaken"
+    }
+  },
+  "4053": {
+    "inputs": {
+      "switch": [
+        "4035",
+        0
+      ],
+      "on_true": [
+        "4055",
+        0
+      ],
+      "on_false": [
+        "4006",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Sound: the decoded retake, or the clip's own when only the pictures are retaken"
+    }
+  },
+  "4054": {
+    "inputs": {
+      "fps": [
+        "4002",
+        2
+      ],
+      "bit_depth": 8,
+      "images": [
+        "4052",
+        0
+      ],
+      "audio": [
+        "4053",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video"
+    }
+  },
+  "4055": {
+    "inputs": {
+      "audio": [
+        "4051",
+        0
+      ],
+      "start_index": 0.0,
+      "duration": [
+        "4004",
+        0
+      ]
+    },
+    "class_type": "TrimAudioDuration",
+    "_meta": {
+      "title": "The decoded sound at the clip's length (the padding off its end)"
+    }
+  }
+}

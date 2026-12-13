@@ -1,0 +1,94 @@
+.workbench { min-width: 0; color: #d3dfe5; font-size: 13px; line-height: 1.5; }
+.toolbar { display: flex; align-items: center; gap: 12px; padding: 18px 20px 12px; }
+.title { min-width: 0; }
+.title > span, .eyebrow { display: block; color: #839aa9; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; }
+.title h2 { margin: 3px 0 0; font-size: 20px; line-height: 1.25; font-weight: 600; }
+.status { border: 1px solid #345760; border-radius: 3px; padding: 3px 8px; color: #aed5d4; font-size: 12.5px; white-space: nowrap; }
+.actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.actions button, .receiptButton { border: 1px solid #354b58; border-radius: 4px; background: #17252f; padding: 7px 11px; color: #c9dce4; font-size: 12.5px; cursor: pointer; }
+.actions button:disabled { opacity: .45; cursor: not-allowed; }
+.actions .runButton { border-color: #427a84; background: #14363e; color: #bfe9ed; }
+.actions button:focus-visible, .receiptButton:focus-visible { outline: 2px solid #68c7d7; outline-offset: 3px; }
+.sourceBar { margin: 0 20px; padding: 13px 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(200px,285px); gap: 20px; border-top: 1px solid #2b3c48; border-bottom: 1px solid #2b3c48; }
+.sourceBar strong { display: block; margin: 3px 0; overflow-wrap: anywhere; font-size: 14px; font-weight: 600; }
+.sourceBar small, .field { color: #839aa9; font-size: 12.5px; }
+.field { display: grid; gap: 5px; min-width: 0; align-content: start; }
+.policy { margin: 0 20px; padding: 8px 0; border-bottom: 1px solid #2b3c48; font-size: 12.5px; }
+.policy summary { display: flex; gap: 12px; flex-wrap: wrap; cursor: pointer; list-style: none; color: #8cc4cf; }
+.policy summary strong { color: #c7b389; font-weight: 400; }
+.policy summary > :last-child { margin-left: auto; }
+.policy p { margin: 10px 0; color: #9aabb8; }
+.content { padding: 0 20px 18px; min-width: 0; }
+.domain { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; padding: 12px 0; border-bottom: 1px solid #2b3c48; }
+.domain div { min-width: 0; border-right: 1px solid #2b3c48; padding-right: 10px; }
+.domain div:last-child { border-right: 0; }
+.domain span { display: block; color: #839aa9; font-size: 11.5px; margin-bottom: 3px; }
+.domain strong { font-size: 13px; font-weight: 400; overflow-wrap: anywhere; }
+.summary { display: flex; align-items: center; gap: 22px; padding: 10px 0; border-bottom: 1px solid #2b3c48; flex-wrap: wrap; }
+.summary span { color: #839aa9; font-size: 12.5px; }
+.summary strong { margin-left: 6px; color: #c9dce4; font-size: 13px; font-family: ui-monospace,monospace; font-weight: 400; }
+.plots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding: 15px 0 8px; }
+.plot { margin: 0; min-width: 0; padding: 12px; border: 1px solid #2b3c48; border-radius: 4px; background: #0b161e; }
+.plot figcaption h3 { margin: 0; color: #c4d8df; font-size: 13px; font-weight: 600; }
+.plot figcaption > span { display: block; margin-top: 2px; font-size: 11.5px; color: #839aa9; }
+.plot svg { display: block; width: 100%; height: 205px; margin: 8px 0 0; overflow: visible; }
+.svgLabel { fill: #b5cad3; font-family: ui-monospace,monospace; font-size: 13px; }
+.svgNumber { fill: #9db7c5; font-family: ui-monospace,monospace; font-size: 12.5px; }
+.barTrack { fill: #1c303b; }
+.gridLine { stroke: #253b47; stroke-width: 1; }
+.zeroLine { stroke: #6b838f; stroke-width: 1; }
+.plotLegend { grid-column: 1/-1; display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: #a6becb; }
+.plotLegend span { display: flex; gap: 6px; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+.plotLegend i { display: block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.valuesGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 8px 0 15px; }
+.tableScroll { min-width: 0; overflow-x: auto; }
+.table { border-collapse: collapse; width: 100%; color: #b7cbd6; font-size: 12.5px; text-align: left; }
+.table thead { background: #192b36; color: #8ea6b5; }
+.table th, .table td { padding: 7px 8px; border-bottom: 1px solid #2b3c48; vertical-align: top; font-weight: 400; }
+.table td { font-family: ui-monospace,monospace; overflow-wrap: anywhere; }
+.table caption { text-align: left; font-size: 13px; color: #bdd1db; margin-bottom: 8px; }
+.note { margin: 7px 0; color: #8da5b4; font-size: 12.5px; }
+.warning { margin: 10px 20px; color: #d0bc95; font-size: 13px; }
+.plot .warning { margin: 7px 0; font-size: 12.5px; }
+.error { margin: 10px 20px; color: #edbdba; overflow-wrap: anywhere; }
+.message { margin: 10px 20px; color: #a6d4d6; }
+.notice { margin: 14px 0; padding: 15px; border: 1px solid #4c4b3d; border-radius: 4px; background: #201f1a; color: #cfbc99; }
+.notice strong { display: block; font-size: 14px; font-weight: 500; }
+.notice p { margin: 8px 0 0; font-size: 13px; }
+.empty { margin: 18px 20px; padding: 25px 15px; border: 1px dashed #354a58; color: #96afbd; text-align: center; }
+.empty h3 { color: #c5d5df; margin: 6px 0; font-size: 16px; font-weight: 500; }
+.details { border-top: 1px solid #2b3c48; padding: 10px 0; color: #9cb6c4; font-size: 12.5px; }
+.details summary { cursor: pointer; }
+.details pre { margin-top: 9px; max-height: 320px; overflow: auto; background: #0a131c; padding: 10px; color: #b6c9d7; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11.5px; }
+.provenance { margin: 0 20px; padding: 12px 0; border-top: 1px solid #2b3c48; font-size: 12.5px; color: #97b8c7; }
+.provenance summary { cursor: pointer; }
+.provenance dl { display: grid; grid-template-columns: 165px minmax(0,1fr); gap: 8px; margin: 12px 0; }
+.provenance dt { color: #839aa9; }
+.provenance dd { margin: 0; font-family: ui-monospace,monospace; overflow-wrap: anywhere; }
+.footer { margin: 0 20px; padding: 12px 0 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid #2b3c48; color: #839aa9; font-size: 11.5px; }
+.footer a { color: #8ecbd6; }
+.comparison { min-width: 0; }
+.comparisonHeading { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 0; color: #acc5d1; font-size: 12.5px; }
+.compareSources { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.compareSource { padding: 12px; min-width: 0; border: 1px solid #2b3c48; border-radius: 4px; }
+.compareSource h3 { margin: 0 0 5px; overflow-wrap: anywhere; font-size: 13px; color: #c9dce4; }
+.compareSource p { margin: 4px 0; font-size: 12.5px; color: #8da5b4; }
+.receiptButton { padding: 3px 0; border: 0; background: none; color: #8ecbd6; }
+.compareField { margin: 15px 0 0; }
+@media (min-width: 1161px) and (max-width: 1700px) {
+  .plots, .valuesGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 1160px) {
+  .toolbar { flex-wrap: wrap; }
+  .actions { width: 100%; margin-left: 0; }
+  .sourceBar { grid-template-columns: 1fr; gap: 10px; }
+  .domain { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .plots, .valuesGrid { grid-template-columns: 1fr; }
+  .plot svg { height: 205px; }
+}
+@media (max-width: 700px) {
+  .compareSources { grid-template-columns: 1fr; }
+  .policy summary > :last-child { margin-left: 0; }
+  .provenance dl { grid-template-columns: 1fr; gap: 3px; }
+  .provenance dd { margin-bottom: 7px; }
+}

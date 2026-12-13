@@ -1,0 +1,67 @@
+{
+ "schema": "da3-import-allowlist/v1",
+ "reviewed": "2026-12-10: static trace (static_closure.py) and dynamic trace (da3_cli.py construct, CPU, no forward pass) of the pinned source in the da3-base-v1 environment; see docs/FORENSICS_RECONSTRUCTION_DA3.md",
+ "sourceCommit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+ "da3Modules": {
+  "depth_anything_3": "namespace package (no file)",
+  "depth_anything_3.cfg": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.cam_dec": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.cam_enc": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.da3": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.dinov2": "namespace package (no file)",
+  "depth_anything_3.model.dinov2.dinov2": "Apache-2.0 header, Meta",
+  "depth_anything_3.model.dinov2.layers": "header refers to the root LICENSE (Apache-2.0), Meta",
+  "depth_anything_3.model.dinov2.layers.attention": "header refers to the root LICENSE (Apache-2.0), Meta",
+  "depth_anything_3.model.dinov2.layers.block": "header refers to the root LICENSE (Apache-2.0), Meta",
+  "depth_anything_3.model.dinov2.layers.drop_path": "header refers to the root LICENSE (Apache-2.0), Meta",
+  "depth_anything_3.model.dinov2.layers.layer_scale": "header refers to the root LICENSE (Apache-2.0), Meta",
+  "depth_anything_3.model.dinov2.layers.mlp": "header refers to the root LICENSE (Apache-2.0), Meta",
+  "depth_anything_3.model.dinov2.layers.patch_embed": "header refers to the root LICENSE (Apache-2.0), Meta",
+  "depth_anything_3.model.dinov2.layers.rope": "Apache-2.0 header, Meta",
+  "depth_anything_3.model.dinov2.layers.swiglu_ffn": "header refers to the root LICENSE (Apache-2.0), Meta",
+  "depth_anything_3.model.dinov2.vision_transformer": "Apache-2.0 header, Meta",
+  "depth_anything_3.model.dpt": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.dualdpt": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.reference_view_selector": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.utils": "namespace package (no file)",
+  "depth_anything_3.model.utils.attention": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.utils.block": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.utils.head_utils": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.model.utils.transform": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.utils": "namespace package (no file)",
+  "depth_anything_3.utils.alignment": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.utils.constants": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.utils.geometry": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.utils.logger": "Apache-2.0 header, ByteDance",
+  "depth_anything_3.utils.ray_utils": "Apache-2.0 header, ByteDance"
+ },
+ "thirdParty": {
+  "torch": {"distribution": "torch 2.11.0+cu130", "licence": "BSD-3-Clause"},
+  "numpy": {"distribution": "numpy 2.5.2", "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"},
+  "safetensors": {"distribution": "safetensors 0.8.0", "licence": "Apache-2.0"},
+  "omegaconf": {"distribution": "omegaconf 2.4.0", "licence": "BSD-3-Clause (vendored antlr4 runtime: BSD-3-Clause)"},
+  "yaml": {"distribution": "PyYAML 6.0.4", "licence": "MIT"},
+  "addict": {"distribution": "addict 2.4.0", "licence": "MIT"},
+  "einops": {"distribution": "einops 0.8.2", "licence": "MIT"},
+  "PIL": {"distribution": "pillow 12.3.0", "licence": "MIT-CMU (bundled image libraries: see BUILD.md)"},
+  "torchgen": {"distribution": "torch 2.11.0+cu130", "licence": "BSD-3-Clause (shipped inside the torch wheel)"},
+  "typing_extensions": {"distribution": "typing_extensions 4.16.0", "licence": "PSF-2.0"},
+  "_distutils_hack": {"distribution": "setuptools 78.1.0", "licence": "MIT (loaded at interpreter start by setuptools' distutils-precedence.pth)"}
+ },
+ "system": {
+  "sitecustomize": "the system interpreter's startup hook (/usr/lib/python3.12/sitecustomize.py -> /etc/python3.12/sitecustomize.py); it tries apport_python_hook, which is not on the provider's path and never loads"
+ },
+ "synthetic": {
+  "__mp_main__": "multiprocessing's alias of __main__ (the provider's own entry script); no separate code",
+  "cython_runtime": "created by PyYAML's Cython-compiled yaml._yaml extension; no file",
+  "_cython_3_3_1": "created by PyYAML's Cython-compiled yaml._yaml extension; no file",
+  "_cython_3_2_9": "created by NumPy's Cython-compiled numpy.random extensions (numpy, BSD-3-Clause) when numpy.random loads; no file (2026-12-11, absent_weights_check.py)"
+ },
+ "provider": {
+  "import_guard": "this provider",
+  "da3_provider": "this provider",
+  "da3_network": "this provider",
+  "da3_cli": "this provider"
+ }
+}

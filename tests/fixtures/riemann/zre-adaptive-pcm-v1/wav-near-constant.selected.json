@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-near-constant.selected",
+  "recipe": "wav-near-constant",
+  "description": "s16 mono, 4,000 frames of silence with three clicks (near-constant)",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    34,
+    44,
+    46,
+    150,
+    59
+  ],
+  "source_bytes": 8044,
+  "source_sha256": "12d358a2a5c9a04bd6d9b79928d54c255f6d6edff6d96a05acb9d7bd1392998f",
+  "candidate_index": 0,
+  "candidate_name": "zstd",
+  "sampled_bytes": 8044,
+  "adapter_mode": null,
+  "stream_bytes": 8050,
+  "stream_sha256": "7282f4baed25abb509409b2f633cd35b6daaef742e752a07826d14ab67135bd4",
+  "file_bytes": 794,
+  "file_sha256": "b08ce51e5379b176f0e8bb97337c976764b2f6f443aa5e18b32a69f8eea21612"
+}

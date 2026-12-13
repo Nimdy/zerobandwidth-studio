@@ -1,0 +1,1862 @@
+{
+ "counts": {
+  "derived": 14,
+  "originals": 24
+ },
+ "entries": [
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 61720,
+   "documented": {
+    "c2pa": "No Content Credentials (source README)"
+   },
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/c2pa-adobe-A.jpg",
+   "id": "c2pa-adobe-A",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 683,
+      "r_frame_rate": "25/1",
+      "width": 1024
+     }
+    ]
+   },
+   "purpose": "JPEG without Content Credentials",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "f999fd78bfe8a83c96e468a078830ba94485bc1bc6fd086fb94a43bd29dd0f23",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/adobe-20220124-A.jpg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 140297,
+   "documented": {
+    "c2pa": "One ingredient (source README); validation codes in detailed.json"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.match",
+    "assertion.hashedURI.match",
+    "claimSignature.validated"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/c2pa-adobe-C.jpg",
+   "id": "c2pa-adobe-C",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 1365,
+      "r_frame_rate": "25/1",
+      "width": 2048
+     }
+    ]
+   },
+   "purpose": "One claim, signed with the C2PA Tool test certificate (not on a trust list)",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "75a8da33f6eaf1e16bf3b42cd78913b22b2e6a671fda217a508b1ba4230ce864",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/adobe-20220124-C.jpg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 178709,
+   "documented": {
+    "c2pa": "One ingredient (source README)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.match",
+    "assertion.hashedURI.match",
+    "claimSignature.validated"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/c2pa-adobe-CA.jpg",
+   "id": "c2pa-adobe-CA",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 683,
+      "r_frame_rate": "25/1",
+      "width": 1024
+     }
+    ]
+   },
+   "purpose": "Claim with a parent ingredient",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "cafc48c53e651f7ba4622d1f72783827074211e42b9634cc863ec3be3c7651b3",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/adobe-20220124-CA.jpg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 178709,
+   "documented": {
+    "c2pa": "Invalid credentials: Hard binding hash mismatch (source README)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.mismatch",
+    "assertion.hashedURI.match",
+    "claimSignature.validated"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/c2pa-adobe-E-dat-CA.jpg",
+   "id": "c2pa-adobe-E-dat-CA",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 683,
+      "r_frame_rate": "25/1",
+      "width": 1024
+     }
+    ]
+   },
+   "purpose": "Negative C2PA case: hard-binding hash mismatch",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "dae9d121060cec4b6f27ee8acda85ad461cf75f2261d90b463319b787342d7f9",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/adobe-20220124-E-dat-CA.jpg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 178709,
+   "documented": {
+    "c2pa": "Invalid credentials: Invalid signature (source README)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.match",
+    "assertion.hashedURI.match",
+    "claimSignature.mismatch",
+    "timeStamp.mismatch"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/c2pa-adobe-E-sig-CA.jpg",
+   "id": "c2pa-adobe-E-sig-CA",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 683,
+      "r_frame_rate": "25/1",
+      "width": 1024
+     }
+    ]
+   },
+   "purpose": "Negative C2PA case: invalid signature",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "0d4c2774f1b7e94b9613bb952b0a76b6a178d22ac6d206d257d2af1376cbbff2",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/adobe-20220124-E-sig-CA.jpg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 178709,
+   "documented": {
+    "c2pa": "Invalid credentials: Assertion URI hash mismatch (source README)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.match",
+    "assertion.hashedURI.match",
+    "assertion.hashedURI.mismatch",
+    "claimSignature.validated"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/c2pa-adobe-E-uri-CA.jpg",
+   "id": "c2pa-adobe-E-uri-CA",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 683,
+      "r_frame_rate": "25/1",
+      "width": 1024
+     }
+    ]
+   },
+   "purpose": "Negative C2PA case: assertion URI hash mismatch",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "56014faf6b97532252c9bb90dcf484923a8aa7bba197e84a8555044a35e4f3a6",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/adobe-20220124-E-uri-CA.jpg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 152070,
+   "documented": {
+    "c2pa": "Incomplete credentials: Hash mismatch (source README)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.mismatch",
+    "assertion.hashedURI.match",
+    "claimSignature.validated"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/c2pa-adobe-XCA.jpg",
+   "id": "c2pa-adobe-XCA",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 683,
+      "r_frame_rate": "25/1",
+      "width": 1024
+     }
+    ]
+   },
+   "purpose": "Negative C2PA case: off-golden-path hash mismatch",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "4524a15f71dbdd9e96cd6e78a1a17c1260fff04f68900a10fd1279664d260c9e",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/adobe-20220124-XCA.jpg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 1530098,
+   "documented": {
+    "c2pa": "Invalid credentials: Claim signature mismatch (source README)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.match",
+    "assertion.hashedURI.match",
+    "claimSignature.mismatch",
+    "signingCredential.expired"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "refused:pixel-limit"
+   },
+   "file": "originals/c2pa-nikon-building.jpeg",
+   "id": "c2pa-nikon-building",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 2752,
+      "r_frame_rate": "25/1",
+      "width": 4128
+     }
+    ]
+   },
+   "purpose": "Camera-produced JPEG with C2PA; claim signature mismatch per source",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "721e75362ccc4ff943f5140ebc89897aa501d056cfb0dc7a6aeb68382e412cc5",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/nikon-20221019-building.jpeg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 4015169,
+   "documented": {
+    "c2pa": "Example of camera capture details, e.g. Exif metadata (source README)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.match",
+    "assertion.hashedURI.match",
+    "claimSignature.validated"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "refused:pixel-limit"
+   },
+   "file": "originals/c2pa-truepic-landscape.jpg",
+   "id": "c2pa-truepic-landscape",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 3024,
+      "r_frame_rate": "25/1",
+      "width": 4032
+     }
+    ]
+   },
+   "purpose": "Camera capture with EXIF and C2PA; full-resolution photograph",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "e9a7d020de9edb1c13602f5e1a42fdb67e6ea1728d7f7d88a316cd2e3ce989c9",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/image/jpeg/truepic-20230212-landscape.jpg"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 15456823,
+   "documented": {
+    "c2pa": "Video with a manifest store (source directory)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.match",
+    "assertion.hashedURI.match",
+    "claimSignature.validated"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/c2pa-truepic-zoetrope.mp4",
+   "id": "c2pa-truepic-zoetrope",
+   "kind": "video/mp4",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": "mp42",
+   "probe": {
+    "duration": "7.408489",
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "width": 1920
+     },
+     {
+      "channels": 1,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "MP4 video with C2PA",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "23db1d7891973ad0eed6f87967abc2e748663afddacfb0ceb839aa20848cfff3",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/video/mp4/truepic-20230212-zoetrope.mp4"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "byteLength": 626615,
+   "documented": {
+    "c2pa": "Single manifest store (source directory)"
+   },
+   "documentedC2paCodes": [
+    "assertion.dataHash.match",
+    "assertion.hashedURI.match",
+    "claimSignature.validated"
+   ],
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/c2pa-adobe-pdf.pdf",
+   "id": "c2pa-adobe-pdf",
+   "kind": "application/pdf",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "probe": {
+    "error": "/home/user/.local/share/zerobandwidth/qualification/forensics-reference-corpus-20261101/corpus/originals/c2pa-adobe-pdf.pdf: Invalid data found when processing input",
+    "readable": false
+   },
+   "purpose": "PDF with C2PA: a format the installed reader does not open",
+   "revision": "22beccc075707475b038d8789d0136c009e43143",
+   "role": "original",
+   "sha256": "7990a118192447f7a26c07d77693f745260074fd2346fcf5fdfe8806742ad64b",
+   "source": "c2pa-public-testfiles",
+   "url": "https://raw.githubusercontent.com/c2pa-org/public-testfiles/22beccc075707475b038d8789d0136c009e43143/legacy/1.4/pdf/adobe-20240110-single_manifest_store.pdf"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 2697,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "refused:pixel-minimum"
+   },
+   "file": "originals/exiftool-Canon.jpg",
+   "id": "exiftool-Canon",
+   "kind": "image/jpeg",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 8,
+      "r_frame_rate": "25/1",
+      "width": 8
+     }
+    ]
+   },
+   "purpose": "Canon MakerNotes metadata in a minimal JPEG",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "98c290283dbff10950bd0eac63bf95804fd09661de727df4f2946d203ca9e7a2",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/Canon.jpg"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 2133,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/exiftool-GPS.jpg",
+   "id": "exiftool-GPS",
+   "kind": "image/jpeg",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 80,
+      "r_frame_rate": "25/1",
+      "width": 120
+     }
+    ]
+   },
+   "purpose": "GPS metadata in a minimal JPEG",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "4fb0a681632d618a2a35f463127e3e39ab5eac683f88e7945f9b3ea82692d843",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/GPS.jpg"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 10314,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "refused:pixel-minimum"
+   },
+   "file": "originals/exiftool-XMP.jpg",
+   "id": "exiftool-XMP",
+   "kind": "image/jpeg",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 8,
+      "r_frame_rate": "25/1",
+      "width": 8
+     }
+    ]
+   },
+   "purpose": "Extensive XMP metadata in a JPEG",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "8b39cd1636913ef5027dd6816b006a3942e6df5377aa2ebfcf082916e9859b39",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/XMP.jpg"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 4864,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/exiftool-TIFF.tif",
+   "id": "exiftool-TIFF",
+   "kind": "image/tiff",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": null,
+    "format": "tiff_pipe",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "tiff",
+      "codec_type": "video",
+      "height": 120,
+      "r_frame_rate": "25/1",
+      "width": 160
+     }
+    ]
+   },
+   "purpose": "TIFF with metadata: not opened by the C2PA reader",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "ba7bd9a71eb2bb5a93ceaf851d4616d5df24f4cff752183045b679dd7ce65bce",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/ExifTool.tif"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 572,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/exiftool-PNG.png",
+   "id": "exiftool-PNG",
+   "kind": "image/png",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": null,
+    "format": "png_pipe",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "png",
+      "codec_type": "video",
+      "height": 16,
+      "r_frame_rate": "25/1",
+      "width": 16
+     }
+    ]
+   },
+   "purpose": "PNG with textual metadata",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "45f0bd6bd3c85cf8c79028dee8f0de5cd470eb3b0124d2c7559f0dd3de24a288",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/PNG.png"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 3871,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/exiftool-QuickTime.mov",
+   "id": "exiftool-QuickTime",
+   "kind": "video/quicktime",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.434578",
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 240,
+      "r_frame_rate": "90000/1",
+      "width": 320
+     },
+     {
+      "channels": 1,
+      "codec_name": "pcm_u8",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "7875"
+     },
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 8,
+      "r_frame_rate": "90000/1",
+      "width": 8
+     }
+    ]
+   },
+   "purpose": "Minimal QuickTime file with metadata atoms",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "eea529609b6026e0cd7b3d9188b997889f905cd89a93421ad7a9063c670449ec",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/QuickTime.mov"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 224,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/exiftool-RIFF-WAV.wav",
+   "id": "exiftool-RIFF-WAV",
+   "kind": "audio/wav",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": null,
+    "format": "wav",
+    "readable": true,
+    "streams": [
+     {
+      "channels": 1,
+      "codec_name": "pcm_u8",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "7872"
+     }
+    ]
+   },
+   "purpose": "Minimal WAV with RIFF INFO metadata",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "9cb1dcc30bd66f13642d39bea9b29d2c763480b1600bcc3a5b6c73cb3de61b8c",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/RIFF.wav"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 8724,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/exiftool-CanonRaw.cr2",
+   "id": "exiftool-CanonRaw",
+   "kind": "image/x-canon-cr2",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": null,
+    "format": "tiff_pipe",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "tiff",
+      "codec_type": "video",
+      "height": 1024,
+      "r_frame_rate": "25/1",
+      "width": 1536
+     }
+    ]
+   },
+   "purpose": "Camera raw: a format outside the image instruments",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "b5d3d26f3c85bcb35a52515eac060e2e362161893504013589ffd9ad2e9b004b",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/CanonRaw.cr2"
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "byteLength": 22,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/exiftool-JXL.jxl",
+   "id": "exiftool-JXL",
+   "kind": "image/jxl",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "jpegxl",
+      "codec_type": "video",
+      "height": 0,
+      "r_frame_rate": "25/1",
+      "width": 0
+     }
+    ]
+   },
+   "purpose": "22-byte JPEG XL stub: an extreme unsupported boundary case",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52",
+   "role": "original",
+   "sha256": "703e7e03afe9744f31186d2f3373ff866d444ebccbe973518ecdbbaeb814d95b",
+   "source": "exiftool-13.60",
+   "url": "https://raw.githubusercontent.com/exiftool/exiftool/980409314fddbd83d9092b5c160fafab7f67fd52/t/images/JXL.jxl"
+  },
+  {
+   "attribution": "(c) copyright Blender Foundation | durian.blender.org. CC BY 3.0.",
+   "byteLength": 4372373,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/blender-sintel-trailer-mp4.mp4",
+   "id": "blender-sintel-trailer-mp4",
+   "kind": "video/mp4",
+   "license": "CC-BY-3.0",
+   "mp4Brand": "isom",
+   "probe": {
+    "duration": "52.208333",
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "height": 480,
+      "r_frame_rate": "24/1",
+      "width": 854
+     },
+     {
+      "channels": 2,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "H.264/AAC MP4 open-movie trailer",
+   "revision": "download.blender.org, Last-Modified 2010-05-12",
+   "role": "original",
+   "sha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+   "source": "blender-durian",
+   "url": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4"
+  },
+  {
+   "attribution": "(c) copyright 2008, Blender Foundation | www.bigbuckbunny.org. CC BY 3.0.",
+   "byteLength": 4360399,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "originals/blender-bbb-trailer-ogg.ogg",
+   "id": "blender-bbb-trailer-ogg",
+   "kind": "video/ogg",
+   "license": "CC-BY-3.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "32.996875",
+    "format": "ogg",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "theora",
+      "codec_type": "video",
+      "height": 400,
+      "r_frame_rate": "25/1",
+      "width": 720
+     },
+     {
+      "channels": 2,
+      "codec_name": "vorbis",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "Theora/Vorbis Ogg open-movie trailer",
+   "revision": "download.blender.org, Last-Modified 2008-03-18",
+   "role": "original",
+   "sha256": "dcbe6f2ea404a52d4b2f6fc91f274874e69be1671a1097eb3dc19f28f7c6e40f",
+   "source": "blender-peach",
+   "url": "https://download.blender.org/peach/trailer/trailer_400p.ogg"
+  },
+  {
+   "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org.",
+   "byteLength": 639027,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable",
+    "pixel-domain": "eligible"
+   },
+   "file": "originals/xiph-sintel-frame-png.png",
+   "id": "xiph-sintel-frame-png",
+   "kind": "image/png",
+   "license": "CC-BY-3.0",
+   "mp4Brand": null,
+   "probe": {
+    "duration": null,
+    "format": "png_pipe",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "png",
+      "codec_type": "video",
+      "height": 818,
+      "r_frame_rate": "25/1",
+      "width": 1920
+     }
+    ]
+   },
+   "purpose": "Lossless rendered open-movie frame (PNG)",
+   "revision": "media.xiph.org, as served on acquisition",
+   "role": "original",
+   "sha256": "468858d86e383127b7bdc4044cecfad27137e66af9741b5be272761e540e67c9",
+   "source": "xiph-open-movie-sources",
+   "url": "https://media.xiph.org/sintel/sintel-1080-png/00010000.png"
+  },
+  {
+   "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org.",
+   "byteLength": 59166432,
+   "documented": {},
+   "documentedC2paCodes": null,
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "refused:source-not-jpeg"
+   },
+   "file": "originals/xiph-elephants-dream-flac.flac",
+   "id": "xiph-elephants-dream-flac",
+   "kind": "audio/flac",
+   "license": "CC-BY-2.5",
+   "mp4Brand": null,
+   "probe": {
+    "duration": "658.320000",
+    "format": "flac",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "16",
+      "channels": 2,
+      "codec_name": "flac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "16-bit stereo FLAC open-movie soundtrack",
+   "revision": "media.xiph.org, as served on acquisition",
+   "role": "original",
+   "sha256": "fc25f3658365529c599097954fa5342c3e20333cf55648e4cbbcaea95b360f18",
+   "source": "xiph-open-movie-sources",
+   "url": "https://media.xiph.org/ED/ED-CM-St-16bit.flac"
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0. Derived control made by ZeroBandwidth.",
+   "byteLength": 764799,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-noautorotate",
+    "-i",
+    "originals/c2pa-truepic-landscape.jpg",
+    "-map_metadata",
+    "-1",
+    "-c:v",
+    "mjpeg",
+    "-q:v",
+    "10",
+    "-frames:v",
+    "1",
+    "-y",
+    "derived/d-truepic-landscape-reencode.jpg"
+   ],
+   "construction": [
+    "Re-encoded with ffmpeg mjpeg -q:v 10 without applying the EXIF orientation (stored raster orientation unchanged); embedded metadata and the C2PA manifest are not carried"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "refused:pixel-limit"
+   },
+   "file": "derived/d-truepic-landscape-reencode.jpg",
+   "id": "d-truepic-landscape-reencode",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "parent": "c2pa-truepic-landscape",
+   "parentSha256": "e9a7d020de9edb1c13602f5e1a42fdb67e6ea1728d7f7d88a316cd2e3ce989c9",
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 3024,
+      "r_frame_rate": "25/1",
+      "width": 4032
+     }
+    ]
+   },
+   "purpose": "JPEG recompression at a different quantizer",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "c1737e1b5973d2cde1560587fb1e85114a848a3b3677f332fe02ab980484b437",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0. Derived control made by ZeroBandwidth.",
+   "byteLength": 479721,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-noautorotate",
+    "-i",
+    "originals/c2pa-truepic-landscape.jpg",
+    "-map_metadata",
+    "-1",
+    "-vf",
+    "scale=iw/2:ih/2:flags=bicubic",
+    "-c:v",
+    "mjpeg",
+    "-q:v",
+    "3",
+    "-frames:v",
+    "1",
+    "-y",
+    "derived/d-truepic-landscape-half.jpg"
+   ],
+   "construction": [
+    "Bicubic downscale to half width and height without applying the EXIF orientation; metadata and C2PA not carried"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "derived/d-truepic-landscape-half.jpg",
+   "id": "d-truepic-landscape-half",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "parent": "c2pa-truepic-landscape",
+   "parentSha256": "e9a7d020de9edb1c13602f5e1a42fdb67e6ea1728d7f7d88a316cd2e3ce989c9",
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 1512,
+      "r_frame_rate": "25/1",
+      "width": 2016
+     }
+    ]
+   },
+   "purpose": "Resize to half each side (and re-encode)",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "03f7258d735e4f7a0e63100e5cb6147e9d6528939a69df0589437c33b1fcb989",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org. Derived control made by ZeroBandwidth.",
+   "byteLength": 266620,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "originals/xiph-sintel-frame-png.png",
+    "-vf",
+    "scale=iw/2:ih/2:flags=bicubic",
+    "-frames:v",
+    "1",
+    "-y",
+    "derived/d-sintel-frame-half.png"
+   ],
+   "construction": [
+    "Bicubic downscale to half width and height, PNG"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable",
+    "pixel-domain": "eligible"
+   },
+   "file": "derived/d-sintel-frame-half.png",
+   "id": "d-sintel-frame-half",
+   "kind": "image/png",
+   "license": "CC-BY-3.0",
+   "mp4Brand": null,
+   "parent": "xiph-sintel-frame-png",
+   "parentSha256": "468858d86e383127b7bdc4044cecfad27137e66af9741b5be272761e540e67c9",
+   "probe": {
+    "duration": null,
+    "format": "png_pipe",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "png",
+      "codec_type": "video",
+      "height": 409,
+      "r_frame_rate": "25/1",
+      "width": 960
+     }
+    ]
+   },
+   "purpose": "Lossless resize of a rendered frame",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "bde7fcb7fc8c03809f4cfedc229138ac2dd34b1074b3d8f6250e646b7ff2ba12",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org. Derived control made by ZeroBandwidth.",
+   "byteLength": 1714265,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "originals/xiph-sintel-frame-png.png",
+    "-vf",
+    "scale=2048:2048:flags=bicubic",
+    "-frames:v",
+    "1",
+    "-y",
+    "derived/d-sintel-frame-2048x2048.png"
+   ],
+   "construction": [
+    "Bicubic resample to 2048 x 2048 (aspect not preserved)"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable",
+    "pixel-domain": "eligible"
+   },
+   "file": "derived/d-sintel-frame-2048x2048.png",
+   "id": "d-sintel-frame-2048x2048",
+   "kind": "image/png",
+   "license": "CC-BY-3.0",
+   "mp4Brand": null,
+   "parent": "xiph-sintel-frame-png",
+   "parentSha256": "468858d86e383127b7bdc4044cecfad27137e66af9741b5be272761e540e67c9",
+   "probe": {
+    "duration": null,
+    "format": "png_pipe",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "png",
+      "codec_type": "video",
+      "height": 2048,
+      "r_frame_rate": "25/1",
+      "width": 2048
+     }
+    ]
+   },
+   "purpose": "Pixel Structure boundary: exactly 4,194,304 pixels",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "570c6648a26934930ac12ec45b2aaed499f3d736f1228d2ca8c01d52cee38bf2",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org. Derived control made by ZeroBandwidth.",
+   "byteLength": 1713385,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "originals/xiph-sintel-frame-png.png",
+    "-vf",
+    "scale=2049:2048:flags=bicubic",
+    "-frames:v",
+    "1",
+    "-y",
+    "derived/d-sintel-frame-2049x2048.png"
+   ],
+   "construction": [
+    "Bicubic resample to 2049 x 2048 (aspect not preserved)"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable",
+    "pixel-domain": "refused:pixel-limit"
+   },
+   "file": "derived/d-sintel-frame-2049x2048.png",
+   "id": "d-sintel-frame-2049x2048",
+   "kind": "image/png",
+   "license": "CC-BY-3.0",
+   "mp4Brand": null,
+   "parent": "xiph-sintel-frame-png",
+   "parentSha256": "468858d86e383127b7bdc4044cecfad27137e66af9741b5be272761e540e67c9",
+   "probe": {
+    "duration": null,
+    "format": "png_pipe",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "png",
+      "codec_type": "video",
+      "height": 2048,
+      "r_frame_rate": "25/1",
+      "width": 2049
+     }
+    ]
+   },
+   "purpose": "Pixel Structure boundary: one column over the limit",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "aee8e3b9df6410b71999e795225f362a3a2169f7eac852449d817f7e354f5583",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "(c) copyright Blender Foundation | durian.blender.org. CC BY 3.0. Derived control made by ZeroBandwidth.",
+   "byteLength": 1760480,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "originals/blender-sintel-trailer-mp4.mp4",
+    "-c:v",
+    "libvpx-vp9",
+    "-crf",
+    "40",
+    "-b:v",
+    "0",
+    "-row-mt",
+    "1",
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-y",
+    "derived/d-sintel-trailer-vp9.webm"
+   ],
+   "construction": [
+    "H.264/AAC MP4 transcoded to VP9/Opus WebM"
+   ],
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "derived/d-sintel-trailer-vp9.webm",
+   "id": "d-sintel-trailer-vp9",
+   "kind": "video/webm",
+   "license": "CC-BY-3.0",
+   "mp4Brand": null,
+   "parent": "blender-sintel-trailer-mp4",
+   "parentSha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+   "probe": {
+    "duration": "52.209000",
+    "format": "matroska,webm",
+    "readable": true,
+    "streams": [
+     {
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "height": 480,
+      "r_frame_rate": "24/1",
+      "width": 854
+     },
+     {
+      "channels": 2,
+      "codec_name": "opus",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "Video transcode to a different codec and container",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "2a474fad1fe1e59ad97798a262eddc0f687caaca6d01db4b2d600939fa01ad6e",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "(c) copyright Blender Foundation | durian.blender.org. CC BY 3.0. Derived control made by ZeroBandwidth.",
+   "byteLength": 6289725,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "originals/blender-sintel-trailer-mp4.mp4",
+    "-vf",
+    "fps=48",
+    "-c:v",
+    "libx264",
+    "-crf",
+    "18",
+    "-preset",
+    "medium",
+    "-c:a",
+    "copy",
+    "-y",
+    "derived/d-sintel-trailer-frame-dup.mp4"
+   ],
+   "construction": [
+    "24 fps source resampled to 48 fps with the fps filter, so each source frame is presented twice; audio copied"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "derived/d-sintel-trailer-frame-dup.mp4",
+   "id": "d-sintel-trailer-frame-dup",
+   "kind": "video/mp4",
+   "license": "CC-BY-3.0",
+   "mp4Brand": "isom",
+   "parent": "blender-sintel-trailer-mp4",
+   "parentSha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+   "probe": {
+    "duration": "52.208333",
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "height": 480,
+      "r_frame_rate": "48/1",
+      "width": 854
+     },
+     {
+      "channels": 2,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "Frame duplication",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "cfcdbfb7ac4adf60afeb3b9647d3ab2d5f514e685ed54f2b7304461325e21532",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "(c) copyright Blender Foundation | durian.blender.org. CC BY 3.0. Derived control made by ZeroBandwidth.",
+   "byteLength": 4369173,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "originals/blender-sintel-trailer-mp4.mp4",
+    "-c",
+    "copy",
+    "-map",
+    "0",
+    "-map_metadata",
+    "0",
+    "-metadata",
+    "creation_time=2001-01-01T00:00:00.000000Z",
+    "-y",
+    "derived/d-sintel-trailer-creation-time.mp4"
+   ],
+   "construction": [
+    "Streams copied unchanged; container creation_time set to 2001-01-01T00:00:00Z"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "derived/d-sintel-trailer-creation-time.mp4",
+   "id": "d-sintel-trailer-creation-time",
+   "kind": "video/mp4",
+   "license": "CC-BY-3.0",
+   "mp4Brand": "isom",
+   "parent": "blender-sintel-trailer-mp4",
+   "parentSha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+   "probe": {
+    "duration": "52.208333",
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "height": 480,
+      "r_frame_rate": "24/1",
+      "width": 854
+     },
+     {
+      "channels": 2,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "Container timestamp change without re-encoding",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "9682469a55cfa11a1cb616d486394d968300d04a02135e447260ca01f53a5ae0",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself. Derived control made by ZeroBandwidth.",
+   "byteLength": 2705,
+   "command": [
+    "perl",
+    "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "-AllDates+=0:0:1 0:0:0",
+    "-o",
+    "derived/d-exiftool-canon-date-shift.jpg",
+    "originals/exiftool-Canon.jpg"
+   ],
+   "construction": [
+    "ExifTool 13.60 shifts DateTimeOriginal, CreateDate and ModifyDate by +1 day; image data unchanged"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "refused:pixel-minimum"
+   },
+   "file": "derived/d-exiftool-canon-date-shift.jpg",
+   "id": "d-exiftool-canon-date-shift",
+   "kind": "image/jpeg",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "mp4Brand": null,
+   "parent": "exiftool-Canon",
+   "parentSha256": "98c290283dbff10950bd0eac63bf95804fd09661de727df4f2946d203ca9e7a2",
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 8,
+      "r_frame_rate": "25/1",
+      "width": 8
+     }
+    ]
+   },
+   "purpose": "Embedded timestamp change",
+   "recipe": "exiftool",
+   "role": "derived",
+   "sha256": "31818c1b68ce6e0ce5158c34ecf66e2ff5bc931090a539c1d566c727b775b8b0",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org. Derived control made by ZeroBandwidth.",
+   "byteLength": 5292078,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "originals/xiph-elephants-dream-flac.flac",
+    "-ss",
+    "120",
+    "-t",
+    "30",
+    "-c:a",
+    "pcm_s16le",
+    "-ar",
+    "44100",
+    "-y",
+    "derived/d-ed-segment-wav16.wav"
+   ],
+   "construction": [
+    "FLAC decoded from 120 s for 30 s, resampled to 44100 Hz, PCM s16le WAV"
+   ],
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "derived/d-ed-segment-wav16.wav",
+   "id": "d-ed-segment-wav16",
+   "kind": "audio/wav",
+   "license": "CC-BY-2.5",
+   "mp4Brand": null,
+   "parent": "xiph-elephants-dream-flac",
+   "parentSha256": "fc25f3658365529c599097954fa5342c3e20333cf55648e4cbbcaea95b360f18",
+   "probe": {
+    "duration": "30.000000",
+    "format": "wav",
+    "readable": true,
+    "streams": [
+     {
+      "channels": 2,
+      "codec_name": "pcm_s16le",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "44100"
+     }
+    ]
+   },
+   "purpose": "Audio conversion: 30 s segment to 16-bit PCM WAV at 44.1 kHz",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "bcb8a3a0009a54067378aeaa73deba37cf2d8a8457ae04ef5832064a3cd9a603",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org. Derived control made by ZeroBandwidth.",
+   "byteLength": 227153,
+   "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "originals/xiph-elephants-dream-flac.flac",
+    "-ss",
+    "120",
+    "-t",
+    "30",
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-y",
+    "derived/d-ed-segment-opus.ogg"
+   ],
+   "construction": [
+    "FLAC decoded from 120 s for 30 s, encoded with libopus at 64 kb/s in Ogg"
+   ],
+   "expect": {
+    "c2pa": "refused:c2pa-format-unsupported",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "derived/d-ed-segment-opus.ogg",
+   "id": "d-ed-segment-opus",
+   "kind": "audio/ogg",
+   "license": "CC-BY-2.5",
+   "mp4Brand": null,
+   "parent": "xiph-elephants-dream-flac",
+   "parentSha256": "fc25f3658365529c599097954fa5342c3e20333cf55648e4cbbcaea95b360f18",
+   "probe": {
+    "duration": "30.006500",
+    "format": "ogg",
+    "readable": true,
+    "streams": [
+     {
+      "channels": 2,
+      "codec_name": "opus",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "Lossy audio conversion: 30 s segment to Opus",
+   "recipe": "ffmpeg",
+   "role": "derived",
+   "sha256": "abcab2eb4d0e4b7277fb3c61e8ddc0b72385d35b25de7699975cb3d22a5fcc9f",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0. Derived control made by ZeroBandwidth.",
+   "byteLength": 84178,
+   "command": [
+    "python: bytes[:int(len * 0.6)]"
+   ],
+   "construction": [
+    "First 60% of the bytes kept; the file ends inside the entropy-coded data with no EOI"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "derived/d-c2pa-C-truncated.jpg",
+   "id": "d-c2pa-C-truncated",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "parent": "c2pa-adobe-C",
+   "parentSha256": "75a8da33f6eaf1e16bf3b42cd78913b22b2e6a671fda217a508b1ba4230ce864",
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 1365,
+      "r_frame_rate": "25/1",
+      "width": 2048
+     }
+    ]
+   },
+   "purpose": "Controlled truncation",
+   "recipe": "truncate",
+   "role": "derived",
+   "sha256": "bcafbfefc50c1a621d8128f2dbfffcb8445e0dbb590f6116396b4f0530b4c1fb",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0. Derived control made by ZeroBandwidth.",
+   "byteLength": 140297,
+   "command": [
+    "python: byte 97290 XOR 0x01 inside the first scan"
+   ],
+   "construction": [
+    "One byte in the middle of the first scan's entropy-coded data XOR 0x01 (never creating or removing 0xFF); every marker and the C2PA manifest are untouched, so the hard-binding hash no longer matches"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible",
+    "pixel-domain": "eligible"
+   },
+   "file": "derived/d-c2pa-C-scan-byte.jpg",
+   "id": "d-c2pa-C-scan-byte",
+   "kind": "image/jpeg",
+   "license": "CC-BY-SA-4.0",
+   "mp4Brand": null,
+   "parent": "c2pa-adobe-C",
+   "parentSha256": "75a8da33f6eaf1e16bf3b42cd78913b22b2e6a671fda217a508b1ba4230ce864",
+   "probe": {
+    "duration": "0.040000",
+    "format": "image2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "mjpeg",
+      "codec_type": "video",
+      "height": 1365,
+      "r_frame_rate": "25/1",
+      "width": 2048
+     }
+    ]
+   },
+   "purpose": "One changed byte inside the compressed image data, manifest kept",
+   "recipe": "jpeg-scan-byte",
+   "role": "derived",
+   "sha256": "2d9d5075e60b7923283b5eebcf1e8c5d4c1ec9ec527db33bbe2a7242856cdb1b",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  },
+  {
+   "attribution": "(c) copyright Blender Foundation | durian.blender.org. CC BY 3.0. Derived control made by ZeroBandwidth.",
+   "byteLength": 4372373,
+   "command": [
+    "python: bytes 2186186..2190281 XOR 0xFF"
+   ],
+   "construction": [
+    "4096 bytes at the middle of the file XOR 0xFF; container header untouched"
+   ],
+   "expect": {
+    "c2pa": "eligible",
+    "jpeg-structure": "eligible-not-applicable"
+   },
+   "file": "derived/d-sintel-trailer-corrupt.mp4",
+   "id": "d-sintel-trailer-corrupt",
+   "kind": "video/mp4",
+   "license": "CC-BY-3.0",
+   "mp4Brand": "isom",
+   "parent": "blender-sintel-trailer-mp4",
+   "parentSha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+   "probe": {
+    "duration": "52.208333",
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "readable": true,
+    "streams": [
+     {
+      "bits_per_raw_sample": "8",
+      "codec_name": "h264",
+      "codec_type": "video",
+      "height": 480,
+      "r_frame_rate": "24/1",
+      "width": 854
+     },
+     {
+      "channels": 2,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "r_frame_rate": "0/0",
+      "sample_rate": "48000"
+     }
+    ]
+   },
+   "purpose": "Controlled corruption",
+   "recipe": "xor-bytes",
+   "role": "derived",
+   "sha256": "17ff8272d64f1b2b8d82a5718c784a08f6971d51f0c82279553d3196ff721883",
+   "tools": {
+    "exiftool": "13.60",
+    "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+   }
+  }
+ ],
+ "policy": "Independently sourced public files with verified redistribution terms, pinned to an exact revision or URL and preserved byte for byte. Expectations describe instrument and admission behaviour only. No file carries an authenticity, manipulation or synthesis label, and nothing here qualifies a detector.",
+ "rejectedSources": [
+  {
+   "decision": "rejected",
+   "reason": "No redistribution licence is stated for the suite or for individual samples, so its terms are unclear.",
+   "source": "FFmpeg FATE suite",
+   "url": "https://fate-suite.ffmpeg.org/"
+  },
+  {
+   "decision": "rejected",
+   "reason": "Third-party camera samples with no stated licence. The distribution's own Perl-licensed test images are used instead.",
+   "source": "ExifTool sample images page",
+   "url": "https://exiftool.org/sample_images.html"
+  },
+  {
+   "decision": "deferred",
+   "reason": "The datasets are case and disk images at gigabyte scale. No small standalone media file was identified without bulk download. Deferred, not rejected on licence.",
+   "source": "NIST CFReDS",
+   "url": "https://cfreds.nist.gov/"
+  },
+  {
+   "decision": "not used",
+   "reason": "Raw y4m sequences are gigabyte scale, and several have mixed provenance. The open-movie sources hosted beside them are used instead.",
+   "source": "Xiph derf y4m sequences",
+   "url": "https://media.xiph.org/video/derf/"
+  }
+ ],
+ "schema": "forensics-reference-corpus-manifest/v1",
+ "sources": {
+  "blender-durian": {
+   "attribution": "(c) copyright Blender Foundation | durian.blender.org. CC BY 3.0.",
+   "home": "https://durian.blender.org/",
+   "license": "CC-BY-3.0",
+   "name": "Sintel (Durian Open Movie Project)",
+   "revision": "download.blender.org, Last-Modified 2010-05-12"
+  },
+  "blender-peach": {
+   "attribution": "(c) copyright 2008, Blender Foundation | www.bigbuckbunny.org. CC BY 3.0.",
+   "home": "https://peach.blender.org/",
+   "license": "CC-BY-3.0",
+   "name": "Big Buck Bunny (Peach Open Movie Project)",
+   "revision": "download.blender.org, Last-Modified 2008-03-18"
+  },
+  "c2pa-public-testfiles": {
+   "attribution": "C2PA public test files (c2pa-org/public-testfiles), Coalition for Content Provenance and Authenticity; suppliers as named in each file (Adobe, Nikon, Truepic). CC BY-SA 4.0.",
+   "home": "https://github.com/c2pa-org/public-testfiles",
+   "license": "CC-BY-SA-4.0",
+   "name": "C2PA public test files",
+   "revision": "22beccc075707475b038d8789d0136c009e43143"
+  },
+  "exiftool-13.60": {
+   "attribution": "ExifTool test images, copyright 2003-2026 Phil Harvey; free software under the same terms as Perl itself.",
+   "home": "https://github.com/exiftool/exiftool",
+   "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "name": "ExifTool 13.60 distribution test images",
+   "revision": "980409314fddbd83d9092b5c160fafab7f67fd52"
+  },
+  "xiph-open-movie-sources": {
+   "attribution": "Sintel (c) copyright Blender Foundation | durian.blender.org, CC BY 3.0. Elephants Dream (c) copyright 2006 Netherlands Media Art Institute / Orange Open Movie Project | elephantsdream.org, CC BY 2.5. Hosted by Xiph.Org.",
+   "home": "https://media.xiph.org/",
+   "license": "CC-BY-3.0 (Sintel) and CC-BY-2.5 (Elephants Dream)",
+   "name": "Xiph.Org Test Media: open-movie lossless sources",
+   "revision": "media.xiph.org, as served on acquisition"
+  }
+ },
+ "tools": {
+  "exiftool": "13.60",
+  "exiftoolPath": "sources/exiftool-13.60/tool/exiftool-980409314fddbd83d9092b5c160fafab7f67fd52/exiftool",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+ },
+ "totalBytes": 118746232
+}

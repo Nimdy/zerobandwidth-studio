@@ -1,0 +1,1839 @@
+{
+  "schemaVersion": "public-alpha-route-mutation-manifest-v1",
+  "dispositions": {
+    "active-package": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle.",
+    "planning-inventory": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority.",
+    "read-diagnostic": "Explicit advisory, drafting, validation, or diagnostic command that cannot mutate generation settings or admit heavy work.",
+    "operational-cleanup": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation.",
+    "paused-entry": "Public-alpha Route Handler fails closed before the paused mutation or heavy-work admission.",
+    "delegated-fence": "Mixed render facade delegates admission to a guarded server boundary that admits only its reviewed public-alpha subset and rejects paused modes.",
+    "developer-fixture": "Machine-bound qualification command guarded by COCKPIT_DEV_FIXTURES=1 and excluded from the default public-alpha surface.",
+    "bounded-publication": "Exact-byte, revision-pinned local publication command with drift and no-overwrite checks; it grants no Cockpit workflow editing authority."
+  },
+  "entries": [
+    {
+      "route": "app/api/adapters/[sha256]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Adapter registry state (#181 Phase 3): moves one registered adapter between candidate, available, retired and revoked with a reason, and nothing else (its bytes, subject, trigger and evidence are immutable, revoked is terminal, the table refuses any other change). Admits no generation; a Lab Run still names an adapter explicitly and is re-checked at admission."
+    },
+    {
+      "route": "app/api/adapters/import/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Adapter import (#181 Phase 3): reads one LoRA file under the trainers directory (header, hash, ComfyUI's own LoRA key mapping against each base transformer's header, all on the CPU), copies it to loras/cockpit/<sha256>.safetensors without overwriting anything, and registers it as a candidate. No GPU job, no Run, no activation: nothing renders it until a Lab Run names it and carries its trigger."
+    },
+    {
+      "route": "app/api/agent/generate-image/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Agent intent facade: admits the existing sovereign still Workflow Package through Guardian; callers cannot supply graphs, checkpoints, or output paths."
+    },
+    {
+      "route": "app/api/agent/jobs/[id]/cancel/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Agent job cancellation reuses requestStopJob and existing Comfy cancel; it admits no generation and cannot start or stop host services."
+    },
+    {
+      "route": "app/api/brain/chat/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Explicit advisory, drafting, validation, or diagnostic command that cannot mutate generation settings or admit heavy work."
+    },
+    {
+      "route": "app/api/brain/suggest/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Explicit advisory, drafting, validation, or diagnostic command that cannot mutate generation settings or admit heavy work."
+    },
+    {
+      "route": "app/api/canvas/ingredients/route.ts",
+      "verb": "DELETE",
+      "disposition": "paused-entry",
+      "rationale": "Public-alpha Route Handler fails closed before the paused mutation or heavy-work admission."
+    },
+    {
+      "route": "app/api/canvas/ingredients/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Public-alpha Route Handler fails closed before the paused mutation or heavy-work admission."
+    },
+    {
+      "route": "app/api/characters/[id]/lab-input/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The character library hands the R&D Lab its ADOPTED headshot or front picture (\"Put a character in\", 2026-09-27): the identity Source Artifact bound from that view or a reviewed adoption of it, re-hashed against the SHA-256 its record holds, copied into the Lab's content-addressed input store with its origin recorded. Reads the library and never writes it; no name, description or look is bound. CPU only; admits no generation and writes no project, character or shot."
+    },
+    {
+      "route": "app/api/characters/[id]/looks/[lookId]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/characters/[id]/looks/[lookId]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/characters/[id]/looks/[lookId]/runs/[runId]/decision/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Records an explicit receipt-bound Discard or Use New decision; only Use New may adopt the exact output while the Look Plan and mandatory baseline authority remain current."
+    },
+    {
+      "route": "app/api/characters/[id]/looks/[lookId]/runs/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits one guarded two-reference Qwen Workflow Package from the exact current Look Plan, confirmed Headshot, and Front Full-Body; output remains a Candidate until explicit Use New."
+    },
+    {
+      "route": "app/api/characters/[id]/looks/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/characters/[id]/motion-reference/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Composes one character's motion reference (2026-09-15): its reviewed Full Body, Headshot and Back laid side by side at 1920x1088 by sharp on the CPU, written into that character's own library folder and recorded on the record with the exact view digests it was built from, so a view adopted later reads as stale. A clip's reference lane binds it in place of the raw source once casting freezes it. It queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt; it replaces no managed view and changes no Source Artifact selection."
+    },
+    {
+      "route": "app/api/characters/[id]/reference-render/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/[targetView]/candidates/[candidateId]/accept/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/[targetView]/candidates/[candidateId]/run/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/[targetView]/candidates/[candidateId]/runs/[runId]/adopt/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/[targetView]/candidates/[candidateId]/runs/[runId]/review/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/[targetView]/candidates/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/headshot/candidates/[candidateId]/accept/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/headshot/candidates/[candidateId]/run/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/headshot/candidates/[candidateId]/runs/[runId]/adopt/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/headshot/candidates/[candidateId]/runs/[runId]/review/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/headshot/candidates/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/restore/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/characters/[id]/references/side/candidates/[candidateId]/accept/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/side/candidates/[candidateId]/run/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/side/candidates/[candidateId]/runs/[runId]/adopt/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/side/candidates/[candidateId]/runs/[runId]/review/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/references/side/candidates/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/characters/[id]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/characters/[id]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/characters/[id]/source/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/characters/[id]/turnaround/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "The machine's half of a character's turnaround (2026-09-04): for every view the character lacks (Full Body, Side, Back) it issues a candidate, accepts it and admits its Run through the studio's managed-reference lifecycle -- the same three calls the workbench makes, so each Run is receipted, hash-bound and reviewed exactly as before. The review and the adoption stay the artist's; a view the lifecycle cannot start yet (the Side and the Back need an adopted Full Body as wardrobe authority; one Run at a time per character) is reported as waiting in the lifecycle's own words. Exists because a character made official from a casting proof has a headshot and nothing else, and the still lane draws a profile from what it has; the Director offers this the moment a character goes official."
+    },
+    {
+      "route": "app/api/characters/[id]/upload/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/characters/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/comfy/render/route.ts",
+      "verb": "POST",
+      "disposition": "delegated-fence",
+      "rationale": "Mixed render facade delegates admission to a guarded server boundary that admits only its reviewed public-alpha subset and rejects paused modes."
+    },
+    {
+      "route": "app/api/comfy/render/variations/route.ts",
+      "verb": "DELETE",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/comfy/render/variations/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Public-alpha Route Handler fails closed before the paused mutation or heavy-work admission."
+    },
+    {
+      "route": "app/api/comfy/upload/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/director/autonomy/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Public-alpha Route Handler fails closed before the paused mutation or heavy-work admission."
+    },
+    {
+      "route": "app/api/director/chat/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Explicit advisory, drafting, validation, or diagnostic command that cannot mutate generation settings or admit heavy work."
+    },
+    {
+      "route": "app/api/director/execute/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Accepts or refuses one canonical, server-issued shot reorder proposal; acceptance revalidates the source and applies the preview under the project lock. Generic finding execution and autonomous generation remain refused."
+    },
+    {
+      "route": "app/api/director/feedback/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Explicit advisory, drafting, validation, or diagnostic command that cannot mutate generation settings or admit heavy work."
+    },
+    {
+      "route": "app/api/director/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Explicit advisory, drafting, validation, or diagnostic command that cannot mutate generation settings or admit heavy work."
+    },
+    {
+      "route": "app/api/experiments/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Retired 2026-11-23 (security review, decision C): answers 410 {code: retired} before reading the body or any store, imports no writer and writes nothing. It built a one-axis comparison project and ACCEPTED its still directions through the bulk lane with nobody reviewing them; its Bench page was already retired and nothing called it. A one-change comparison is a Lab Ladder. The projects it made stay ordinary, readable projects."
+    },
+    {
+      "route": "app/api/forensics/attempts/[id]/cancel/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Requests cancellation through the existing durable job owner; terminal state follows confirmed analyzer termination."
+    },
+    {
+      "route": "app/api/forensics/camera-admissions/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Append-only camera admission for one server-qualified controlled generator fixture. Revalidates exact acquired source bytes, oracle, native RGB, cameras and split; commits a separate admission and normalized dataset. Accepts no camera matrices, grants no training or GPU execution authority, and preserves historical F4 and prepared identities."
+    },
+    {
+      "route": "app/api/forensics/cases/[id]/evidence/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Bounded opaque-byte forensic acquisition into a private immutable evidence root with a durable journal; no parser or generation admission."
+    },
+    {
+      "route": "app/api/forensics/cases/[id]/investigation/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Appends one analyst-authored investigation record (a question, finding, correction or review state) to this case's append-only investigation log after same-origin, JSON-size and closed-schema validation; a replayed request returns its original record. Citations bind existing sealed receipts by hash. It never rewrites evidence, receipts or earlier records and admits no analysis."
+    },
+    {
+      "route": "app/api/forensics/cases/[id]/investigator-reports/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Creates a private, offline-verifiable investigator report archive from the selected questions and findings and exact existing retained supporting packages, after same-origin and 32 KiB selection checks; a reused request ID with another selection is refused. It generates no new receipt export, admits no analysis and publishes nothing externally."
+    },
+    {
+      "route": "app/api/forensics/cases/[id]/lineage/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Records an analyst's known-lineage declaration between two preserved sources of this case after same-origin and JSON-size checks. A declaration is a human statement kept beside the evidence, never a measurement; preserved originals and receipts are not rewritten and no analysis is admitted."
+    },
+    {
+      "route": "app/api/forensics/cases/[id]/notes/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Append a human note or explicit supersession to this forensic case; sealed evidence is never rewritten."
+    },
+    {
+      "route": "app/api/forensics/cases/[id]/reconstructions/[receiptId]/views/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Appends one analyst-named scene viewpoint (forensic-scene-view/v1: pose, intrinsics, source reconstruction, time) to an open case's audit log after same-origin and closed-key checks; a recovered camera's pose is copied from the sealed record. The sealed reconstruction is never rewritten and no analysis or GPU work is admitted."
+    },
+    {
+      "route": "app/api/forensics/cases/[id]/reports/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Creates a private, offline-verifiable printable case report archive from the selected sealed receipts and findings, after same-origin and 32 KiB selection checks; preserved originals are included only on an explicit boolean. It admits no analysis and publishes nothing externally."
+    },
+    {
+      "route": "app/api/forensics/cases/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Explicit local forensic case creation with append-only audit; no production asset or generation mutation."
+    },
+    {
+      "route": "app/api/forensics/d1c-admission/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Explicit D1c activation verifies all 23 sealed generalization-gate receipts and their pinned scope before admitting the two frozen three-run campaigns. It launches no GPU job and preserves historical receipts and scientific policy."
+    },
+    {
+      "route": "app/api/forensics/experiments/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits a closed-registry external forensic CPU analysis through the existing worker and shared resource guardian with a frozen forensic specification; no Comfy graph or Generation Receipt."
+    },
+    {
+      "route": "app/api/forensics/exports/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Creates a private offline-verifiable forensic export from sealed evidence; source inclusion is an explicit boolean, no external publication."
+    },
+    {
+      "route": "app/api/forensics/oracle-execution-reconciliations/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Oracle reconciliation assessment milestone: the bounded request parser always rejects publication before opening a store. No authority publication or downstream execution is authorized."
+    },
+    {
+      "route": "app/api/forensics/recovery/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Explicit acquisition journal recovery that refuses live receiving owners; GET remains read-only and no analyzer is launched."
+    },
+    {
+      "route": "app/api/forensics/research-scenes/[sceneId]/render/[jobId]/route.ts",
+      "verb": "DELETE",
+      "disposition": "operational-cleanup",
+      "rationale": "Requests a stop of this viewer session's own LEGO research render through the durable job owner after same-origin and session-bound authorization; it keeps reporting pending until the canonical worker settles the GPU child, and admits nothing."
+    },
+    {
+      "route": "app/api/forensics/research-scenes/[sceneId]/render/route.ts",
+      "verb": "POST",
+      "disposition": "delegated-fence",
+      "rationale": "LEGO 30K research render facade (F5 EXPERIMENTAL / UNQUALIFIED; the viewer reached production under owner authorization in #13). It fails closed (503) unless FORENSICS_RESEARCH_SCENES=lego-30k/v1 is configured, accepts only scene lego-30k and a bounded 64-800 px viewpoint after same-origin checks, then delegates admission to the governed research boundary: the native renderer's source-bound research admission, at most one active view per viewer session, the shared GPU worker and its resource guardian. Whether this research surface belongs in an external public-alpha release is an open owner decision (#18); this entry records the existing boundary and approves nothing new."
+    },
+    {
+      "route": "app/api/forensics/spatial-admission/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Records source-bound forensic train/render execution eligibility from an exact retained gsplat runtime, its appended canonical reconciliation and a private deployment compatibility closure. The service rechecks the unchanged native boundary, scientific/resource hashes and host identity. It launches no job, asserts no scientific qualification and rewrites no historical receipt; experiments still require prospective policy binding and the existing worker/guardian."
+    },
+    {
+      "route": "app/api/items/[id]/image/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Makes one of an item's EARLIER settled renders its image again (2026-09-29, the item studio). Refused unless the Run is this item's own succeeded reference Run, its output still matches the digest the worker recorded, nothing is rendering, and it was drawn from the item's current words; inside the library's source-mutation fence. Queues no ComfyUI prompt, claims no GPU slot, writes no receipt: the Run's own receipt is the image's provenance."
+    },
+    {
+      "route": "app/api/items/[id]/render/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/items/[id]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/items/[id]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/items/[id]/upload/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/items/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/lab/chains/[id]/resume/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "R&D Lab chain Resume: carries a running Upscale or Video -> Video chain that nothing is driving (after a restart) on from its durable cursor. It starts nothing the cursor does not already call for; each window it reaches is admitted by the guarded lab-run saga, and a failed or stopped chain is refused."
+    },
+    {
+      "route": "app/api/lab/chains/[id]/stop/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "R&D Lab chain Stop: marks the chain stopped, asks its active window Run to stop through the ordinary ledger and aborts a running CPU encode. Admits nothing and deletes nothing."
+    },
+    {
+      "route": "app/api/lab/extend/plan/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "R&D Lab Extend plan: a read computed from its body (a clip in the Lab input store, named by its SHA-256, probed for its size, frames, rate and sound; where the context and the seconds added may sit on the model's grid; and, for the two choices sent, exactly which frames are read and made and what the file will be, or the rule that refuses them). Copies, queues and writes nothing; Render is the ordinary POST /api/lab/runs."
+    },
+    {
+      "route": "app/api/lab/inputs/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "R&D Lab input upload: stores one picture (multipart) or one clip (its raw bytes, streamed to disk while hashed), a Lab Run's own output checked against its recorded digest, a shot's current keyframe picture read without writing the project, or one frame of a Lab take decoded by index with ffmpeg from the take's own file after it is re-hashed against its receipt (a lossless PNG, its origin recorded), under its SHA-256 in the Lab input store. CPU only; admits no generation and writes no project, character or shot."
+    },
+    {
+      "route": "app/api/lab/ladders/[id]/resume/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "R&D Lab ladder resume, the artist's explicit act: a stopped, halted or failed ladder continues at its durable cursor, the cell it stopped at running again as a new receipted lab-run attempt through the same guarded admission; refused while that cell's Run is still settling."
+    },
+    {
+      "route": "app/api/lab/ladders/[id]/stop/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "R&D Lab ladder stop: marks the ladder stopping and asks its current cell's Run to stop; admits nothing, and the runner writes the terminal state once that Run has settled."
+    },
+    {
+      "route": "app/api/lab/ladders/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "R&D Lab ladder: plans a one-knob-per-arm comparison from finished Lab Runs (closed request; no project, cast, place, item, style or Director field), or a Word test whose every arm takes one artist-picked phrase out of one take's own words (both the words and the graph checked to differ in that alone), compiles the control and every arm and refuses any arm whose submitted graph differs from the control's in anything but its one binding, then (unless dryRun) records the ladder and starts its durable runner, which admits ONE lab-run Run at a time through the ordinary guarded Lab admission and worker, halts on a guardian refusal or failure, and never re-admits by itself."
+    },
+    {
+      "route": "app/api/lab/prompt/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "R&D Lab Prompt tab: one CPU brain call (the 4B, the loaded 35B planner, or the vision model) with the instruction exactly as shown, recorded in lab_text_runs with its SHA-256, parameters, seed, input and answer. Creates no GPU job and binds nothing; the answer only fills a box on the page, and no Lab admission reads the record."
+    },
+    {
+      "route": "app/api/lab/research/[...path]/route.ts",
+      "verb": "POST",
+      "disposition": "delegated-fence",
+      "rationale": "Generic research write facade (EXPERIMENTAL / UNQUALIFIED, #18): dispatches only to a route the server research seam (lib/research/server-extensions.ts) contributes, and answers 404 when none matches. A public installation's seam is empty, so every path is a 404 there. A contributed route checks its own service-side switch and host profile again, takes a bounded JSON body after the browser-origin checks, and delegates admission to the governed research boundary: the native service's source-bound research admission, the existing GPU ledger, worker, heavy-work lock and resource guardian. Its result is a private research record, never a Forensics receipt. Whether research surfaces belong in an external public-alpha release is an open owner decision (#18); this entry records the boundary and approves nothing new."
+    },
+    {
+      "route": "app/api/lab/retake/plan/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "R&D Lab Retake plan: a read computed from its body (a clip in the Lab input store, named by its SHA-256, probed for its size, frames, rate and sound; the latent boundaries the range handles sit on; and, for a stretch sent, exactly which frames and which sound the mask node would regenerate or the rule that refuses it). Copies, queues and writes nothing; Render is the ordinary POST /api/lab/runs."
+    },
+    {
+      "route": "app/api/lab/runs/[id]/prism/attention/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Records a SUCCEEDED attention Run's retained Prism evidence with the settle step's own recorder (recordLabPrismAttention): reads only that Run's retained descriptor, capture and tap manifest under its receipt's authority and appends at most one content-addressed observation per stage; a repeat records nothing. No inference, capture, GPU work or Run change."
+    },
+    {
+      "route": "app/api/lab/runs/[id]/prism/parity/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Explicit private five-take Prism evidence intake: independently checks completed Run receipts, executed bindings, model manifests, output and tap artifact bytes, then appends one content-addressed measurement to the observed Run. Queues no GPU work, changes no Run or visual verdict, and preserves original private UTF-8 verdict bytes inside the receipt database."
+    },
+    {
+      "route": "app/api/lab/runs/[id]/reproduce/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "R&D Lab Reproduce: admits a Lab Run's identical sovereign package revision, bindings and input bytes through the guarded worker as a new receipted Run recorded retry-of it; refuses by name on a retired revision, drifted weights or a missing input and never substitutes."
+    },
+    {
+      "route": "app/api/lab/runs/[id]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "R&D Lab curation only: a star, tags and a note on the lab_runs row. Cannot change a Run's recipe, receipt or output, and admits no generation."
+    },
+    {
+      "route": "app/api/lab/runs/purge/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "R&D Lab Delete permanently / Empty Trash: inside the library's global destructive-maintenance fence (refused with DESTRUCTIVE_MAINTENANCE_BUSY while anything renders), for takes already in the Trash and at rest, against exactly the manifest digest the dialog showed and with every repository-cited take confirmed by name. Removes the take's files (output, proxy, cockpit-taps session, unshared posters, unused saved frames) and mutable rows (flight record and seal, trace, render telemetry, verdicts, the gone frames' origins) and marks the lab_runs row purged; the ledger row, Generation Receipt, lineage edges and staged-input records are append-only and kept. Admits nothing."
+    },
+    {
+      "route": "app/api/lab/runs/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "R&D Lab admission: one guarded, receipted, library-scoped lab-run per seed on a sovereign catalog package the Lab mode registry offers on this host. The intent is closed (no project, cast, place, item, style or Director field) and the prompt slot receives the request's exact bytes."
+    },
+    {
+      "route": "app/api/lab/runs/trash/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "R&D Lab Trash and Restore: curation only, like the star. Sets or clears lab_runs.trashed_at so a take leaves (or rejoins) every listing, picker, count and facet; removes nothing, admits no generation and writes no receipt, project or file. Refuses the whole call, changing nothing, for a take still rendering or settling (pointing at the queue's Stop), a chain's window or a deleted take."
+    },
+    {
+      "route": "app/api/lab/upscale/plan/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "R&D Lab Upscale plan: a read computed from its body (the source resolved by its bytes, the geometry, the windows against the ceiling, the words the x2 upscaler would bind, where the files would go) and the plan's digest. Copies, queues and writes nothing."
+    },
+    {
+      "route": "app/api/lab/upscale/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "R&D Lab Upscale (Improve): admits exactly the plan the page showed (by its digest) as a chain: the source copied in by its SHA-256, then a CPU 10-bit master with the audio stream-copied, or Lab-only x2 windows admitted one at a time as guarded, receipted lab-run Runs through the one worker (the latent ceiling enforced at the door), then the master. No prompt field, no Director, no project write; a shot's clip gains a candidate beside the shot and the shot itself is untouched."
+    },
+    {
+      "route": "app/api/lab/v2v/plan/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "R&D Lab Video -> Video pre-render plan: a read computed from its body (frames, windows and latent positions against the measured ceiling, the instruction's byte count and SHA-256) and the plan's digest. Copies, queues and writes nothing."
+    },
+    {
+      "route": "app/api/lab/v2v/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "R&D Lab Video -> Video (Render): admits exactly the plan the page showed as a chain of guarded, receipted lab-run Runs on the pinned IC-LoRA effect packages (House or CRF 12), one window at a time through the one worker, each binding the typed instruction byte for byte; a silent clip runs through a derived copy with a silent track and both digests are recorded."
+    },
+    {
+      "route": "app/api/lab/verdicts/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "R&D Lab Compare verdict: stores the artist's judgement of two Lab Runs (a better, b better, same, both bad, and a note) with the comparison computed on the server from both receipts; curation only, no generation, no project write."
+    },
+    {
+      "route": "app/api/locations/[id]/angles/picks/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "The artist's pick or un-pick of one finished angle drawing of a library location (2026-11-18, the owner: picks are never blocked by the GPU). Records picked true/false on the location's own drawing record at once, a field no render or snapshot reads, after Keep's checks (this location's drawing, finished, the picture shown by its sha256, made from the location's current picture or words). The location's coverage (a library source) follows the pick only inside the library's source-mutation fence when no GPU job is active: its exact output bytes are copied under the location's folder and appended, or an un-picked one is taken out; while a job is active nothing but the pick is written and the reading reports it waiting. Admits no generation, claims no GPU slot, writes no receipt."
+    },
+    {
+      "route": "app/api/locations/[id]/angles/promote/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Makes one finished angle drawing of a library location its own place (2026-11-18): creates a NEW library location through the library's own creation owner (createLocation) in the same world (the source's parentId), its words the thing the view looks toward then the source's words, and gives it its picture through a store owner that only adopts onto a location that never held one: the drawing's exact Run output bytes, checked against its recorded digest and the picture shown, copied under the new location's folder and hashed again, with promotedFrom provenance. The source location is only read and the new one is bound by no render, so it does not wait for the GPU; a copy that fails removes the record it created. Admits no generation and writes no receipt."
+    },
+    {
+      "route": "app/api/locations/[id]/angles/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Draws one angle of a library location (2026-11-17) as candidates, once or up to eight times in one press (count, 2026-11-18): each drawing is one guarded, receipted lab-run Run admitted in order by the Lab's own saga (admitLabRuns) on a pinned catalog package with its own seed, side and closer as an edit of the location's own picture on flux2-klein-base-4b-card-edit (its bytes copied into the Lab input store and bound by their digest), reverse on this machine's place-lane words package from the place's words and its world's look with the vocabulary's clause. The words come from lib/projects/location-angles.ts and are bound byte for byte; a low or high angle, a relation and camera equipment are refused, and the same angle already in the queue refuses a second press. Records the drawings on the location; never writes a view."
+    },
+    {
+      "route": "app/api/locations/[id]/angles/route.ts",
+      "verb": "PUT",
+      "disposition": "active-package",
+      "rationale": "Keeps one finished angle drawing as one of the location's views on the artist's press: refused unless the drawing is this location's, its output is the picture shown (sha256) and still the bytes its Run recorded, and it was made from the location's current picture or words. Copies those exact bytes under the location's folder and APPENDS them with what they were made from to the location's coverage (any number of each kind, 2026-11-18; slot views kept before stay as stored), inside the library's source-mutation fence, and applies the location's other waiting picks in the same fence. Queues no ComfyUI prompt, claims no GPU slot, writes no receipt: the Lab Run's receipt is the view's provenance."
+    },
+    {
+      "route": "app/api/locations/[id]/image/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Makes one of a location's EARLIER settled renders its image again (2026-09-29). Refused unless the Run is this location's own succeeded establishing Run, its output still matches the digest the worker recorded, nothing is rendering, and it was drawn from the record's current words; inside the library's source-mutation fence. Queues no ComfyUI prompt, claims no GPU slot, writes no receipt: the Run's own receipt is the image's provenance."
+    },
+    {
+      "route": "app/api/locations/[id]/pictures/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Draws new main pictures for a library location from the artist's own words (owner, 2026-12-05: \"we should have some control on those generations\"): one to eight guarded, receipted lab-run Runs admitted in order by the Lab's own saga (admitLabRuns), on flux2-klein-base-4b-card where this machine offers it, else the machine's place words package, each with its own seed. Records them on the location as candidates; the location's picture does not change."
+    },
+    {
+      "route": "app/api/locations/[id]/pictures/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "The artist's choice of one drawn main picture: refused unless it was drawn for this location, finished, is the picture shown (sha256) and still the bytes its Run recorded. Copies those exact bytes under the location's folder and makes them its picture, inside the library's source-mutation fence; nothing else on the location changes. Queues nothing and writes no receipt: the Lab Run's receipt is the picture's provenance."
+    },
+    {
+      "route": "app/api/locations/[id]/render/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/locations/[id]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/locations/[id]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/locations/[id]/upload/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/locations/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/motions/[id]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/motions/[id]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/motions/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/beat-cut/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Re-plans the cut onto the song's typed beat grid inside scoped source maintenance and writes every shot's index, audio range, take length and scene through remapShotsToSlots, which refuses a partial map or a duration outside the take bounds and snapshots the prior order. Planning only: no generation admission, no heavy work, no GPU."
+    },
+    {
+      "route": "app/api/projects/[projectId]/bible/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The Project Bible (#166): reads one section of the project's treatment on the local brain and writes that section's quote-checked index onto project.bible, keyed by the section's sha256. A planning write: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt; the brain call is recorded as a bible room pass."
+    },
+    {
+      "route": "app/api/projects/[projectId]/director/proposals/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Records an immutable earlier/later shot reorder preview for explicit producer review. Issuing a proposal changes no Shot, generation setting, or GPU admission."
+    },
+    {
+      "route": "app/api/projects/[projectId]/director/route.ts",
+      "verb": "POST",
+      "disposition": "delegated-fence",
+      "rationale": "Project Director conversation delegates supported planning, production and editing actions to their existing guarded owners. Sequence proposals are read-only until an exact recorded confirmation applies the same source-verified, project-scoped CAS command batch as the manual Editor; generation retains its separate bounded authorization, admission and receipt contracts. The legacy advisor monitor grants no action authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/director/stills/bind/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Binds the Director's still directions (design \u00a77.6, S27): for each built shot of a board panel the Director planned (or only the shotIds named), drafts the still direction from the panel's plan -- its words by form and pronoun with no name, the palette group's finish sentence, a depth clause chosen by the frame, confirmed wardrobe last, and no \"Use Image\" line -- with the panel's own drawing as the composition input, and accepts it through the same previewStillDirection/acceptStillDirection pair every still direction takes, under the shot's scoped source-mutation maintenance. Sets the shot's still model to flux2-klein-base only where this machine draws with it, or to the still model the request names (stillEngine, validated as a known engine and refused with 409 before anything binds when this machine cannot draw with it); a named model is also set on a shot whose direction is already bound, and nothing else about that shot changes. Refuses a shot whose panel has no drawing or a drawing older than its words; skips a hand-edited panel or a shot carrying a different direction unless confirmShotIds names it; a shot already carrying exactly this direction is left untouched. Text and bindings only: no GPU work is admitted, no ComfyUI prompt is queued, no media is created or replaced; rendering stays the existing labelled render routes."
+    },
+    {
+      "route": "app/api/projects/[projectId]/edit-sequence/audio/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Imports an artist's sound file into the cut's sources by its exact bytes and sha256 (CPU only); it admits no generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/edit-sequence/export/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Writes one of the cut's exports (a 960 px draft preview through the master's ffmpeg graph, an interchange bundle of OTIO/FCPXML/FCP7 XML/EDL with the exact take bytes and their sha256 manifest, or a project archive of planning versions, receipts, takes and pinned hashes) into the project's own export area beside the database, one at a time, as niced, timed-out CPU work. It never writes the project, a take, a receipt or an accepted record, and admits no generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/edit-sequence/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Optional non-destructive edit sequence: closed commands use project-scoped mutation checks, locked source/CAS verification, immutable history and request replay; exact project media may be imported and CPU FFmpeg may publish a separate no-overwrite provisional export. No Shot generation-input changes, GPU admission, original master replacement or release approval."
+    },
+    {
+      "route": "app/api/projects/[projectId]/export/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film-library/carry-forward/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Update \u00b7 keeps your choices after a swap or removal in Your world: saves one unaccepted planning_artifacts DRAFT (origin code, passVersion library-carry-forward) of the Film look or cast design that copies the accepted version with only the changed library binding replaced. Refused (409) for a locked version or one out of date for anything but Your world. No planner, no render, no project field; nothing is accepted, chosen or admitted."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film-library/look-pictures/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Use my look's pictures: copies the chosen look's already-drawn key frame of each Film place into that place's Canvas location as its picture (an existing location only inside the library destructive-maintenance fence, so never while a render reads it) and queues one Director planning pass per place to write it again from what the picture shows. The accepted place versions stand until the artist accepts the new drafts. No ComfyUI prompt is queued, no GPU slot is claimed and no receipt is written."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film-library/preview/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Reads what a proposed Project.filmLibrary (picks and swaps) would put out of date: validates it as the project PATCH does and compares the film's accepted planning versions against the current inputs now and with the change. A POST only to carry the proposal; it writes nothing and admits nothing."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film-outfits/approve/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The artist's approval of one person's outfit at one Film place: adds a Canvas Look named for the season and place (its image the receipted outfit preview when one of exactly these words is done, recorded with that Run's provenance and a human verdict on the Run), or reuses the picked or an identical existing Look, and records the place outfit with source canvas-look. Renders nothing, queues nothing and changes no accepted still direction."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film-outfits/preview/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits one library-scoped klein still (resource film-outfit-preview) of one person wearing the given outfit at one Film place, through the existing workflow-package worker, guardian and heavy-work lock, with a prepared receipt. The picture is recorded on the Film's outfit preview only; it is never a shot still and changes no accepted still direction. Refused while that person's preview is queued or drawing."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film-outfits/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Records the artist's outfit words for one cast person in this film, film-wide or (with placeId, one of the accepted pitch's places) at one place; it renders nothing and changes no accepted still direction."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film-outfits/suggest/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Asks the CPU Director model for one outfit suggestion for one person at one Film place, from the place, its season and the Film look; the person's name is never sent. Returns the words and the reason; writes nothing, renders nothing."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film/multishot/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Several shots as one take (2026-12-10, the Lab's pinned ltx25-lab-i2v-multishot-{2,3,4} packages), DGX Spark only: refused by name on any machine whose declared workflow set does not include them, before anything is read. Action shoot admits one exact, receipted Run for 2-4 consecutive Film shots of one scene (the artist's paragraph exactly as pressed, a seed; each still frozen by its bytes into a Run-owned input), scoped to the first shot at the clip stage so the ledger keeps every other Run off it; the result is a candidate and no shot is touched. Action cut cuts a finished take's pieces on the CPU (idempotent; refused unless the take's Run succeeded and recorded exactly that video); use makes one shot's piece that shot's take only when its take is proven and its bytes are the recorded ones (the replaced clip becomes a past take); stop requests a stop on the take's own Run."
+    },
+    {
+      "route": "app/api/projects/[projectId]/film/soundtrack/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Visualize v2 (the Soundtrack): asks the CPU soundtrack runner for a pass over one film. It measures each settled clip's own generated track and motion with lib/qa/av_sync.py under nice 10, only while the queue has no GPU work (a render appearing kills the step), and appends one measurements:soundtrack:v1 event per clip Run bound to its output sha, plus spectrogram PNGs, the song's onsets and the film's needles under output/film/soundtrack. No GPU job, no Run, no project or shot field, no heavy-lane lease."
+    },
+    {
+      "route": "app/api/projects/[projectId]/one-shot/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Retired 2026-11-23 (security review, decision C): answers 410 {code: retired} before reading the body or any store, imports no writer and writes nothing. It chose a board direction, made cast cards official and approved the board as autopilot with nobody reviewing them, and its decision log lived only in the HTTP response (it wrote no receipt). Nothing called it. Boards it approved keep their record and still read as approved by a one-shot run; setStoryboardBoardApproval now writes only the artist's approval."
+    },
+    {
+      "route": "app/api/projects/[projectId]/planning/[stage]/accept/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The Director planning gate (design \u00a73.2): moves one draft planning artifact of the stage to accepted and the previously accepted version of the same (kind, key) to superseded, in one transaction; refused while a different accepted version is locked. Content is append-only by trigger, so accepting changes status and decision fields only. Refused while the draft (on the look, the chosen pitch) carries a CAST block, and while it carries any other block unless the body's acknowledge note is given, which is recorded with the decision; the stage's guard (cast follows the look) runs on exactly what would be accepted. Then runs the stage projection hook when the stage registers one, also when the version is already accepted (the retry after a refused projection; every projection writes nothing when the board already holds what it would write): design-style writes the derived style contract and sketch settings onto the board through the store's existing contract writer (creating the board through createStoryboardBoard when there is none, after the engine's hardware check), refused while a panel is sketching and, on a board holding hand-written panels under a contract of its own, unless confirm names style-contract; section-plan empties the board scenes past its last section through replaceStoryboardSection with no panels; shots and revise-panel write one section of board panels through replaceStoryboardSection (one lock, one write, all or nothing, a planned slot keeping its panel id), refused while a replaced panel of that scene is sketching, or when a panel a person wrote, or a removed panel with a built shot, was not named in the body's confirm list. Every other stage projects nothing. Otherwise it writes only the planning_artifacts / planning_jobs tables in data/cockpit.db: no file is written or deleted, no shot field changes, no ComfyUI prompt is queued, no GPU slot is claimed, no heavy-work lock is taken, no receipt is written, and no cockpit_jobs row is created, so neither the project nor the library destructive-admission fence is entered (design \u00a73.1, owner decision D13). Planning record and board text only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/planning/[stage]/lock/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The artist lock on the accepted planning artifact of one (stage kind, key) (design \u00a73.2): sets or clears planning_artifacts.locked. A locked version still reports staleness, and while it is locked a pass cannot be queued for it and no draft can be accepted over it. Writes only the planning_artifacts / planning_jobs tables in data/cockpit.db: no file is written or deleted, no shot or project field changes, no ComfyUI prompt is queued, no GPU slot is claimed, no heavy-work lock is taken, no receipt is written, and no cockpit_jobs row is created, so neither the project nor the library destructive-admission fence is entered (design \u00a73.1, owner decision D13). Planning record only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/planning/[stage]/proofs/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "A Director pitch's four key-frame proofs as concepts on the board (design \u00a74.8, S7; 2026-09-25): 404 on any stage but the look, and unless the named artifact is a draft or accepted look of this project. The four blocks are composed by pitchProofBlocks from the pitch's own words only (medium, capture, one palette-of clause of colour names, the key frame's words verbatim), with role pitch, the letter and the frame index outside the concept's source snapshot. Refused (409, naming the frame) when a key frame's blocks carry a library character's name or fail the prompt-text check, and when the engine named is not on this machine; the board is created through createStoryboardBoard when there is none. A frame reuses the proof already drawn from exactly its blocks; redraw gives frames with no Run in flight a fresh seed and clears their picture; a pitch proof matching no key frame of any draft or accepted look, with no Run in flight, is removed. It queues nothing: each proof is then drawn by the existing concept lane admission, one receipted Run at a time, from a labelled button. No ComfyUI prompt is queued, no GPU slot is claimed, no receipt is written and no cockpit_jobs row is created. Board text only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/planning/[stage]/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "The artist edit of one Director planning stage (design \u00a73.2): validates the JSON content with the stage schema hook, records it as a new append-only planning_artifacts version with origin artist-edit and the accepted upstream content shas it was written against, refuses what the stage's guard refuses (cast follows the look), accepts it (superseding the previous accepted version) and locks it by default. Then runs the stage projection exactly as the accept route does, with the body's optional confirm list: design-style writes the derived style contract and sketch settings onto the board (creating it through createStoryboardBoard when there is none), section-plan empties scenes past its last section, and shots and revise-panel write one section of board panels through replaceStoryboardSection, each refused while a panel it would replace is sketching or when a person's panel, contract or built panel was not confirmed. Otherwise it writes only the planning_artifacts / planning_jobs tables in data/cockpit.db: no file is written or deleted, no shot field changes, no ComfyUI prompt is queued, no GPU slot is claimed, no heavy-work lock is taken, no receipt is written, and no cockpit_jobs row is created, so neither the project nor the library destructive-admission fence is entered (design \u00a73.1, owner decision D13). Planning record and board text only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/planning/[stage]/run/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Queues one Director planning pass (design \u00a73.2) as a planning_jobs row (fresh: true asks for a new take the runner does not link to an existing version; baseArtifactId names the recorded draft or accepted version of the same stage kind and key in this project that the pass revises, frozen on the row, recorded as a source.planning-base input with that version's content sha and read by the planner whole, or on a paged stage each page's own part, and refused for another project, stage or key, a rejected or superseded version, or a stage that cannot bind one), answered 202 with its id, and wakes the in-process sequential planning runner, which is a CPU queue and not a GPU claim loop. Refused while an upstream input has no accepted artifact, while the accepted version is locked, and while the same (project, stage, key) is queued or running. The runner writes at most one draft artifact per job, fenced on its runner id, and never for a project that no longer exists. A pass may call a local llama.cpp brain on the CPU; it never touches the card. Writes only the planning_artifacts / planning_jobs tables in data/cockpit.db: no file is written or deleted, no shot or project field changes, no ComfyUI prompt is queued, no GPU slot is claimed, no heavy-work lock is taken, no receipt is written, and no cockpit_jobs row is created, so neither the project nor the library destructive-admission fence is entered (design \u00a73.1, owner decision D13). Planning record only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/render-batch/route.ts",
+      "verb": "DELETE",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/render-batch/route.ts",
+      "verb": "PATCH",
+      "disposition": "paused-entry",
+      "rationale": "Paused 2026-11-23 with POST: resuming answers 409 {code: paused} before reading the project or the ledger, and resumeRenderBatch keeps its own check first, so no batch worker is revived and nothing is admitted. GET reads a batch left from before, DELETE stops it, and POST /api/queue {action: sweep} settles a stale one."
+    },
+    {
+      "route": "app/api/projects/[projectId]/render-batch/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Paused 2026-11-23 (PUBLIC_ALPHA_RENDER_BATCH_ENABLED = false, security review): the Route Handler answers 409 {code: paused} before reading the body, the project or the ledger, and startRenderBatch keeps its own check first, so it writes nothing. Nothing called it; a batch drew stills for Shots with no accepted still direction through the plain and conditioned Recipes, retook stills and clips with fresh random seeds (MEASURED_REFERENCE 8bl), and its clip gate was measured as no film check (8dj). Generate all stills and Animate all (shots/render-all) are the producer's verbs."
+    },
+    {
+      "route": "app/api/projects/[projectId]/reorder/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Retired Route Handler fails closed (410) before any mutation; the film's order changes through reviewed shot order proposals."
+    },
+    {
+      "route": "app/api/projects/[projectId]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/[sessionId]/adopt/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Adopts one exact source/style/proof-bound semantic plan as inert draft Shots under maintenance; it creates no keyframe, clip, or Run."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/[sessionId]/shot-plan/route.ts",
+      "verb": "DELETE",
+      "disposition": "operational-cleanup",
+      "rationale": "Requests a real durable stop for one Scene Builder Shot planning Run; it records cancellation state and cannot create Shots, keyframes, clips, or new generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/[sessionId]/shot-plan/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Uses the local CPU planner to fill server-owned sovereign-LTX timing slots after explicit Style Proof approval; it persists planning configuration only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/[sessionId]/style-anchor/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Explicitly binds one content-addressed Reference Pack source as the producer-reviewed visual authority for future Style Proof Runs; changing it clears stale session proof/plan metadata and queues no media."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/[sessionId]/style-proof/runs/[runId]/decision/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Records an exact receipt-bound Discard or Use Style Human Verdict; only Use Style atomically selects the analyzed concept and adopts its proof, and it queues no further generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/[sessionId]/style-proof/runs/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits one fixed, model-bound Qwen Style Proof Workflow Package per analyzed concept with the same receipt-bound reviewed anchor, project raster, and shared seed through the durable guarded worker; the GPU worker executes them serially and every output remains a Candidate pending Human Review."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/[sessionId]/style/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Selects one exact analyzed style concept and invalidates only stale session proof/plan metadata; it neither mutates adopted Shots nor queues media."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/analysis/[batchId]/route.ts",
+      "verb": "DELETE",
+      "disposition": "operational-cleanup",
+      "rationale": "Stops one exact project-scoped Scene Builder CPU-analysis Run, records a durable stopped diagnostic, and cannot commit reviewed project state or admit generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-builder/studio/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Runs a fail-closed local CPU phase batch over a producer-declared, content-addressed Reference Pack, retaining diagnostics before committing evidence, style Candidates, and planning Scenes; it never submits a render."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scene-look/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/scenes/reorder/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/approve/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/clip-effects/[candidateId]/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "The clip effect candidate's lifecycle: op use swaps a finished result into the Shot only when its Run succeeded and recorded exactly that clip (for a windowed result, every window Run and the recorded joined bytes), moving the replaced clip into past takes (reversible, like restore-take); op stop requests a stop on the candidate's own queued or running Run and, for a windowed result, stops further windows; op resume restarts the orchestrator of an unfinished windowed result, which admits only the window its record calls for through the same guarded admission. It accepts no graph, size or instruction."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/clip-effects/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits one exact, receipted Creative Lab IC-LoRA Run (2026-09-14) on a Shot's current clip, DGX Spark only: refused by name on any machine whose declared workflow set does not include the effect's pinned package. The body is the artist's accepted choice (effect, exact instruction, seed, a size from the effect's own list, strength in a fixed range); the clip is frozen by its bytes into a Run-owned input, and the Run is project and Shot scoped at the clip stage so the ledger's active-Shot triggers keep every other Run off the Shot. A clip longer than the measured one-pass ceiling at the chosen size is cut into overlapping windows of that length; each window is its own receipted Run with its own frozen cut, admitted one at a time with the candidate as its ledger resource, and the finished windows are joined. The result is a candidate; the Shot is not touched."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/enhance/route.ts",
+      "verb": "DELETE",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/enhance/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/extend/[candidateId]/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "A shot's longer take's lifecycle (2026-12-06): op use makes a finished longer take the Shot's take only when its Run succeeded and recorded exactly that clip as its generated clip, moving the replaced clip into past takes (reversible, like restore-take); op stop requests a stop on the candidate's own queued or running Run. It accepts no graph, length or words."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/extend/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits one exact, receipted longer-take Run (2026-12-06, package ltx25-extend) on a Shot's current clip, DGX Spark only: refused by name on any machine whose declared workflow set does not include the pinned package, before anything is read. The body is the artist's choice (seconds added from the lengths the clip's counted frames allow, the exact words, a seed); the clip is frozen by its bytes into a Run-owned input, and the Run is project and Shot scoped at the clip stage so the ledger's active-Shot triggers keep every other Run off the Shot. The result is a candidate; the Shot is not touched."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/ingredients-reference-sheet/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Clears only the current Shot reference-sheet selection behind scoped active-job and atomic store fences; earlier sheet bytes and Run media remain intact."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/ingredients-reference-sheet/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "The retired reference-only Ingredients experiment refuses new sheet preparation with HTTP 410 before parsing inputs or writing media; saved sheets and Run evidence remain readable."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/conditioned/runs/[runId]/adopt/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/conditioned/runs/[runId]/qualification/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Explicit receipt-authoritative exact-scope qualification appends immutable evidence only; it cannot queue work, mutate a Shot, or adopt an artifact."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/conditioned/runs/[runId]/review/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/from-lab/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The R&D Lab's \"Send to shot\" (2026-09-27): a Lab still, edit or saved frame, re-hashed against its record, becomes the shot's opening still through the frame drawer's own upload path (adoptShotKeyframeBytes: copied under keyframe/projects/<projectId>/shots/<shotId>/, size and aspect judged by the clip lane's rules, adopted by commitShotKeyframeAdoption), with the Lab Run, SHA-256 and a frame's index and time recorded on the shot's still record and what the shot held before kept; { op: \"revert\" } puts that back. Refused with 409 while the project has admitted work (the project-scoped source-mutation check). Never writes the shot's words. CPU only: no ComfyUI prompt, no GPU slot, no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/render/artist/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits accepted artist still direction through the existing package worker and guardian, staging the exact frozen image inputs and binding exact reviewed text. Unreviewed or stale directions refuse."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/render/conditioned/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Compatibility render URL: admits the same explicitly accepted artist still direction, exact instruction and frozen image roles through the existing package worker and guardian. Historical GET Run projection remains readable."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/render/from-sketch/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Compatibility render URL: admits the same explicitly accepted artist still direction, exact instruction and frozen image roles through the existing package worker and guardian. Historical GET Run projection remains readable."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/render/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Compatibility render URL: admits the same explicitly accepted artist still direction, exact instruction and frozen image roles through the existing package worker and guardian. Historical GET Run projection remains readable."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/keyframe/upload/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The producer's own opening frame for a shot (#59's frame drawer, 2026-09-02). Multipart image, measured with sharp, copied under keyframe/projects/<projectId>/shots/<shotId>/ (reaped with the project), then judged by the clip lane's OWN rules before adoption: assertLtxReferenceStartFrameShape refuses an off-aspect frame rather than letting the node center-crop it, and an image smaller than the latent it would feed is refused rather than upscaled. Adopted through commitShotKeyframeAdoption, exactly as a picked keyframe is, so the shot lands in the same state. CPU-only upload handling: no ComfyUI prompt, no GPU slot, no receipt; 409 while the shot renders. The copy, the two checks and the adoption are adoptShotKeyframeBytes, which the R&D Lab's Send to shot shares."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/prompt-candidates/[candidateId]/accept/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/prompt-candidates/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/render-failed/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/render-stop/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/restore-still/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Puts an earlier still of the Shot back from the Run that drew it (P9): the file that Run wrote is hashed and must equal the SHA-256 and length the Run recorded for its output, else 422 and nothing changes; the still it replaces must itself be a Run's, so the take stack keeps showing it; then the store's existing still adoption (commitShotKeyframeAdoption, naming that Run as keyframeRunId) takes it, the clip it clears moving into the Shot's past takes. Refused with 409 while the Shot renders, by the shot-scoped source fence and the store's locked write. No file, take, Run or receipt is deleted or rewritten; no ComfyUI prompt, no GPU slot, no new Run."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/restore-take/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/retake/[candidateId]/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "A shot's retaken stretch's lifecycle (2026-12-08): op use makes a finished retake the Shot's take only when its Run succeeded and recorded exactly that clip as its generated clip, moving the replaced clip into past takes (reversible, like restore-take); op stop requests a stop on the candidate's own queued or running Run; op discard removes a settled candidate record that is not the Shot's take (the Shot, the receipt and the file stay). It accepts no graph, stretch or words."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/retake/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits one exact, receipted retake Run (2026-12-08, package ltx25-retake, pictures only) on a Shot's current clip, DGX Spark only: refused by name on any machine whose declared workflow set does not include the pinned package, before anything is read. The body is the artist's choice (fix a stretch inside the take with the Shot's own words exactly as they stand, or redo the end with the artist's words; both ends on the clip's latent grid; a seed); the clip is frozen by its bytes into a Run-owned input, and the Run is project and Shot scoped at the clip stage so the ledger's active-Shot triggers keep every other Run off the Shot. The result is a candidate; the Shot is not touched."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/review/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Producer's optional remarks on a rendered take. Records a Human Review opinion bound to the exact reviewed clip filename; admits no generation, gates nothing, and cannot change render state."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/still-direction/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Read-only preview resolves artist-selected inputs and their file hashes, returning the exact proposed instruction and a source comparison proof. Does not admit GPU work or write project state."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/still-direction/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Explicit artist acceptance stores the previewed instruction and frozen references using scoped active-job exclusion and source/file comparison; preserves current images, clips and approval."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/take/route.ts",
+      "verb": "DELETE",
+      "disposition": "paused-entry",
+      "rationale": "Public-alpha Route Handler fails closed before the paused mutation or heavy-work admission."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/take/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Public-alpha Route Handler fails closed before the paused mutation or heavy-work admission."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/timeline-edit/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Exact selected-take and prior-edit CAS under scoped source maintenance; verifies decoded CFR metadata and source bytes before saving editorial frames. No generation admission."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/voice-line/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Puts a Voice Library sample on a shot as its line, or takes it off (MEASURED_REFERENCE \u00a78ck): writes Shot.voiceLine and the shot's lane pin (audio-to-video while it speaks; the replaced pin restored on removal). Refuses a line that ends past the take, a missing sample, a Director-planned lane and a machine that does not run the lane. Queues no ComfyUI prompt, claims no GPU slot, writes no receipt; the line reaches a render only through the ordinary guarded clip admission."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/[shotId]/voice-line/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Puts a Voice Library sample on a shot as its line, or takes it off (MEASURED_REFERENCE \u00a78ck): writes Shot.voiceLine and the shot's lane pin (audio-to-video while it speaks; the replaced pin restored on removal). Refuses a line that ends past the take, a missing sample, a Director-planned lane and a machine that does not run the lane. Queues no ComfyUI prompt, claims no GPU slot, writes no receipt; the line reaches a render only through the ordinary guarded clip admission."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/render-all/route.ts",
+      "verb": "POST",
+      "disposition": "delegated-fence",
+      "rationale": "Generate all stills and Animate all (#111), durable: one request admits every target shot through EXACTLY the admission its own button uses -- admitProjectKeyframeWorkflowPackage, admitProjectKeyframeConditionedWorkflowPackage, or enqueueRenderStageJob for the clip stage -- one after another, and returns what was admitted and what was refused in the policy's own words. Composes no prompt, compiles no package, takes no lock: every guard, guardian gate, claim and receipt is the per-shot lane's. From there the job ledger owns the work and the tab can close. The policy (targets, lanes, refusals) is lib/projects/render-all-server.ts, held with fakes; this route is the wiring."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/reorder/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/shots/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/song/beats/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Drops Project.song.measuredBeats so projectBeatTimes falls back to the artist's typed tempo. Removes one optional field from the project record and nothing else: no file is deleted (the song itself is untouched), no ComfyUI prompt is queued, no GPU slot claimed and no receipt written. Refused without a song attached. Planning record only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/song/beats/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Measures the attached song's BEATS and stores their times on Project.song.measuredBeats, so a cut can follow a song whose tempo moves. Measured 2026-09-22 across the radio shelf, eleven of twenty-four tracks have no single tempo to type: Reality Bends accelerates 124.5 to 129.0 BPM and Wild Free steps 120 to 150, for which the best possible constant grid is 1.07 s and 4.51 s from the beat at its worst against a 0.042 s frame. Runs lib/qa/beat_track.py through execCockpitPython, which sets CUDA_VISIBLE_DEVICES empty, so the analysis is FFTs and a dynamic programme on the CPU: it queues no ComfyUI prompt, claims no GPU slot, takes no heavy-work lock and writes no receipt. It does NOT overwrite the artist's typed beatGrid, and the song sits in no hashed source snapshot, so a measurement marks nothing stale. Planning record only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/song/reading/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Sets the artist's corrections to the song reading (Project.song.readingOverrides: moved, split, merged or named sections, the tempo octave chosen among the measured candidates, the downbeat, a lock) and which beats the cut follows (Project.song.beatSource), both validated. Changes one optional field of the project record and nothing else: no file is written or deleted, no ComfyUI prompt is queued, no GPU slot claimed, no receipt written, and the song sits in no hashed source snapshot, so nothing is marked stale. A locked reading takes only { locked: false }. Planning record only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/song/reading/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Reads the attached song with lib/qa/song_reader.py and stores what it measured on Project.song.reading: the tempo octave the drums play (the beat tracker locked Yours to Give at 87.59 against a real 175.02), a beat grid or beat list, the downbeat, bar-snapped section boundaries with the layers in each, and the Suno tag's headers and lyrics as suggestions. Runs through execCockpitPython, which sets CUDA_VISIBLE_DEVICES empty, so it is ffmpeg decode and numpy on the CPU: it queues no ComfyUI prompt, claims no GPU slot, takes no heavy-work lock and writes no receipt. Idempotent per audio sha256; does not overwrite the typed beatGrid or the measured beats, and does not change which beats the cut follows. Planning record only."
+    },
+    {
+      "route": "app/api/projects/[projectId]/song/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Detaches the project song and removes the project's own copy of the file, and ONLY a file under the songs root the lane wrote (removeOwnedSongFile refuses any other path). Planning record only: no generation authority, no GPU slot, no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/song/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Sets the song's ambience gain (0..1): how loud a shot's own joint audio sits under the song when that shot opted in (Shot.keepAmbience). Rewrites one number on Project.song; touches no file, queues no ComfyUI prompt, claims no GPU slot, writes no receipt. Refused without a song attached."
+    },
+    {
+      "route": "app/api/projects/[projectId]/song/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The project song lane (2026-09-02): one audio file per project, copied under ComfyUI output songs/<projectId>/ and MEASURED by ffmpeg decoding it (probeAudioSeconds) before anything is stored -- an undecodable file is refused and the copy removed. Accepts a multipart upload or a file name from the local radio shelf, which is resolved through a one-segment filename rule and a same-directory check. CPU-only media handling: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt. The song sits in no hashed source snapshot, so attaching one marks nothing stale. Runs under the scoped source-mutation maintenance the project PATCH uses."
+    },
+    {
+      "route": "app/api/projects/[projectId]/still-directions/route.ts",
+      "verb": "POST",
+      "disposition": "paused-entry",
+      "rationale": "Retired 2026-11-23 (security review, decision C): answers 410 {code: retired} before reading the body or any store, imports no writer and writes nothing. It drafted and ACCEPTED a still direction for every Shot that had none in one call, with no review and no record of who accepted, so the result could not be told apart from an artist's direction; nothing called it. A Shot's still direction is accepted through shots/[shotId]/still-direction, preview then accept."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/animatic/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Renders the storyboard board as an mp4 with ffmpeg (#77's second pass, 2026-09-02): each panel's settled sketch held for its hold, an unsketched panel as a blank card, the project song underneath, cut to the sum of the holds so an over- or under-run stays visible. CPU-only media handling on the existing ffmpeg resolver: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt. The request body is empty and unread; everything comes from stored board and project state. Stores a pointer on the board (board.animatic) that no hashed source snapshot reads."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/build/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The storyboard processor: turns an APPROVED board into the project's draft Shots. Writes planning records only -- it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt. Every write goes through addShot and updateShot, which already carry the validation, the cast-descriptor snapshot and the null-vs-empty motionPrompt distinction. NO SKETCH BECOMES A KEYFRAME: built Shots carry keyframe: null, so the clip lane's existing refusal is what enforces 'shown but not allowed to animate'. The panel's camera move never reaches Shot.cameraMove, which blocks both keyframe policies; it reaches the MOTION prompt through the vocabulary's own clipPhrase or not at all. The request body is empty and unread: everything comes from stored board state, so a build cannot differ from its GET preview. Refuses a project that already has shots rather than appending a second set."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/[cardId]/candidates/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "A casting card's three candidates as concepts on the board (#169): created once and kept in order on the card, each on its own seed, composed from the card's words under the locked look with the card's name said as what it is (a name is drawn as lettering), a person portrait at 768x1344; re-seeded only when asked (redraw, or one index) or when drawn from words the card no longer has, never under a Run in flight; the engine named or the machine default, klein refused off the DGX Spark. It queues nothing: each candidate is drawn by the existing concept lane admission, one receipted Run each, from a button. Refused for an official or dropped card."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/[cardId]/official/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Official on the artist's word (#130): a casting card with an approved proof becomes a library record through the same store writes the studio's own routes take -- a character created with the proof's bytes copied into its managed inventory and selected as the hash-bound Source Artifact (createCharacter, replaceManagedCharacterReference, selectCharacterSourceArtifact): a full-body candidate picked in #169 (portrait raster) as the character's front, an earlier proof as its headshot -- or a location created with the proof as its establishing view (createLocation, updateLocation), and the card marked official with the record's id. Refused without a proof picture. It queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/[cardId]/pick/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The artist's pick among a casting card's candidates (#169): the chosen concept, which must be one of this card's own, drawn and settled, becomes the card's proof, the picture Create it officially makes the record from. One store write on the board's planning record; it creates no library record, queues no ComfyUI prompt, claims no GPU slot and writes no receipt. Refused for an official card."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/[cardId]/proof/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "A casting card's proof (#130): the card's four blocks, composed under the locked look, become one concept on the board (created once and linked to the card, re-seeded when asked again with no Run in flight), and that concept is admitted on the concept lane exactly as a world is -- the pinned z-image-turbo package compiled and receipt-prepared, the concept claimed under the Run's id against its source SHA, the durable job activated, the worker woken. The concept carries a role so it never counts toward the world cap or sits among the worlds. Only the durable worker submits to ComfyUI and settles the Run."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/[cardId]/redesign/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Design a new one instead of the library record the piece cast (#169): the card placed from the library leaves that record (which stays in the library, untouched) and becomes a proposal with the record's words to start from. One store write on the board's planning record; it queues nothing and writes no receipt. Refused for a card that was not placed from the library."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/[cardId]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "The artist's own words on a casting card (#169): role, subject, description or picture, trimmed to their caps, through one store write on the board's planning record. No brain, no GPU, no receipt. Refused for an official card (its words are the library record's) or a dropped one; an empty description or picture is refused."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/[cardId]/talk/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The artist tells the Director what a character or place should be (#169): one call on the local brain rewrites that card's role, subject, description and picture words and answers, the name kept out of the subject and picture, and the store writes the words with the exchange appended to the card's conversation. Refused for an official or dropped card, and when the card changed while the Director was writing, so the artist's own edit stands. A planning write recorded as a casting-design room pass: it queues no ComfyUI prompt, claims no GPU slot and writes no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/from-library/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "A library record on the board, official from the start (2026-09-06): a character or a place the artist already made becomes an official casting card with no proof to draw, the record's own name and description and its id as the card's officialId, through one store write (addStoryboardCastingCardFromLibrary) that appends a kept card and drops a proposed card of the same name; the same record twice is refused with 409, an unknown record with 404. Reads the library (getCharacter, getLocation) and writes the board's planning record only: no library record is created or changed, it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt. Built because the casting room could make a person official only by creating a record from a proof, and the proposal drops a name the library holds, so a remade piece had no way to cast the people already built."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/casting/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The casting room (#130): the Director proposes the people the piece names and the places it needs, under the locked look, on the local brain, and the store writes them onto the board as cards, replacing the proposed set and keeping every card already made official. A planning write: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt; proofs and official records are separate acts on the artist's word."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/concepts/[conceptId]/preview/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "The concept lane (#118): one receipted z-image Run drawing a world concept from its own four blocks onto the board, keyed on the board's concept and never on a style-library entry. The same admission shape as the panel sketch lane: a pinned z-image-turbo package compiled and receipt-prepared, the concept claimed on the board under the Run's id against its source SHA (the four blocks, the seed and the 1344x768 raster), the durable job activated, the worker woken. Takes no settings. Only the durable worker submits to ComfyUI and settles the Run through the storyboard-concept resource adapter."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/concepts/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The Director designs three worlds from the artist's words, for this piece, on the LOCAL brain (#118): three calls, three angles, each in the four blocks the image lane composes (Tags, Target, Design, Style) with the reasoning shown, written onto the board as the current set of concepts, replacing the last. Planning records only: no job, no receipt, nothing queued, and never a style-library entry (the owner: that is not the place for this operation). Refused while a concept is being drawn, so the worker never settles onto a concept that was replaced. Drawing one is a separate, explicit act on the concept lane."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/directions/choose/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The artist chooses a direction (#167): the chosen option's world becomes the board's look contract and its logline, frames, arc and palette become the treatment card, written together under the store lock with the choice recorded. Refused against a set replaced since it was read and while a panel sketches, exactly as every look change is. It queues no ComfyUI prompt, claims no GPU slot and writes no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/directions/frames/redraw/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "One key frame of one direction, ready to draw again (2026-09-15): a fresh seed, the engine named or the machine default (klein refused off the DGX Spark), and new words written onto the option and, when it is the chosen direction, onto the treatment card, with the frame concept recomposed from them. It queues nothing: the frame is then drawn by the existing concept lane admission, one receipted Run, from a button. Refused while that frame has a Run in flight."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/directions/frames/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "An option's four key frames as concepts on the board (#167), created once with role direction, their four blocks taken from the option's own words. It queues nothing: each frame is then drawn by the existing concept lane admission, one receipted Run per frame, from a button."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/directions/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Direction A / B / C (#167): writes three whole directions from the Project Bible on the local brain (one call for three structures, then one per option) and saves them onto the board as a set, replacing the last; refused until every section of the manifest is read. A planning write: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt; the calls are recorded as a directions room pass."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/dp-pass/apply/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The artist's accept of the DP pass (#156): writes only the DP changes sent, each as panelId, the motion, camera and subject arrows the DP read, and the new values. No brain call. The body is validated strictly (400 on a malformed shape or a field the DP may not change). Each change is judged under the store lock by updateStoryboardPanel's precondition against the panel as stored: a panel edited since the read is refused as stale, and a value the DP's own parse would refuse (unknown camera move, motion outside the word window or over the panel ceiling, a camera word, arrows the sheet cannot draw) is refused too; refusals are reported per panel and write nothing to that panel. No maintenance wrapper, as on the panel PATCH route: the store's scoped check refuses only a panel whose own sketch Run owns it. A planning write: it queues no ComfyUI prompt, claims no GPU slot and writes no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/dp-pass/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The DP pass (2026-09-02): the director of photography reads every scene of the board on the local brain and proposes a stronger motion line, a camera that does not repeat, or the red subject arrows, panel by panel. Picture words are never touched. Body { \"mode\": \"preview\" } (#156) runs the brain and writes nothing: it returns each change beside the panel's values as read, for the artist to accept per panel through dp-pass/apply. {} or no body is the pass as it always ran, writing every verified change through the same judged accept (updateStoryboardPanel with a stale-and-rules precondition under the store lock, so a panel mid-render or edited while the brain read is refused by name). A planning write: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt. The second writers' room role (#128) under the script."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/generate/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Writes a board's panels from a concept, using the LOCAL CPU brain on :8090. Planning records only: beats, sketch prompts, camera moves and holds. It queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt -- sketching those panels is a separate, explicit act on its own lane. Scenes are fanned out concurrently at the brain's four-slot width, and a scene that comes back unparseable is skipped with a note rather than failing the board. Every model-authored value is normalised against the board's own vocabulary before it is stored, and each coercion is reported. Refuses a board that already has panels rather than appending a second set."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/panels/[panelId]/render/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Admits one exact, receipted z-image Run to render a storyboard panel sketch, on the same pinned z-image-turbo package the item lane uses. Sovereign: a fixed Recipe id and version, a pinned package revision, five declared bindings, and a source SHA the store's CAS re-derives from the panel before the Run may own it. The request accepts NO settings -- prompt, seed and raster all come from the panel, because all three are inside that SHA. Project-scoped with no shot and no stage; the ledger trigger aborts any other shape."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/panels/[panelId]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Storyboard sketch board: a planning record on the project. Creates, renames, adds, edits, reorders and deletes PANELS, which carry a beat, a sketch prompt, a camera move and arrows. No heavy generation authority whatsoever -- panel art is a separate route on its own lane, and nothing here queues a prompt, claims a GPU slot or writes a receipt. The board is invisible to every hashed source snapshot, proven by tests/storyboard-board-sha-invariance.test.mjs."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/panels/[panelId]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Storyboard sketch board: a planning record on the project. Creates, renames, adds, edits, reorders and deletes PANELS, which carry a beat, a sketch prompt, a camera move and arrows. No heavy generation authority whatsoever -- panel art is a separate route on its own lane, and nothing here queues a prompt, claims a GPU slot or writes a receipt. The board is invisible to every hashed source snapshot, proven by tests/storyboard-board-sha-invariance.test.mjs."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/panels/reorder/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Storyboard sketch board: a planning record on the project. Creates, renames, adds, edits, reorders and deletes PANELS, which carry a beat, a sketch prompt, a camera move and arrows. No heavy generation authority whatsoever -- panel art is a separate route on its own lane, and nothing here queues a prompt, claims a GPU slot or writes a receipt. The board is invisible to every hashed source snapshot, proven by tests/storyboard-board-sha-invariance.test.mjs."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/panels/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Storyboard sketch board: a planning record on the project. Creates, renames, adds, edits, reorders and deletes PANELS, which carry a beat, a sketch prompt, a camera move and arrows. No heavy generation authority whatsoever -- panel art is a separate route on its own lane, and nothing here queues a prompt, claims a GPU slot or writes a receipt. The board is invisible to every hashed source snapshot, proven by tests/storyboard-board-sha-invariance.test.mjs."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/refresh-shots/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The built shots follow their panels again (2026-09-02): the SAME planStoryboardShots the build runs, written through the same updateShot, only the fields that differ -- prompt, motion prompt, duration, cast -- and never the seed, a keyframe or a clip. A planning write: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt. Each shot's write goes through withShotSourceMutationMaintenance, the scoped active-render check the edit route takes, so a shot mid-render is refused by name. Exists because nothing re-synced a Shot from its panel after the build: a look locked afterwards, or a panel's camera changed, reached no shot."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/revise-hues/apply/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The artist's accept of the hue revision (#156): writes only the rewrites sent, each as panelId, the picture words the reviser read and the rewrite shown. No brain call. The body is validated strictly (400 on a malformed shape). Each rewrite is judged under the store lock by updateStoryboardPanel's precondition: words edited since the read are refused as stale, and the rewrite must still pass parseHueRevision against the stored panel (no hue, no camera word, not gutted, not unchanged, exactly as shown); refusals are reported per panel and write nothing to that panel. No maintenance wrapper, as on the panel PATCH route. A planning write: it queues no ComfyUI prompt, claims no GPU slot and writes no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/revise-hues/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The hue revision (2026-09-04, #128 step 4, the reviser's first job): on a monochrome board, every panel whose picture words name a hue is sent to the local brain one at a time with the hues named, and the answer is verified by the same finder that raised the note (storyboardHueWordsIn, plus the camera-word finder and a length floor); one retake per miss, never the piece; a colour board is left alone because there the hue renders. Body { \"mode\": \"preview\" } (#156) runs the brain and writes nothing: each verified rewrite comes back beside the words it would replace, for the artist to accept per panel through revise-hues/apply. {} or no body is the pass as it always ran, writing every verified rewrite through the same judged accept (updateStoryboardPanel, the panel editor's scoped write, with a stale-and-verification precondition under the store lock, so a panel mid-sketch or edited meanwhile is refused by name and the sketch's source SHA moves only with written words). A planning write: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/revise-negations/apply/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Writes the negation rewrites the artist accepted, and only those. Body { changes: [{ panelId, field, before, after }] }, each exactly as the preview showed it, with field restricted to sketchPrompt or motion so no other panel field is writable through this path. No brain call. Every rewrite is judged against the panel as stored under the store lock, re-running the reviser's own verification rather than trusting the client: a field edited since the reviser read it, a rewrite that still negates, a gutted field or a smuggled camera word is reported in refused and writes nothing. It writes through updateStoryboardPanel, the panel editor's scoped write, so a panel mid-sketch is refused by name and the sketch's source SHA moves only with written words. A planning write: no ComfyUI prompt, no GPU slot, no lock, no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/revise-negations/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The negation retake (2026-09-21, MEASURED_REFERENCE 8bb), sibling of the hue revision and built for the identical failure: the brief forbids the fault and a 4B writer commits it anyway. Every panel field that says what is NOT there is sent to the local brain one at a time with the negations named, and the answer is verified by the same finder that raised the note (storyboardNegationWordsIn, plus the camera-word finder and a length floor); one retake per miss, never the piece. Both bound fields are covered because they reach different lanes: sketchPrompt composes into the keyframe prompt, and motion goes to the clip lane running at cfg 1, where the negative channel was proven dead by render and a negation is therefore read as the thing itself. PREVIEW ONLY AND DELIBERATELY SO: this route runs the brain and WRITES NOTHING; each verified rewrite comes back beside the words it would replace, for the artist to accept per field through revise-negations/apply. It carries no write mode at all, because the 2026-09-21 audit found the hue pass's equivalent mode has no UI caller and found a server lane composing measured-harmful reference lines and accepting them in the same call; adding another unattended writer to fix a prompting problem would repeat the defect this pass exists to clean up. A planning pass: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Storyboard sketch board: a planning record on the project. Creates, renames, adds, edits, reorders and deletes PANELS, which carry a beat, a sketch prompt, a camera move and arrows. No heavy generation authority whatsoever -- panel art is a separate route on its own lane, and nothing here queues a prompt, claims a GPU slot or writes a receipt. The board is invisible to every hashed source snapshot, proven by tests/storyboard-board-sha-invariance.test.mjs."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Storyboard sketch board: a planning record on the project. Creates, renames, adds, edits, reorders and deletes PANELS, which carry a beat, a sketch prompt, a camera move and arrows. No heavy generation authority whatsoever -- panel art is a separate route on its own lane, and nothing here queues a prompt, claims a GPU slot or writes a receipt. The board is invisible to every hashed source snapshot, proven by tests/storyboard-board-sha-invariance.test.mjs."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/sketch-anchor/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Clears the board's sketch anchor (setStoryboardSketchAnchor null), refused with 409 while a panel is sketching; the reference engine then refuses to draw until another sheet panel is uploaded. The file stays in the input tree. No prompt, no GPU, no lock, no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/sketch-anchor/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The sketch anchor (2026-09-04): one panel of the artist's own reference sheet, the style authority the reference sketch engine draws from as Image 1. The route reads the image's dimensions with sharp, hashes the bytes, writes them once into ComfyUI's input tree under storyboard-anchors/ named by their hash, and records the anchor on the board (setStoryboardSketchAnchor), refused with 409 while a panel is sketching because the hash is inside every reference sketch's source token. It queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/style-adopted/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Explicit advisory, drafting, validation, or diagnostic command that cannot mutate generation settings or admit heavy work."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/style-candidates/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Asks the LOCAL brain for three storyboard style-contract candidates from a concept, and WRITES NOTHING -- no project record, no board field, no job, no receipt. The producer adopts one through the board's own PATCH, which is where the hashed surface actually moves, so this route can be re-rolled freely without touching a digest. It queues no ComfyUI prompt, claims no GPU slot and takes no lock: the brain is a CPU llama-server on :8090. Each candidate is parsed through the same parseStoryboardStyleContract the store and the composer use, so what a producer previews is byte-for-byte what saving would store."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/style-picks/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Answers which of the artist's own library styles suit a piece, or the words they typed (#118): reads the style library, matches the words against tags first and asks the LOCAL brain only when no tag answers, and WRITES NOTHING -- no project record, no board field, no job, no receipt. Locking a card goes through the board's own PATCH and the style-adopted record, which is where the look actually moves. It queues no ComfyUI prompt, claims no GPU slot and takes no lock."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-board/treatment-card/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The treatment read back as a card (2026-09-02): the Director composes a logline, four key frames, the emotional arc by movement and the palette with roles on the local brain, and the store writes it onto the board as the current card, replacing the last. A planning write: it queues no ComfyUI prompt, claims no GPU slot, takes no lock and writes no receipt; the board's outline and panel writers read the card afterwards. Exists because the writers were handed the treatment whole and converged on its one strongest image; the owner held up the reference product's card as the level of detail expected."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard-draft/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/storyboard/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/projects/[projectId]/timeline-edit/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Explicit previewed contiguous-cut conversion with exact ordered-take CAS and verified media; preserves generation timing. No generation admission."
+    },
+    {
+      "route": "app/api/projects/[projectId]/timeline-edit/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Manually entered beat grid tied to the exact attached song; stores tempo and offset only. No generation admission."
+    },
+    {
+      "route": "app/api/projects/[projectId]/validation-suite/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Atomically creates Blueprint-bound project, scene, Shot, and Canvas binding configuration without queueing any heavy generation."
+    },
+    {
+      "route": "app/api/projects/[projectId]/voiceover/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Detaches the project voiceover and removes the project's own copy of the file (only a file under the songs root the lane wrote). The same handler as the song's DELETE, from project-audio-route.ts, on the second slot. Planning record only: no generation authority, no GPU slot, no receipt."
+    },
+    {
+      "route": "app/api/projects/[projectId]/voiceover/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "The project voiceover (2026-09-02): the brief's stage 7 in the form the owner's LTX-only rule allows -- an uploaded narration, never a TTS model. The same handler as the song's POST, from project-audio-route.ts, on the second slot: a multipart upload or a radio-shelf name, copied under songs/<projectId>/ and MEASURED by ffmpeg before anything is stored. At export it is mixed OVER the bed with the bed ducked under it by sidechain. CPU-only media handling: no ComfyUI prompt, no GPU slot, no lock, no receipt; in no hashed snapshot."
+    },
+    {
+      "route": "app/api/projects/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/queue/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/riemann/computations/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): admits one zeta-zero computation (kind zeta-zeros, count 1..10000; no hypothesis) with a required Idempotency-Key, in one transaction with its job on the existing cockpit_jobs worker (execution class cpu, refused by name on any host profile but dgx-spark, shared heavy-work lane and resource guardian, one active Run per identical computation). The fixed zeta provider runs in its own scope; its report is verified before it is published. No ComfyUI graph, Generation Receipt or project is involved."
+    },
+    {
+      "route": "app/api/riemann/datasets/[id]/revisions/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): freezes one immutable benchmark dataset revision over already-published Riemann artifacts after re-hashing each against its record, with an expected-parent compare-and-set and optional Idempotency-Key replay. Copies no bytes and admits no job; no Cockpit project, generation setting or ComfyUI graph is touched."
+    },
+    {
+      "route": "app/api/riemann/datasets/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): creates one append-only benchmark dataset record (label and purpose only) with optional Idempotency-Key replay. Copies no bytes, admits no job and touches no generation state."
+    },
+    {
+      "route": "app/api/riemann/decisions/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): records one OPERATOR profile decision (admit_profile or retire_profile) for the installed export profile adaptive-pcm/v1, append-only and linear per profile (stale expectedCurrentDecisionId is 409), with a required Idempotency-Key. An admission is refused unless its cited H-CMP-2 qualification run's report verifies now and its frozen rule says supported; a request carrying browser headers is refused 403 operator_only. It changes no default, widens no codec allowlist, admits no job and touches no generation state."
+    },
+    {
+      "route": "app/api/riemann/experiments/[id]/runs/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): admits one frozen experiment revision as a benchmark Run with a required Idempotency-Key, in one transaction with its job on the existing cockpit_jobs worker (execution class cpu, refused by name on any host profile but dgx-spark, under the shared heavy-work lane and resource guardian, one active Run per experiment). A dataset-arms revision re-hashes every in-scope artifact first; a frozen-protocol revision runs its fixed arithmetic or spectral provider and records a qualification run's held-out access on the protocol's ledger before the provider starts. No ComfyUI graph, Generation Receipt or project is involved."
+    },
+    {
+      "route": "app/api/riemann/experiments/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): freezes one experiment revision by its configuration SHA-256: a dataset-arms lane (H-CMP-1: dataset revision, arms, repetitions, seed, purpose, budget profile) or a frozen-protocol lane (H-ARITH-1, H-PRIM-1, H-SPEC-1: purpose, seed and budget profile only; the protocol is the research module's frozen record); development can never read held-out data. A record only: it admits no job (running it is a separate POST)."
+    },
+    {
+      "route": "app/api/riemann/fixtures/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): generates one deterministic control fixture with a registered generator, bounded by that generator's maxBytes, streams it into Riemann's private storage and publishes it as an immutable opaque-source artifact with recorded provenance; Idempotency-Key required. Admits no job and touches no generation state."
+    },
+    {
+      "route": "app/api/riemann/inputs/resolve/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): resolves one FINALIZED Forensics export, named by its export ID and recorded archive SHA-256 (never a path), into an immutable Riemann input reference with a required Idempotency-Key. The bytes are verified through the Forensics owner's own read (getForensicExport/readExportBundle) and nothing is copied; the only writes are one append-only reference row, its provenance and the request key. The Forensics archive, record, receipts and audit are only read. Admits no job and touches no generation state."
+    },
+    {
+      "route": "app/api/riemann/recipients/[id]/retire/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): retires one registered PUBLIC age recipient at its expected revision (stale is 409); the record stays so historical receipts still resolve it. Write-once identity columns are enforced by trigger; no key material, job or generation state is touched."
+    },
+    {
+      "route": "app/api/riemann/recipients/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): registers one PUBLIC native X25519 age recipient for encrypted exports with a required Idempotency-Key; secret, SSH, plugin and passphrase keys are refused and never echoed. There is no private-identity endpoint; admits no job and touches no generation state."
+    },
+    {
+      "route": "app/api/riemann/runs/[id]/cancel/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): requests cancellation of one Riemann Run through the existing durable job owner: a queued Run settles cancelled without launching; an active one settles only after the provider's termination is confirmed. Admits nothing and deletes nothing."
+    },
+    {
+      "route": "app/api/riemann/runs/[id]/cleanup/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): explicit operator cleanup of ONE SETTLED Riemann Run's own attempt directory: removes only its retained partial output and staging names (refuses 409 RUN_ACTIVE while the run or its job is unsettled; keeps symlinks, extra hard links and files that change while read) and returns every removed path with size and SHA-256, recorded append-only. Never an artifact, an original or anything outside that directory; nothing runs on a timer."
+    },
+    {
+      "route": "app/api/riemann/runs/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): admits one closed-operation Riemann Run (pack, verify, restore or proof-check over a published artifact named by its SHA-256; a pack with an envelope is an encrypted export to registered recipients) with a required Idempotency-Key; the server freezes the spec and providers, and creates the Run, attempt and job on the existing cockpit_jobs worker (execution class cpu, refused by name on any host profile but dgx-spark, shared heavy-work lane and resource guardian) in one transaction. No ComfyUI graph, Generation Receipt or project is involved."
+    },
+    {
+      "route": "app/api/riemann/uploads/[id]/bytes/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): streams one reserved upload's raw application/octet-stream body into Riemann's private inputs; listed in UNPROXIED_BODY_ROUTES and calls refuseBrowserRequest before the body is touched. Exactly the declared length, hashed while streaming, published as an immutable artifact only after the size and digest checks; never appends or replaces. Admits no job."
+    },
+    {
+      "route": "app/api/riemann/uploads/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Riemann Lab (R&D workspace, ZB_RIEMANN_ENABLED, default on; local single-operator loopback behind proxy.ts's browser-origin rule): reserves one bounded upload (declared bytes under its purpose's limit, capacity-limited, an optional display label that is never a path) with a required Idempotency-Key. Reserves no artifact and admits no job; the bytes follow on the PUT route."
+    },
+    {
+      "route": "app/api/signal/[trackId]/direct/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/signal/[trackId]/import-midi/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/signal/[trackId]/render/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/signal/[trackId]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/signal/[trackId]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/signal/[trackId]/stems/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/signal/[trackId]/variations/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/signal/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/studio/setup-proposal/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Reads a producer's sentence and returns a filled-in creation draft for them to confirm. Writes nothing: the file imports no store and calls no create, and the only thing that creates a project is the producer pressing Create the piece, which posts the same draft to /api/projects. Every proposed value is clamped to what the product offers before it reaches the form."
+    },
+    {
+      "route": "app/api/styles/[id]/demo/route.ts",
+      "verb": "DELETE",
+      "disposition": "operational-cleanup",
+      "rationale": "Drops a style's demo clip so a style whose video is of the wrong thing can lose it without losing the style. Queues nothing and deletes no bytes; the mp4 stays on disk, because a clip costs minutes to re-earn."
+    },
+    {
+      "route": "app/api/styles/[id]/demo/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/styles/[id]/demo/route.ts",
+      "verb": "PUT",
+      "disposition": "planning-inventory",
+      "rationale": "Planning, inventory, or library bookkeeping that stores producer intent without admitting generation work."
+    },
+    {
+      "route": "app/api/styles/[id]/preview/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Guarded sovereign Workflow Package admission or its explicit receipt-bound Candidate, Human Review, approval, and adoption lifecycle."
+    },
+    {
+      "route": "app/api/styles/[id]/previews/[runId]/route.ts",
+      "verb": "DELETE",
+      "disposition": "operational-cleanup",
+      "rationale": "Forgets ONE remembered render from a style. Queues nothing, touches no GPU and deletes no bytes -- the file stays in ComfyUI's output. Refuses the render the library shows, with the remedy named, because choosing what a style looks like is a decision rather than a side effect of a delete."
+    },
+    {
+      "route": "app/api/styles/[id]/proof/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/styles/[id]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/styles/[id]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/styles/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/system/comfy/node-packs/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/system/host-logs/journal/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Visualize v2: imports the Spark's kernel OOM-kill lines and the ComfyUI unit's start, stop, exit and resource lines from a journalctl text the owner sends into host_journal_events; every other line is dropped unread. Idempotent by the text's sha256 and each line's stamp, kind and words. A CPU write of machine records only: no GPU job, no Run, no project, never exported."
+    },
+    {
+      "route": "app/api/system/host-logs/memwatch/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Visualize v2: imports one hand-run memwatch log the owner sends (MemAvailable, SwapFree and ComfyUI's RSS and VmSwap every 2 s) into host_memwatch_samples, dated from the file's mtime and converted from the named zone to UTC; a DST-ambiguous line is refused. Idempotent by the text's sha256 and each sample's time. A CPU write of machine records only: no GPU job, no Run, no project, never exported."
+    },
+    {
+      "route": "app/api/system/service/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Active cancellation, stop, cleanup, recovery, or fixed local-service operation that cannot admit new generation."
+    },
+    {
+      "route": "app/api/system/telemetry-dead-letters/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Mark as history (AI Director Glass Box): records that a recovered telemetry dead letter, at the exact count and last failure the producer read, is history, in cockpit_kv 'telemetry_dead_letters_acknowledged' with an append-only history. The counter is never changed; the Director leaves the site out only while its count and last failure stay those, so a new failure reopens it. Refused (409, nothing written) for an unknown site, a stale count or last failure, or a site no telemetry has written past. A CPU write of one kv row: no GPU job, no Run, no generation setting."
+    },
+    {
+      "route": "app/api/training/runs/[runId]/extend/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Explicit training continuation: creates one immutable child Run from a completed parent final checkpoint and matching retained optimizer. Existing GPU worker, heavy slot and external-trainer guardian own launch; strict in-process restoration refuses reset before any update. Parent data and history remain unchanged; DGX only."
+    },
+    {
+      "route": "app/api/training/runs/[runId]/resume/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Subject training resume (issue #181), the artist's labelled Resume on a stopped or failed Training Run: queues one new `training` attempt on the one GPU ledger for the same frozen dataset, recipe and run folder (the one path that trains in a folder that is not empty). Not a Workflow Package: the GPU worker claims it like a render, holds the heavy slot, runs the guardian's external-trainer row and refuses rather than falling back. DGX Spark only; refused while another training Run is on the ledger."
+    },
+    {
+      "route": "app/api/training/runs/[runId]/stop/route.ts",
+      "verb": "POST",
+      "disposition": "operational-cleanup",
+      "rationale": "Subject training stop (issue #181): asks the live attempt to stop at its next checkpoint (the work is kept) or now; a queued attempt is stopped at once. Admits nothing."
+    },
+    {
+      "route": "app/api/training/runs/route.ts",
+      "verb": "POST",
+      "disposition": "active-package",
+      "rationale": "Subject training start (issue #181), only on the Training tab's labelled Start with action \"start\": freezes a Training Set's snapshot and digest and a versioned recipe into a Training Run and queues one `training` attempt on the one GPU ledger. Not a Workflow Package: the GPU worker claims it like a render, holds the heavy slot, runs the guardian's external-trainer row (planner released, ComfyUI restarted empty, the pool checked against G0) and refuses rather than falling back. DGX Spark only; a train caption without the trigger is refused; no auto-training reaches it."
+    },
+    {
+      "route": "app/api/training/sets/[setId]/audit/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Explicit Training Set inspection (#185): checks the source owner's hashes, then makes the exact trainer view of each still on the CPU through execCockpitPython with niceness and a timeout. Saves immutable report and trainer-size pictures beside the database, never in a Run folder. Measures no faces (the face instrument was removed with InsightFace on 2026-12-06), makes no downloads, queues no GPU work, changes no set or caption, and never refuses Start based on its findings."
+    },
+    {
+      "route": "app/api/training/sets/[setId]/caption-suggestion/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "Training Set caption writer (2026-11-12): reads the picture an item would hold (a take's frame decoded in memory, a clip's four frames side by side, a picture take, or the subject's Canvas picture by its shown SHA-256) and asks the CPU vision model (:8091) for a caption. A suggestion for the artist's caption box only: stores no item, Lab input, Run or record, and admits no GPU work; Add is still the only write."
+    },
+    {
+      "route": "app/api/training/sets/[setId]/items/[itemId]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Training Set item edit (issue #181): the artist's caption, role and dropped reason for one item, and (Training Studio B10) its why and coverage tags, which are in neither the dataset digest nor a caption; the bound bytes and lineage never change and a train caption without the set's trigger is refused. Admits no heavy work."
+    },
+    {
+      "route": "app/api/training/sets/[setId]/items/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Training Set item (issue #181): binds a Lab take's clip or picture by the SHA-256 its receipt records, or decodes one frame of the take on the CPU through the Lab's own Use-this-frame path into the Lab input store, with the artist's caption and role. Admits no heavy work."
+    },
+    {
+      "route": "app/api/training/sets/[setId]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Training Set Brief (Training Studio B9, issue #181): the artist's judging words (stored exactly as sent; nothing adds the trigger), two fixed seeds, the look-target takes and the before reel, replaced whole; every pinned take must be a finished Lab Run. Not part of the dataset digest. A CPU write of one row; admits no heavy work and starts nothing."
+    },
+    {
+      "route": "app/api/training/sets/[setId]/trigger/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Change trigger (2026-11-15): swaps a set's trigger, as a word of its own and exactly as typed, in every caption and the brief's judging words; never adds it to a caption that did not carry it. \"rename\" changes the set in place and is refused (409) once a training run used it, since that run's adapters answer to the old word; \"copy\" writes a new set with the same pictures, roles, reasons, whys, tags and lineage and leaves the original byte for byte. CPU writes of set rows only; admits no heavy work and starts nothing."
+    },
+    {
+      "route": "app/api/training/sets/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Training Set (issue #181): a new, empty set for one library character with the trigger exactly as the artist typed it. Admits no heavy work."
+    },
+    {
+      "route": "app/api/voices/[id]/route.ts",
+      "verb": "DELETE",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/voices/[id]/route.ts",
+      "verb": "PATCH",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/voices/design/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/voices/engineer/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/voices/export-suno/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/voices/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "Active planning, inventory, upload, binding, export, CPU-media, or isolated optional-subsystem command with no undeclared heavy-generation authority."
+    },
+    {
+      "route": "app/api/word-check/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "R&D Lab Word check: runs the existing measured word checks (planning prose, board word rules, shot-list and continuity word rules, prompt advisories) on the posted words and returns where each flagged word stands, with its code, reason and measured reference. A read computed from the body: nothing is stored, queued, rendered or sent to a model."
+    },
+    {
+      "route": "app/api/word-check/tokens/route.ts",
+      "verb": "POST",
+      "disposition": "read-diagnostic",
+      "rationale": "R&D Lab Word check's tokenizer view (#276 part 1): splits the posted words into the pieces of the real tokenizer of their kind's encoder (LTX's Gemma tokenizer read from the text-encoder file's tokenizer_json, or ComfyUI's own klein Qwen2Tokenizer) through the neutral CPU interpreter owner with the GPU hidden and the hub offline. One read at a time, killed at 30 s, kept only in memory. Nothing is stored on disk, queued, rendered or sent to a model, and no weights are read. A POST only because the words can be long."
+    },
+    {
+      "route": "app/api/word-test/[ladderId]/route.ts",
+      "verb": "POST",
+      "disposition": "planning-inventory",
+      "rationale": "R&D Lab Word test reading: for each finished cell Run of a Word test ladder not yet read, one CPU call to the app's picture reader through the Lab's gated vision call (recorded in lab_text_runs) (face_census.py was removed with InsightFace on 2026-12-06), stored as Lab evidence in lab_word_readings. Admits no Run, binds nothing, touches neither the worker nor the queue; the cells were rendered by the ladder's own guarded runner."
+    },
+    {
+      "route": "app/api/workflows/[id]/publication/route.ts",
+      "verb": "POST",
+      "disposition": "bounded-publication",
+      "rationale": "Exact-byte, revision-pinned local publication command with drift and no-overwrite checks; it grants no Cockpit workflow editing authority."
+    }
+  ]
+}

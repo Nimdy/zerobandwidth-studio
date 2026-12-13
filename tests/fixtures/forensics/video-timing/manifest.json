@@ -1,0 +1,1273 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "gray",
+        "-video_size",
+        "64x48",
+        "-framerate",
+        "25",
+        "-i",
+        "$FIXTURES/construction/unique-gray.raw",
+        "-an",
+        "-sn",
+        "-dn",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "ffv1",
+        "-level",
+        "3",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-fflags",
+        "+bitexact",
+        "-flags:v",
+        "+bitexact",
+        "$FIXTURES/cfr.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "gray",
+        "-video_size",
+        "64x48",
+        "-framerate",
+        "25",
+        "-i",
+        "$FIXTURES/construction/static-gray.raw",
+        "-an",
+        "-sn",
+        "-dn",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "ffv1",
+        "-level",
+        "3",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-fflags",
+        "+bitexact",
+        "-flags:v",
+        "+bitexact",
+        "$FIXTURES/static.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/cfr.mkv",
+        "-vf",
+        "settb=1/25,setpts=if(eq(N\\,0)\\,0\\,if(eq(N\\,1)\\,1\\,if(eq(N\\,2)\\,3\\,if(eq(N\\,3)\\,4\\,if(eq(N\\,4)\\,6\\,if(eq(N\\,5)\\,7\\,if(eq(N\\,6)\\,9\\,10)))))))",
+        "-enc_time_base",
+        "1:25",
+        "-an",
+        "-sn",
+        "-dn",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "ffv1",
+        "-level",
+        "3",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-fflags",
+        "+bitexact",
+        "-flags:v",
+        "+bitexact",
+        "$FIXTURES/vfr.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/cfr.mkv",
+        "-vf",
+        "settb=1/25,setpts=if(eq(N\\,0)\\,0\\,if(eq(N\\,1)\\,1\\,if(eq(N\\,2)\\,2\\,if(eq(N\\,3)\\,3\\,if(eq(N\\,4)\\,7\\,if(eq(N\\,5)\\,8\\,if(eq(N\\,6)\\,9\\,10)))))))",
+        "-enc_time_base",
+        "1:25",
+        "-an",
+        "-sn",
+        "-dn",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "ffv1",
+        "-level",
+        "3",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-fflags",
+        "+bitexact",
+        "-flags:v",
+        "+bitexact",
+        "$FIXTURES/gap.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/cfr.mkv",
+        "-vf",
+        "shuffleframes=0 1 1 2 3 3 4 5,setpts=N/(25*TB)",
+        "-enc_time_base",
+        "1:25",
+        "-an",
+        "-sn",
+        "-dn",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "ffv1",
+        "-level",
+        "3",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-fflags",
+        "+bitexact",
+        "-flags:v",
+        "+bitexact",
+        "$FIXTURES/repeated.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/cfr.mkv",
+        "-an",
+        "-sn",
+        "-dn",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "libx264",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "18",
+        "-bf",
+        "2",
+        "-g",
+        "24",
+        "-x264-params",
+        "threads=1:scenecut=0:b-adapt=0:keyint=24:min-keyint=24",
+        "-fflags",
+        "+bitexact",
+        "-flags:v",
+        "+bitexact",
+        "$FIXTURES/b-frames.mp4"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/b-frames.mp4",
+        "-map",
+        "0:v:0",
+        "-c:v",
+        "copy",
+        "-bsf:v",
+        "h264_mp4toannexb",
+        "-f",
+        "h264",
+        "$FIXTURES/no-pts.h264"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "$PINNED_FFPROBE",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "frame=stream_index,pts,best_effort_timestamp,pict_type,width,height,pix_fmt:stream=index,time_base,codec_name,pix_fmt",
+        "-of",
+        "json",
+        "$FIXTURES/cfr.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "7192143616f9e84c2b7b4b0eabe881065531303cee275cfedcb744b17834213e"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/cfr.mkv",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "5ae3fec10c43fde80ec9d47dd0ef3b1466209946051646a69f50291315b8cb9e"
+    },
+    {
+      "argv": [
+        "$PINNED_FFPROBE",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "frame=stream_index,pts,best_effort_timestamp,pict_type,width,height,pix_fmt:stream=index,time_base,codec_name,pix_fmt",
+        "-of",
+        "json",
+        "$FIXTURES/vfr.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "dcfa74298d4b3855a2af894583b442f66eb55cf7b27db869d4ec61658b2ed1be"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/vfr.mkv",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "5ae3fec10c43fde80ec9d47dd0ef3b1466209946051646a69f50291315b8cb9e"
+    },
+    {
+      "argv": [
+        "$PINNED_FFPROBE",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "frame=stream_index,pts,best_effort_timestamp,pict_type,width,height,pix_fmt:stream=index,time_base,codec_name,pix_fmt",
+        "-of",
+        "json",
+        "$FIXTURES/repeated.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "7192143616f9e84c2b7b4b0eabe881065531303cee275cfedcb744b17834213e"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/repeated.mkv",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "ae5acc159c419c8c132ff750cc8c3353098cfd6391cac0e9a632f453331540d3"
+    },
+    {
+      "argv": [
+        "$PINNED_FFPROBE",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "frame=stream_index,pts,best_effort_timestamp,pict_type,width,height,pix_fmt:stream=index,time_base,codec_name,pix_fmt",
+        "-of",
+        "json",
+        "$FIXTURES/static.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "7192143616f9e84c2b7b4b0eabe881065531303cee275cfedcb744b17834213e"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/static.mkv",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "886f72db09bc1be4883755b6ddbb615c8d60646c4b894a728bdc580d378aaaa5"
+    },
+    {
+      "argv": [
+        "$PINNED_FFPROBE",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "frame=stream_index,pts,best_effort_timestamp,pict_type,width,height,pix_fmt:stream=index,time_base,codec_name,pix_fmt",
+        "-of",
+        "json",
+        "$FIXTURES/gap.mkv"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "a45cbe9440af1734eb3f0d3ea049337019cd7cf3a3ab9f5cf7a32c71b1dec1b6"
+    },
+    {
+      "argv": [
+        "$PINNED_FFMPEG",
+        "-nostdin",
+        "-hide_banner",
+        "-y",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-filter_threads",
+        "1",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "$FIXTURES/gap.mkv",
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "8",
+        "-fps_mode",
+        "passthrough",
+        "-c:v",
+        "rawvideo",
+        "-threads:v",
+        "1",
+        "-pix_fmt",
+        "+gray",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "5ae3fec10c43fde80ec9d47dd0ef3b1466209946051646a69f50291315b8cb9e"
+    },
+    {
+      "argv": [
+        "$PINNED_FFPROBE",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "frame=stream_index,pts,best_effort_timestamp,pict_type,width,height,pix_fmt:stream=index,time_base,codec_name,pix_fmt",
+        "-of",
+        "json",
+        "$FIXTURES/b-frames.mp4"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "df94ff5d4a13e0b4510b65669cbadd51b188bdd7383925fae41aa61822adb719"
+    },
+    {
+      "argv": [
+        "$PINNED_FFPROBE",
+        "-v",
+        "error",
+        "-threads",
+        "1",
+        "-select_streams",
+        "v:0",
+        "-show_frames",
+        "-show_streams",
+        "-show_entries",
+        "frame=stream_index,pts,best_effort_timestamp,pict_type,width,height,pix_fmt:stream=index,time_base,codec_name,pix_fmt",
+        "-of",
+        "json",
+        "$FIXTURES/no-pts.h264"
+      ],
+      "returnCode": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "fc0cb0a6af6a4581e0009c2a5b1e9150a643eb22dc63d2ac863297546f1c6553"
+    }
+  ],
+  "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+  "declaredBeforeEncoding": true,
+  "fixtures": [
+    {
+      "basename": "cfr.mkv",
+      "byteLength": 1993,
+      "sha256": "44c333c51f29339b5c5264ad2267e7478aed2d4215a773d40cfeee02d1b61703"
+    },
+    {
+      "basename": "vfr.mkv",
+      "byteLength": 1993,
+      "sha256": "daab162e80714e5362e86cbf3dfe4d16dacfb352d87d41e989d15fef295c55e3"
+    },
+    {
+      "basename": "repeated.mkv",
+      "byteLength": 1991,
+      "sha256": "172e0b5a4fc31c99679ee2687a0e69e74ca400cbcd53f6fb49a70254cca9bb96"
+    },
+    {
+      "basename": "static.mkv",
+      "byteLength": 1971,
+      "sha256": "1f7081ec08f5924199e947995dce3340a6739a5dcb8b7c44cd3f3daac3585699"
+    },
+    {
+      "basename": "gap.mkv",
+      "byteLength": 1993,
+      "sha256": "10d5cd0b651bf3edd86943412bf347bce8af54b9e1c243f062e25553370983dd"
+    },
+    {
+      "basename": "b-frames.mp4",
+      "byteLength": 1758,
+      "sha256": "3721700bd4c06e0c5a9ec847575469850c1217d53b24d88ab2728a49c07229d3"
+    },
+    {
+      "basename": "no-pts.h264",
+      "byteLength": 894,
+      "sha256": "fe126b1fa988110a56f703191f6142e0496641df69515ace47709799cb74264e"
+    },
+    {
+      "basename": "malformed.bin",
+      "byteLength": 31,
+      "sha256": "6110967ebec6f8ff57889c29970c8f6c531d08416b18513767b0fe0540b6d94a"
+    }
+  ],
+  "generatorSHA256": "2c10a2ebd72fdc608e6ba82d1afe384a98f62d6f0c2e5c87377f6d06c84c34c2",
+  "lineage": {
+    "b-frames.mp4": {
+      "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+      "operation": "normal H.264 B-frame/reordering control",
+      "parentSHA256": "44c333c51f29339b5c5264ad2267e7478aed2d4215a773d40cfeee02d1b61703"
+    },
+    "cfr.mkv": {
+      "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+      "operation": "constant-frame-rate lossless native gray",
+      "parentSHA256": null
+    },
+    "gap.mkv": {
+      "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+      "operation": "declared timestamp-gap derivative; no deletion inference",
+      "parentSHA256": "44c333c51f29339b5c5264ad2267e7478aed2d4215a773d40cfeee02d1b61703"
+    },
+    "malformed.bin": {
+      "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+      "operation": "fixed malformed non-video bytes",
+      "parentSHA256": null
+    },
+    "no-pts.h264": {
+      "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+      "operation": "timestamp-less elementary bitstream",
+      "parentSHA256": "3721700bd4c06e0c5a9ec847575469850c1217d53b24d88ab2728a49c07229d3"
+    },
+    "repeated.mkv": {
+      "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+      "operation": "declared repeated content derivative, no detector label",
+      "parentSHA256": "44c333c51f29339b5c5264ad2267e7478aed2d4215a773d40cfeee02d1b61703"
+    },
+    "static.mkv": {
+      "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+      "operation": "legitimate static-scene negative control",
+      "parentSHA256": null
+    },
+    "vfr.mkv": {
+      "constructionTruthSHA256": "7495503ac963fb82ee27227963dcbb6ea1c4aa18ab4ee80529469a29c0bdfcbe",
+      "operation": "legitimate variable-frame-rate derivative",
+      "parentSHA256": "44c333c51f29339b5c5264ad2267e7478aed2d4215a773d40cfeee02d1b61703"
+    }
+  },
+  "readback": {
+    "b-frames.mp4": {
+      "geometry": [
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ]
+      ],
+      "pictureTypes": [
+        "I",
+        "B",
+        "B",
+        "P",
+        "B",
+        "B",
+        "P",
+        "P"
+      ],
+      "rawPTS": [
+        "0",
+        "512",
+        "1024",
+        "1536",
+        "2048",
+        "2560",
+        "3072",
+        "3584"
+      ],
+      "timeBase": {
+        "denominator": "12800",
+        "numerator": "1"
+      }
+    },
+    "cfr.mkv": {
+      "geometry": [
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ]
+      ],
+      "independentRawConstructionBytesMatch": true,
+      "nativeFrameSHA256": [
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "d909372be29c633e546881b74411549ae090fbdf332fc4c5b68365e7aa95e9c4",
+        "17d894d37cc61cfaf103d1af15e0dfab8e320d8b8e4d88a6105f5725e4073e0d",
+        "23f7083712b65fe9866f8c9b98ca213c663be39a23c30fafd5840b94beaeda31",
+        "d564e25108ee446f5984f34b978c9c2e53daa63c2b29f7d500771386bdeb624a",
+        "a7bc346138b37bbc879c4acb1341b08c2f80e6cf11c5199a6d74041c6b419cce",
+        "4369bd95639c76758fa2ea020cff570ac58b562ef0f7ad0a683da7b6ecfa29ac",
+        "d4db869869e0ed9c60a6340695c361871bd12f1db9a754c1e55c99418ba5fc95"
+      ],
+      "pictureTypes": [
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I"
+      ],
+      "rawPTS": [
+        "0",
+        "40",
+        "80",
+        "120",
+        "160",
+        "200",
+        "240",
+        "280"
+      ],
+      "timeBase": {
+        "denominator": "1000",
+        "numerator": "1"
+      }
+    },
+    "gap.mkv": {
+      "geometry": [
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ]
+      ],
+      "independentRawConstructionBytesMatch": true,
+      "nativeFrameSHA256": [
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "d909372be29c633e546881b74411549ae090fbdf332fc4c5b68365e7aa95e9c4",
+        "17d894d37cc61cfaf103d1af15e0dfab8e320d8b8e4d88a6105f5725e4073e0d",
+        "23f7083712b65fe9866f8c9b98ca213c663be39a23c30fafd5840b94beaeda31",
+        "d564e25108ee446f5984f34b978c9c2e53daa63c2b29f7d500771386bdeb624a",
+        "a7bc346138b37bbc879c4acb1341b08c2f80e6cf11c5199a6d74041c6b419cce",
+        "4369bd95639c76758fa2ea020cff570ac58b562ef0f7ad0a683da7b6ecfa29ac",
+        "d4db869869e0ed9c60a6340695c361871bd12f1db9a754c1e55c99418ba5fc95"
+      ],
+      "pictureTypes": [
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I"
+      ],
+      "rawPTS": [
+        "0",
+        "40",
+        "80",
+        "120",
+        "280",
+        "320",
+        "360",
+        "400"
+      ],
+      "timeBase": {
+        "denominator": "1000",
+        "numerator": "1"
+      }
+    },
+    "no-pts.h264": {
+      "geometry": [
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ],
+        [
+          64,
+          48,
+          "yuv420p"
+        ]
+      ],
+      "pictureTypes": [
+        "I",
+        "B",
+        "B",
+        "P",
+        "B",
+        "B",
+        "P",
+        "P"
+      ],
+      "rawPTS": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "timeBase": {
+        "denominator": "1200000",
+        "numerator": "1"
+      }
+    },
+    "repeated.mkv": {
+      "geometry": [
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ]
+      ],
+      "independentRawConstructionBytesMatch": true,
+      "nativeFrameSHA256": [
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "d909372be29c633e546881b74411549ae090fbdf332fc4c5b68365e7aa95e9c4",
+        "d909372be29c633e546881b74411549ae090fbdf332fc4c5b68365e7aa95e9c4",
+        "17d894d37cc61cfaf103d1af15e0dfab8e320d8b8e4d88a6105f5725e4073e0d",
+        "23f7083712b65fe9866f8c9b98ca213c663be39a23c30fafd5840b94beaeda31",
+        "23f7083712b65fe9866f8c9b98ca213c663be39a23c30fafd5840b94beaeda31",
+        "d564e25108ee446f5984f34b978c9c2e53daa63c2b29f7d500771386bdeb624a",
+        "a7bc346138b37bbc879c4acb1341b08c2f80e6cf11c5199a6d74041c6b419cce"
+      ],
+      "pictureTypes": [
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I"
+      ],
+      "rawPTS": [
+        "0",
+        "40",
+        "80",
+        "120",
+        "160",
+        "200",
+        "240",
+        "280"
+      ],
+      "timeBase": {
+        "denominator": "1000",
+        "numerator": "1"
+      }
+    },
+    "static.mkv": {
+      "geometry": [
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ]
+      ],
+      "independentRawConstructionBytesMatch": true,
+      "nativeFrameSHA256": [
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20"
+      ],
+      "pictureTypes": [
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I"
+      ],
+      "rawPTS": [
+        "0",
+        "40",
+        "80",
+        "120",
+        "160",
+        "200",
+        "240",
+        "280"
+      ],
+      "timeBase": {
+        "denominator": "1000",
+        "numerator": "1"
+      }
+    },
+    "vfr.mkv": {
+      "geometry": [
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ],
+        [
+          64,
+          48,
+          "gray"
+        ]
+      ],
+      "independentRawConstructionBytesMatch": true,
+      "nativeFrameSHA256": [
+        "034afa8c7b0b43ac300ab3a47e356217a5b8b9938e355b308a3203dd4dd09b20",
+        "d909372be29c633e546881b74411549ae090fbdf332fc4c5b68365e7aa95e9c4",
+        "17d894d37cc61cfaf103d1af15e0dfab8e320d8b8e4d88a6105f5725e4073e0d",
+        "23f7083712b65fe9866f8c9b98ca213c663be39a23c30fafd5840b94beaeda31",
+        "d564e25108ee446f5984f34b978c9c2e53daa63c2b29f7d500771386bdeb624a",
+        "a7bc346138b37bbc879c4acb1341b08c2f80e6cf11c5199a6d74041c6b419cce",
+        "4369bd95639c76758fa2ea020cff570ac58b562ef0f7ad0a683da7b6ecfa29ac",
+        "d4db869869e0ed9c60a6340695c361871bd12f1db9a754c1e55c99418ba5fc95"
+      ],
+      "pictureTypes": [
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I"
+      ],
+      "rawPTS": [
+        "0",
+        "40",
+        "120",
+        "160",
+        "240",
+        "280",
+        "360",
+        "400"
+      ],
+      "timeBase": {
+        "denominator": "1000",
+        "numerator": "1"
+      }
+    }
+  },
+  "readbackLimitation": "Pinned decoder readback checks emitted construction; arithmetic and original gray-plane byte expectations were frozen independently, not fitted to analysis results.",
+  "schema": "forensics-video-timing-fixture-manifest/v1",
+  "toolIdentities": {
+    "ffmpeg": {
+      "byteLength": 330120,
+      "sha256": "dbb8cc21c4b4e0e9bbb750cf74f7af6b023199e1b311eb2f6aec31c9722ceb88"
+    },
+    "ffprobe": {
+      "byteLength": 204064,
+      "sha256": "94aeaba8eb9cd72e48310674718fef2a71d0c57c1f592612e90e252c515d9d6c"
+    }
+  }
+}

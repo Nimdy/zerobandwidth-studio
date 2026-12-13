@@ -1,0 +1,765 @@
+{
+  "9": {
+    "inputs": {
+      "filename_prefix": "video/lab/extend",
+      "format": "auto",
+      "codec": "h264",
+      "codec.encoding": "re-encode",
+      "codec.encoding.crf": 23,
+      "video": [
+        "5411",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  },
+  "5001": {
+    "inputs": {
+      "file": ""
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "Source clip"
+    }
+  },
+  "5002": {
+    "inputs": {
+      "video": [
+        "5001",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "The clip's pictures, sound and frame rate"
+    }
+  },
+  "5003": {
+    "inputs": {
+      "image": [
+        "5002",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "5004": {
+    "inputs": {
+      "expression": "a / b",
+      "values.a": [
+        "5003",
+        2
+      ],
+      "values.b": [
+        "5002",
+        2
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "The clip's length in seconds (frames / fps)"
+    }
+  },
+  "5005": {
+    "inputs": {
+      "duration": [
+        "5004",
+        0
+      ],
+      "sample_rate": 44100,
+      "channels": 2
+    },
+    "class_type": "EmptyAudio",
+    "_meta": {
+      "title": "Silence the clip's length"
+    }
+  },
+  "5006": {
+    "inputs": {
+      "audio1": [
+        "5005",
+        0
+      ],
+      "audio2": [
+        "5002",
+        1
+      ],
+      "merge_method": "add"
+    },
+    "class_type": "AudioMerge",
+    "_meta": {
+      "title": "The clip's own sound at exactly its pictures' length (silence when it has none)"
+    }
+  },
+  "5007": {
+    "inputs": {
+      "value": 3.0417
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Context: seconds of the clip read"
+    }
+  },
+  "5008": {
+    "inputs": {
+      "value": 5.0
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Seconds added"
+    }
+  },
+  "5009": {
+    "inputs": {
+      "expression": "round(a * b)",
+      "values.a": [
+        "5007",
+        0
+      ],
+      "values.b": [
+        "5002",
+        2
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Context frames (8n+1)"
+    }
+  },
+  "5010": {
+    "inputs": {
+      "expression": "round(a * b)",
+      "values.a": [
+        "5008",
+        0
+      ],
+      "values.b": [
+        "5002",
+        2
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "New frames (8n)"
+    }
+  },
+  "5011": {
+    "inputs": {
+      "expression": "-a",
+      "values.a": [
+        "5009",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Where the context starts, from the clip's end"
+    }
+  },
+  "5012": {
+    "inputs": {
+      "image": [
+        "5002",
+        0
+      ],
+      "batch_index": [
+        "5011",
+        1
+      ],
+      "length": [
+        "5009",
+        1
+      ]
+    },
+    "class_type": "ImageFromBatch",
+    "_meta": {
+      "title": "The context: the clip's last frames"
+    }
+  },
+  "5016": {
+    "inputs": {
+      "expression": "-a",
+      "values.a": [
+        "5007",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Where the context's sound starts, from the clip's end"
+    }
+  },
+  "5017": {
+    "inputs": {
+      "audio": [
+        "5006",
+        0
+      ],
+      "start_index": [
+        "5016",
+        0
+      ],
+      "duration": [
+        "5007",
+        0
+      ]
+    },
+    "class_type": "TrimAudioDuration",
+    "_meta": {
+      "title": "The context's sound"
+    }
+  },
+  "5018": {
+    "inputs": {
+      "expression": "a + b",
+      "values.a": [
+        "5007",
+        0
+      ],
+      "values.b": [
+        "5008",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "The window's length in seconds (context + new)"
+    }
+  },
+  "5019": {
+    "inputs": {
+      "expression": "(ceil(a * 44100 / 4096) + 1) * 4096 / 44100",
+      "values.a": [
+        "5018",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "The sound's encode length: the window's up to whole 4096-sample blocks at 44.1 kHz, plus one"
+    }
+  },
+  "5020": {
+    "inputs": {
+      "duration": [
+        "5019",
+        0
+      ],
+      "sample_rate": 44100,
+      "channels": 2
+    },
+    "class_type": "EmptyAudio",
+    "_meta": {
+      "title": "Silence of the encode length"
+    }
+  },
+  "5021": {
+    "inputs": {
+      "audio1": [
+        "5020",
+        0
+      ],
+      "audio2": [
+        "5017",
+        0
+      ],
+      "merge_method": "add"
+    },
+    "class_type": "AudioMerge",
+    "_meta": {
+      "title": "The window's sound: the context's, then silence to the encode length, so the encoder's crop removes nothing from its start"
+    }
+  },
+  "5101": {
+    "inputs": {
+      "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "5102": {
+    "inputs": {
+      "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Video VAE"
+    }
+  },
+  "5103": {
+    "inputs": {
+      "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Audio VAE"
+    }
+  },
+  "5104": {
+    "inputs": {
+      "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "5110": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "5104",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive prompt"
+    }
+  },
+  "5111": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "5104",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative prompt (empty)"
+    }
+  },
+  "5112": {
+    "inputs": {
+      "frame_rate": [
+        "5002",
+        2
+      ],
+      "positive": [
+        "5110",
+        0
+      ],
+      "negative": [
+        "5111",
+        0
+      ]
+    },
+    "class_type": "LTXVConditioning",
+    "_meta": {
+      "title": "LTXV Conditioning"
+    }
+  },
+  "5201": {
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 500,
+      "temporal_overlap": 64,
+      "pixels": [
+        "5012",
+        0
+      ],
+      "vae": [
+        "5102",
+        0
+      ]
+    },
+    "class_type": "VAEEncodeTiled",
+    "_meta": {
+      "title": "Encode the context's pictures"
+    }
+  },
+  "5202": {
+    "inputs": {
+      "expression": "a - 7",
+      "values.a": [
+        "5010",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Frames for the empty latent (8m - 7 gives m latent frames)"
+    }
+  },
+  "5203": {
+    "inputs": {
+      "width": [
+        "5003",
+        0
+      ],
+      "height": [
+        "5003",
+        1
+      ],
+      "length": [
+        "5202",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLTXVLatentVideo",
+    "_meta": {
+      "title": "The new frames: empty latents"
+    }
+  },
+  "5204": {
+    "inputs": {
+      "samples1": [
+        "5201",
+        0
+      ],
+      "samples2": [
+        "5203",
+        0
+      ],
+      "dim": "t"
+    },
+    "class_type": "LatentConcat",
+    "_meta": {
+      "title": "The window's pictures: the context's latents, then the empty ones"
+    }
+  },
+  "5205": {
+    "inputs": {
+      "audio": [
+        "5021",
+        0
+      ],
+      "vae": [
+        "5103",
+        0
+      ]
+    },
+    "class_type": "VAEEncodeAudio",
+    "_meta": {
+      "title": "Encode the window's sound"
+    }
+  },
+  "5206": {
+    "inputs": {
+      "video_latent": [
+        "5204",
+        0
+      ],
+      "audio_latent": [
+        "5205",
+        0
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "LTXV Concat AV Latent"
+    }
+  },
+  "5207": {
+    "inputs": {
+      "av_latent": [
+        "5206",
+        0
+      ],
+      "positive": [
+        "5112",
+        0
+      ],
+      "negative": [
+        "5112",
+        1
+      ],
+      "model": [
+        "5101",
+        0
+      ],
+      "vae": [
+        "5102",
+        0
+      ],
+      "audio_vae": [
+        "5103",
+        0
+      ],
+      "start_time": [
+        "5007",
+        0
+      ],
+      "end_time": [
+        "5019",
+        0
+      ],
+      "video_fps": [
+        "5002",
+        2
+      ],
+      "mask_video": true,
+      "mask_audio": true,
+      "mask_init_value_video": 0.0,
+      "mask_init_value_audio": 0.0,
+      "slope_len": 3
+    },
+    "class_type": "LTXVSetAudioVideoMaskByTime",
+    "_meta": {
+      "title": "Hold the context, generate the new seconds"
+    }
+  },
+  "5301": {
+    "inputs": {
+      "noise_seed": 42
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "5302": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "5101",
+        0
+      ],
+      "positive": [
+        "5207",
+        0
+      ],
+      "negative": [
+        "5207",
+        1
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "5303": {
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "5304": {
+    "inputs": {
+      "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "Distilled sigmas (8 steps)"
+    }
+  },
+  "5305": {
+    "inputs": {
+      "noise": [
+        "5301",
+        0
+      ],
+      "guider": [
+        "5302",
+        0
+      ],
+      "sampler": [
+        "5303",
+        0
+      ],
+      "sigmas": [
+        "5304",
+        0
+      ],
+      "latent_image": [
+        "5207",
+        2
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "5401": {
+    "inputs": {
+      "av_latent": [
+        "5305",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "LTXV Separate AV Latent"
+    }
+  },
+  "5402": {
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 16,
+      "samples": [
+        "5401",
+        0
+      ],
+      "vae": [
+        "5102",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": {
+      "title": "VAE Decode (Tiled)"
+    }
+  },
+  "5403": {
+    "inputs": {
+      "image": [
+        "5402",
+        0
+      ],
+      "batch_index": [
+        "5009",
+        1
+      ],
+      "length": [
+        "5010",
+        1
+      ]
+    },
+    "class_type": "ImageFromBatch",
+    "_meta": {
+      "title": "The new frames: the window after the context"
+    }
+  },
+  "5404": {
+    "inputs": {
+      "image": [
+        "5403",
+        0
+      ]
+    },
+    "class_type": "ImageToCPU",
+    "_meta": {
+      "title": "The new frames on the CPU, beside the clip's"
+    }
+  },
+  "5405": {
+    "inputs": {
+      "images.image0": [
+        "5002",
+        0
+      ],
+      "images.image1": [
+        "5404",
+        0
+      ]
+    },
+    "class_type": "BatchImagesNode",
+    "_meta": {
+      "title": "The clip's own frames, then the new ones"
+    }
+  },
+  "5406": {
+    "inputs": {
+      "latents": [
+        "5401",
+        1
+      ],
+      "strength": 0.0,
+      "noise": [
+        "5401",
+        1
+      ],
+      "normalize": false,
+      "average": false
+    },
+    "class_type": "InjectNoiseToLatent",
+    "_meta": {
+      "title": "The window's sound latent on the CPU (strength 0: an exact copy)"
+    }
+  },
+  "5407": {
+    "inputs": {
+      "samples": [
+        "5406",
+        0
+      ],
+      "audio_vae": [
+        "5103",
+        0
+      ]
+    },
+    "class_type": "LTXVAudioVAEDecode",
+    "_meta": {
+      "title": "Decode the window's sound"
+    }
+  },
+  "5409": {
+    "inputs": {
+      "audio": [
+        "5407",
+        0
+      ],
+      "start_index": [
+        "5007",
+        0
+      ],
+      "duration": [
+        "5008",
+        0
+      ]
+    },
+    "class_type": "TrimAudioDuration",
+    "_meta": {
+      "title": "The new seconds' sound: from the context's end, as long as the new frames"
+    }
+  },
+  "5410": {
+    "inputs": {
+      "audio1": [
+        "5006",
+        0
+      ],
+      "audio2": [
+        "5409",
+        0
+      ],
+      "direction": "after"
+    },
+    "class_type": "AudioConcat",
+    "_meta": {
+      "title": "The clip's own sound, then the new"
+    }
+  },
+  "5411": {
+    "inputs": {
+      "fps": [
+        "5002",
+        2
+      ],
+      "bit_depth": 8,
+      "images": [
+        "5405",
+        0
+      ],
+      "audio": [
+        "5410",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video"
+    }
+  }
+}

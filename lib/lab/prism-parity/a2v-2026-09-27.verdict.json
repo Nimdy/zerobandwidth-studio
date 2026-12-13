@@ -1,0 +1,330 @@
+{
+  "audio": "not assessed: the a2v clip's audio is its input song (LoadAudio, TrimAudioDuration, CreateVideo), not the sampled audio latent, which no node decodes, so its digest (twin e8255b5cd374b1644a1414015a64e9520412d917f57bc4e64a1df69b81b3d2bc) cannot see the taps; no audio claim",
+  "certifies": [
+    "ltx25-lab-prism-a2v"
+  ],
+  "checks": {
+    "armRecorded": true,
+    "audioArmIsTwin": null,
+    "audioBreakTestDiffers": null,
+    "audioObserveIsTwin": null,
+    "audioReproducible": null,
+    "bothStagesRecorded": true,
+    "breakTestBatched": true,
+    "breakTestDiffers": true,
+    "comfyuiSourcesMatch": true,
+    "decoderMatch": true,
+    "memoryPolicyMatch": true,
+    "observeArmsOff": true,
+    "packConsistent": true,
+    "packIsCheckout": true,
+    "packVerified": true,
+    "repeatReproducesTwin": true,
+    "seedsMatch": true,
+    "tapsVerified": true,
+    "videoArmIsTwin": true,
+    "videoObserveIsTwin": true,
+    "videoReproducible": true
+  },
+  "cockpit": "http://127.0.0.1:3000",
+  "finishedAt": "2026-09-28T00:05:48Z",
+  "gated": {
+    "breakTest": "ltx25-lab-prism-a2v-breaktest",
+    "clipAudioFromSampler": false,
+    "cockpitTaps": {
+      "comfyuiSourcesMatch": {
+        "arm": true,
+        "breaktest": true,
+        "observe": true
+      },
+      "comfyuiSourcesMismatched": {},
+      "expected": "3cb2c28aad1e49fe244ec140b288a4fd7f2d89d10df0add96712184feb0b34c8",
+      "loaded": {
+        "arm": "3cb2c28aad1e49fe244ec140b288a4fd7f2d89d10df0add96712184feb0b34c8",
+        "breaktest": "3cb2c28aad1e49fe244ec140b288a4fd7f2d89d10df0add96712184feb0b34c8",
+        "observe": "3cb2c28aad1e49fe244ec140b288a4fd7f2d89d10df0add96712184feb0b34c8"
+      }
+    },
+    "expectedRevisions": {
+      "arm": "ltx25-lab-prism-a2v@sha256:52d9b7f3b831983c60e757d8f8d3ac215ddaf39ad3667d6d40a02a03a4904667",
+      "breaktest": "ltx25-lab-prism-a2v-breaktest@sha256:61cdc11333accd02b0e75416e1713cfac2aa477b1768b71aeb9ec0e07e04e540",
+      "observe": "ltx25-lab-prism-a2v@sha256:52d9b7f3b831983c60e757d8f8d3ac215ddaf39ad3667d6d40a02a03a4904667",
+      "repeat": "ltx25-a2v@sha256:5fc1a285a21504f0343e126c0084041755310449a6e8c74910d5e33321c268ce",
+      "twin": "ltx25-a2v@sha256:5fc1a285a21504f0343e126c0084041755310449a6e8c74910d5e33321c268ce"
+    },
+    "lane": "a2v",
+    "prism": "ltx25-lab-prism-a2v",
+    "twin": "ltx25-a2v"
+  },
+  "note": "Seeds, digests and taps are read from each Run's receipt. A PASS certifies the one prism package named in `certifies`, at the cockpit-taps hash and template revisions in `gated`, for the streams in `scope` only, and no other lane, package, pack or stream: scope \"video\" says nothing about audio, and `audio` says why no audio claim was made (the lane's clip carries its input song, no take had an audio stream, the untapped twin's own Reproduce did not decode to its audio, or the break-test's audio did not differ from the twin's). It is one seed on one picture: a second seed is a second gate (AGENTS.md \u00a78au).",
+  "reason": "every video check held; the clip's audio is the input song, not the sampler's, so no audio claim",
+  "request": {
+    "arm": "deaf",
+    "audioStartSeconds": 19.1404,
+    "geometry": [
+      1920,
+      1088,
+      5.0,
+      24
+    ],
+    "imageSha256": "56e904b4d27a6a3a12ebaa3e171f7f097528cc22458a0c0cb2af35a3381d0c23",
+    "lane": "a2v",
+    "seed": 424242,
+    "songSha256": "4d7d5babbabca5b7ede3d3a544230eca8254bbe46f16cb5e780c98156c854c5e"
+  },
+  "runs": {
+    "arm": {
+      "arms": {
+        "prismArmDeaf": 1,
+        "prismArmMute": 0,
+        "prismArmNegative": 0,
+        "prismArmProbe": 0,
+        "prismArmUnprompted": 0
+      },
+      "audio": "e8255b5cd374b1644a1414015a64e9520412d917f57bc4e64a1df69b81b3d2bc",
+      "decoder": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "expectedRevision": "ltx25-lab-prism-a2v@sha256:52d9b7f3b831983c60e757d8f8d3ac215ddaf39ad3667d6d40a02a03a4904667",
+      "frames": 121,
+      "lineage": {
+        "packageId": "ltx25-lab-prism-a2v",
+        "parentRunId": null,
+        "relation": null
+      },
+      "memoryPolicy": "studio",
+      "packageId": "ltx25-lab-prism-a2v",
+      "pixelFormat": "yuv420p",
+      "runId": "614fa874-3be4-45c6-ad92-d87aff81f7f6",
+      "seeds": [
+        424242,
+        42
+      ],
+      "taps": {
+        "arms": [
+          "deaf"
+        ],
+        "breakTestBatches": [],
+        "comfyuiSourcesMatch": true,
+        "comfyuiSourcesMismatched": [],
+        "files": 35,
+        "pack": "3cb2c28aad1e49fe244ec140b288a4fd7f2d89d10df0add96712184feb0b34c8",
+        "packVerified": true,
+        "problems": [],
+        "stages": [
+          "stage1",
+          "stage2"
+        ],
+        "verified": true
+      },
+      "video": "4633d0d592303e250898b3807d0c88196a0756a76f1fc0db9e5c92850e3c629b"
+    },
+    "breaktest": {
+      "arms": {
+        "prismArmDeaf": 0,
+        "prismArmMute": 0,
+        "prismArmNegative": 1,
+        "prismArmProbe": 0,
+        "prismArmUnprompted": 0
+      },
+      "audio": "e8255b5cd374b1644a1414015a64e9520412d917f57bc4e64a1df69b81b3d2bc",
+      "decoder": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "expectedRevision": "ltx25-lab-prism-a2v-breaktest@sha256:61cdc11333accd02b0e75416e1713cfac2aa477b1768b71aeb9ec0e07e04e540",
+      "frames": 121,
+      "lineage": {
+        "packageId": "ltx25-lab-prism-a2v-breaktest",
+        "parentRunId": null,
+        "relation": null
+      },
+      "memoryPolicy": "studio",
+      "packageId": "ltx25-lab-prism-a2v-breaktest",
+      "pixelFormat": "yuv420p",
+      "runId": "6c3e7181-9f2d-4e87-8b28-f6ee391300ef",
+      "seeds": [
+        424242,
+        42
+      ],
+      "taps": {
+        "arms": [
+          "negative"
+        ],
+        "breakTestBatches": [
+          [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ]
+        ],
+        "comfyuiSourcesMatch": true,
+        "comfyuiSourcesMismatched": [],
+        "files": 35,
+        "pack": "3cb2c28aad1e49fe244ec140b288a4fd7f2d89d10df0add96712184feb0b34c8",
+        "packVerified": true,
+        "problems": [],
+        "stages": [
+          "stage1",
+          "stage2"
+        ],
+        "verified": true
+      },
+      "video": "fcb4c25c2d8a294dd14d8169ae532c125477ed47fe80bc069f897ed30a3b4fe3"
+    },
+    "observe": {
+      "arms": {
+        "prismArmDeaf": 0,
+        "prismArmMute": 0,
+        "prismArmNegative": 0,
+        "prismArmProbe": 0,
+        "prismArmUnprompted": 0
+      },
+      "audio": "e8255b5cd374b1644a1414015a64e9520412d917f57bc4e64a1df69b81b3d2bc",
+      "decoder": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "expectedRevision": "ltx25-lab-prism-a2v@sha256:52d9b7f3b831983c60e757d8f8d3ac215ddaf39ad3667d6d40a02a03a4904667",
+      "frames": 121,
+      "lineage": {
+        "packageId": "ltx25-lab-prism-a2v",
+        "parentRunId": null,
+        "relation": null
+      },
+      "memoryPolicy": "studio",
+      "packageId": "ltx25-lab-prism-a2v",
+      "pixelFormat": "yuv420p",
+      "runId": "c1c84de7-ff02-4389-9ba7-3c9c4936646c",
+      "seeds": [
+        424242,
+        42
+      ],
+      "taps": {
+        "arms": [],
+        "breakTestBatches": [],
+        "comfyuiSourcesMatch": true,
+        "comfyuiSourcesMismatched": [],
+        "files": 24,
+        "pack": "3cb2c28aad1e49fe244ec140b288a4fd7f2d89d10df0add96712184feb0b34c8",
+        "packVerified": true,
+        "problems": [],
+        "stages": [
+          "stage1",
+          "stage2"
+        ],
+        "verified": true
+      },
+      "video": "4633d0d592303e250898b3807d0c88196a0756a76f1fc0db9e5c92850e3c629b"
+    },
+    "repeat": {
+      "arms": {},
+      "audio": "e8255b5cd374b1644a1414015a64e9520412d917f57bc4e64a1df69b81b3d2bc",
+      "decoder": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "expectedRevision": "ltx25-a2v@sha256:5fc1a285a21504f0343e126c0084041755310449a6e8c74910d5e33321c268ce",
+      "frames": 121,
+      "lineage": {
+        "packageId": "ltx25-a2v",
+        "parentRunId": "0ec6e6cd-19ae-4c5e-85e6-a80457c798e6",
+        "relation": "retry-of"
+      },
+      "memoryPolicy": "studio",
+      "packageId": "ltx25-a2v",
+      "pixelFormat": "yuv420p",
+      "runId": "d967067c-1fed-4800-a2a8-6531968f3516",
+      "seeds": [
+        424242,
+        42
+      ],
+      "taps": null,
+      "video": "4633d0d592303e250898b3807d0c88196a0756a76f1fc0db9e5c92850e3c629b"
+    },
+    "twin": {
+      "arms": {},
+      "audio": "e8255b5cd374b1644a1414015a64e9520412d917f57bc4e64a1df69b81b3d2bc",
+      "decoder": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "expectedRevision": "ltx25-a2v@sha256:5fc1a285a21504f0343e126c0084041755310449a6e8c74910d5e33321c268ce",
+      "frames": 121,
+      "lineage": {
+        "packageId": "ltx25-a2v",
+        "parentRunId": null,
+        "relation": null
+      },
+      "memoryPolicy": "studio",
+      "packageId": "ltx25-a2v",
+      "pixelFormat": "yuv420p",
+      "runId": "0ec6e6cd-19ae-4c5e-85e6-a80457c798e6",
+      "seeds": [
+        424242,
+        42
+      ],
+      "taps": null,
+      "video": "4633d0d592303e250898b3807d0c88196a0756a76f1fc0db9e5c92850e3c629b"
+    }
+  },
+  "schema": "prism-parity/v3",
+  "scope": "video",
+  "startedAt": "2026-09-27T23:33:23Z",
+  "verdict": "PASS"
+}

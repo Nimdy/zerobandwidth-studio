@@ -1,0 +1,28 @@
+{
+ "_comment": "TEST-ONLY frozen fixture (2026-12-03). A post-quantum .zre.age made ONCE with the pinned age v1.3.2 (age -e -r <recipient>) from tests/fixtures/riemann/zre-v1/zeros-4096-zstd.zre, never regenerated. Its identity is the PUBLIC known-answer seed 0x01..0x20 (the vector the age-x25519/v1 fixture uses), Bech32-encoded under AGE-SECRET-KEY-PQ- by the test itself; it is not a real key, protects nothing, and no secret-key text is committed.",
+ "profileId": "age-mlkem768x25519/v1",
+ "madeWith": "age v1.3.2 linux-arm64 (the pinned provider), DGX Spark, 2026-12-03",
+ "identity": {
+  "kind": "mlkem768x25519",
+  "testOnly": true,
+  "knownAnswerSeedHex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "encoding": "Bech32 of the 32-byte seed under the HRP age-secret-key-pq-, upper case (AGE-SECRET-KEY-PQ-1...)"
+ },
+ "recipient": "age1pq1xt4ntuwstgzdnj6wzxg97kwq5ysygmwm4gs8s6979nxqr94kzlz5t933pjmdqmjvw3kdtsdt6qsscggsc0cuep6pvvgmc5fe33ztmpstcyuxg9z5jjrhn4pvaqzp8hspza3zz0937dwmmgql02n2m2c59fgmj3mnhse7t9z344njv6w6z4ql2cxmqu2az7gzstduvsrnshzth9ruye4n4evg2c3fkswkexruj680es7qn5frh7qmk8832yj9c7etquasfzymq2xv6yp9psf9zue932k58crucysv4cn60ugz93j08g8u74uve8pcuk66n66fk9jj4wpdmpcqdr4spfjm384dnjwslwz2rggx266my8h33f39kwp0rdl9vq936kyvn98gx755jv49rdcefpe79kr8vsnnvsk9ntj77lpjpve9s0wxukueq3e5gc2425npwuvepwcmw0pnsz6kz9vudzvmaymu9p5nh2xhh433qpjxlny8dg5zkljf3n3hksufcuuzvaz2hsdk8murlejh957us0atkmrwc3x9jvd2u34e8mtwrzl7nqlydsqty8dm95secdfr0pqd4389j5relmectjrheq6kxf9wj4kzl36ng2w9k6h803qjexr8335qna2aeun56ezktlfssay4rjjp4qqnl8yx4qwczvnjz4n729pgtvgsmzmkrf9zru2tsznfz48q4wcn3gmcecmu5c27w9mcxjpvj6g28svqca96p5zlz4475jukuef5kvq358eu8d29yfnp4wp0qj23dtsf2lcph8rcyuuxgcck5e9td7v93rx9ypywju2n6n8gf9mwl65vt0e927fj33d00f8hdt97meczfdt4cv9ysm02zvqnr7ej2rwr6ykkff7gpv7xjqwcjfns07ue4e7kgc6hq0v7yw2qhst5nzruspumrhyhrfl0ydll8d9j3rnh384tjfj9qk75c3wgvlq0kn6t295q8088qhka7fgpfaev83s6dla2vygnxq9teq5ycvrc2mdx39rfcjncx34llsydpa6a676nrn83f8dmnxvss70f3d6r255fyfcu2q87x38zswyftydgfgysqu94z5uzsyc0lg02e550hypzfzytf0n6qut0nqsh87qdakx89gt28vr73plg6qej009l0emn88z3fu5mgjmx6p7es79hdu72nav6kq7ycaspcxle3qfmv0fnpspxc3han3t3mgur9vzg49zgfj78p95psw67sajpf6dmgh2nm4r9ndw55ekag4q6724y5f9j485znyrk52fmedxcd9vjc3gyjncrxn2fqmvyjj0kshzqpvfg7dv8etu2r2zj26mkavkdgevs32xrntt4v4ffk4zr0pg5cgdsmvy6e074epcumxsd59qx85p4upugzr5udtxcwlzaydq49rdr7nz9k29rv58wppud5df5adqf6z7czzp6g8sj4daqt7ux35jvr5zgkgurc7qppvy4fdrzs254wvq64kye0jm9yar386xwqef388pjze9hrnn0k2lz3mrsjf2zp24re35v92z7hykyg5uqcddutetxeu0a0nmsu7k4ujzjyg62snggfqr3yehrlyh8xgcnudnhlvp5pfrkgaz0calmlvzc9pnn25vf2xwywu8cnvav9y6fvjk8ktq9cs6eslkjgw73fcsrasg9nhkjfg7tcp95vnq86kmrzkpyv8g6gcqee0wlwgyqwssv77dzwa8zym9rw0s2z2p633yjd026g44e2ujwxgh89grnkxy5fvuj66mknk9ukczckv0wnfj2elg26xgu56rf2jxfwyzh4dtquqt2chyrqkr3p9karzusw7xzec2w6an3c7n863qextvu5cv3sddpjawp5x2y6mr7en97wwumt75srffgpy8l4h0fwgz5k63f8glykwel",
+ "ciphertext": {
+  "file": "zeros-4096-zstd.zre.age",
+  "sha256": "b6eef8e43b65d26ce081e224ad55cc4bb823a3b40240cac458d117d57f282180",
+  "bytes": 2346,
+  "stanzas": [
+   "mlkem768x25519"
+  ]
+ },
+ "inner": {
+  "file": "tests/fixtures/riemann/zre-v1/zeros-4096-zstd.zre",
+  "sha256": "0ca401fdf3534ea1454c5846683c9a87ca59eeac35f2b8ca1001e27655ce052d"
+ },
+ "restored": {
+  "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "bytes": 4096
+ }
+}

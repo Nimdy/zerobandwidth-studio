@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-empty-data.selected",
+  "recipe": "wav-empty-data",
+  "description": "s16 stereo with a zero-length data chunk",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    44,
+    44,
+    null,
+    null,
+    null
+  ],
+  "source_bytes": 44,
+  "source_sha256": "4872b61c768dff943f9e021453d816f06e35adc8edd88ef183301f03e31b94a5",
+  "candidate_index": 0,
+  "candidate_name": "zstd",
+  "sampled_bytes": 44,
+  "adapter_mode": null,
+  "stream_bytes": 50,
+  "stream_sha256": "63d045f90162c1c332d8b8017686bde8a3f7a0e0faeb1d03a9489a4fa48c9544",
+  "file_bytes": 760,
+  "file_sha256": "6466dec74c491669659a190298f7d7157690a25b2b5e1b1e03706dcce4c36956"
+}

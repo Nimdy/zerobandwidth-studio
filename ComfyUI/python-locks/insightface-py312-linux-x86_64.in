@@ -1,0 +1,4 @@
+# Install this lock with --no-deps. The audio/QA lock supplies every dependency
+# except insightface's unwanted `opencv-python`; functional cv2/identity checks
+# and the one documented pip-check exception are enforced after installation.
+insightface==1.0.1

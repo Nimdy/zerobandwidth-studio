@@ -1,0 +1,32 @@
+import { createHash } from 'node:crypto';
+import { forensicHash } from '@/lib/forensics/canonical';
+import { FORENSIC_GPU_PROFILE } from '@/lib/forensics/gpu-profile';
+import { D3_EXPERIMENT_ID, D3_CASE_ID } from '@/lib/forensics/d3-admission-server';
+export const id = n => `00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+export const sha = value => createHash('sha256').update(value).digest('hex');
+const file = name => ({path:'/modeled/'+name,sha256:sha(name),byteLength:64});
+export function d3AuthorityFixture(stage='evaluate') {
+  const cameraAuthority={authorityType:'GENERATOR_GROUND_TRUTH',admissionId:'543f5fff-0f88-4cee-a19d-52333e1272b3',admissionSha256:'88a1c8dc255920ceec00580a2d162cc4d3ca415551c63980071f92a900726bde',datasetId:'3f7e6c25-f007-4dec-a0b4-9f8e5139c32b',datasetSha256:'cfeb330b5f4bc1abe28625e877d689e628f104544f3a026b8ca31b3057b56e0d'};
+  const inputBytes=Array.from({length:7},(_,i)=>Buffer.from('modeled TRAIN '+i));
+  const inputs=inputBytes.map((raw,ordinal)=>({evidenceId:id(10+ordinal),artifactId:id(20+ordinal),sha256:sha(raw),byteLength:raw.length,role:'spatial-train-image',ordinal,storage:'derived'}));
+  const policy={version:'gaussian-train-policy/v1',seed:7,iterations:2000,initialGaussians:4096,maxGaussians:4096,checkpointEvery:500,learningRate:.005,shDegree:0,densification:'disabled-v1'};
+  const camera={model:'PINHOLE',params:[430,430,256,192],worldToCameraR:[[1,0,0],[0,1,0],[0,0,1]],worldToCameraT:[0,0,0],center:[0,0,0]};
+  const renderViews=Object.fromEntries([['held-out',[2,5,8,11]],['validation',[10]]].map(([split,ordinals])=>[split,ordinals.map(n=>({frameId:id(50+n)+':0',width:512,height:384,camera,split}))]));
+  const renderPolicies=Object.entries(renderViews).map(([mode,views])=>({version:'spatial-render-policy/v1',mode,frameIds:views.map(v=>v.frameId),camera:null,background:[0,0,0]}));
+  const evaluationTargets=Object.fromEntries(Object.entries(renderViews).map(([mode,views])=>[mode,views.map(v=>({frameId:v.frameId,targetSha256:sha(v.frameId),masks:[]}))]));
+  const descriptor={schema:'forensic-spatial-d3-capsule/v1',oracle:file('spatial_d3.py'),bootstrap:file('spatial_gpu_child.py'),freeze:file('freeze.json'),trainingProjection:file('training.json'),diagnosticExtension:file('spatial_d1c_native.so'),inputs:[]};
+  const freeze={schema:'forensic-spatial-d3-freeze/v1',experimentId:D3_EXPERIMENT_ID,caseId:D3_CASE_ID,cameraAuthority,training:{inputs,parameters:{policy,trainingSha256:descriptor.trainingProjection.sha256,datasetSha256:cameraAuthority.datasetSha256}},renderPolicies,renderViews,evaluationTargets,evaluationPolicy:{version:'spatial-evaluation-policy/v1',metrics:'rgb-unit-range-v1',regionGrid:4},consistencyPolicy:{version:'scene-consistency-policy/v1',thresholds:'descriptive-v1'},criteria:{modeled:true},science:{modeled:true},buildManifest:{modeled:true},sourcePins:{modeled:sha('source')}};
+  descriptor.freeze.sha256=forensicHash(freeze);
+  const host={kernel:'modeled-kernel',driverVersionSha256:sha('driver'),devices:['/dev/nvidia0','/dev/nvidiactl','/dev/nvidia-uvm'].map((path,minor)=>({path,major:195,minor})),controllerToolsSha256:Object.fromEntries(['busctl','systemctl','nvidia-smi'].map(n=>[n,sha(n)]))};
+  const admission={schema:'forensic-spatial-d3-admission/v1',experimentId:D3_EXPERIMENT_ID,freezeSha256:descriptor.freeze.sha256,implementationSha256:sha('implementation'),environmentSha256:sha('gpu-environment'),cpuEnvironmentSha256:sha('cpu-environment'),host,profile:FORENSIC_GPU_PROFILE,scientificQualification:false};
+  const binding={experimentId:D3_EXPERIMENT_ID,freezeSha256:descriptor.freeze.sha256,stage,repeatIndex:0,...(stage==='train'?{}:{checkpoint:1000})};
+  const gpu=stage==='train'||stage==='render';
+  const analyzer={id:({train:'gaussian-train',render:'spatial-render',evaluate:'spatial-evaluate',consistency:'scene-consistency'})[stage],version:'1',implementationSha256:admission.implementationSha256,environmentSha256:gpu?admission.environmentSha256:admission.cpuEnvironmentSha256};
+  const parameters=stage==='train'?{...freeze.training.parameters,d3:binding}:stage==='render'?{policy:renderPolicies[0],stateSha256:sha('state'),datasetSha256:cameraAuthority.datasetSha256,views:renderViews['held-out'],d3:binding}:{policy:stage==='evaluate'?freeze.evaluationPolicy:freeze.consistencyPolicy,datasetSha256:cameraAuthority.datasetSha256,targets:evaluationTargets['held-out'],d3:binding};
+  const resources=gpu?{ramBytes:17179869184,scratchBytes:268435456,threads:2,timeoutSeconds:stage==='train'?1800:300,gpu:true,gpuProfile:FORENSIC_GPU_PROFILE}:{ramBytes:2147483648,scratchBytes:268435456,threads:1,timeoutSeconds:120,gpu:false};
+  const request={version:1,action:'execute',attemptId:id(1),leaseToken:id(2),specSha256:sha('spec'),analyzer,inputs,parameters,resources};
+  const spec={schema:gpu?'forensic-experiment/v2':'forensic-experiment/v1',id:id(3),caseId:D3_CASE_ID,inputs:inputs.map(({artifactId,storage,sha256,byteLength,...i})=>({...i,artifact:{id:artifactId,storage,sha256,byteLength,role:'display-proxy',objectKey:'modeled'}})),analyzer,parameters,parametersSha256:forensicHash(parameters),resources,createdAt:'2026-10-03T00:00:00.000Z',specSha256:request.specSha256};
+  const context={d3Descriptor:descriptor,d3Freeze:freeze,d3Admission:admission,d3Binding:binding};
+  const historicalAdmission={schema:'forensic-scene-execution-admission/v1',purpose:'spatial-workload/v1',actions:['gaussian-train','spatial-render'],scientificQualification:false,compatibilitySha256:sha('compatibility'),implementationSha256:admission.implementationSha256,environmentSha256:admission.environmentSha256,profile:FORENSIC_GPU_PROFILE,host,basis:{attemptId:id(98),receiptSha256:sha('old-receipt'),resultManifestSha256:sha('old-manifest'),reconciliationEventId:id(97)},reconciliationSha256:sha('reconciliation')};
+  return {registry:{descriptor,freeze,admission},context,request,spec,inputBytes:inputBytes.map(v=>v.toString('base64')),tool:{probePurpose:'spatial-d3-scene/v1'},host,commands:[],outputs:[{basename:'modeled.json',role:'analysis-report',sha256:sha('{}'),byteLength:2}],historicalAdmission};
+}

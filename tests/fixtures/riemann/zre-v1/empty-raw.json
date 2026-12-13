@@ -1,0 +1,32 @@
+{
+  "bytes_before_terminal": 404,
+  "chain": [],
+  "chunk_count": 0,
+  "chunk_target": 4194304,
+  "chunks": [],
+  "codec": "raw",
+  "encoder_name": "fixture",
+  "encoder_version": "1",
+  "file_sha256": "f4352f4c3bdbf96c1f215bcba793d4153b47455281e816c6ea5a224bbdc3b5ac",
+  "generator": {
+    "program": "scripts/riemann/reference/zre_reference.py",
+    "python": "3.12.3",
+    "zstd": null,
+    "zstd_level": null
+  },
+  "header_hex": "5a5245000d0a1a0a01000000000000008000000014010000000040000000000000000000000000000000000000000000e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855a4006a6199ea1a3207bba95bfb5e274c3493324a7b031718cfb184c631d469bf00000000000000000000000000000000",
+  "manifest_bytes": 276,
+  "manifest_sha256": "a4006a6199ea1a3207bba95bfb5e274c3493324a7b031718cfb184c631d469bf",
+  "manifest_text": "{\"encoder\":{\"name\":\"fixture\",\"version\":\"1\"},\"encoding\":{\"codec\":\"raw\",\"dictionary\":\"none\",\"preservation_scope\":\"whole_file\",\"transform\":\"none\"},\"original\":{\"byte_length\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"schema\":\"zre.manifest.v1\"}",
+  "name": "empty-raw",
+  "q0": "4922002ecdbf8bb0d8eb108e8b1a4527b875ee718e7cb18024ed956c347baa1d",
+  "recipe": "05 \u00a79 recipe 1: empty RAW, C=4 MiB",
+  "schema": "zre-golden-vector/v1",
+  "source_bytes": 0,
+  "source_hex": "",
+  "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stored_payload_bytes": 0,
+  "terminal_hex": "5a5245454e44000aa0000000000000000000000000000000000000000000000000000000000000009401000000000000e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b8554922002ecdbf8bb0d8eb108e8b1a4527b875ee718e7cb18024ed956c347baa1d00000000000000000000000000000000cb6a0fbf2ef98045785f0d1aa2e922e824602ec8995a8ef96698db5c1b36ea4a",
+  "terminal_sha256": "cb6a0fbf2ef98045785f0d1aa2e922e824602ec8995a8ef96698db5c1b36ea4a",
+  "total_bytes": 564
+}

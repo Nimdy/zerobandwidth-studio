@@ -6,7 +6,15 @@ Each release also has detailed notes in [docs/releases/](docs/releases/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
+The first source release ([release notes](docs/releases/v0.1.0.md)).
+
 ### Added
+- The source of ZeroBandwidth Studio under `AGPL-3.0-only`, with parts under their own licences
+  ([LICENSING.md](LICENSING.md)): the Studio, the AI Director and Director Brain, and the Generation, Forensics, Riemann
+  and Signal Labs, for the NVIDIA DGX Spark on DGX OS.
+- Help wanted: better pipelines and lower-end hardware (README, CONTRIBUTING).
 - The repository's community setup: README, roadmap, contribution guide, code of conduct, security policy, issue
   forms, discussions and project board.
 - User documentation for the first release:
@@ -17,6 +25,20 @@ Each release also has detailed notes in [docs/releases/](docs/releases/).
   - [upgrades and backups](docs/guide/UPGRADING.md);
   - [troubleshooting and FAQ](docs/guide/TROUBLESHOOTING.md);
   - [support](SUPPORT.md) and [releases](docs/releases/README.md).
+
+### Changed
+- Installation documentation, rewritten for a new user on a clean NVIDIA DGX OS:
+  - the steps run in a working order;
+  - every stage states its expected result and what to do when it refuses;
+  - Hugging Face login uses the command-line tool the ComfyUI stage installs;
+  - logout (linger), reboot and shutdown are documented;
+  - an upgrade can run on the DGX itself;
+  - a manual uninstall procedure is documented;
+  - model sizes are corrected.
+- Supported hardware for the first release: the NVIDIA DGX Spark on DGX OS. The guide pages, the issue forms and the
+  pull request template say so.
+- Contributing: external code contributions are closed until the Contributor License Agreement is final; issues,
+  discussions and bug reports are welcome.
 
 <!--
 Template for a release (newest first):

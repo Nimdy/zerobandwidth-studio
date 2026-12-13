@@ -1,0 +1,172 @@
+{
+  "arms": [
+    {
+      "id": "A-default",
+      "label": "F4 default policy (assumed intrinsics)",
+      "policy": {
+        "calibrationEvidenceId": null,
+        "cameraModel": "PINHOLE",
+        "focalLengthFactor": 1.2,
+        "intrinsicsMode": "assumed",
+        "matchRatio": 0.8,
+        "maxFeatures": 1024,
+        "randomSeed": 7,
+        "ransacMaxError": 2,
+        "sensitivity": "bounded-v1",
+        "version": "reference-geometry-policy/v1"
+      }
+    },
+    {
+      "id": "A-repeat",
+      "label": "Repeat of A-default",
+      "policy": {
+        "calibrationEvidenceId": null,
+        "cameraModel": "PINHOLE",
+        "focalLengthFactor": 1.2,
+        "intrinsicsMode": "assumed",
+        "matchRatio": 0.8,
+        "maxFeatures": 1024,
+        "randomSeed": 7,
+        "ransacMaxError": 2,
+        "sensitivity": "bounded-v1",
+        "version": "reference-geometry-policy/v1"
+      }
+    },
+    {
+      "id": "B-estimated",
+      "label": "Solver-estimated intrinsics",
+      "policy": {
+        "calibrationEvidenceId": null,
+        "cameraModel": "PINHOLE",
+        "focalLengthFactor": 1.2,
+        "intrinsicsMode": "estimated",
+        "matchRatio": 0.8,
+        "maxFeatures": 1024,
+        "randomSeed": 7,
+        "ransacMaxError": 2,
+        "sensitivity": "bounded-v1",
+        "version": "reference-geometry-policy/v1"
+      }
+    }
+  ],
+  "decisionCategories": {
+    "NO MATERIAL IMPROVEMENT": "3 or fewer register",
+    "PARTIAL IMPROVEMENT": "more than 3 register, without meeting the strong condition",
+    "STRONG IMPROVEMENT": "at least 12 of 16 register in F4's one reconstruction, and they are distributed: both endpoint regions hold a registered camera and the registered span covers at least two thirds of the arc length",
+    "readFrom": "A-default",
+    "readFromNote": "B (estimated intrinsics) is reported beside it",
+    "standing": "Prospective engineering categories, not scientific qualification thresholds. A strong result makes planning SYN-2 reasonable; it authorizes nothing."
+  },
+  "design": {
+    "adjacentSeparationsDegrees": [
+      14.078,
+      14.157,
+      14.212,
+      14.247,
+      14.268,
+      14.28,
+      14.285,
+      14.287,
+      14.285,
+      14.28,
+      14.268,
+      14.247,
+      14.212,
+      14.157,
+      14.078
+    ],
+    "arcLengthDegrees": 213.34,
+    "azimuthSweepDegrees": 216.0,
+    "elevationRangeDegrees": [
+      7.165,
+      15.391
+    ],
+    "endpointSeparationDegrees": 132.968,
+    "source": "generator camera centres, design time only"
+  },
+  "experimentId": "syn1b-lego-30k-dense-arc/v1",
+  "frameSelectionPolicy": {
+    "duplicateDifference": 0.002,
+    "excludedFrames": [],
+    "masks": [],
+    "maxFrames": 16,
+    "minSharpness": 0,
+    "minTemporalDistanceSeconds": 0,
+    "sceneChangeThreshold": 0.6,
+    "sceneSegment": 0,
+    "sourceMode": "unordered-images",
+    "version": "frame-selection-policy/v1"
+  },
+  "inputManifestSha256": "aed7b1985d4c98901888557fd823a095bad48dfe099f2cf931b16724bd826717",
+  "limitations": [
+    "Synthetic renders on a black background with a uniform focal length; not real-camera, physical-scene or F5 qualification.",
+    "The input cohort, elevation (7-15 degrees) and coverage (one arc, not a ring) all differ from SYN-1, so spacing is not isolated as the cause of any difference.",
+    "TEST names the historical Gaussian split. These 16 views are F4 inputs here and not untouched holdouts for this track afterwards.",
+    "Supply order is the frame index, which on this spiral is also the arc order. F4 runs unordered-images and matches every pair, so order only breaks ties.",
+    "Alignment fits relative scale; no metric scale or physical accuracy is claimed. Units are synthetic scene units.",
+    "F4's synthetic-fixture acceptance bounds are shown for reference only and are not applied as a pass mark."
+  ],
+  "metrics": [
+    "registered share of supplied images",
+    "connected components",
+    "camera-centre error after one proper Sim(3) fitted to registered centres, normalized by the oracle centre RMS radius",
+    "absolute orientation error after that alignment; its global rotation comes from the centre-based alignment, so it is not independent of that fit",
+    "relative rotation and translation-direction errors between consecutive supplied images (gauge-free); here consecutive supply order is the arc order",
+    "solver focal length against the generator focal length",
+    "A-default against A-repeat consistency"
+  ],
+  "oracleSha256": "48efa0605d6f2f38275c733eb77800b9d05974c802737a7f9e922be3b0030f2b",
+  "prospectiveMeasures": {
+    "adjacencySupport": "Per arm, for each of the 15 preregistered adjacent pairs: F4's candidate, accepted and geometric-inlier counts from its own pair records; whether the pair reaches F4's 15-inlier edge threshold; whether both cameras registered; and where both did, relative rotation and translation-direction errors against the oracle. Summaries: supported adjacent pairs out of 15; the longest chain of consecutive supported pairs; supported pairs with an unregistered camera (support the incremental mapper did not incorporate) against unsupported pairs (insufficient correspondence).",
+    "alignmentSpread": "The number of cameras the Sim(3) is fitted to, the RMS distance of their oracle centres from their centroid, and the largest angular separation among them.",
+    "arcDistribution": "Per arm: which of the 16 arc positions register; the registered span along the arc (sum of adjacent separations from the first to the last registered position); whether each endpoint region (positions 1-3 and 14-16) holds a registered camera; the longest run of unregistered positions.",
+    "featureSupport": "Retained features per image from F4's solver details; pairs out of 120 reaching 15 geometric inliers.",
+    "performance": "Wall seconds, CPU seconds and peak resident memory per job, from the sealed receipts."
+  },
+  "roles": {
+    "historicalGaussian": "TEST: withheld from the historical Gaussian reconstruction's training and used for its evaluation.",
+    "syn1b": "F4 image inputs. After this run these 16 views are not untouched evaluation holdouts for this research track."
+  },
+  "schema": "forensic-syn1-preregistration/v1",
+  "selected": [
+    "test:r_71",
+    "test:r_75",
+    "test:r_79",
+    "test:r_83",
+    "test:r_87",
+    "test:r_91",
+    "test:r_95",
+    "test:r_99",
+    "test:r_103",
+    "test:r_107",
+    "test:r_111",
+    "test:r_115",
+    "test:r_119",
+    "test:r_123",
+    "test:r_127",
+    "test:r_131"
+  ],
+  "selectionRule": {
+    "designUse": "Generator camera centres choose the window, as a planned station map would. They are not an analyzer input.",
+    "id": "test-spiral-stride/v1",
+    "ownerDecision": "2026-11-08: no 16-view TRAIN arc meets 10-15 degree spacing at near-constant elevation, so the TEST spiral is used.",
+    "split": "test",
+    "startChoice": "smallest elevation range across the 16 views, then the median adjacent separation nearest 12.5 degrees, then the lowest start frame",
+    "stride": 4,
+    "supplyOrder": "ascending frame index; on this spiral it is also the arc order",
+    "views": 16
+  },
+  "sources": {
+    "bindingSha256": "70e712ac10938226f459a1c8669ef0b57cc7a3c0e98410a019cb88ae75c13546",
+    "driverSha256": "1ba7f2d1853500702f403d3335d6af21f93f56d0c394ab3f0c1029eb1873e9d8",
+    "generatorCamerasSha256": "b03adb05593756fdeaacc6c82fc2596270e91fe296e79c9a588df098e4758a64",
+    "syn1Sha256": "e0485ef958cf6238eaca8cff8d46c7e19538712d34861971258a5e1f168165a4",
+    "syn1bSha256": "ba9dd125b2ea87fcdb650bee326bf80aadf7d67f66364df0726d0cb91d7da2dd"
+  },
+  "stopConditions": [
+    "A refused, cancelled or interrupted job stops the experiment; nothing is re-admitted.",
+    "An incomplete F3 receipt stops the experiment; no image is substituted.",
+    "An analytical failure of an arm is recorded as the result for that arm; no parameter, seed or image is changed and re-run."
+  ],
+  "track": "Synthetic engineering track of #18, after SYN-1 (PR #105). Separate from the frozen physical L0 protocol; changes none of it, nor SYN-1."
+}

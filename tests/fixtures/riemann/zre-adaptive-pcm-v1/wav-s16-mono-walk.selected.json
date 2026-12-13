@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-s16-mono-walk.selected",
+  "recipe": "wav-s16-mono-walk",
+  "description": "s16 mono, 3,000 frames: a bounded random walk (steps -64..63)",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    4791,
+    1030,
+    217,
+    333,
+    232
+  ],
+  "source_bytes": 6044,
+  "source_sha256": "5185d469944bda5a4395b757e37ad35a59132b53bcce80f8b2d59c488464e985",
+  "candidate_index": 2,
+  "candidate_name": "delta",
+  "sampled_bytes": 6044,
+  "adapter_mode": "adapted",
+  "stream_bytes": 6063,
+  "stream_sha256": "2fe0ac1ba885d721efd45b1329873bec572085a1048289faccb7750cbf65945a",
+  "file_bytes": 987,
+  "file_sha256": "e3b8b15f53e50db5200bff498bc42bc7886b0ff8c1d414314e0062ed358c731c"
+}

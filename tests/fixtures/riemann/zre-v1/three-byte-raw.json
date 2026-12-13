@@ -1,0 +1,46 @@
+{
+  "bytes_before_terminal": 503,
+  "chain": [
+    "ce2b6d6f01b3ccd82f98a46af94e54585c08135c280fbce1e905a39308e99a0f"
+  ],
+  "chunk_count": 1,
+  "chunk_target": 4194304,
+  "chunks": [
+    {
+      "chunk_header_hex": "5a52434b60000000000000000000000000000000000000000300000003000000646648206aa238e631068bd27d0741e4611d01b642de6c92a8feb3b6ffad123a646648206aa238e631068bd27d0741e4611d01b642de6c92a8feb3b6ffad123a",
+      "codec": 0,
+      "index": 0,
+      "raw_bytes": 3,
+      "raw_offset": 0,
+      "raw_sha256": "646648206aa238e631068bd27d0741e4611d01b642de6c92a8feb3b6ffad123a",
+      "stored_bytes": 3,
+      "stored_hex": "0061ff",
+      "stored_sha256": "646648206aa238e631068bd27d0741e4611d01b642de6c92a8feb3b6ffad123a"
+    }
+  ],
+  "codec": "raw",
+  "encoder_name": "fixture",
+  "encoder_version": "1",
+  "file_sha256": "ff7cad4fd500c1a35eab795b7a20b779b383511be9a82aabbf96018875f0f947",
+  "generator": {
+    "program": "scripts/riemann/reference/zre_reference.py",
+    "python": "3.12.3",
+    "zstd": null,
+    "zstd_level": null
+  },
+  "header_hex": "5a5245000d0a1a0a01000000000000008000000014010000000040000000000003000000000000000100000000000000646648206aa238e631068bd27d0741e4611d01b642de6c92a8feb3b6ffad123af50304d13169984c9cb86b00283ddbde64446a388f7c18939bf80a1d56fa355900000000000000000000000000000000",
+  "manifest_bytes": 276,
+  "manifest_sha256": "f50304d13169984c9cb86b00283ddbde64446a388f7c18939bf80a1d56fa3559",
+  "manifest_text": "{\"encoder\":{\"name\":\"fixture\",\"version\":\"1\"},\"encoding\":{\"codec\":\"raw\",\"dictionary\":\"none\",\"preservation_scope\":\"whole_file\",\"transform\":\"none\"},\"original\":{\"byte_length\":3,\"sha256\":\"646648206aa238e631068bd27d0741e4611d01b642de6c92a8feb3b6ffad123a\"},\"schema\":\"zre.manifest.v1\"}",
+  "name": "three-byte-raw",
+  "q0": "32e54a476b24a60d208ed6ba73e9effd33d51e428b2e38b5193e46e21313522e",
+  "recipe": "05 \u00a79 recipe 2: bytes 00 61 ff RAW, C=4 MiB",
+  "schema": "zre-golden-vector/v1",
+  "source_bytes": 3,
+  "source_hex": "0061ff",
+  "source_sha256": "646648206aa238e631068bd27d0741e4611d01b642de6c92a8feb3b6ffad123a",
+  "stored_payload_bytes": 3,
+  "terminal_hex": "5a5245454e44000aa000000000000000010000000000000003000000000000000300000000000000f701000000000000646648206aa238e631068bd27d0741e4611d01b642de6c92a8feb3b6ffad123ace2b6d6f01b3ccd82f98a46af94e54585c08135c280fbce1e905a39308e99a0f00000000000000000000000000000000bf31847d3b46bb706ea74513c53be353dc7ea184ab4a31bdb17eacd1f5638c10",
+  "terminal_sha256": "bf31847d3b46bb706ea74513c53be353dc7ea184ab4a31bdb17eacd1f5638c10",
+  "total_bytes": 663
+}

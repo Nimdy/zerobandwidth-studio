@@ -1,0 +1,369 @@
+{
+  "GPUJobs": 0,
+  "applicationEndpointsUsed": 0,
+  "encoder": {
+    "libjpegVersion": "8.0",
+    "pillowImagingExtension": {
+      "basename": "_imaging.cpython-312-aarch64-linux-gnu.so",
+      "byteLength": 473216,
+      "sha256": "0b2e735f0c3653ba00d85241048a19f3f2b764776834169650fdb9eae94e12af"
+    },
+    "pillowVersion": "10.2.0",
+    "pythonExecutable": {
+      "basename": "python3.12",
+      "byteLength": 7845048,
+      "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+    },
+    "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "fixtures": [
+    {
+      "basename": "original-q50.jpg",
+      "byteLength": 1174,
+      "sha256": "ed85edcbcd77c54e22265ea144eed3f4359e2b6d903f56be7130f594f26b175f"
+    },
+    {
+      "basename": "quality90.jpg",
+      "byteLength": 1989,
+      "sha256": "722d522470e50f28828f3fb5859a7392d31fde57f939fb0b862e97f00f52761b"
+    },
+    {
+      "basename": "reencoded-q90.jpg",
+      "byteLength": 1629,
+      "sha256": "52e75f3ae73df064750d4af69bc135e85c86ff5ce40b38fb9942d763a572c717"
+    },
+    {
+      "basename": "resized-32x24-q50.jpg",
+      "byteLength": 859,
+      "sha256": "6be2295efc8999d50abea528aae17078bcb0fa6b6db5e7c8c8f6a11164f08dcf"
+    },
+    {
+      "basename": "metadata-comment.jpg",
+      "byteLength": 1241,
+      "sha256": "7380f1643478b9f528eed389d17a1cd1d758a15828d67d0226469a1edd745d64"
+    },
+    {
+      "basename": "identical-copy.jpg",
+      "byteLength": 1174,
+      "sha256": "ed85edcbcd77c54e22265ea144eed3f4359e2b6d903f56be7130f594f26b175f"
+    },
+    {
+      "basename": "progressive-q50.jpg",
+      "byteLength": 1065,
+      "sha256": "5e8ec742577b4037bf115d36152e5ff7ac5c446c85ea47dabd9a70e8761ce0d0"
+    },
+    {
+      "basename": "source-rgb.png",
+      "byteLength": 493,
+      "sha256": "795661b7c004d786a5afc580a6f528667b4786a804befa1013654534e087c8c4"
+    },
+    {
+      "basename": "truncated.jpg",
+      "byteLength": 1158,
+      "sha256": "cef49021c0e04c0fdcf484f74ef5d10ab8d80f07340115090139aa3d07a6d397"
+    }
+  ],
+  "generator": {
+    "basename": "generate-corpus.py",
+    "byteLength": 8223,
+    "sha256": "0fab3f692d42dbb3f8c53847d459b11c0ab84fc1fc57f7c2523a086d594bcfc4"
+  },
+  "independentLibraryReadback": {
+    "identical-copy.jpg": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "fullyDecoded": true,
+      "progressiveMatchesDeclaredTruth": true,
+      "samplingLayers": [
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ],
+      "tablesMatchDeclaredTruth": true
+    },
+    "metadata-comment.jpg": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "fullyDecoded": true,
+      "progressiveMatchesDeclaredTruth": true,
+      "samplingLayers": [
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ],
+      "tablesMatchDeclaredTruth": true
+    },
+    "original-q50.jpg": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "fullyDecoded": true,
+      "progressiveMatchesDeclaredTruth": true,
+      "samplingLayers": [
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ],
+      "tablesMatchDeclaredTruth": true
+    },
+    "progressive-q50.jpg": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "fullyDecoded": true,
+      "progressiveMatchesDeclaredTruth": true,
+      "samplingLayers": [
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ],
+      "tablesMatchDeclaredTruth": true
+    },
+    "quality90.jpg": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "fullyDecoded": true,
+      "progressiveMatchesDeclaredTruth": true,
+      "samplingLayers": [
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ],
+      "tablesMatchDeclaredTruth": true
+    },
+    "reencoded-q90.jpg": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "fullyDecoded": true,
+      "progressiveMatchesDeclaredTruth": true,
+      "samplingLayers": [
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ],
+      "tablesMatchDeclaredTruth": true
+    },
+    "resized-32x24-q50.jpg": {
+      "dimensions": [
+        32,
+        24
+      ],
+      "fullyDecoded": true,
+      "progressiveMatchesDeclaredTruth": true,
+      "samplingLayers": [
+        [
+          1,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ]
+      ],
+      "tablesMatchDeclaredTruth": true
+    }
+  },
+  "lineage": {
+    "identical-copy.jpg": {
+      "frameMarker": "SOF0",
+      "height": 48,
+      "parent": "original-q50.jpg",
+      "parentSHA256": "ed85edcbcd77c54e22265ea144eed3f4359e2b6d903f56be7130f594f26b175f",
+      "tables": "annexKEquivalentQ50",
+      "transform": "exact byte copy; deterministic negative control",
+      "width": 64
+    },
+    "metadata-comment.jpg": {
+      "frameMarker": "SOF0",
+      "height": 48,
+      "parent": "original-q50.jpg",
+      "parentSHA256": "ed85edcbcd77c54e22265ea144eed3f4359e2b6d903f56be7130f594f26b175f",
+      "pixelEntropyBytesUnchanged": true,
+      "tables": "annexKEquivalentQ50",
+      "transform": "insert one COM immediately after SOI; all original bytes retained in order",
+      "width": 64
+    },
+    "original-q50.jpg": {
+      "frameMarker": "SOF0",
+      "height": 48,
+      "parent": "source-rgb.png",
+      "parentSHA256": "795661b7c004d786a5afc580a6f528667b4786a804befa1013654534e087c8c4",
+      "tables": "annexKEquivalentQ50",
+      "transform": "encode explicit tables, subsampling=2, progressive=False",
+      "width": 64
+    },
+    "progressive-q50.jpg": {
+      "frameMarker": "SOF2",
+      "height": 48,
+      "multipleScans": true,
+      "parent": "source-rgb.png",
+      "parentSHA256": "795661b7c004d786a5afc580a6f528667b4786a804befa1013654534e087c8c4",
+      "tables": "annexKEquivalentQ50",
+      "transform": "encode explicit tables, subsampling=2, progressive=True",
+      "width": 64
+    },
+    "quality90.jpg": {
+      "frameMarker": "SOF0",
+      "height": 48,
+      "parent": "source-rgb.png",
+      "parentSHA256": "795661b7c004d786a5afc580a6f528667b4786a804befa1013654534e087c8c4",
+      "tables": "scaledQ90",
+      "transform": "encode explicit q90 tables, subsampling=2, progressive=False",
+      "width": 64
+    },
+    "reencoded-q90.jpg": {
+      "frameMarker": "SOF0",
+      "height": 48,
+      "parent": "original-q50.jpg",
+      "parentSHA256": "ed85edcbcd77c54e22265ea144eed3f4359e2b6d903f56be7130f594f26b175f",
+      "tables": "scaledQ90",
+      "transform": "decode original, reencode explicit q90 tables; descriptive tables match direct quality90 despite different history",
+      "width": 64
+    },
+    "resized-32x24-q50.jpg": {
+      "frameMarker": "SOF0",
+      "height": 24,
+      "parent": "original-q50.jpg",
+      "parentSHA256": "ed85edcbcd77c54e22265ea144eed3f4359e2b6d903f56be7130f594f26b175f",
+      "tables": "annexKEquivalentQ50",
+      "transform": "decode, nearest-neighbor resize to32x24, encode same explicit tables",
+      "width": 32
+    },
+    "source-rgb.png": {
+      "format": "PNG",
+      "height": 48,
+      "jpegResult": "NOT_APPLICABLE",
+      "transform": "lossless PNG of owned raster; unsupported JPEG input",
+      "width": 64
+    },
+    "truncated.jpg": {
+      "jpegResult": "refuse malformed/truncated input",
+      "parent": "original-q50.jpg",
+      "parentSHA256": "ed85edcbcd77c54e22265ea144eed3f4359e2b6d903f56be7130f594f26b175f",
+      "transform": "remove final16bytes including EOI"
+    }
+  },
+  "nativeGenerationManifestPreservedExternally": true,
+  "nativeGenerationManifestSHA256": "333984527fe03a8f8dcc4e6948b97228fb29714c9595d62aa58a53c23995cb23",
+  "newJPEGAnalyzerImportedDuringGeneration": false,
+  "noPopulationDetectionRateClaimed": true,
+  "ownedRGBSHA256": "70be6e6f9003b98dedda2cdefbe58a7f127c1690bd3f4b2ad7bf7e112869e843",
+  "productionWrites": false,
+  "purpose": "Owned fixed CPU corpus for descriptive JPEG structure and compression measurements, not scientific population qualification.",
+  "schema": "forensics-jpeg-fixture-manifest/v1",
+  "truth": {
+    "basename": "DECLARED_EXPECTATIONS.json",
+    "byteLength": 6690,
+    "sha256": "0eb2101aa35e3b5ab35eba6782d28641db1909b24151f9954fc394905647da69"
+  }
+}

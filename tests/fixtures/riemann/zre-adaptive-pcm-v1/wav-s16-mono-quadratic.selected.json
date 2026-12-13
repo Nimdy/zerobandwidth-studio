@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-s16-mono-quadratic.selected",
+  "recipe": "wav-s16-mono-quadratic",
+  "description": "s16 mono, 4,000 frames: a slow parabola (period 2,000) plus ±1 noise",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    7022,
+    4642,
+    3068,
+    2471,
+    3084
+  ],
+  "source_bytes": 8044,
+  "source_sha256": "46e6d4a527ec90a8afa703d220ee57d2f87634a1ef260f96b3453cfb35f6150e",
+  "candidate_index": 3,
+  "candidate_name": "lifting",
+  "sampled_bytes": 8044,
+  "adapter_mode": "adapted",
+  "stream_bytes": 8063,
+  "stream_sha256": "e3f69fb306cf4786eaf108a9a41d7d36afd6e5529f05d14a187674bf320b7b84",
+  "file_bytes": 3238,
+  "file_sha256": "46fb3410e4aaa5ae156bdf5778c0a899d321394c80d3e0d38c1866bdd2ff34ef"
+}

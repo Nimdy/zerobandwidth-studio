@@ -1,0 +1,231 @@
+{
+  "GPUJobs": 0,
+  "declarationsSha256": "4e3cf1e1cd8b4ef4aaa81412e9fcff9b967a32dc6097e7cef38435c7a91c05b0",
+  "declaredBeforeEncoding": true,
+  "fixtureConstructionOnly": true,
+  "fixtures": [
+    {
+      "basename": "source.png",
+      "byteLength": 210,
+      "sha256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    {
+      "basename": "nearest-up.png",
+      "byteLength": 801,
+      "sha256": "03dce07bfe92a032d89e5f428e41b79f8bdcb4af20ae64c05753c7e35cc16c96"
+    },
+    {
+      "basename": "nearest-down.png",
+      "byteLength": 150,
+      "sha256": "cda53735f794dd27587b5c486c3222a93832d00f3f6132aedbe61d6971c10e96"
+    },
+    {
+      "basename": "bilinear-up.png",
+      "byteLength": 2856,
+      "sha256": "d38da0e08518c6074caf0195818cf43e5a3fcc209f0adc2575e1ef1d50613019"
+    },
+    {
+      "basename": "bilinear-down.png",
+      "byteLength": 1490,
+      "sha256": "41c3562ce2d6180ec2568ccb3c699e09b1492cb99def3f79b8c1f1b5bf03067e"
+    },
+    {
+      "basename": "bicubic-up.png",
+      "byteLength": 10626,
+      "sha256": "f603719c15c1d03076318c6c762ecae3b80868a7f3e3e4053d68de524a579136"
+    },
+    {
+      "basename": "bicubic-down.png",
+      "byteLength": 1991,
+      "sha256": "a7e76e57d35122a1e7ba4ec9392774ff5ac7a88d40f93eec291148324b07e7fe"
+    },
+    {
+      "basename": "crop-translated.png",
+      "byteLength": 247,
+      "sha256": "88c20d1fde7ddbfdfb047ae8053c354a21d6f5a4820b28a7f333f54e28c20000"
+    },
+    {
+      "basename": "jpeg-initial.jpg",
+      "byteLength": 7949,
+      "sha256": "9e39d5161595fac378b720cdab1eb027ea908db91d3f1a6f0608559c6a3f184c"
+    },
+    {
+      "basename": "jpeg-recompressed.jpg",
+      "byteLength": 4325,
+      "sha256": "d1b41dd763f5c9f69b8dd4792314e0035275b2b449ced3776ef2bf0943f0c533"
+    },
+    {
+      "basename": "constant.png",
+      "byteLength": 132,
+      "sha256": "32039c7d8dbcc711e8b246dfcbdf5856b9ef457b8ddd1787f2922b06f12de0f5"
+    },
+    {
+      "basename": "malformed.png",
+      "byteLength": 17,
+      "sha256": "7f39d9c64d93a24dd8164c889e6ebab19f216e23ee2e0f0630ed926cf17c71a8"
+    }
+  ],
+  "generatorSha256": "da80d87b65b341e3acd490c38237f38aca07caf24bd2c0e32b8f3e5589eca5cd",
+  "lineage": {
+    "bicubic-down.png": {
+      "operation": "BICUBIC resize",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "bicubic-up.png": {
+      "operation": "BICUBIC resize",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "bilinear-down.png": {
+      "operation": "BILINEAR resize",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "bilinear-up.png": {
+      "operation": "BILINEAR resize",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "constant.png": {
+      "operation": "owned constant low-texture code-value control117",
+      "parentBasename": null,
+      "parentSHA256": null
+    },
+    "crop-translated.png": {
+      "operation": "exact crop then translated paste; no interpolation",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "jpeg-initial.jpg": {
+      "operation": "grayscale JPEG encode with explicit scaled luma table",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "jpeg-recompressed.jpg": {
+      "operation": "decode initial owned JPEG then encode with explicit base luma table",
+      "parentBasename": "jpeg-initial.jpg",
+      "parentSHA256": "9e39d5161595fac378b720cdab1eb027ea908db91d3f1a6f0608559c6a3f184c"
+    },
+    "malformed.png": {
+      "operation": "retain exactly first17bytes of source PNG; incomplete IHDR header",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "nearest-down.png": {
+      "operation": "NEAREST resize",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "nearest-up.png": {
+      "operation": "NEAREST resize",
+      "parentBasename": "source.png",
+      "parentSHA256": "bd57a2e0b86c19b68bc49af7e11b5b72c531cbc9e404969d2f7f6c8f8003af35"
+    },
+    "source.png": {
+      "operation": "lossless PNG of exact owned source raster",
+      "parentBasename": null,
+      "parentSHA256": null
+    }
+  },
+  "measurementImplementationImported": false,
+  "readback": {
+    "bicubic-down.png": {
+      "byteLength": 3072,
+      "height": 48,
+      "mode": "L",
+      "planeSha256": "72207bc457429f4cbd8800d074ba9db56c7b313f6ad599679d8a99d40c9ba4a6",
+      "width": 64
+    },
+    "bicubic-up.png": {
+      "byteLength": 49152,
+      "height": 192,
+      "mode": "L",
+      "planeSha256": "372dc1da017ef3ed79ea3ea9198624c8b0da21cedaf453774f78bee235715209",
+      "width": 256
+    },
+    "bilinear-down.png": {
+      "byteLength": 3072,
+      "height": 48,
+      "mode": "L",
+      "planeSha256": "dfcdd59d4b92ca6136e4f436deabdebc496975ccd6eb6576282eeba73c8a0268",
+      "width": 64
+    },
+    "bilinear-up.png": {
+      "byteLength": 49152,
+      "height": 192,
+      "mode": "L",
+      "planeSha256": "acdd0439a6c2e4c7d5c30bf98b1dc404d6a4de2e7e04f3da86aa67c586b4dd5c",
+      "width": 256
+    },
+    "constant.png": {
+      "byteLength": 12288,
+      "height": 96,
+      "mode": "L",
+      "planeSha256": "69e46cd7bb3964a1a0db264d819a85ecadae75a9cfdd18ef36d56cc3806cf971",
+      "width": 128
+    },
+    "crop-translated.png": {
+      "byteLength": 12288,
+      "height": 96,
+      "mode": "L",
+      "planeSha256": "77f196746ff75dbd5c9fa5918026c2286e4e35d5c3e2552df42cb143b2ce2354",
+      "width": 128
+    },
+    "jpeg-initial.jpg": {
+      "byteLength": 12288,
+      "height": 96,
+      "mode": "L",
+      "planeSha256": "4bee11d28b8b87d03a1381e1ba2f9a17baa3909dfab298e2976e51c67c5d419a",
+      "width": 128
+    },
+    "jpeg-recompressed.jpg": {
+      "byteLength": 12288,
+      "height": 96,
+      "mode": "L",
+      "planeSha256": "434b898d759efce15400ee36530203c4e3f398c5befb4a0d4f94ea33bf2729b8",
+      "width": 128
+    },
+    "nearest-down.png": {
+      "byteLength": 3072,
+      "height": 48,
+      "mode": "L",
+      "planeSha256": "74b29f5089f002ace932513f7fd11e261142467e588841c6db154d97a59926fd",
+      "width": 64
+    },
+    "nearest-up.png": {
+      "byteLength": 49152,
+      "height": 192,
+      "mode": "L",
+      "planeSha256": "766a5711f51b04f26813b233237fe9fbee3798ca825993943c9d4b0384e311bd",
+      "width": 256
+    },
+    "source.png": {
+      "byteLength": 12288,
+      "height": 96,
+      "mode": "L",
+      "planeSha256": "84a5b430801b0fb51a57417c17945ce628f6d93224977f39b9d78c2518a30fe8",
+      "width": 128
+    }
+  },
+  "schema": "forensics-pixel-corpus/v1",
+  "scientificLimit": "Deterministic mathematical/processing controls, not independent capture nulls or real-world detection-rate evidence",
+  "sourceRawPlaneSha256": "84a5b430801b0fb51a57417c17945ce628f6d93224977f39b9d78c2518a30fe8",
+  "tools": [
+    {
+      "byteLength": 134480,
+      "name": "PIL.Image",
+      "sha256": "6ddaaf3db154a9fc2eca65aa9e1af8efe6c9fa191ae63a25463f09d79abd96c0"
+    },
+    {
+      "byteLength": 473216,
+      "name": "PIL._imaging",
+      "sha256": "0b2e735f0c3653ba00d85241048a19f3f2b764776834169650fdb9eae94e12af"
+    }
+  ],
+  "versions": {
+    "Pillow": "10.2.0",
+    "libjpeg": "8.0",
+    "python": "3.12.3"
+  }
+}

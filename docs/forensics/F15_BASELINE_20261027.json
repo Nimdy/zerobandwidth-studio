@@ -1,0 +1,88 @@
+{
+  "schema": "forensics-f15-preparation-baseline/v1",
+  "status": "ENTRY_IDENTITIES_FROZEN_NOT_RELEASE_QUALIFIED",
+  "recordedAtUTC": "2026-10-27T20:34:13.267371+00:00",
+  "planningIssue": "Nimdy/zerobandwidth-studio#35",
+  "repository": "Nimdy/zerobandwidth-studio",
+  "entryGitCommit": "82dc1c2f8e1bf37ee0198ad66ab15f9857f09057",
+  "entryGitTree": "a69a5208ceafbb731bd3d35e805915f42439fc6d",
+  "F14BMergeCommit": "0693ff73617a62cb9a89a3a55ba902e1035bdd67",
+  "ownerHumanKeep": "NOT_RECORDED",
+  "independentReview": "Owner reports GPT-6 KEEP recommendation for bounded F14-B investigator-facing product beta; no engineering blocker. This is not owner HUMAN KEEP or scientific qualification.",
+  "runtime": {
+    "sourceCommit": "f5024fe0563b1765dd9990c2ebff7f577e086b9d",
+    "sourceGitTree": "46cd7ab5819996d0fd78ed129309717e1fbb7446",
+    "buildId": "tHnY7hnQUVLsn_NwzNZDX",
+    "activeSlot": "slot-a",
+    "servedPath": "/home/user/work/zb-studio/ai-cockpit",
+    "closureSHA256": "a78fce6adc3d2d1e89d0c6577a14132877e97c98d218d146b4cea6fe81f2f292",
+    "reviewedSourceManifestSHA256": "b133a15e04edcebe115baf177792332bac4a485555d9aac12cff1e5de0ff426d",
+    "sourceFreezeSHA256": "d10cd4f0fa7966b7f294cff79a189cba106f7e3a87ffa4102831c7da713c0fa0",
+    "compiledArtifactManifestSHA256": "5789682f61bebd667f5b6d7a55e24c205815541d12bd7751ff0e012fe001de66",
+    "buildArchiveSHA256": "d850eeab61d48dd223b12d035b9f4d06578adf72e29576ca4e58663b9d51dee0",
+    "buildArchiveBytes": 81858560,
+    "sourceMarkerSHA256": "d707300c9d10e63c7bcf06b4faec9daa2b0e6b40b597dc94c61a60c66256046f",
+    "nativeImplementationSHA256": "8ecfd65e86b06f770d6feba3fd0a1e105a1963148ab07c4f103330ee366361cf",
+    "CPUEnvironmentSHA256": "47b11e0d7b417fccdc79fb65c811f61a10bde2626be7481889dd60d814728e37",
+    "sourceNextVersion": "16.4.3",
+    "installedNextVersion": "16.2.9",
+    "dependencyException": "Explicit inherited exception; no clean-install equivalence claimed."
+  },
+  "preservedResearchAuthority": {
+    "retainedAdmissionSHA256": "268613c7e54ad4d009e8cedaa5830bc9cda8ed486cfecc726158f97fd6ed6f6d",
+    "authority": "References to retained F14 preservation only; not reconciled/refreshed or activated by F15 preparation.",
+    "F5": "EXPERIMENTAL / UNQUALIFIED",
+    "issue18": "DEFERRED",
+    "F8PhysicalClaims": "NOT_DEMONSTRATED",
+    "retainedLEGOCapsuleSHA256": "2c41f3dbda89a2bc49bce6c446f85e8e85f507626a8c91cbda7fca5bf69fee5f"
+  },
+  "retainedEvidenceRoot": "~/.local/share/zerobandwidth/qualification/forensics-f14b-product-polish-20261027",
+  "retainedEvidenceProofsSHA256": {
+    "controlled-deployment/transaction.json": "6465ea67815e8af6abe1ae959241a3da8dad982acc1a6622ce6d12d5253a12a2",
+    "evidence/final-preservation-f14b-polish.json": "bc2f2e790730db8ea1060dff840a174a576196176295439a6f951c9ee1974f9d",
+    "evidence/canonical-demo/RESULT.json": "3ac84fe7c70fdb322e9defcd5b97b0c4fb6c6497646eb9f1e311db4319bfa684",
+    "browser-runtime/canonical-readonly-attempt-3/proof/RESULT.json": "25b1ce5d4c107a12c5f757b49aae7d6bd9549843f55f7f3e057fb3a2e0bea269"
+  },
+  "historicalV1": {
+    "exportId": "520e7378-1b5d-4f97-a233-5e56c882a3b3",
+    "HTMLSHA256": "0ad774a3b4a571bc8212562b77d230b5ac40856c64a0f3cb3bb40d94eb3449f0",
+    "archiveSHA256": "e48368ce196a3b117998e7b336de52fc61bcb4b33996e5e1c1d4e26301b70e2a"
+  },
+  "F14BV2": {
+    "caseId": "72f150c8-bbe4-485b-aea2-669228436e66",
+    "exportId": "32d786b6-e0ae-48fc-b0ad-03faf192f1ce",
+    "reportSHA256": "9b61b2a5fcd0a303ddbf7aea2227b035e710a96140a799d86d02e41382061a27",
+    "printHTMLSHA256": "cd12d1201d44c9f76486c8a8e7af208e2f65ab0dc65d2ff1463d62774dc91bdf",
+    "archiveSHA256": "cff1fed75e79f212577663408199473e127353c065a8615618f0f47357a25146",
+    "archiveBytes": 6258688,
+    "PDFSHA256": "ae5236155244fd1bba701365c850392dad65c7537ac68c66389592df48b342c7",
+    "PDFPages": 10,
+    "trustedVerifierSHA256": "24ff01d4948a6c448d92429f07179c844d30c0b9a461d5e5c75f7689bdc5c5dc"
+  },
+  "readOnlyPreparationChecks": {
+    "remoteMainEqualsEntryCommit": true,
+    "sourceMarkerAndBuildMatch": true,
+    "retainedProofBytesMatch": true,
+    "retainedBuildArchiveBytesMatch": true,
+    "nativeCPURevisionMatches": true,
+    "applicationOrdinaryAnalyzers": 21,
+    "priorNativeRegistryIncludesResearch": 22,
+    "NextListen": "127.0.0.1:3000",
+    "ComfyListen": "127.0.0.1:8188",
+    "busy": null,
+    "queueItems": 0,
+    "noNewNativeInventory": true
+  },
+  "freezeSemantics": "Append-only entry manifest over already retained identities, not a new capsule, release tag, backup or assurance of future unchanged state. Drift requires a separately identified candidate; never silently refresh these pins.",
+  "preparationExecution": {
+    "nativeJobs": 0,
+    "GPUJobs": 0,
+    "testsOrBuilds": 0,
+    "productionDeployments": 0,
+    "serviceOperations": 0,
+    "backupRestoreOperations": 0,
+    "physicalAcquisitions": 0,
+    "modelOrDependencyInstalls": 0,
+    "publicationOrReleaseTags": 0
+  }
+}

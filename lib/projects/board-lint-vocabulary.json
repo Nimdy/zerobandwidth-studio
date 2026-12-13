@@ -1,0 +1,103 @@
+{
+  "$comment": "Word lists the board checks read (lib/projects/board-lint.ts; docs/ARTIST_DIRECTOR_DESIGN.md §8.0-8.1). Kept as data so a user of another language or idiom can extend them without touching the rules. Every entry is matched as a whole word or phrase, case-insensitively. Each list names the rule that reads it and the failure it was drawn from.",
+  "lettering": {
+    "$comment": "W1. A noun whose object carries writing is drawn WITH writing, garbled: 'motel sign' and 'price signs' drew lettering on the approved board's first revision. 'payphone' and 'pumps' are deliberately absent (design §8.1).",
+    "nouns": [
+      "sign", "signs", "signage", "signpost", "billboard", "billboards", "poster", "posters", "label", "labels",
+      "menu", "menus", "price", "prices", "price sign", "price signs", "placard", "placards", "banner", "banners",
+      "marquee", "screen", "screens", "monitor", "monitors", "display", "displays", "newspaper", "newspapers",
+      "number plate", "licence plate", "license plate", "scoreboard", "clock face", "graffiti", "lettering",
+      "logo", "logos", "headline", "caption", "subtitle", "subtitles", "signboard", "signboards", "storefront", "storefronts"
+    ],
+    "exceptions": ["sign of", "signs of", "screen of", "display of", "price of"]
+  },
+  "jargon": {
+    "$comment": "W2. A lighting or camera-crew term that is also a thing gets drawn as the thing: 'a warm amber key on his face' drew a gold key in his mouth (decdcc9d revision 1, panel 15), and 'tripod' drew a tripod (AGENTS.md). The camera-equipment nouns are the prompt-advisories owner's list, composed rather than copied; these are the rest. 'key' is matched on its own with the exceptions below. 'low key' and 'high key' are REPORT only: a grade term, rarely drawn.",
+    "nouns": [
+      "key", "key light", "kicker", "kicker light", "flag", "gel", "gels", "scrim", "bounce card", "bounce board",
+      "softbox", "softboxes", "snoot", "c-stand", "c-stands", "jib", "boom arm", "boom pole", "slider",
+      "camera body", "light stand", "light stands", "key-light", "key-lit", "keylight", "keylit", "key lit"
+    ],
+    "keyExceptions": ["keyframe", "key frame", "keyboard", "keyboards", "keyhole", "keys", "key moment", "key change", "in key", "minor key", "major key", "key of", "key in the lock", "key to the"],
+    "gradeTerms": ["low key", "low-key", "high key", "high-key"]
+  },
+  "halo": {
+    "$comment": "W5. A ring, circle or arc of light above or around a head is drawn as a HALO: panel 22 revision 2 ('ribbons ... arc above him') grew a ring over his head, and the bible forbids religious imagery. Fires when a shape sits within 40 characters of a position word IMMEDIATELY followed by its target ('above him', 'around his head'): 'a slow circle around the pool' and 'a ring ... over the table' are not about a person. 'behind' and 'on' count only against a HEAD ('a ring behind his head', 'a crown of light on his head'), because light behind a person is the advice this rule gives.",
+    "shapes": ["ring", "rings", "circle", "circles", "circling", "circlet", "encircling", "arc", "arcs", "arcing", "halo", "halos", "haloes", "disc", "discs", "crown", "crowns", "crown of light", "loop", "loops", "aureole"],
+    "positions": ["above", "over", "overhead", "around", "atop", "round"],
+    "targets": ["head", "heads", "him", "her", "them", "his head", "her head", "their head", "their heads", "the man", "the woman", "the figure", "the person", "the man's head", "the woman's head", "the figure's head"],
+    "headOnlyPositions": ["behind", "on"],
+    "headTargets": ["his head", "her head", "their head", "their heads", "the man's head", "the woman's head", "the figure's head"]
+  },
+  "surface": {
+    "$comment": "S7. Surface treatments at piece scope reach every panel, dry or not: 'wet', 'glaze', 'bloom' and droplets reached surfaces that were never wet (design Appendix B).",
+    "words": ["wet", "wetness", "glaze", "glazed", "glazing", "bloom", "blooms", "blooming", "droplet", "droplets", "dew", "dewy", "rain-slick", "rain-slicked", "slick", "glistening", "beaded", "beading", "sheen"]
+  },
+  "person": {
+    "$comment": "Words that put a person in a picture. P1 reads them to tell an anonymous figure the artist wrote from one the composer invented; S3 and W5 read them for proximity. Names are not here: cast names come from the board.",
+    "words": ["man", "men", "woman", "women", "person", "people", "figure", "figures", "boy", "boys", "girl", "girls", "child", "children", "he", "him", "his", "she", "her", "hers", "someone", "somebody", "crowd", "dancer", "dancers", "singer", "singers", "performer", "performers", "stranger", "strangers", "silhouette of a man", "silhouette of a woman"]
+  },
+  "timeOfDay": {
+    "$comment": "S5 and P16. Each group is one time of day; words from two groups at piece scope, or a panel's words against its place's time, disagree. 'dawn' and 'sunrise' are one group.",
+    "groups": {
+      "night": ["night", "nighttime", "night-time", "midnight", "moonlit", "moonlight", "starlit", "nocturnal"],
+      "dawn": ["dawn", "sunrise", "daybreak", "first light", "early morning"],
+      "day": ["noon", "midday", "daylight", "daytime", "afternoon", "high sun", "broad day"],
+      "dusk": ["dusk", "sunset", "twilight", "evening", "golden hour", "blue hour", "nightfall"]
+    }
+  },
+  "conditional": {
+    "$comment": "S3. A conditional near a person or framing word is a rule the model cannot evaluate, so it draws the condition: 'Where a person stands the ground in front of them is visible' put people into panels that had none (e20174a7 staging). 'as if' is a comparison and 'should' a directive, not conditions. The framing anchors are nouns used AS framing: 'close', 'wide', 'distance' and the verb 'shot' are ordinary world prose ('streets run close to the river', 'shot on grainy film') and fired on it (review 2026-09-24).",
+    "words": ["where", "wherever", "when", "whenever", "if", "unless", "whether", "in case"],
+    "exceptions": ["as if", "as though"],
+    "framingWords": ["frame", "frames", "framing", "shots", "close-up", "close-ups", "foreground", "background", "waist", "shoulders", "picture", "pictures", "in view"]
+  },
+  "shotSize": {
+    "$comment": "S4. Shot-size vocabulary at piece scope turns every panel into that size, fighting each panel's own framing (e20174a7 staging: 'Some frames are a pair of hands filling the picture'). 'anamorphic widescreen framing' must stay silent.",
+    "phrases": ["close-up", "close up", "closeup", "close-ups", "extreme close", "wide shot", "wide shots", "medium shot", "medium shots", "long shot", "establishing shot", "two-shot", "waist-up", "waist up", "chest-up", "chest up", "head and shoulders", "head to toe", "full figure", "full body", "full-length", "fills the frame", "filling the frame", "fill the frame", "fills the picture", "filling the picture", "fill the picture", "distance changes", "tight framing", "shoulders up", "knees up", "framed from", "macro shot", "macro shots"],
+    "exceptions": ["body of water", "full body of water", "close up at", "close up for", "close up shop"]
+  },
+  "appearance": {
+    "$comment": "S11. Garment or appearance words in a contract field dress every panel, including the ones with nobody in them (e20174a7 staging: 'wears a dark denim jacket over a black shirt').",
+    "words": ["jacket", "jackets", "shirt", "shirts", "t-shirt", "tee", "jeans", "trousers", "pants", "dress", "dresses", "coat", "coats", "boots", "shoes", "sneakers", "hat", "hats", "scarf", "hoodie", "denim", "skirt", "gloves", "necklace", "wardrobe", "outfit", "clothes", "clothing", "wears", "wearing", "dressed", "hair", "hairstyle", "beard", "tattoo", "tattoos"],
+    "exceptions": ["coat of", "coats of", "coats the", "coats every", "coats each", "coats its", "coats everything", "coats all", "dressed stone", "wearing thin", "wears thin", "wearing away", "wears away"]
+  },
+  "subjectDepth": {
+    "$comment": "S12. Piece-scope language that presupposes a subject, or asks for depth, composes into every panel including the ones with nobody in them; the approved board's staging and light carry it into 28 figureless sketches (design §8.1, Q9).",
+    "phrases": ["the subject", "a subject", "one subject", "sharp subject", "subjects", "bokeh", "depth of field", "shallow focus", "shallow depth", "separating the subject", "foreground", "background"]
+  },
+  "gaze": {
+    "$comment": "P5. A gaze that leaves the frame, where the piece asks for a gaze at something IN it.",
+    "outOfFrame": ["past the lens", "past the camera", "out of frame", "out of the frame", "off to the left", "off to the right", "off-screen", "offscreen", "beyond the frame", "leaving the frame", "leaves the frame", "off the edge of the frame"]
+  },
+  "posing": {
+    "$comment": "P3. Words that pose a person frontal, which contradict a declared turn; decdcc9d revision 1 panels 08, 22 and 48 came back frontal and centred ('from the front ... walking toward the lens').",
+    "frontal": ["from the front", "faces the camera", "facing the camera", "faces the lens", "facing the lens", "toward the lens", "towards the lens", "into the lens", "to camera", "to the camera", "at the camera", "at the lens", "frontal", "face-on", "head-on", "straight at the viewer"],
+    "frontalExceptions": ["back to the camera", "back to the lens", "back turned to the camera", "side-on to the camera", "side-on to the lens", "lit from the front"],
+    "placement": {
+      "left": ["at the left third", "on the left third", "in the left third", "placed at the left", "at the left of the frame", "on the left of the frame", "left of centre", "left of center"],
+      "right": ["at the right third", "on the right third", "in the right third", "placed at the right", "at the right of the frame", "on the right of the frame", "right of centre", "right of center"],
+      "centre": ["centred in the frame", "centered in the frame", "in the middle of the frame", "in the centre of the frame", "in the center of the frame", "dead centre", "dead center"]
+    }
+  },
+  "sizeWords": {
+    "$comment": "V2 and V9, text-derived: the size a panel's own words ask for, when it declared none.",
+    "detail": ["extreme close-up", "fills the entire frame", "fill the entire frame", "filling the entire frame"],
+    "close": ["close-up", "close up", "chin to brow"],
+    "medium": ["medium shot", "medium close-up", "waist up", "waist-up"],
+    "wide": ["wide shot", "extreme wide", "aerial view", "bird's-eye", "seen from directly overhead"]
+  },
+  "headWords": {
+    "$comment": "V2 and V9, text-derived: the head a panel's own words ask for, when it declared none.",
+    "profile": ["in profile", "profile"],
+    "three-quarter": ["three-quarter"],
+    "from-behind": ["seen from behind", "from behind"],
+    "to-camera": ["from the front", "toward the lens", "towards the lens", "to camera", "into the lens"]
+  },
+  "hue": {
+    "$comment": "S6 and P16 read hues through the contract owner's list (storyboardHueWordsIn). These are the words on it that are a GRADE or a light source, not a hue a palette group names: a piece-wide 'desaturated' or 'pastel' is exactly what a film look should say (design §6.4), and refusing it made derivation refuse ordinary grades (review 2026-09-24). 'stems' maps an inflection to the hue it names, on both sides of the intersection, so 'golden' is 'gold'.",
+    "notHues": ["saturated", "desaturated", "pastel", "sepia", "sodium", "neon"],
+    "stems": { "golden": "gold" }
+  },
+  "stopwords": ["a", "an", "the", "and", "or", "of", "in", "on", "at", "to", "into", "onto", "from", "with", "by", "as", "his", "her", "its", "their", "is", "are", "it", "he", "she", "him", "them", "one", "far", "low", "high"]
+}

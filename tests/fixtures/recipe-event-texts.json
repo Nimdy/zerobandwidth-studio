@@ -1,0 +1,160 @@
+{
+  "$comment": "The measured event texts, prompt words only (no ids of runs, no reviews). The 24 Worlds Lab night-1 worlds (2026-09-25/26: each an opening still, ONE klein plate edit of it, and an 8 s ltx25-i2v-bridge between them, 24/24 continuous with no hard cut) and E3, Love Has a Shape #3's own room with one event added (2026-09-26, two seeds, continuous). 'opening' is the words of the opening still (text-to-image); 'edit' is the bound klein plate-edit instruction; 'motion' the bridge's bound clip words. Used by tests/director-event-words.test.mjs: every rule the Director's event words are held to must pass these clean, because each of them rendered well -- except a row's 'measuredDefect', the rule that SHOULD fire on it because the render showed that clause fail.",
+  "worlds": [
+    {
+      "id": "leviathan-fog",
+      "opening": "A still black harbour at night wrapped in thick white fog, the dark shapes of tall towers along the far shore glowing with rows of orange lights that bleed into the fog. A long narrow concrete pier runs out into the black water from the lower left, and at its far end a lone figure in a long red coat stands seen from behind, tiny against the fog and the water.",
+      "edit": "A colossal whale made of thousands of glowing violet threads of light, taller than the towers, now rises out of the harbour beyond the end of the pier, its head and long fins lifted high into the fog, one round eye burning white, its tail still in the water, and flat rings of violet light spread across the black water around it. The pier, the figure in the long red coat, the towers along the far shore, their orange lights and the white fog stay exactly as they are.",
+      "motion": "Points of violet light rise out of the black water beyond the pier, join into threads, and the threads weave together into an enormous whale that heaves up out of the harbour, water pouring off its glowing fins, until its head towers above the fog and its round white eye opens. Flat rings of violet light spread across the water toward the pier, and the figure's coat stirs in the wind."
+    },
+    {
+      "id": "glyph-canyon",
+      "opening": "A deep narrow canyon of colossal black glass skyscrapers at night, their smooth black walls rising straight up to a thin sliver of pale green sky far overhead. The street between them is flooded with still black water, a low mist hangs over it, and far down the street a lone figure in a long black coat stands in the water, seen from behind, tiny between the towers.",
+      "edit": "Cascading streams of glowing green glyph-like characters now pour down every tower wall in thousands of long vertical columns from the sky to the street, the flooded street glows bright green where they land, and rings of green light spread flat across the water. The figure in the long black coat, the shapes of the towers, the low mist and the sliver of pale green sky stay exactly as they are.",
+      "motion": "A few glowing green glyph-like characters flicker on at the tops of the towers. Then columns of them begin to fall, racing down the black glass walls faster and faster, more columns igniting beside them until every tower streams with green light from top to bottom. Where they reach the street the water lights up green, and rings of green light spread flat across it toward the figure."
+    },
+    {
+      "id": "sliced-peak",
+      "opening": "A towering snow-covered mountain peak under a clear night sky full of stars, lit silver-blue by moonlight, its sharp ridges and sheer walls of ice rising thousands of metres above a sea of clouds. A tiny climber in an orange down suit stands on a snowy ridge in the foreground, seen from behind, facing the peak, with fine snow blowing off the ridge.",
+      "edit": "The upper half of the mountain peak is now split into a stack of flat horizontal slabs of rock and ice, each slab slid sideways out of line with the one beneath it, with brilliant red and cyan light burning inside the mountain and shining out through the gaps between the slabs, and fine snow streaming off their edges. The climber in the orange down suit, the snowy ridge, the lower half of the mountain, the sea of clouds and the starry sky stay exactly as they are.",
+      "motion": "Red and cyan light begins to shine out from inside the peak along straight horizontal splits. The peak separates along them into flat slabs of rock and ice that grind sideways, each one sliding out of line with the one below, snow pouring off their edges, and the light burns brighter in the widening gaps while the climber's orange suit flutters in the wind."
+    },
+    {
+      "id": "cistern-breach",
+      "opening": "A vast underground cistern of rough concrete pillars standing in endless rows under a flat concrete ceiling thirty metres overhead, with a perfectly round pool of still black water at its centre. A thin circle of orange light lies flat on the wet concrete floor around the pool, deep orange haze hangs between the pillars, and a tiny figure stands on the wet floor between the pillars in the foreground, seen from behind, facing the pool.",
+      "edit": "The pool is now blasting a colossal column of blinding white light straight up out of the water, white light burning deep inside it, the column bursting through a jagged round opening in the concrete ceiling, broken slabs of concrete hanging in the air around the column, the orange haze glowing white near it, and flat rings of white light spreading across the wet concrete floor between the pillars. The concrete pillars, the rest of the ceiling, the rim of the pool, the thin circle of orange light and the figure stay exactly as they are.",
+      "motion": "The black water in the pool trembles and white light swells up from deep inside it. A column of white light blasts up out of the pool and strikes the concrete ceiling, which breaks open around it, slabs of concrete lifting away and hanging in the air around the column, while flat rings of white light roll outward across the wet floor between the pillars toward the figure."
+    },
+    {
+      "id": "grid-tide",
+      "opening": "A flat black plain covered by a glowing magenta grid of thin straight lines runs to the horizon, where a colossal sun sits low, its disc glowing orange at the top and magenta at the bottom, cut by horizontal black stripes. A skyline of black towers outlined in magenta light stands on the horizon beneath the sun, violet haze hangs in the air, and a tiny figure in a white jacket stands on the grid in the foreground, seen from behind.",
+      "edit": "The grid floor in the middle distance is now a colossal wave formed from the same glowing magenta grid lines, rearing hundreds of metres above the plain and curling forward toward the figure, the striped sun and the skyline glowing through the open lines of its curl and a spray of pink sparks bursting off its crest. The figure in the white jacket, the striped sun, the skyline of black towers, the violet haze and the glowing grid in the foreground stay exactly as they are.",
+      "motion": "Far out on the plain the glowing magenta grid lines ripple and swell. The swell heaves upward and grows into a towering wave of glowing grid lines that curls forward toward the figure, pink sparks bursting off its crest while the striped sun shines through its lines. The white jacket ripples in the rushing wind."
+    },
+    {
+      "id": "wireframe-idol",
+      "opening": "A colossal stone head, weathered grey and patched with moss, rises out of a dense dark jungle at night, taller than the trees around it, its eyes closed. Pale moonlight falls on its brow and cheeks, white mist hangs between the trees, and a tiny figure stands on a fallen tree trunk in the foreground, seen from behind, looking up at it.",
+      "edit": "The stone head is now made entirely of thin glowing cyan lines, a fine open grid tracing every curve of its face with the dark jungle and the mist showing through it, its eyes open and burning white, and cyan light falls across the treetops around it. The jungle, the trees, the white mist, the fallen tree trunk and the figure stay exactly as they are.",
+      "motion": "Thin lines of cyan light spread across the stone head from its crown downward, the weathered stone and moss fading away behind them until the whole head is an open frame of glowing cyan lines with the jungle showing through, and then its eyes open, burning white, as cyan light spills across the treetops."
+    },
+    {
+      "id": "mirror-ball-mesa",
+      "opening": "A vast red desert of towering sandstone mesas under a black night sky dense with stars. High in the air above the desert floor hangs a colossal sphere covered in thousands of small square mirror tiles, glinting with starlight. The desert floor is dark and flat, and a tiny figure in a pale coat stands on it in the foreground, seen from behind, looking up at the sphere.",
+      "edit": "The mirrored sphere is now bursting open: thousands of its mirror tiles hang scattered in a vast spiralling cloud around it, blinding white light burns inside the sphere and shines out through the openings in its surface, hundreds of thin white beams of light shoot out from the sphere and the flying tiles across the mesas, and thousands of small white spots of light are scattered across the mesas and the desert floor. The sandstone mesas, the stars, the desert floor and the figure in the pale coat stay exactly as they are.",
+      "motion": "The mirrored sphere shudders and tiles begin to peel off its surface. White light burns up inside it and pours out through the openings, and the tiles scatter outward into a vast spiralling cloud, each one catching the light and flinging thin white beams and small spots of light across the mesas and the desert floor around the figure."
+    },
+    {
+      "id": "glyph-tornado",
+      "opening": "A flat plain of tall pale grass at night stretches to the horizon beneath a colossal storm cloud whose dark underside curls into a vast spiral low over the plain. A faint pale green glow lines the horizon, wind presses the grass into long waves, and a lone figure in a white hooded jacket stands in the grass in the foreground, seen from behind, tiny against the storm.",
+      "edit": "A colossal tornado made of cascading streams of glowing green glyph-like characters now spirals down from the centre of the storm cloud to the plain, the underside of the cloud glows green around it, and a flat ring of green light spreads across the grass from its base toward the figure. The storm cloud's shape, the tall pale grass, the horizon and the figure in the white hooded jacket stay exactly as they are.",
+      "motion": "Glowing green glyph-like characters begin to stream down out of the centre of the storm cloud, twisting around each other as they fall, until a whole tornado of green glyphs reaches down to the plain. Where it touches the ground a flat ring of green light bursts outward across the grass toward the figure, the grass flattens in the rushing wind and the cloud above glows green."
+    },
+    {
+      "id": "ferro-crater",
+      "opening": "A vast perfectly round pool of glossy black liquid metal lies flat and still at the bottom of a pale stone crater at night under a black sky full of stars. A thin line of ice-blue light runs around the rim of the pool and lights the crater walls pale blue, and a lone figure in a grey coat stands at its edge, seen from behind, tiny beside it.",
+      "edit": "The black liquid metal is now drawn up out of the centre of the pool into a towering cluster of hundreds of sharp spikes of glossy wet black liquid metal, the tallest rising far above the crater rim, ice-blue light sliding along their edges, and flat rings of ripples spread across the rest of the pool's surface. The figure in the grey coat, the pale stone crater, the ice-blue rim light and the starry sky stay exactly as they are.",
+      "motion": "The surface of the black pool shivers, then rises at its centre into glossy points that grow into sharp black spikes, climbing higher and higher into a towering cluster while rings of ripples roll out across the pool toward the rim and ice-blue light runs up the edges of the spikes."
+    },
+    {
+      "id": "laser-canyon",
+      "opening": "A vast crowd of thousands of tiny people seen from behind fills the floor of a deep canyon of black basalt at night, its sheer walls rising hundreds of metres on both sides under a narrow strip of starry sky. At the far end of the canyon stands a black stepped pyramid of steel bars, taller than the canyon walls, and a thin grey haze hangs over the crowd, everyone facing the pyramid.",
+      "edit": "Hundreds of thin red laser beams now fan out from the top of the pyramid over the crowd and strike the canyon walls in bright red points, the grey haze glows red where the beams cut through it, and white light burning inside the pyramid shines out between its steel bars. The crowd, the black basalt walls, the shape of the pyramid and the strip of starry sky stay exactly as they are.",
+      "motion": "A single red laser beam fires from the top of the pyramid, then a dozen, then hundreds, fanning out over the crowd and sweeping side to side through the haze while their bright points race across the canyon walls. White light swells inside the pyramid and bursts out between its steel bars, and the whole crowd sways toward the light in one wave."
+    },
+    {
+      "id": "spark-phoenix",
+      "opening": "A crowd of tens of thousands of tiny dark figures fills a wide plain at night, seen from behind, all facing a low black horizon. Above them hangs a vast thin cloud of millions of tiny glowing golden sparks spread across a deep indigo sky, and a warm golden haze lies low over the heads of the crowd.",
+      "edit": "The golden sparks are now gathered into a colossal bird formed from the same millions of glowing golden sparks, rising above the horizon with its crested head raised, its two wings spread across the whole sky from edge to edge and its long tail feathers trailing streams of sparks down toward the crowd, its golden light falling across the plain. The crowd, the plain, the black horizon, the golden haze and the indigo sky stay exactly as they are.",
+      "motion": "The golden sparks begin to swirl and stream together above the horizon. They pour into the shape of an enormous bird: a crested head and a long neck rise first, then two vast wings unfold across the sky from edge to edge, and streams of sparks trail from its tail down toward the crowd as golden light washes over the plain."
+    },
+    {
+      "id": "ocean-wall",
+      "opening": "Seen from just above the water, a small round wooden platform floats in the middle distance on a calm black ocean at night, a ring of warm white bulbs glowing along its edge. A few tiny figures dance on it, and the smooth dark water stretches away wide on every side under a sky full of stars.",
+      "edit": "The ocean is now rising in a colossal curved wall of water hundreds of metres tall behind the platform and curving around both sides of it, lit from inside with deep turquoise light, spray streaming off its crest into the stars, and a flat ring of turquoise light lies across the smooth water around the platform. The platform, its ring of bulbs, the dancing figures, the calm water in front of the platform and the starry sky stay exactly as they are.",
+      "motion": "The black water beyond the platform starts to glow turquoise and draw away from it. The sea lifts into a curved wall of water that climbs higher and higher behind and around the platform, lit from inside with turquoise light, spray tearing off its crest into the stars, while a flat ring of light rolls across the water toward the dancing figures."
+    },
+    {
+      "id": "city-vortex",
+      "opening": "A long steel bridge crosses a wide black river toward a vast city of black towers at night under low orange smog, thousands of windows glowing amber across every tower to the horizon and small red lights on the tower tops, the river shining amber with their light. Rain falls through the haze, and a lone figure in a hooded black jacket stands in the middle of the bridge deck in the foreground, seen from behind, small against the city.",
+      "edit": "The window light is now streaming up off every tower in thousands of thin ribbons of amber light that curve together into a colossal spiral of light hanging in the smog above the city, as wide as the skyline, its centre blazing white, and every window below is now dark. The figure in the hooded black jacket, the steel bridge, the black river, the rain, the orange smog and the shapes of the towers stay exactly as they are.",
+      "motion": "Amber light peels off the windows of the nearest towers and streams upward in thin ribbons, then tower after tower gives up its light, thousands of ribbons rising out of the city and curving together overhead into a vast spiral of light that turns in the smog, its centre blazing white as the last windows go dark and the rain glitters amber around the figure.",
+      "measuredDefect": {
+        "codes": [
+          "EVENT-REMOVAL"
+        ],
+        "note": "The one clause the render ignored: 'every window below is now dark' and 'as the last windows go dark' left the windows lit (opened, 2026-09-26). The rest of the event rendered, continuous."
+      }
+    },
+    {
+      "id": "crystal-surge",
+      "opening": "A vast salt flat at dawn covered by a mirror-thin sheet of still water that holds the pale pink and teal sky, the horizon a straight line broken by a low range of violet mountains. A tiny figure in a long dark coat stands ankle-deep in the water in the middle distance, seen from behind, and fine mist drifts across the water in soft, clean light.",
+      "edit": "The salt flat beyond the figure is now broken open by a colossal cluster of violet crystal spires, sharp six-sided columns hundreds of metres tall leaning outward in every direction, with brilliant violet-white light burning inside them and shining out through their smooth sides, and flat rings of violet light spread across the water from their base. The figure in the long dark coat, the still water, the mist, the pink and teal sky and the violet mountains stay exactly as they are.",
+      "motion": "The still water shivers and violet light glows up from beneath the salt. Sharp crystal columns punch up through the salt flat one after another, growing and branching into a towering cluster of violet spires with light burning inside them, salt and water spraying off their sides, while flat rings of violet light roll out across the water toward the figure."
+    },
+    {
+      "id": "fire-field",
+      "opening": "A vast dark field at night packed with tens of thousands of people, seen from behind as tiny black silhouettes with their arms raised, stretching away to a colossal black steel arch that towers over a raised platform at the far end. Thick white haze hangs over the crowd, and one small white light burns at the top of the arch.",
+      "edit": "The field is now lined with fire: tall columns of orange flame blast upward in a row along the front of the platform and in long rows down both sides of the field, the black steel arch shines orange in their light, and a wide flat ring of white haze lit orange by the flames rolls outward across the heads of the crowd from the platform. The crowd, the field, the shape of the black steel arch, the raised platform and the night sky stay exactly as they are.",
+      "motion": "The small white light at the top of the arch flares. Columns of orange flame blast upward along the front of the platform one after another, then race in rows down both sides of the field toward the crowd, the steel arch lights up orange, and a flat ring of haze bursts outward from the platform and rolls across the crowd as every arm goes higher."
+    },
+    {
+      "id": "drop-lake",
+      "opening": "A perfectly still black lake at night inside a ring of jagged snow-covered mountains, the water flat and glassy under bright stars. A small round platform of black stone sits at the centre of the lake, a faint pale mist lies on the water, and on the platform stands a lone figure seen from behind, facing the far peaks, tiny against the mountains, in a long white coat.",
+      "edit": "Concentric rings of electric yellow light now lie flat across the whole lake, spreading out from the platform to the shore, the snow along every mountain ridge glows electric yellow, and the mist on the water glows yellow. The figure, the platform, the shapes of the mountains, the stars and the black water between the rings stay exactly as they are.",
+      "motion": "A ring of yellow light bursts out flat across the water from the platform beneath the figure's feet, then another and another, each one faster and brighter, racing out across the black lake to the shore. Where they reach the mountains, the snow along every ridge lights up yellow, peak after peak around the whole ring, and the mist over the water starts to glow."
+    },
+    {
+      "id": "blackout-ignition",
+      "opening": "A vast city at night in heavy rain, seen from a flat wet rooftop high above it: hundreds of black glass towers rise into low churning clouds, every window dark, their tops lost in the cloud, with dark streets cutting between them far below. Rain streaks through the air, puddles shine on the rooftop, a faint cold blue glow lines the horizon, and a lone figure in a hooded silver jacket stands at the rooftop edge seen from behind, small against the dark city.",
+      "edit": "Every window in every tower now burns electric cyan and white, beams of white light shoot up from the tower tops into the clouds, the undersides of the clouds glow cyan, and long lines of red and white lights run through the streets far below. The figure in the hooded silver jacket, the flat wet rooftop and its puddles, the falling rain, the shapes of the towers and the faint blue horizon stay exactly as they are.",
+      "motion": "A line of cyan light races up the nearest tower window by window, then leaps to the next tower and the next until the whole city blazes cyan and white. Beams of white light burst up from the tower tops, the undersides of the clouds light up cyan, long lines of red and white lights start moving through the streets below, and the rain glitters around the figure as the jacket whips in the wind."
+    },
+    {
+      "id": "folded-skyline",
+      "opening": "A wide straight avenue runs between rows of tall dark towers at dusk to the far horizon, thousands of their windows glowing hot pink and white under a deep indigo sky. The wet black pavement shines pink with the window light, a thin mist lies low along it, and a lone figure stands in the middle of the avenue seen from behind, tiny between the towers, in a long grey coat.",
+      "edit": "A second city now hangs upside down across the whole sky above the avenue, its towers pointing down toward the street with thousands of windows glowing hot pink and white and its own avenue running overhead, leaving a thin band of indigo sky at the far end between the two cities. The avenue, the towers below, the wet pavement, the low mist and the figure stay exactly as they are.",
+      "motion": "At the far end of the avenue the horizon bends upward and keeps rising, lifting a second city with it: rows of pink-windowed towers swing up from the far end and arc across the sky, turning upside down as they pass overhead, until a whole second city hangs above the avenue pointing down at the street. The mist streams upward toward it and the figure's coat lifts in the rising air."
+    },
+    {
+      "id": "firefly-giant",
+      "opening": "A wide still lake at night ringed by a dark meadow of tall grass and black trees, thousands of glowing yellow-green fireflies hanging low over the grass and the water. On the far shore, tiny dark silhouettes of people dance around a small bonfire. The sky is deep blue with a thin crescent moon, and the still water glows with scattered yellow-green points of light.",
+      "edit": "The fireflies are now gathered into one colossal figure of a dancer standing in the middle of the lake, made entirely of thousands of tiny separate glowing yellow-green points of light with the deep blue night showing between them, taller than the trees, its arms raised high over its head. The dancing people, the bonfire, the meadow, the black trees, the crescent moon and the lake stay exactly as they are.",
+      "motion": "The fireflies rise out of the grass and swirl together over the lake, streaming upward and gathering into the shape of a giant dancer made of yellow-green points of light. As the last of them arrive, the giant lifts its arms high over its head, and the tiny dancers by the bonfire throw their arms up with it."
+    },
+    {
+      "id": "white-pillars",
+      "opening": "An endless floor of huge square tiles of polished black glass stretches away to a far horizon under a pure black sky, thin seams of faint white light running between the tiles, and where the floor meets the sky runs a single thin line of white light. A lone figure in a red jacket stands on the black glass in the foreground, seen from behind, tiny in the dark.",
+      "edit": "The floor is now rising in hundreds of tall square pillars of blinding white light, each one tile wide and of a different height, standing in long rows from just beyond the figure's feet out to the horizon, the tallest far out reaching high into the black sky, their light shining on the black glass between them. The figure in the red jacket, the tiles around the figure's feet, the black sky and the thin line of white light on the horizon stay exactly as they are.",
+      "motion": "The seams between the black tiles flare white, and tile after tile lifts out of the floor as a pillar of white light, the pillars shooting upward to different heights in rows racing from just beyond the figure's feet out to the horizon, until a whole field of white pillars stands blazing in the dark around the tiny red figure."
+    },
+    {
+      "id": "frozen-rain",
+      "opening": "A narrow street between tall black buildings at night in heavy rain, long thin strips of teal and acid-yellow light running along the walls and shining on the flooded asphalt. Rain streaks down through the light, and a lone figure in a translucent raincoat stands in the middle of the street, seen from behind, small between the walls.",
+      "edit": "The rain is now hanging in mid-air as millions of round glowing droplets all down the street, and high above the figure, between the buildings, a colossal sphere of water floats, glowing teal from inside, as wide as the street, with streams of droplets rising into it from the flooded asphalt, and a flat ring of ripples spreads across the flooded asphalt from the figure's feet. The figure in the translucent raincoat, the tall black buildings, the teal and acid-yellow strips of light and the flooded street stay exactly as they are.",
+      "motion": "The falling rain slows and hangs still in mid-air all down the street, each drop catching teal and yellow light. Then the drops stream upward past the strips of light and gather high above the figure into a huge sphere of water that swells and glows teal from inside, while a ring of ripples spreads across the flooded asphalt from the figure's feet."
+    },
+    {
+      "id": "cloud-road",
+      "opening": "A straight road of black asphalt with two thin white lane lines runs across a flat black desert at night to the far horizon, under heavy low clouds lit faintly electric blue from above. In the middle of the road, seen from behind, sits a low silver car, small against the vast desert, its rear a single band of glowing red light, and pale dust drifts across the asphalt in the wind.",
+      "edit": "A ribbon of glowing electric blue light now rises from the far end of the road and climbs into the sky in a long spiral, reaching a round opening in the clouds where white light burning above them shines down through it, and the undersides of the clouds around the opening glow blue. The low silver car, its band of red light, the road and its lane lines, the flat black desert and the drifting dust stay exactly as they are.",
+      "motion": "The car's band of red light flares. The lane lines ahead of it begin to glow electric blue and the glow races away down the road to the horizon, then lifts off the desert and climbs into the sky in a long spiral ribbon of blue light that reaches the clouds, where white light bursts down through a round opening and the clouds around it light up blue. Dust whips across the desert."
+    },
+    {
+      "id": "chrome-cube",
+      "opening": "A colossal mirror-polished chrome cube, hundreds of metres high, stands balanced on one corner in a vast flat field of ripe golden wheat under a clear deep blue midday sky, a hard white sun high overhead. Its flat chrome sides show the golden field and the blue sky, and in the foreground a lone figure in black stands in the wheat, seen from behind, tiny against the cube.",
+      "edit": "A towering column of liquid chrome now erupts from the top corner of the cube, climbing high into the blue sky and bursting open into hundreds of curling silver ribbons, and thousands of chrome droplets hang glittering in the air around the cube, their shadows scattered across the wheat. The chrome cube, the golden wheat field, the blue sky, the white sun and the figure in black stay exactly as they are.",
+      "motion": "The chrome sides of the cube begin to ripple. A spike of liquid chrome rises out of its top corner and climbs higher and higher into the blue sky, then bursts open into hundreds of curling silver ribbons that spread wide overhead, while thousands of chrome droplets spray out and hang glittering in the air around the cube, flashing in the sun, and the wheat bends flat in a sudden wind."
+    },
+    {
+      "id": "pixel-moon",
+      "opening": "A gigantic full moon hangs low over a black ridge of pine forest, filling a third of the night sky, every crater on its pale surface sharp and bright. Thin mist lies in the valley below the ridge, the pines stand in sharp silhouette against the moonlight, and a tiny figure stands on a granite outcrop in the foreground, seen from behind.",
+      "edit": "The lower half of the moon is now breaking apart into thousands of glowing white cubes of every size, streaming away from its edge in a long curving river that pours down across the sky toward the forest, the cubes nearest the trees shining on the mist. The upper half of the moon, the pine ridge, the mist in the valley, the granite outcrop and the figure stay exactly as they are.",
+      "motion": "The lower edge of the moon begins to break into glowing white cubes that peel away one after another, the break spreading upward across its face, and the cubes stream across the night sky in a long curving river that pours down over the forest and scatters into the mist below the ridge."
+    },
+    {
+      "id": "e3-love3-wheel-bay",
+      "edit": "A column of white-hot light now bursts up out of the wheel head of the chrome potter's wheel into the ceiling, rings of pink light roll out across the concrete floor, and shards of terracotta clay hang frozen in the air around it. The workbench, the shelf and its vessels, the neon tubes, the cables, the window and the city stay exactly as they are.",
+      "motion": "A glow gathers in the wheel head of the chrome potter's wheel, then a column of white-hot light bursts up out of it into the ceiling, rings of pink light roll out across the concrete floor, and shards of terracotta clay burst outward and slow to hang in the air."
+    }
+  ]
+}

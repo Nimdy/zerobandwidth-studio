@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "architecture": "taeltx2_3",
+  "upstream": {
+    "repository": "https://github.com/madebyollin/taehv",
+    "commit": "011dfc2112197741c540e0bdd5b7b67bcc930771",
+    "sourceSha256": "99545f093b36c16297ad182ce18a5dce2ebc98bb611f5e8dfa2dce431ba39ce2",
+    "license": "MIT"
+  },
+  "weights": {
+    "sha256": "f0773b4e3e57318e6aa4dd4a35e1d16213a5f160fbc0376163f06888bbcbe246",
+    "bytes": 23531296,
+    "headerBytes": 11832,
+    "headerSha256": "1f499f3e580bd2ca874b7f1150cef41a67caf9deb134d6ef95c5e6948b5381b9"
+  },
+  "code": {
+    "vendor/taeltx2_3.py": {
+      "sha256": "ced879523bf00d3463878ebb237931e12de0e7d2e2f3a3d02985f6d5a295ccfd",
+      "bytes": 4341
+    },
+    "vendor/taehv-LICENSE.txt": {
+      "sha256": "532f9e394518ffddecd294a517d5b41d79d3d3866c3fb95a6cb0e8bcc02370bf",
+      "bytes": 1073
+    },
+    "prism_tiny_preview.py": {
+      "sha256": "f084389d90bb85f2b48470bf2814e2d09d391439f5f02a4bd68b48e8a0f83521",
+      "bytes": 12431
+    }
+  }
+}

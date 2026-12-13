@@ -1,0 +1,41 @@
+# Derived from ComfyUI dd17debce517f8818ae9910b437cb1ebaa673176 and
+# ComfyUI-LTXVideo aceeae9635f6d493f2893ba3c411a1c36031788a.
+# Manager, controlnet_aux, DWPose, brain, VLM, and voice are intentionally absent.
+comfyui-frontend-package==1.45.20
+comfyui-workflow-templates==0.11.1
+comfyui-embedded-docs==0.5.6
+torch==2.11.0+cu128
+torchsde
+torchvision==0.26.0+cu128
+torchaudio==2.11.0+cu128
+numpy>=1.25.0
+einops
+transformers[timm]>=4.50.3
+tokenizers>=0.13.3
+sentencepiece
+safetensors>=0.4.2
+aiohttp>=3.11.8
+yarl>=1.18.0
+pyyaml
+Pillow
+scipy
+tqdm
+psutil
+alembic
+SQLAlchemy>=2.0.0
+filelock
+av>=16.0.0
+comfy-kitchen==0.2.16
+comfy-aimdo==0.4.10
+requests
+simpleeval>=1.0.0
+blake3
+kornia==0.7.4
+spandrel
+pydantic~=2.0
+pydantic-settings~=2.0
+PyOpenGL>=3.1.8
+comfy-angle
+diffusers
+huggingface_hub>=0.25.2
+ninja~=1.11.1.4

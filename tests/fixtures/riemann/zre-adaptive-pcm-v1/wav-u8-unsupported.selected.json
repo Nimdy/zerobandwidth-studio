@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-u8-unsupported.selected",
+  "recipe": "wav-u8-unsupported",
+  "description": "8-bit unsigned WAV (outside the profile: WAV candidates ineligible, stored opaque if forced)",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    114,
+    120,
+    null,
+    null,
+    null
+  ],
+  "source_bytes": 2044,
+  "source_sha256": "c32febd37793df476ec38df7d8da6662a4d5bd459cb6c362d5c850d3df2d1eb7",
+  "candidate_index": 0,
+  "candidate_name": "zstd",
+  "sampled_bytes": 2044,
+  "adapter_mode": null,
+  "stream_bytes": 2050,
+  "stream_sha256": "44cab44e7127e08fba4c1f9067621b966d09031208f44a8b1832edb95d0e6a38",
+  "file_bytes": 833,
+  "file_sha256": "5314a39aff286861fa77c6c83b180b431f3106b69df7c3ac453fa6cbcc27a2d2"
+}

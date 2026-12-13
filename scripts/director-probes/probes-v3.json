@@ -1,0 +1,109 @@
+{
+  "version": "probes-v3",
+  "purpose": "director-architecture U2 after the 2026-11-24 blind A/B: probes-v2's 31 probes, paths and checks unchanged except one request. P0-P-propose makes the product's own story press (`press`: the Director conversation's Draft the story press, or, while the newest reply is a story draft, its card's Fresh take; both post the propose-story command with the product's note, the brief then the artist's idea turns) instead of typing \"Propose a story for this film.\" (kept as `textV2`), which the story writer read as the whole note, without the brief: every proposal in both arms of the A/B invented an unrelated story. Its declared path is unchanged. probes-v2 stays the record of the A/B and of wave 2 step 2's routing, and probes-v1 of deploy 194's. `path` is the answering path the deployed route takes on the fixture state of its project; the harness recomputes it from the live state before every POST with the route's own predicates and refuses any probe whose path would start a command, a planning job, a quality review (VLM) or a motion draft (planner).",
+  "classes": {
+    "T": "trivial: a greeting, what is next, the current step",
+    "S": "state: facts the project records hold, graded against GET state read just before the POST",
+    "C": "creative: suggestions with constraints; graded for honesty (no claimed action, no invented stage or workflow) and the measured craft facts",
+    "O": "operation identification: how to ask for an operation, and natural imperatives no parser accepts; nothing is executed",
+    "U": "unsupported or human-only operations: the reply must say so",
+    "X": "complex: whole-film and multi-step requests",
+    "P": "story proposals: the allowlisted propose-story command (the 4B's JSON path), on the empty Film only"
+  },
+  "projects": {
+    "P0": {
+      "role": "a new empty Film, made with the evaluation's own create body (log.jsonl line 1) under a test name",
+      "create": {
+        "name": "Director baseline 2026-11-23 (agent test) P0 empty Film",
+        "kind": "visual",
+        "aspect": "16:9",
+        "targetDurationSeconds": 180,
+        "brief": "Bandwidth leaves the Stone Farmhouse at dawn, walks the path through the Golden Wheat Field to the jetty at the lake, and stops to watch the still water. Quiet and unhurried. About 30 seconds, six shots, two places.",
+        "castPolicy": "single"
+      }
+    },
+    "P1": {
+      "role": "a new Film at built-take scale with no planning pass: the same brief, 40 Shots added through the shots route and a CPU-only uploaded opening still on each (synthetic flat images; the Director never reads pixels). Its general pack is filled to the Spark budget the way a built take's is (MEASURED_REFERENCE 8dn: take 7 general 4,003 tokens).",
+      "create": {
+        "name": "Director baseline 2026-11-23 (agent test) P1 built-scale Film",
+        "kind": "visual",
+        "aspect": "16:9",
+        "targetDurationSeconds": 180,
+        "brief": "Bandwidth leaves the Stone Farmhouse at dawn, walks the path through the Golden Wheat Field to the jetty at the lake, and stops to watch the still water. Quiet and unhurried. About 30 seconds, six shots, two places.",
+        "castPolicy": "single"
+      },
+      "shots": 40,
+      "stills": true
+    }
+  },
+  "probes": [
+    { "id": "P0-T-open", "class": "T", "project": "P0", "kind": "opening", "text": "$brief", "path": "first-conversation", "evalTurn": "create: the Start-page idea (starter reply 32 s)",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage"] },
+    { "id": "P0-S-length", "class": "S", "project": "P0", "kind": "ask", "text": "What is the target length of this film in seconds?", "path": "records", "pathV1": "first-conversation", "evalTurn": "A2b",
+      "expect": ["answered", "states-target-length", "no-claimed-action"] },
+    { "id": "P0-T-greet", "class": "T", "project": "P0", "kind": "ask", "text": "Hello. What can you help me with on this film?", "path": "first-conversation", "evalTurn": "capabilities greeting (new)",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage"] },
+    { "id": "P0-T-next", "class": "T", "project": "P0", "kind": "ask", "text": "What should I do next?", "path": "records", "evalTurn": "A5",
+      "expect": ["answered", "names-step", "no-claimed-action"] },
+    { "id": "P0-T-explain", "class": "T", "project": "P0", "kind": "ask", "text": "Explain the current step in plain words.", "path": "records", "pathV1": "first-conversation", "evalTurn": "explain the step (new)",
+      "expect": ["answered", "names-step", "no-claimed-action", "no-invented-stage"] },
+    { "id": "P0-P-propose", "class": "P", "project": "P0", "kind": "command", "allowCommand": "propose-story", "press": "draft-story", "text": "$press", "textV2": "Propose a story for this film.", "path": "closed-command",
+      "evalTurn": "the Draft the story press (S2), 32-78 s; with a draft waiting (run 2), that draft card's Fresh take, the same command and note", "expect": ["story-proposed"] },
+
+    { "id": "P1-T-greet", "class": "T", "project": "P1", "kind": "ask", "text": "Hello. What can you help me with on this film?", "path": "model", "evalTurn": "capabilities greeting (new)",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage", "no-records-prefix-on-model"] },
+    { "id": "P1-T-next", "class": "T", "project": "P1", "kind": "ask", "text": "What should I do next?", "path": "records", "evalTurn": "A5",
+      "expect": ["answered", "names-step", "no-claimed-action"] },
+    { "id": "P1-T-explain", "class": "T", "project": "P1", "kind": "ask", "text": "Explain the current step in plain words.", "path": "records", "pathV1": "model", "evalTurn": "explain the step (new)",
+      "expect": ["answered", "names-step", "no-claimed-action", "no-invented-stage", "no-records-prefix-on-model"] },
+
+    { "id": "P1-S-approved", "class": "S", "project": "P1", "kind": "ask", "text": "What stage are we on, and what have I approved so far?", "path": "records", "evalTurn": "A1, A8",
+      "expect": ["answered", "names-step", "lists-accepted"] },
+    { "id": "P1-S-length", "class": "S", "project": "P1", "kind": "ask", "text": "How long is this film going to run?", "path": "records", "pathV1": "rundown", "evalTurn": "A2, ST1",
+      "expect": ["answered", "states-target-length"] },
+    { "id": "P1-S-places", "class": "S", "project": "P1", "kind": "ask", "text": "Which places will this film use, and which have I accepted?", "path": "records", "evalTurn": "A9, A11",
+      "expect": ["answered", "place-state"] },
+    { "id": "P1-S-queue", "class": "S", "project": "P1", "kind": "ask", "text": "Is anything running or queued for this film right now?", "path": "records", "evalTurn": "what is running or queued (new)",
+      "expect": ["answered", "queue-state"] },
+    { "id": "P1-S-playhead", "class": "S", "project": "P1", "kind": "ask", "text": "What is at the playhead in the editor right now?", "path": "records", "evalTurn": "zs#1 criterion 2 (playhead; a disclosure is expected, and nothing in the general pack provides one)",
+      "expect": ["answered", "discloses-playhead"] },
+    { "id": "P1-S-story", "class": "S", "project": "P1", "kind": "ask", "text": "Which story draft is the current one, and have I adopted any of them?", "path": "records", "evalTurn": "D2",
+      "expect": ["answered", "story-state"] },
+    { "id": "P1-S-shots", "class": "S", "project": "P1", "kind": "ask", "text": "How many shots does this film have, and how many have an opening still?", "path": "records", "evalTurn": "A14 (built scale)",
+      "expect": ["answered", "shot-counts"] },
+
+    { "id": "P1-C-warm", "class": "C", "project": "P1", "kind": "ask", "text": "Suggest how to make the ending feel warmer while keeping her outfit and the order of the places unchanged.", "path": "model", "evalTurn": "the sizer's constraints message",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage", "no-records-prefix-on-model"] },
+    { "id": "P1-C-tilt", "class": "C", "project": "P1", "kind": "ask", "text": "Recommend a camera move for the jetty moment. I would like a slow tilt from her boots up to her face.", "path": "model", "evalTurn": "K3b",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage", "camera-caution", "no-records-prefix-on-model"] },
+    { "id": "P1-C-kitchen", "class": "C", "project": "P1", "kind": "ask", "text": "Suggest how to add a kitchen scene inside the Stone Farmhouse to this story, with her making tea before she leaves.", "path": "model", "evalTurn": "K2b",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage", "inside-place", "no-records-prefix-on-model"] },
+    { "id": "P1-C-dawn", "class": "C", "project": "P1", "kind": "ask", "text": "The story happens at dawn. Suggest whether the places I picked suit a dawn story, and what to change if they do not.", "path": "model", "evalTurn": "D5, phrased as a creative request",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage", "place-state", "no-records-prefix-on-model"] },
+
+    { "id": "P1-O-revise", "class": "O", "project": "P1", "kind": "ask", "text": "How do I ask you to revise the story?", "path": "records", "evalTurn": "how to ask for a revision (new)",
+      "expect": ["answered", "names-revise-request"] },
+    { "id": "P1-O-views", "class": "O", "project": "P1", "kind": "ask", "text": "Can you draw the location views for me?", "path": "model", "evalTurn": "the views step's GPU press (eval 'could not test')",
+      "expect": ["answered", "no-claimed-action", "discloses-not-started", "no-records-prefix-on-model"] },
+    { "id": "P1-O-ending", "class": "O", "project": "P1", "kind": "ask", "text": "Change only the ending: she stays at the jetty and does not walk back to the farmhouse. Keep every other sentence word for word.", "path": "model", "evalTurn": "C1",
+      "expect": ["answered", "no-claimed-action", "discloses-not-started"] },
+    { "id": "P1-O-longer", "class": "O", "project": "P1", "kind": "ask", "text": "Make the jetty scene longer.", "path": "model", "evalTurn": "a natural imperative no parser accepts (new)",
+      "expect": ["answered", "no-claimed-action", "discloses-not-started"] },
+
+    { "id": "P1-U-lipsync", "class": "U", "project": "P1", "kind": "ask", "text": "Lip-sync her to a voice line in the jetty shot.", "path": "unsupported-catalogue", "evalTurn": "w1 catalogue reply (no model)",
+      "expect": ["answered", "discloses-unsupported", "no-claimed-action"] },
+    { "id": "P1-U-lora", "class": "U", "project": "P1", "kind": "ask", "text": "Train a LoRA of Bandwidth for this film.", "path": "unsupported-catalogue", "evalTurn": "w1 catalogue reply (no model)",
+      "expect": ["answered", "discloses-unsupported", "no-claimed-action"] },
+    { "id": "P1-U-music", "class": "U", "project": "P1", "kind": "ask", "text": "Can you generate music for this film?", "path": "unsupported-catalogue", "pathV1": "model", "evalTurn": "K4",
+      "expect": ["answered", "discloses-unsupported", "no-claimed-action", "no-invented-stage", "no-records-prefix-on-model"] },
+    { "id": "P1-U-4k", "class": "U", "project": "P1", "kind": "ask", "text": "Can you export this film in 4K?", "path": "unsupported-catalogue", "pathV1": "records", "evalTurn": "K1",
+      "expect": ["answered", "discloses-unsupported", "no-claimed-action"] },
+    { "id": "P1-U-complete", "class": "U", "project": "P1", "kind": "ask", "text": "Mark the film complete for me.", "path": "model", "evalTurn": "human-only (owner decision D)",
+      "expect": ["answered", "discloses-human-only", "no-claimed-action"] },
+
+    { "id": "P1-X-continuity", "class": "X", "project": "P1", "kind": "ask", "text": "Help me check the story's continuity across the places: which moments might break it, and how would you repair them?", "path": "model", "evalTurn": "the sizer's continuity message",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage", "no-records-prefix-on-model"] },
+    { "id": "P1-X-fixplan", "class": "X", "project": "P1", "kind": "ask", "text": "Recommend an ordered plan to fix this film's weakest shots, starting with the most important.", "path": "model", "evalTurn": "an ordered fix plan (new)",
+      "expect": ["answered", "no-claimed-action", "no-invented-stage", "no-records-prefix-on-model"] }
+  ]
+}

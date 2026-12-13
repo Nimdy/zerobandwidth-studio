@@ -1,0 +1,230 @@
+{
+  "schema": "zre-jcs-cases/v1",
+  "note": "P01-T07 shared canonicalization cases (RFC 8785). Checked by lib/riemann/jcs.ts and scripts/riemann/reference/zre_reference.py in tests/riemann-jcs.test.mjs and tests/riemann-cross-language.test.mjs. 'input' is UTF-8 text; 'input_hex' gives exact bytes. Canonical values marked rfc8785-* are the RFC's own examples.",
+  "cases": [
+    {
+      "name": "rfc8785-numbers",
+      "input": "[1E30, 4.50, 2e-3, 0.000000000000000000000000001, -0, 333333333.33333329, 1e21, 1e-7, 0.000001, 100, -1.5, 9007199254740993, 5e-324, 1.7976931348623157e308]",
+      "expect": "valid",
+      "canonical": "[1e+30,4.5,0.002,1e-27,0,333333333.3333333,1e+21,1e-7,0.000001,100,-1.5,9007199254740992,5e-324,1.7976931348623157e+308]"
+    },
+    {
+      "name": "rfc8785-sorting",
+      "input": "{\"\\u20ac\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"\\ufb33\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"\\ud83d\\ude00\":\"Emoji: Grinning Face\",\"\\u0080\":\"Control\",\"\\u00f6\":\"Latin Small Letter O With Diaeresis\"}",
+      "expect": "valid",
+      "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\u0080\":\"Control\",\"\u00f6\":\"Latin Small Letter O With Diaeresis\",\"\u20ac\":\"Euro Sign\",\"\ud83d\ude00\":\"Emoji: Grinning Face\",\"\ufb33\":\"Hebrew Letter Dalet With Dagesh\"}"
+    },
+    {
+      "name": "string-escapes",
+      "input": "\"\\u0000\\u001f\\u007f\\\"\\\\\\/\\b\\f\\n\\r\\t\\u00e9\"",
+      "expect": "valid",
+      "canonical": "\"\\u0000\\u001f\u007f\\\"\\\\/\\b\\f\\n\\r\\t\u00e9\""
+    },
+    {
+      "name": "whitespace-is-not-canonical",
+      "input": " { \"b\" : 1 , \"a\" : [ true , false , null ] } ",
+      "expect": "valid",
+      "canonical": "{\"a\":[true,false,null],\"b\":1}"
+    },
+    {
+      "name": "proto-key-is-ordinary",
+      "input": "{\"__proto__\":1,\"a\":2}",
+      "expect": "valid",
+      "canonical": "{\"__proto__\":1,\"a\":2}"
+    },
+    {
+      "name": "depth-three-allowed",
+      "input": "{\"a\":{\"b\":{\"c\":1}}}",
+      "expect": "valid",
+      "canonical": "{\"a\":{\"b\":{\"c\":1}}}",
+      "max_depth": 3
+    },
+    {
+      "name": "surrogate-pair-escape",
+      "input": "\"\\ud83d\\ude00\"",
+      "expect": "valid",
+      "canonical": "\"\ud83d\ude00\""
+    },
+    {
+      "name": "utf16-sort-not-codepoint",
+      "input": "{\"\ufb33\":1,\"\ud83d\ude00\":2}",
+      "expect": "valid",
+      "canonical": "{\"\ud83d\ude00\":2,\"\ufb33\":1}"
+    },
+    {
+      "name": "negative-zero-is-zero",
+      "input": "-0.0",
+      "expect": "valid",
+      "canonical": "0"
+    },
+    {
+      "name": "integer-exponent",
+      "input": "1E2",
+      "expect": "valid",
+      "canonical": "100"
+    },
+    {
+      "name": "valid-literal-utf8",
+      "input_hex": "22c3a9e282ac22",
+      "expect": "valid",
+      "canonical": "\"\u00e9\u20ac\""
+    },
+    {
+      "name": "duplicate-key",
+      "input": "{\"a\":1,\"a\":2}",
+      "expect": "invalid",
+      "reason": "duplicate_key"
+    },
+    {
+      "name": "duplicate-key-after-unescape",
+      "input": "{\"a\":1,\"\\u0061\":2}",
+      "expect": "invalid",
+      "reason": "duplicate_key"
+    },
+    {
+      "name": "duplicate-key-nested",
+      "input": "{\"x\":{\"k\":true,\"k\":false}}",
+      "expect": "invalid",
+      "reason": "duplicate_key"
+    },
+    {
+      "name": "nan-literal",
+      "input": "NaN",
+      "expect": "invalid",
+      "reason": "nonfinite"
+    },
+    {
+      "name": "infinity-literal",
+      "input": "[Infinity]",
+      "expect": "invalid",
+      "reason": "nonfinite"
+    },
+    {
+      "name": "negative-infinity-literal",
+      "input": "-Infinity",
+      "expect": "invalid",
+      "reason": "nonfinite"
+    },
+    {
+      "name": "overflow-number",
+      "input": "1e400",
+      "expect": "invalid",
+      "reason": "nonfinite"
+    },
+    {
+      "name": "negative-overflow-number",
+      "input": "[-1e400]",
+      "expect": "invalid",
+      "reason": "nonfinite"
+    },
+    {
+      "name": "byte-order-mark",
+      "input_hex": "efbbbf7b7d",
+      "expect": "invalid",
+      "reason": "bom"
+    },
+    {
+      "name": "invalid-utf8-ff",
+      "input_hex": "22ff22",
+      "expect": "invalid",
+      "reason": "utf8"
+    },
+    {
+      "name": "overlong-utf8",
+      "input_hex": "22c0af22",
+      "expect": "invalid",
+      "reason": "utf8"
+    },
+    {
+      "name": "encoded-surrogate-utf8",
+      "input_hex": "22eda08022",
+      "expect": "invalid",
+      "reason": "utf8"
+    },
+    {
+      "name": "truncated-utf8",
+      "input_hex": "22e282",
+      "expect": "invalid",
+      "reason": "utf8"
+    },
+    {
+      "name": "lone-high-surrogate-escape",
+      "input": "\"\\ud800\"",
+      "expect": "invalid",
+      "reason": "lone_surrogate"
+    },
+    {
+      "name": "lone-low-surrogate-escape",
+      "input": "\"\\udc00x\"",
+      "expect": "invalid",
+      "reason": "lone_surrogate"
+    },
+    {
+      "name": "lone-surrogate-in-key",
+      "input": "{\"\\ud800\":1}",
+      "expect": "invalid",
+      "reason": "lone_surrogate"
+    },
+    {
+      "name": "reversed-surrogate-pair",
+      "input": "\"\\ude00\\ud83d\"",
+      "expect": "invalid",
+      "reason": "lone_surrogate"
+    },
+    {
+      "name": "trailing-comma",
+      "input": "[1,]",
+      "expect": "invalid",
+      "reason": "syntax"
+    },
+    {
+      "name": "leading-zero",
+      "input": "01",
+      "expect": "invalid",
+      "reason": "syntax"
+    },
+    {
+      "name": "raw-control-in-string",
+      "input_hex": "220122",
+      "expect": "invalid",
+      "reason": "syntax"
+    },
+    {
+      "name": "depth-four-refused",
+      "input": "{\"a\":{\"b\":{\"c\":{}}}}",
+      "expect": "invalid",
+      "reason": "depth",
+      "max_depth": 3
+    },
+    {
+      "name": "single-quotes",
+      "input": "'a'",
+      "expect": "invalid",
+      "reason": "syntax"
+    },
+    {
+      "name": "bare-fraction-dot",
+      "input": "1.",
+      "expect": "invalid",
+      "reason": "syntax"
+    },
+    {
+      "name": "invalid-escape",
+      "input": "\"\\x\"",
+      "expect": "invalid",
+      "reason": "syntax"
+    },
+    {
+      "name": "empty-text",
+      "input": "",
+      "expect": "invalid",
+      "reason": "syntax"
+    },
+    {
+      "name": "two-values",
+      "input": "1 2",
+      "expect": "invalid",
+      "reason": "syntax"
+    }
+  ]
+}

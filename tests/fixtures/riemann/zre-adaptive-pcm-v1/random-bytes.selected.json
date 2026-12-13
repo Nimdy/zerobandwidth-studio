@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "random-bytes.selected",
+  "recipe": "random-bytes",
+  "description": "2,000 LCG bytes (incompressible control)",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    2000,
+    2000,
+    null,
+    null,
+    null
+  ],
+  "source_bytes": 2000,
+  "source_sha256": "70984e852f4c51409a89e2379e5f268514ab4df03ceba5199286728205466295",
+  "candidate_index": 0,
+  "candidate_name": "zstd",
+  "sampled_bytes": 2000,
+  "adapter_mode": null,
+  "stream_bytes": 2006,
+  "stream_sha256": "a2b289fcf88369af12f37f3a2c1ba42c584d7d660a11df9e16838906d3065b73",
+  "file_bytes": 2718,
+  "file_sha256": "84b9a3d4be73048476643de930dee5242ed188878f645890a52b4bf646047dcf"
+}

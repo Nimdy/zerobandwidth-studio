@@ -1,0 +1,8 @@
+{
+ "schema": "forensics-test-interpreters/v1",
+ "description": "The science-interpreter.json modules that import pycolmap itself (pinned 3.13.0, conda-forge linux-aarch64 in geometry-tool-lock.json). They form the geometry share, which runs in the mandatory Spark qualification lane (tests/spark/manifest.json, npm run test:spark); the rest of the science share needs NumPy and Pillow only and runs in the portable npm test. Measured 2026-12-12: the science share under a plain CPython 3.12 with NumPy 2.4.4 and Pillow 12.3.0 fails only these two imports. interpreter_share.py reads this list; tests/spark-lane-manifest.test.mjs fails when a science module imports pycolmap and is not listed here.",
+ "modules": [
+  "test_geometry_incremental",
+  "test_geometry_point_errors"
+ ]
+}

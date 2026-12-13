@@ -1,0 +1,30 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-extensible-s16-6ch.selected",
+  "recipe": "wav-extensible-s16-6ch",
+  "description": "WAVE_FORMAT_EXTENSIBLE, PCM sub-format, s16, 6 channels, 600 frames",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "selector",
+  "estimates": [
+    1385,
+    1284,
+    243,
+    933,
+    278
+  ],
+  "source_bytes": 7268,
+  "source_sha256": "4d1521d3ec007d8dc48a2cf2c5ea5f6f13c4b8252a202dcf46bcb5222d088889",
+  "candidate_index": 2,
+  "candidate_name": "delta",
+  "sampled_bytes": 7268,
+  "adapter_mode": "adapted",
+  "stream_bytes": 7287,
+  "stream_sha256": "c5e2a1495f6043a5d2ef508ccc7430fb92448df887017ea5fb4251378dad5f29",
+  "file_bytes": 1040,
+  "file_sha256": "48a66a9ff9037c09ee959981fbab9f9be75088f4788609ee2f9f1a9b40c26888"
+}

@@ -1,0 +1,36 @@
+# DGX Spark app-side audio/QA environment (~/cockpit-audio-venv): linux aarch64,
+# CPython 3.12.3, CPU torch. Installed by scripts/spark/setup-qa.sh. Never use it
+# on the 5090, and never apply the linux-x86_64 locks on the Spark.
+#
+# The roots are the 5090's audio/QA roots (audio-qa-py312-linux-x86_64-cu128.in)
+# at the same versions, with the torch triplet taken as CPU builds: on the Spark
+# the GPU belongs to ComfyUI and its residency guardian, and none of these tools
+# needs it (Demucs runs CPU-slow, which Doctor reports as a warning). torch 2.8's
+# torchaudio keeps the load/save Demucs 4.0.1 calls; later torchaudio moved them
+# to torchcodec. Until 2026-12-06 InsightFace was installed separately without
+# dependencies; it was removed with the face instrument (owner, §8dz). Its former
+# non-cv2 closure (onnxruntime, onnx, ...) stays in these roots until the lock is re-resolved.
+#
+# Every distribution is an aarch64 or pure-Python wheel except demucs 4.0.1, which
+# PyPI publishes as a pure-Python sdist only. It is built without build isolation
+# against the setuptools and wheel locked here, so nothing unhashed is installed.
+pip==26.2.1
+setuptools==78.1.0
+wheel==0.48.0
+librosa==0.11.0
+soundfile==0.14.0
+numpy==2.4.6
+torch==2.8.0+cpu
+torchvision==0.23.0
+torchaudio==2.8.0
+demucs==4.0.1
+opencv-python-headless==4.10.0.84
+easyocr==1.7.2
+faster-whisper==1.2.1
+onnxruntime==1.27.0
+imageio-ffmpeg==0.6.0
+onnx
+requests
+scikit-image
+scipy
+tqdm

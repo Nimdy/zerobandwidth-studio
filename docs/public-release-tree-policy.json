@@ -1,0 +1,1161 @@
+{
+  "schemaVersion": "public-release-tree-policy-v1",
+  "policyId": "zerobandwidth-public-release-tree-v2-public",
+  "about": "The release-tree policy of this public source tree, generated from the development repository's policy by scripts/build-public-candidate.mjs. scripts/verify-public-release-tree.mjs reads it to classify every tracked path; a path no rule classifies fails verification. It lists only what this tree publishes. It does not grant rights or make legal choices: each file's terms are in the licence and notice files.",
+  "sanitizedFrom": {
+    "policyId": "zerobandwidth-public-release-tree-v2",
+    "sha256": "8a49bb849ff3dd806b04071f8fa057314af0fd830becc0f4cfe08f4a61fe668a"
+  },
+  "requiredPaths": [
+    "docs/public-release-tree-policy.json"
+  ],
+  "publicReplacements": [
+    {
+      "source": "docs/public/AGENTS.md",
+      "target": "AGENTS.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/CLAUDE.md",
+      "target": "CLAUDE.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/FEATURE_MATRIX.md",
+      "target": "docs/FEATURE_MATRIX.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/lib/research/lab-extensions.ts",
+      "target": "lib/research/lab-extensions.ts",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/lib/research/server-extensions.ts",
+      "target": "lib/research/server-extensions.ts",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/docs/FORENSICS_F5_D1C.md",
+      "target": "docs/FORENSICS_F5_D1C.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/docs/FORENSICS_QUALIFICATION.md",
+      "target": "docs/FORENSICS_QUALIFICATION.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/docs/forensics/F15_BASELINE_20261027.json",
+      "target": "docs/forensics/F15_BASELINE_20261027.json",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/docs/forensics/reference-corpus/manifest.json",
+      "target": "docs/forensics/reference-corpus/manifest.json",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/candidate/capture_case.py",
+      "target": "forensics-server/candidate/capture_case.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/candidate/length_diagnostic.py",
+      "target": "forensics-server/candidate/length_diagnostic.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/candidate/proc_cpu.py",
+      "target": "forensics-server/candidate/proc_cpu.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/reference_reconstruction/README.md",
+      "target": "forensics-server/reference_reconstruction/README.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/research_scene.py",
+      "target": "forensics-server/research_scene.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/spatial_gpu_capacity_probe.py",
+      "target": "forensics-server/spatial_gpu_capacity_probe.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/spatial_gpu_probe.py",
+      "target": "forensics-server/spatial_gpu_probe.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/tests/test_spatial_gpu_capacity_probe.py",
+      "target": "forensics-server/tests/test_spatial_gpu_capacity_probe.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/forensics-server/tests/test_spatial_gpu_output_reread.py",
+      "target": "forensics-server/tests/test_spatial_gpu_output_reread.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/lib/forensics/research-scenes/lego-30k.json",
+      "target": "lib/forensics/research-scenes/lego-30k.json",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/tests/fixtures/forensics/jpeg-structure/generate-corpus.py",
+      "target": "tests/fixtures/forensics/jpeg-structure/generate-corpus.py",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/sanitized/tests/fixtures/trainer/g0-aitk-int8-x1.log",
+      "target": "tests/fixtures/trainer/g0-aitk-int8-x1.log",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/FORENSICS_F4_QUALIFICATION.md",
+      "target": "docs/FORENSICS_F4_QUALIFICATION.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/FORENSICS_F5.md",
+      "target": "docs/FORENSICS_F5.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/FORENSICS_RECONSTRUCTION_DA3_GPU_PROPOSAL_TUM.md",
+      "target": "docs/FORENSICS_RECONSTRUCTION_DA3_GPU_PROPOSAL_TUM.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/FORENSICS_RECONSTRUCTION_DA3_INIT_GSPLAT_TUM.md",
+      "target": "docs/FORENSICS_RECONSTRUCTION_DA3_INIT_GSPLAT_TUM.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/FORENSICS_RECONSTRUCTION_GPU_JOB.md",
+      "target": "docs/FORENSICS_RECONSTRUCTION_GPU_JOB.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/MEASURED_REFERENCE.md",
+      "target": "docs/MEASURED_REFERENCE.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/RIEMANN_ENGINE_PLAN.md",
+      "target": "docs/RIEMANN_ENGINE_PLAN.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/F10_1_ENGINEERING_DELIVERY.md",
+      "target": "docs/forensics/F10_1_ENGINEERING_DELIVERY.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/F13_1_ENGINEERING_DELIVERY.md",
+      "target": "docs/forensics/F13_1_ENGINEERING_DELIVERY.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/F14_B_ENGINEERING_DELIVERY.md",
+      "target": "docs/forensics/F14_B_ENGINEERING_DELIVERY.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/F14_B_PRODUCT_POLISH.md",
+      "target": "docs/forensics/F14_B_PRODUCT_POLISH.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/F15_ACCEPTANCE_PLAN.md",
+      "target": "docs/forensics/F15_ACCEPTANCE_PLAN.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/F15_DRY_RUN_20261104.md",
+      "target": "docs/forensics/F15_DRY_RUN_20261104.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/F15_ROOTS_20261031.md",
+      "target": "docs/forensics/F15_ROOTS_20261031.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/F8_1_ENGINEERING_DELIVERY.md",
+      "target": "docs/forensics/F8_1_ENGINEERING_DELIVERY.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/OWNER_REVIEW_CURRENT.md",
+      "target": "docs/forensics/OWNER_REVIEW_CURRENT.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/forensics/reference-corpus/README.md",
+      "target": "docs/forensics/reference-corpus/README.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/riemann/01-repository-integration.md",
+      "target": "docs/riemann/01-repository-integration.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/riemann/03-compression-and-benchmarks.md",
+      "target": "docs/riemann/03-compression-and-benchmarks.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/riemann/04-security-and-encryption.md",
+      "target": "docs/riemann/04-security-and-encryption.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/riemann/13-closure-and-handoff.md",
+      "target": "docs/riemann/13-closure-and-handoff.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/riemann/START_HERE.md",
+      "target": "docs/riemann/START_HERE.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/riemann/implementation-plan.json",
+      "target": "docs/riemann/implementation-plan.json",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/riemann/implementation-plan.schema.json",
+      "target": "docs/riemann/implementation-plan.schema.json",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/docs/riemann/planning-review.md",
+      "target": "docs/riemann/planning-review.md",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/scripts/spark/rollback-compatibility.json",
+      "target": "scripts/spark/rollback-compatibility.json",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/tests/research/EXPECTED_FAILURES.json",
+      "target": "tests/research/EXPECTED_FAILURES.json",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/forensics-server/tests/research-modules.json",
+      "target": "forensics-server/tests/research-modules.json",
+      "why": "The public file published at this path in place of the development original."
+    },
+    {
+      "source": "docs/public/copies/forensics-server/tests/science-interpreter.json",
+      "target": "forensics-server/tests/science-interpreter.json",
+      "why": "The public file published at this path in place of the development original."
+    }
+  ],
+  "classifications": {
+    "automation-source": {
+      "disposition": "include"
+    },
+    "comfy-node-packs": {
+      "disposition": "include"
+    },
+    "comfyui-linked-harness": {
+      "disposition": "include"
+    },
+    "documentation": {
+      "disposition": "include"
+    },
+    "external-setup-source": {
+      "disposition": "include"
+    },
+    "generated-release-notice": {
+      "disposition": "include"
+    },
+    "licence-and-notice-files": {
+      "disposition": "include"
+    },
+    "ltx-derived-graph-fixture": {
+      "disposition": "include"
+    },
+    "ltx-derived-metadata-fixture": {
+      "disposition": "include"
+    },
+    "machine-generated-style-media": {
+      "disposition": "include"
+    },
+    "nist-acvp-test-vectors": {
+      "disposition": "include"
+    },
+    "owner-branding": {
+      "disposition": "include"
+    },
+    "owner-creative-content": {
+      "disposition": "include"
+    },
+    "owner-radio-music": {
+      "disposition": "include"
+    },
+    "owner-source": {
+      "disposition": "include"
+    },
+    "owner-source-with-apache-2.0-fragment": {
+      "disposition": "include"
+    },
+    "owner-source-with-apache-lean-excerpts": {
+      "disposition": "include"
+    },
+    "owner-source-with-bsd-fragment": {
+      "disposition": "include"
+    },
+    "owner-source-with-gpl-3.0-fragment": {
+      "disposition": "include"
+    },
+    "owner-source-with-mit-fragment": {
+      "disposition": "include"
+    },
+    "public-contributor-instructions": {
+      "disposition": "include"
+    },
+    "public-copy": {
+      "disposition": "include"
+    },
+    "release-policy": {
+      "disposition": "include"
+    },
+    "repository-metadata": {
+      "disposition": "include"
+    },
+    "sanitized-public-copy": {
+      "disposition": "include"
+    },
+    "synthetic-test-fixtures": {
+      "disposition": "include"
+    },
+    "third-party-licence-texts": {
+      "disposition": "include"
+    },
+    "third-party-test-fixture": {
+      "disposition": "include"
+    },
+    "third-party-verification-data": {
+      "disposition": "include"
+    },
+    "workflow-template-comfyorg-mit": {
+      "disposition": "include"
+    },
+    "workflow-template-ltx-community": {
+      "disposition": "include"
+    },
+    "workflow-template-repository": {
+      "disposition": "include"
+    },
+    "held-in-development-repository": {
+      "disposition": "reject",
+      "reason": "The development repository's original is not published; this tree carries its public replacement (publicReplacements)."
+    }
+  },
+  "rules": [
+    {
+      "id": "release-tree-policy",
+      "classification": "release-policy",
+      "match": {
+        "paths": [
+          "docs/public-release-provenance.json",
+          "docs/public-release-scrub.json",
+          "docs/public-release-tree-policy.json"
+        ]
+      }
+    },
+    {
+      "id": "radio-audio-rights",
+      "classification": "owner-radio-music",
+      "match": {
+        "prefix": "public/ZeroBandwidth_Radio/"
+      }
+    },
+    {
+      "id": "public-logo-rights",
+      "classification": "owner-branding",
+      "match": {
+        "paths": [
+          "public/logo.png"
+        ]
+      }
+    },
+    {
+      "id": "app-icon-rights",
+      "classification": "owner-branding",
+      "match": {
+        "paths": [
+          "app/icon.svg"
+        ]
+      }
+    },
+    {
+      "id": "owner-storyboard-and-take-fixtures",
+      "classification": "owner-creative-content",
+      "match": {
+        "paths": [
+          "public/sample-storypack/Producer-Storyboard.md",
+          "tests/fixtures/director-eval-calibration.json",
+          "tests/fixtures/director-eval-leak-texts.json",
+          "tests/fixtures/film-take4-recorded-notes.json",
+          "tests/fixtures/film-take7-place-continuity.json",
+          "tests/fixtures/film-take7-walks.json",
+          "tests/fixtures/recipe-event-texts.json",
+          "tests/fixtures/word-test-cut-answers.json"
+        ]
+      }
+    },
+    {
+      "id": "sanitized-public-copies",
+      "classification": "sanitized-public-copy",
+      "match": {
+        "paths": [
+          "docs/public/sanitized/docs/FORENSICS_F5_D1C.md",
+          "docs/public/sanitized/docs/FORENSICS_QUALIFICATION.md",
+          "docs/public/sanitized/docs/forensics/F15_BASELINE_20261027.json",
+          "docs/public/sanitized/docs/forensics/reference-corpus/manifest.json",
+          "docs/public/sanitized/forensics-server/candidate/capture_case.py",
+          "docs/public/sanitized/forensics-server/candidate/length_diagnostic.py",
+          "docs/public/sanitized/forensics-server/candidate/proc_cpu.py",
+          "docs/public/sanitized/forensics-server/reference_reconstruction/README.md",
+          "docs/public/sanitized/forensics-server/research_scene.py",
+          "docs/public/sanitized/forensics-server/spatial_gpu_capacity_probe.py",
+          "docs/public/sanitized/forensics-server/spatial_gpu_probe.py",
+          "docs/public/sanitized/forensics-server/tests/test_spatial_gpu_capacity_probe.py",
+          "docs/public/sanitized/forensics-server/tests/test_spatial_gpu_output_reread.py",
+          "docs/public/sanitized/lib/forensics/research-scenes/lego-30k.json",
+          "docs/public/sanitized/tests/fixtures/forensics/jpeg-structure/generate-corpus.py",
+          "docs/public/sanitized/tests/fixtures/trainer/g0-aitk-int8-x1.log"
+        ]
+      }
+    },
+    {
+      "id": "public-copies",
+      "classification": "public-copy",
+      "match": {
+        "paths": [
+          "docs/public/copies/docs/FORENSICS_F4_QUALIFICATION.md",
+          "docs/public/copies/docs/FORENSICS_F5.md",
+          "docs/public/copies/docs/FORENSICS_RECONSTRUCTION_DA3_GPU_PROPOSAL_TUM.md",
+          "docs/public/copies/docs/FORENSICS_RECONSTRUCTION_DA3_INIT_GSPLAT_TUM.md",
+          "docs/public/copies/docs/FORENSICS_RECONSTRUCTION_GPU_JOB.md",
+          "docs/public/copies/docs/MEASURED_REFERENCE.md",
+          "docs/public/copies/docs/RIEMANN_ENGINE_PLAN.md",
+          "docs/public/copies/docs/forensics/F10_1_ENGINEERING_DELIVERY.md",
+          "docs/public/copies/docs/forensics/F13_1_ENGINEERING_DELIVERY.md",
+          "docs/public/copies/docs/forensics/F14_B_ENGINEERING_DELIVERY.md",
+          "docs/public/copies/docs/forensics/F14_B_PRODUCT_POLISH.md",
+          "docs/public/copies/docs/forensics/F15_ACCEPTANCE_PLAN.md",
+          "docs/public/copies/docs/forensics/F15_DRY_RUN_20261104.md",
+          "docs/public/copies/docs/forensics/F15_ROOTS_20261031.md",
+          "docs/public/copies/docs/forensics/F8_1_ENGINEERING_DELIVERY.md",
+          "docs/public/copies/docs/forensics/OWNER_REVIEW_CURRENT.md",
+          "docs/public/copies/docs/forensics/reference-corpus/README.md",
+          "docs/public/copies/docs/riemann/01-repository-integration.md",
+          "docs/public/copies/docs/riemann/03-compression-and-benchmarks.md",
+          "docs/public/copies/docs/riemann/04-security-and-encryption.md",
+          "docs/public/copies/docs/riemann/13-closure-and-handoff.md",
+          "docs/public/copies/docs/riemann/START_HERE.md",
+          "docs/public/copies/docs/riemann/implementation-plan.json",
+          "docs/public/copies/docs/riemann/implementation-plan.schema.json",
+          "docs/public/copies/docs/riemann/planning-review.md",
+          "docs/public/copies/forensics-server/tests/research-modules.json",
+          "docs/public/copies/forensics-server/tests/science-interpreter.json",
+          "docs/public/copies/scripts/spark/rollback-compatibility.json",
+          "docs/public/copies/tests/research/EXPECTED_FAILURES.json"
+        ]
+      }
+    },
+    {
+      "id": "public-research-seam",
+      "classification": "owner-source",
+      "match": {
+        "paths": [
+          "docs/public/lib/research/lab-extensions.ts",
+          "docs/public/lib/research/server-extensions.ts"
+        ]
+      }
+    },
+    {
+      "id": "root-repository-files",
+      "classification": "repository-metadata",
+      "match": {
+        "paths": [
+          ".env.example",
+          ".gitattributes",
+          ".gitignore",
+          ".nvmrc",
+          "COMFYUI_SETUP.md",
+          "CONTEXT.md",
+          "THIRD_PARTY_NOTICES.md",
+          "cockpit-down.sh",
+          "cockpit-up.sh",
+          "instrumentation-node.ts",
+          "instrumentation.ts",
+          "knip.json",
+          "next.config.ts",
+          "package-lock.json",
+          "package.json",
+          "postcss.config.mjs",
+          "proxy.ts",
+          "tsconfig.json"
+        ]
+      }
+    },
+    {
+      "id": "root-licence-files",
+      "classification": "licence-and-notice-files",
+      "match": {
+        "paths": [
+          "CLA.md",
+          "COMMERCIAL-LICENSING.md",
+          "LICENSE",
+          "LICENSING.md",
+          "MODEL-LICENSES.md",
+          "NOTICE",
+          "TRADEMARKS.md"
+        ]
+      }
+    },
+    {
+      "id": "github-automation",
+      "classification": "automation-source",
+      "match": {
+        "prefix": ".github/",
+        "extensions": [
+          ".md",
+          ".yaml",
+          ".yml"
+        ]
+      }
+    },
+    {
+      "id": "application-routes",
+      "classification": "owner-source",
+      "match": {
+        "prefix": "app/",
+        "extensions": [
+          ".css",
+          ".ts",
+          ".tsx"
+        ]
+      }
+    },
+    {
+      "id": "application-components",
+      "classification": "owner-source",
+      "match": {
+        "prefix": "components/",
+        "extensions": [
+          ".css",
+          ".ts",
+          ".tsx"
+        ]
+      }
+    },
+    {
+      "id": "application-libraries",
+      "classification": "owner-source",
+      "match": {
+        "prefix": "lib/",
+        "extensions": [
+          ".json",
+          ".py",
+          ".ts"
+        ]
+      }
+    },
+    {
+      "id": "repository-scripts",
+      "classification": "owner-source",
+      "match": {
+        "prefix": "scripts/",
+        "extensions": [
+          ".cjs",
+          ".json",
+          ".mjs",
+          ".py",
+          ".sh",
+          ".ts",
+          ".tsv"
+        ]
+      }
+    },
+    {
+      "id": "riemann-provider-c-driver",
+      "classification": "owner-source",
+      "match": {
+        "paths": [
+          "scripts/riemann/providers/mlkem-native-driver.c"
+        ]
+      }
+    },
+    {
+      "id": "riemann-hzk-gp-scripts",
+      "classification": "owner-source",
+      "match": {
+        "paths": [
+          "lib/riemann/research/zetakem/gp/hzk-attacks.gp",
+          "lib/riemann/research/zetakem/gp/hzk-common.gp",
+          "lib/riemann/research/zetakem/gp/hzk-families.gp",
+          "lib/riemann/research/zetakem/gp/hzk-field.gp"
+        ]
+      }
+    },
+    {
+      "id": "riemann-classwalk-gp-scripts",
+      "classification": "owner-source",
+      "match": {
+        "paths": [
+          "lib/riemann/research/classwalk/gp/classwalk-chars.gp",
+          "lib/riemann/research/classwalk/gp/classwalk-field.gp",
+          "lib/riemann/research/classwalk/gp/classwalk-zeros.gp"
+        ]
+      }
+    },
+    {
+      "id": "repository-tests",
+      "classification": "owner-source",
+      "match": {
+        "prefix": "tests/",
+        "extensions": [
+          ".json",
+          ".log",
+          ".md",
+          ".mjs",
+          ".py",
+          ".ts"
+        ]
+      }
+    },
+    {
+      "id": "forensics-server-source",
+      "classification": "owner-source",
+      "match": {
+        "prefix": "forensics-server/",
+        "extensions": [
+          ".json",
+          ".md",
+          ".py",
+          ".sh"
+        ]
+      }
+    },
+    {
+      "id": "riemann-native-kernel-source",
+      "classification": "owner-source",
+      "match": {
+        "prefix": "native/riemann/",
+        "extensions": [
+          ".c",
+          ".h"
+        ]
+      }
+    },
+    {
+      "id": "studio-integrations",
+      "classification": "owner-source",
+      "match": {
+        "prefix": "integrations/",
+        "extensions": [
+          ".js",
+          ".json",
+          ".md",
+          ".yml"
+        ]
+      }
+    },
+    {
+      "id": "comfy-setup-source",
+      "classification": "external-setup-source",
+      "match": {
+        "prefix": "ComfyUI/",
+        "extensions": [
+          ".env",
+          ".in",
+          ".lock",
+          ".md",
+          ".previous",
+          ".py",
+          ".sh",
+          ".txt"
+        ]
+      }
+    },
+    {
+      "id": "brain-setup-source",
+      "classification": "external-setup-source",
+      "match": {
+        "prefix": "brain/",
+        "extensions": [
+          ".json",
+          ".py",
+          ".sh"
+        ]
+      }
+    },
+    {
+      "id": "voice-setup-source",
+      "classification": "external-setup-source",
+      "match": {
+        "prefix": "voice-server/",
+        "extensions": [
+          ".py",
+          ".sh"
+        ]
+      }
+    },
+    {
+      "id": "comfy-node-packs",
+      "classification": "comfy-node-packs",
+      "match": {
+        "prefix": "comfy-nodes/",
+        "extensions": [
+          ".py"
+        ]
+      }
+    },
+    {
+      "id": "gpl-3.0-fragments",
+      "classification": "owner-source-with-gpl-3.0-fragment",
+      "match": {
+        "paths": [
+          "lib/adapters/lora-keymap.ts",
+          "lib/lab/viz/ltxav-latent-rgb.ts"
+        ]
+      }
+    },
+    {
+      "id": "apache-2.0-fragments",
+      "classification": "owner-source-with-apache-2.0-fragment",
+      "match": {
+        "paths": [
+          "forensics-server/capacity/science/capacity_native.cu",
+          "forensics-server/spatial_d1b_native.cu",
+          "forensics-server/spatial_d1c_native.cu",
+          "lib/comfy/ltx25-lab-packages.ts",
+          "lib/projects/character-source-spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "mit-fragments",
+      "classification": "owner-source-with-mit-fragment",
+      "match": {
+        "paths": [
+          "lib/forensics/research-browser-ply.ts",
+          "lib/qa/training_set_audit.py",
+          "lib/qa/vendor/taeltx2_3.py"
+        ]
+      }
+    },
+    {
+      "id": "forensics-synthetic-fixture-media",
+      "classification": "synthetic-test-fixtures",
+      "match": {
+        "prefix": "tests/fixtures/forensics/",
+        "extensions": [
+          ".bin",
+          ".h264",
+          ".jpg",
+          ".mkv",
+          ".mp4",
+          ".png"
+        ]
+      }
+    },
+    {
+      "id": "riemann-synthetic-fixtures",
+      "classification": "synthetic-test-fixtures",
+      "match": {
+        "prefix": "tests/fixtures/riemann/",
+        "extensions": [
+          ".age",
+          ".zrap",
+          ".zre"
+        ]
+      }
+    },
+    {
+      "id": "riemann-verification-data",
+      "classification": "third-party-verification-data",
+      "match": {
+        "paths": [
+          "tests/fixtures/riemann/sigsum/age-sigsum-key.pub",
+          "tests/fixtures/riemann/sigsum/age-v1.3.2-linux-arm64.tar.gz.proof",
+          "tests/fixtures/riemann/sigsum/sigsum-generic-2025-1.builtin-policy"
+        ]
+      }
+    },
+    {
+      "id": "bsd-fragments",
+      "classification": "owner-source-with-bsd-fragment",
+      "match": {
+        "paths": [
+          "scripts/riemann/providers/acquire-age.sh"
+        ]
+      }
+    },
+    {
+      "id": "apache-lean-excerpts",
+      "classification": "owner-source-with-apache-lean-excerpts",
+      "match": {
+        "paths": [
+          "lib/riemann/research/proof/declaration-index.ts",
+          "lib/riemann/sources/theorems.ts"
+        ]
+      }
+    },
+    {
+      "id": "ltx-derived-graph-fixtures",
+      "classification": "ltx-derived-graph-fixture",
+      "match": {
+        "paths": [
+          "tests/capability-selected-adapter-fixture.mjs",
+          "tests/film-arrival.test.mjs",
+          "tests/fixtures/lab-attention-view/bench-8f690971.json",
+          "tests/fixtures/prism-attention-runtime-v3.json",
+          "tests/fixtures/prism-attention-runtime-v4.json",
+          "tests/fixtures/prism-attention-v3-compiled.json",
+          "tests/fixtures/prism-attention-v4-compiled.json",
+          "tests/fixtures/prism-exact-receipts.mjs"
+        ]
+      }
+    },
+    {
+      "id": "comfyui-linked-harnesses",
+      "classification": "comfyui-linked-harness",
+      "match": {
+        "paths": [
+          "scripts/lab-prism-derive-reference.py",
+          "scripts/prism-attention-bridge-cpu-proof.py",
+          "scripts/prism-attention-conditioning-cpu-proof.py",
+          "scripts/prism-attention-cpu-proof.py",
+          "scripts/prism-attention-sidecar-cpu-proof.py",
+          "scripts/prism-attention-v2-cpu-proof.py",
+          "scripts/prism-attention-v3-cpu-proof.py",
+          "scripts/prism-attention-v4-cpu-proof.py",
+          "tests/python/prism_attention_bridge_v1_cases.py",
+          "tests/python/prism_attention_clip_scheduling_cases.py",
+          "tests/python/prism_attention_conditioning_cases.py",
+          "tests/python/prism_attention_install_cases.py",
+          "tests/python/prism_attention_sidecar_cases.py",
+          "tests/python/prism_attention_v1_cases.py",
+          "tests/python/prism_attention_v2_factory_cases.py",
+          "tests/python/prism_attention_v3_cases.py",
+          "tests/python/prism_attention_v4_cases.py"
+        ]
+      }
+    },
+    {
+      "id": "prism-synthetic-tap-fixtures",
+      "classification": "synthetic-test-fixtures",
+      "match": {
+        "prefix": "tests/fixtures/lab-prism-derive/",
+        "extensions": [
+          ".safetensors"
+        ]
+      }
+    },
+    {
+      "id": "c2pa-reference-fixture",
+      "classification": "third-party-test-fixture",
+      "match": {
+        "paths": [
+          "tests/fixtures/forensics/c2pa/C.jpg"
+        ]
+      }
+    },
+    {
+      "id": "nist-acvp-ml-kem-vectors",
+      "classification": "nist-acvp-test-vectors",
+      "match": {
+        "paths": [
+          "tests/fixtures/riemann/pqc/acvp-ml-kem-encapdecap-fips203.json",
+          "tests/fixtures/riemann/pqc/acvp-ml-kem-keygen-fips203.json"
+        ]
+      }
+    },
+    {
+      "id": "ltx-derived-metadata-fixtures",
+      "classification": "ltx-derived-metadata-fixture",
+      "match": {
+        "paths": [
+          "tests/fixtures/adapter-keymap/spark-headers-2026-09-28.json.gz",
+          "tests/fixtures/prism-attention-ltx25-config.json"
+        ]
+      }
+    },
+    {
+      "id": "third-party-licence-texts",
+      "classification": "third-party-licence-texts",
+      "match": {
+        "prefix": "third-party-licenses/",
+        "extensions": [
+          ".json",
+          ".md",
+          ".txt"
+        ]
+      }
+    },
+    {
+      "id": "documentation-licence-texts",
+      "classification": "third-party-licence-texts",
+      "match": {
+        "prefix": "docs/licenses/",
+        "extensions": [
+          ".txt"
+        ]
+      }
+    },
+    {
+      "id": "adjacent-licence-texts",
+      "classification": "third-party-licence-texts",
+      "match": {
+        "paths": [
+          "lib/qa/vendor/taehv-LICENSE.txt",
+          "tests/fixtures/forensics/c2pa/LICENSE-MIT"
+        ]
+      }
+    },
+    {
+      "id": "public-contributor-instructions",
+      "classification": "public-contributor-instructions",
+      "match": {
+        "paths": [
+          "docs/public/AGENTS.md",
+          "docs/public/CLAUDE.md"
+        ]
+      }
+    },
+    {
+      "id": "repository-documentation",
+      "classification": "documentation",
+      "match": {
+        "prefix": "docs/",
+        "extensions": [
+          ".json",
+          ".md"
+        ]
+      }
+    },
+    {
+      "id": "workflow-templates-comfyorg-mit",
+      "classification": "workflow-template-comfyorg-mit",
+      "match": {
+        "paths": [
+          "templates/flux2-klein-4b-edit-three-reference.json",
+          "templates/flux2-klein-4b-edit-two-reference.json",
+          "templates/flux2-klein-4b-edit.json",
+          "templates/flux2-klein-4b.json",
+          "templates/flux2-klein-base-4b-card-edit-three-reference.json",
+          "templates/flux2-klein-base-4b-card-edit-two-reference.json",
+          "templates/flux2-klein-base-4b-card-edit.json",
+          "templates/flux2-klein-base-4b-card.json",
+          "templates/flux2-klein-base-4b-edit-three-reference.json",
+          "templates/flux2-klein-base-4b-edit-two-reference.json",
+          "templates/flux2-klein-base-4b-edit.json",
+          "templates/flux2-klein-base-4b.json",
+          "templates/qwen-image-edit-2511-official-full-three-reference.json",
+          "templates/qwen-image-edit-2511-official-full-two-reference.json",
+          "templates/qwen-image-edit-2511-official-full.json",
+          "templates/qwen-image-edit-2511-project-keyframe-two-reference.json",
+          "templates/qwen-image-edit-2511-project-keyframe.json",
+          "templates/z-image-base.json",
+          "templates/z-image-turbo.json"
+        ]
+      }
+    },
+    {
+      "id": "workflow-templates-ltx-community",
+      "classification": "workflow-template-ltx-community",
+      "match": {
+        "paths": [
+          "templates/ltx25-a2v-crf12.json",
+          "templates/ltx25-a2v.json",
+          "templates/ltx25-i2v-bridge-crf12.json",
+          "templates/ltx25-i2v-bridge.json",
+          "templates/ltx25-i2v-cinemagraph-crf12.json",
+          "templates/ltx25-i2v-cinemagraph.json",
+          "templates/ltx25-i2v-speed-crf12.json",
+          "templates/ltx25-i2v-speed.json",
+          "templates/ltx25-i2v-two-stage-adapter-crf12.json",
+          "templates/ltx25-i2v-two-stage-adapter.json",
+          "templates/ltx25-i2v-two-stage-bf16.json",
+          "templates/ltx25-i2v-two-stage-crf12.json",
+          "templates/ltx25-i2v-two-stage-temporal-crf12.json",
+          "templates/ltx25-i2v-two-stage-temporal.json",
+          "templates/ltx25-i2v-two-stage.json",
+          "templates/ltx25-i2v.json",
+          "templates/ltx25-ic-lora-clean-plate-crf12.json",
+          "templates/ltx25-ic-lora-clean-plate.json",
+          "templates/ltx25-ic-lora-colorization-crf12.json",
+          "templates/ltx25-ic-lora-colorization.json",
+          "templates/ltx25-ic-lora-day-to-night-crf12.json",
+          "templates/ltx25-ic-lora-day-to-night.json",
+          "templates/ltx25-ic-lora-deblur-crf12.json",
+          "templates/ltx25-ic-lora-deblur.json",
+          "templates/ltx25-ic-lora-decompression-crf12.json",
+          "templates/ltx25-ic-lora-decompression.json",
+          "templates/ltx25-ic-lora-pixel-upscaler-x2-crf12.json",
+          "templates/ltx25-ic-lora-pixel-upscaler-x2.json",
+          "templates/ltx25-ic-lora-water-simulation-crf12.json",
+          "templates/ltx25-ic-lora-water-simulation.json",
+          "templates/ltx25-ingredients-reference-only.json",
+          "templates/ltx25-ingredients.json",
+          "templates/ltx25-lab-a2v-adapter.json",
+          "templates/ltx25-lab-a2v-modality.json",
+          "templates/ltx25-lab-dev-i2v-two-stage.json",
+          "templates/ltx25-lab-dev-t2v-two-stage-adapter.json",
+          "templates/ltx25-lab-dev-t2v-two-stage.json",
+          "templates/ltx25-lab-i2v-two-stage-adapter.json",
+          "templates/ltx25-lab-i2v-two-stage-bf16-adapter.json",
+          "templates/ltx25-lab-i2v-multishot-2.json",
+          "templates/ltx25-lab-i2v-multishot-3.json",
+          "templates/ltx25-lab-i2v-multishot-4.json",
+          "templates/ltx25-lab-i2v-two-stage-bf16.json",
+          "templates/ltx25-lab-i2v-two-stage.json",
+          "templates/ltx25-lab-pixel-upscaler-x2.json",
+          "templates/ltx25-lab-prism-a2v-breaktest.json",
+          "templates/ltx25-lab-prism-a2v.json",
+          "templates/ltx25-lab-prism-attention-t2v-adapter-v1-comfy-v045.json",
+          "templates/ltx25-lab-prism-attention-t2v-adapter-v1.json",
+          "templates/ltx25-lab-prism-attention-t2v-adapter-v2-comfy-v045.json",
+          "templates/ltx25-lab-prism-attention-t2v-adapter-v2.json",
+          "templates/ltx25-lab-prism-attention-t2v-adapter-v3-comfy-v045.json",
+          "templates/ltx25-lab-prism-attention-t2v-adapter-v3.json",
+          "templates/ltx25-lab-prism-attention-t2v-adapter-v4-comfy-v045.json",
+          "templates/ltx25-lab-prism-attention-t2v-adapter-v4.json",
+          "templates/ltx25-lab-prism-i2v-two-stage-breaktest.json",
+          "templates/ltx25-lab-prism-i2v-two-stage.json",
+          "templates/ltx25-lab-prism-t2v-two-stage-adapter-breaktest.json",
+          "templates/ltx25-lab-prism-t2v-two-stage-adapter.json",
+          "templates/ltx25-lab-prism-t2v-two-stage-breaktest.json",
+          "templates/ltx25-lab-prism-t2v-two-stage.json",
+          "templates/ltx25-lab-t2v-two-stage-adapter.json",
+          "templates/ltx25-lab-t2v-two-stage-bf16-adapter.json",
+          "templates/ltx25-lab-t2v-two-stage-bf16.json",
+          "templates/ltx25-lab-t2v-two-stage.json",
+          "templates/ltx25-msr-i2v.json",
+          "templates/ltx25-msr-two-stage.json"
+        ]
+      }
+    },
+    {
+      "id": "workflow-templates-repository",
+      "classification": "workflow-template-repository",
+      "match": {
+        "paths": [
+          "templates/ltx25-extend.json",
+          "templates/ltx25-lab-extend.json",
+          "templates/ltx25-lab-retake.json",
+          "templates/ltx25-retake.json",
+          "templates/qwen-image-edit.json"
+        ]
+      }
+    },
+    {
+      "id": "style-example-media",
+      "classification": "machine-generated-style-media",
+      "match": {
+        "prefix": "public/style-examples/",
+        "extensions": [
+          ".jpg",
+          ".mp4"
+        ]
+      }
+    },
+    {
+      "id": "style-proof-media",
+      "classification": "machine-generated-style-media",
+      "match": {
+        "prefix": "public/style-proofs/",
+        "extensions": [
+          ".jpg"
+        ]
+      }
+    },
+    {
+      "id": "generated-release-notices",
+      "classification": "generated-release-notice",
+      "match": {
+        "paths": [
+          "comfy-nodes/LICENSE",
+          "public/style-examples/README.md",
+          "public/style-proofs/README.md",
+          "templates/LICENSES.md",
+          "third-party-licenses/PROVENANCE.json"
+        ]
+      }
+    },
+    {
+      "id": "public-replacement-targets",
+      "classification": "held-in-development-repository",
+      "match": {
+        "paths": [
+          "AGENTS.md",
+          "CLAUDE.md",
+          "docs/FEATURE_MATRIX.md",
+          "docs/FORENSICS_F4_QUALIFICATION.md",
+          "docs/FORENSICS_F5.md",
+          "docs/FORENSICS_F5_D1C.md",
+          "docs/FORENSICS_QUALIFICATION.md",
+          "docs/FORENSICS_RECONSTRUCTION_DA3_GPU_PROPOSAL_TUM.md",
+          "docs/FORENSICS_RECONSTRUCTION_DA3_INIT_GSPLAT_TUM.md",
+          "docs/FORENSICS_RECONSTRUCTION_GPU_JOB.md",
+          "docs/MEASURED_REFERENCE.md",
+          "docs/RIEMANN_ENGINE_PLAN.md",
+          "docs/forensics/F10_1_ENGINEERING_DELIVERY.md",
+          "docs/forensics/F13_1_ENGINEERING_DELIVERY.md",
+          "docs/forensics/F14_B_ENGINEERING_DELIVERY.md",
+          "docs/forensics/F14_B_PRODUCT_POLISH.md",
+          "docs/forensics/F15_ACCEPTANCE_PLAN.md",
+          "docs/forensics/F15_BASELINE_20261027.json",
+          "docs/forensics/F15_DRY_RUN_20261104.md",
+          "docs/forensics/F15_ROOTS_20261031.md",
+          "docs/forensics/F8_1_ENGINEERING_DELIVERY.md",
+          "docs/forensics/OWNER_REVIEW_CURRENT.md",
+          "docs/forensics/reference-corpus/README.md",
+          "docs/forensics/reference-corpus/manifest.json",
+          "docs/riemann/01-repository-integration.md",
+          "docs/riemann/03-compression-and-benchmarks.md",
+          "docs/riemann/04-security-and-encryption.md",
+          "docs/riemann/13-closure-and-handoff.md",
+          "docs/riemann/START_HERE.md",
+          "docs/riemann/implementation-plan.json",
+          "docs/riemann/implementation-plan.schema.json",
+          "docs/riemann/planning-review.md",
+          "forensics-server/candidate/capture_case.py",
+          "forensics-server/candidate/length_diagnostic.py",
+          "forensics-server/candidate/proc_cpu.py",
+          "forensics-server/reference_reconstruction/README.md",
+          "forensics-server/research_scene.py",
+          "forensics-server/spatial_gpu_capacity_probe.py",
+          "forensics-server/spatial_gpu_probe.py",
+          "forensics-server/tests/research-modules.json",
+          "forensics-server/tests/science-interpreter.json",
+          "forensics-server/tests/test_spatial_gpu_capacity_probe.py",
+          "forensics-server/tests/test_spatial_gpu_output_reread.py",
+          "lib/forensics/research-scenes/lego-30k.json",
+          "lib/research/lab-extensions.ts",
+          "lib/research/server-extensions.ts",
+          "scripts/spark/rollback-compatibility.json",
+          "tests/fixtures/forensics/jpeg-structure/generate-corpus.py",
+          "tests/fixtures/trainer/g0-aitk-int8-x1.log",
+          "tests/research/EXPECTED_FAILURES.json"
+        ]
+      }
+    }
+  ]
+}

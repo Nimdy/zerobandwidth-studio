@@ -1,0 +1,740 @@
+{
+  "1000": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "width": 64,
+      "height": 64,
+      "batch_size": 1,
+      "color": 0
+    }
+  },
+  "1001": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "filename_prefix": "output",
+      "format": "auto",
+      "codec": "h264",
+      "codec.encoding": "re-encode",
+      "codec.encoding.crf": 23,
+      "video": [
+        "1029",
+        0
+      ]
+    }
+  },
+  "1002": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "1003": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+    }
+  },
+  "1004": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+    }
+  },
+  "1005": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    }
+  },
+  "1006": {
+    "class_type": "CockpitAttentionConditioningV2",
+    "inputs": {
+      "frame_rate": [
+        "1011",
+        0
+      ],
+      "positive": [
+        "1007",
+        0
+      ],
+      "negative": [
+        "1008",
+        0
+      ],
+      "ticket": [
+        "1007",
+        1
+      ]
+    }
+  },
+  "1007": {
+    "class_type": "CockpitAttentionEncodeV2",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "1005",
+        0
+      ],
+      "spans_json": "[]"
+    }
+  },
+  "1008": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "1005",
+        0
+      ]
+    }
+  },
+  "1009": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": [
+        "1013",
+        1
+      ]
+    }
+  },
+  "1010": {
+    "class_type": "ResizeImageMaskNode",
+    "inputs": {
+      "resize_type": "scale longer dimension",
+      "resize_type.longer_size": 1536,
+      "scale_method": "lanczos",
+      "input": [
+        "1000",
+        0
+      ]
+    }
+  },
+  "1011": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": [
+        "1014",
+        0
+      ]
+    }
+  },
+  "1012": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": [
+        "1015",
+        0
+      ]
+    }
+  },
+  "1013": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "1 + floor(a*b/8)*8",
+      "values.a": [
+        "1011",
+        0
+      ],
+      "values.b": [
+        "1012",
+        0
+      ]
+    }
+  },
+  "1014": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": 24
+    }
+  },
+  "1015": {
+    "class_type": "PrimitiveFloat",
+    "inputs": {
+      "value": 5
+    }
+  },
+  "1016": {
+    "class_type": "EmptyLTXVLatentVideo",
+    "inputs": {
+      "width": [
+        "1102",
+        1
+      ],
+      "height": [
+        "1103",
+        1
+      ],
+      "length": [
+        "1009",
+        0
+      ],
+      "batch_size": 1
+    }
+  },
+  "1017": {
+    "class_type": "LTXVImgToVideoInplace",
+    "inputs": {
+      "strength": 0.7,
+      "bypass": true,
+      "vae": [
+        "1004",
+        0
+      ],
+      "image": [
+        "1018",
+        0
+      ],
+      "latent": [
+        "1016",
+        0
+      ]
+    }
+  },
+  "1018": {
+    "class_type": "LTXVPreprocess",
+    "inputs": {
+      "img_compression": 18,
+      "image": [
+        "1010",
+        0
+      ]
+    }
+  },
+  "1019": {
+    "class_type": "LTXVEmptyLatentAudio",
+    "inputs": {
+      "frames_number": [
+        "1009",
+        0
+      ],
+      "frame_rate": [
+        "1021",
+        0
+      ],
+      "batch_size": 1,
+      "audio_vae": [
+        "1003",
+        0
+      ]
+    }
+  },
+  "1020": {
+    "class_type": "LTXVConcatAVLatent",
+    "inputs": {
+      "video_latent": [
+        "1017",
+        0
+      ],
+      "audio_latent": [
+        "1019",
+        0
+      ]
+    }
+  },
+  "1021": {
+    "class_type": "LTXFloatToInt",
+    "inputs": {
+      "a": [
+        "1011",
+        0
+      ]
+    }
+  },
+  "1022": {
+    "class_type": "CockpitAttentionGuiderV2",
+    "inputs": {
+      "model": [
+        "2201",
+        0
+      ],
+      "positive": [
+        "1006",
+        0
+      ],
+      "negative": [
+        "1006",
+        1
+      ],
+      "cfg": 1,
+      "label": "stage1",
+      "arm_deaf": [
+        "1215",
+        2
+      ],
+      "arm_mute": [
+        "1216",
+        2
+      ],
+      "arm_unprompted": [
+        "1217",
+        2
+      ],
+      "arm_negative": [
+        "1218",
+        2
+      ],
+      "arm_probe": [
+        "1219",
+        2
+      ],
+      "probe_blocks": "29",
+      "record_real": true,
+      "real_pass": "alone",
+      "unprompted": [
+        "1221",
+        0
+      ],
+      "ticket": [
+        "1007",
+        1
+      ],
+      "block_index": -1,
+      "callback_index": -1,
+      "query_rows_json": "[]"
+    }
+  },
+  "1023": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "1025",
+        0
+      ],
+      "guider": [
+        "1201",
+        0
+      ],
+      "sampler": [
+        "1024",
+        0
+      ],
+      "sigmas": [
+        "1027",
+        0
+      ],
+      "latent_image": [
+        "1020",
+        0
+      ]
+    }
+  },
+  "1024": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    }
+  },
+  "1025": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "1026": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "1023",
+        0
+      ]
+    }
+  },
+  "1027": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    }
+  },
+  "1028": {
+    "class_type": "LTXVAudioVAEDecode",
+    "inputs": {
+      "samples": [
+        "1112",
+        1
+      ],
+      "audio_vae": [
+        "1003",
+        0
+      ]
+    }
+  },
+  "1029": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "fps": [
+        "1011",
+        0
+      ],
+      "bit_depth": 8,
+      "images": [
+        "1030",
+        0
+      ],
+      "audio": [
+        "1028",
+        0
+      ]
+    }
+  },
+  "1030": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 16,
+      "samples": [
+        "1112",
+        0
+      ],
+      "vae": [
+        "1004",
+        0
+      ]
+    }
+  },
+  "1100": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 960
+    }
+  },
+  "1101": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 512
+    }
+  },
+  "1102": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a/2",
+      "values.a": [
+        "1100",
+        0
+      ]
+    }
+  },
+  "1103": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a/2",
+      "values.a": [
+        "1101",
+        0
+      ]
+    }
+  },
+  "1104": {
+    "class_type": "LatentUpscaleModelLoader",
+    "inputs": {
+      "model_name": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+    }
+  },
+  "1105": {
+    "class_type": "LTXVLatentUpsampler",
+    "inputs": {
+      "samples": [
+        "1026",
+        0
+      ],
+      "upscale_model": [
+        "1104",
+        0
+      ],
+      "vae": [
+        "1004",
+        0
+      ]
+    }
+  },
+  "1106": {
+    "class_type": "LTXVImgToVideoInplace",
+    "inputs": {
+      "strength": 1,
+      "bypass": true,
+      "vae": [
+        "1004",
+        0
+      ],
+      "image": [
+        "1018",
+        0
+      ],
+      "latent": [
+        "1105",
+        0
+      ]
+    }
+  },
+  "1107": {
+    "class_type": "LTXVConcatAVLatent",
+    "inputs": {
+      "video_latent": [
+        "1106",
+        0
+      ],
+      "audio_latent": [
+        "1026",
+        1
+      ]
+    }
+  },
+  "1108": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+    }
+  },
+  "1109": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "1110": {
+    "class_type": "CockpitAttentionGuiderV2",
+    "inputs": {
+      "model": [
+        "2201",
+        0
+      ],
+      "positive": [
+        "1006",
+        0
+      ],
+      "negative": [
+        "1006",
+        1
+      ],
+      "cfg": 1,
+      "label": "stage2",
+      "arm_deaf": [
+        "1215",
+        2
+      ],
+      "arm_mute": [
+        "1216",
+        2
+      ],
+      "arm_unprompted": [
+        "1217",
+        2
+      ],
+      "arm_negative": [
+        "1218",
+        2
+      ],
+      "arm_probe": [
+        "1219",
+        2
+      ],
+      "probe_blocks": "29",
+      "record_real": true,
+      "real_pass": "alone",
+      "unprompted": [
+        "1221",
+        0
+      ],
+      "ticket": [
+        "1007",
+        1
+      ],
+      "block_index": -1,
+      "callback_index": -1,
+      "query_rows_json": "[]"
+    }
+  },
+  "1111": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "1109",
+        0
+      ],
+      "guider": [
+        "1202",
+        0
+      ],
+      "sampler": [
+        "1113",
+        0
+      ],
+      "sigmas": [
+        "1108",
+        0
+      ],
+      "latent_image": [
+        "1107",
+        0
+      ]
+    }
+  },
+  "1112": {
+    "class_type": "LTXVSeparateAVLatent",
+    "inputs": {
+      "av_latent": [
+        "1111",
+        0
+      ]
+    }
+  },
+  "1113": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    }
+  },
+  "1201": {
+    "class_type": "CockpitLatentTap",
+    "inputs": {
+      "guider": [
+        "1022",
+        0
+      ],
+      "label": "stage1"
+    }
+  },
+  "1202": {
+    "class_type": "CockpitLatentTap",
+    "inputs": {
+      "guider": [
+        "1110",
+        0
+      ],
+      "label": "stage2"
+    }
+  },
+  "1210": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 0
+    }
+  },
+  "1211": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 0
+    }
+  },
+  "1212": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 0
+    }
+  },
+  "1213": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 0
+    }
+  },
+  "1214": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 0
+    }
+  },
+  "1215": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a",
+      "values.a": [
+        "1210",
+        0
+      ]
+    }
+  },
+  "1216": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a",
+      "values.a": [
+        "1211",
+        0
+      ]
+    }
+  },
+  "1217": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a",
+      "values.a": [
+        "1212",
+        0
+      ]
+    }
+  },
+  "1218": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a",
+      "values.a": [
+        "1213",
+        0
+      ]
+    }
+  },
+  "1219": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a",
+      "values.a": [
+        "1214",
+        0
+      ]
+    }
+  },
+  "1220": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": [
+        "1005",
+        0
+      ]
+    }
+  },
+  "1221": {
+    "class_type": "LTXVConditioning",
+    "inputs": {
+      "frame_rate": [
+        "1011",
+        0
+      ],
+      "positive": [
+        "1220",
+        0
+      ],
+      "negative": [
+        "1220",
+        0
+      ]
+    }
+  },
+  "1230": {
+    "class_type": "CockpitAttentionManifestV2",
+    "inputs": {
+      "samples": [
+        "1111",
+        0
+      ],
+      "expected_sidecar_sha256": "1ca154ad4cbc4357359395b79acda99882db9a2425304751eaa91527d6106852",
+      "expected_parent_sha256": "3cb2c28aad1e49fe244ec140b288a4fd7f2d89d10df0add96712184feb0b34c8"
+    }
+  },
+  "2201": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "cockpit/unbound.safetensors",
+      "strength_model": 1,
+      "model": [
+        "1002",
+        0
+      ]
+    }
+  }
+}

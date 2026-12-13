@@ -1,0 +1,24 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-u8-unsupported.forced-3",
+  "recipe": "wav-u8-unsupported",
+  "description": "8-bit unsigned WAV (outside the profile: WAV candidates ineligible, stored opaque if forced)",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "forced",
+  "estimates": null,
+  "source_bytes": 2044,
+  "source_sha256": "c32febd37793df476ec38df7d8da6662a4d5bd459cb6c362d5c850d3df2d1eb7",
+  "candidate_index": 3,
+  "candidate_name": "lifting",
+  "sampled_bytes": 2044,
+  "adapter_mode": "opaque",
+  "stream_bytes": 2051,
+  "stream_sha256": "0c68ea30ab5dea477cd07f0381cda33dfa434976e4a18f98a300aa3bc31bf1c9",
+  "file_bytes": 834,
+  "file_sha256": "937f63ab23a0869ae8f7899e86172d539dbbd070bb5c33a1a2b3e2f76311c52a"
+}

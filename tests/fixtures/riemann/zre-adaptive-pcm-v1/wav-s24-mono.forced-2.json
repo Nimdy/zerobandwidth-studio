@@ -1,0 +1,24 @@
+{
+  "schema": "zre-profile-golden-vector/v1",
+  "name": "wav-s24-mono.forced-2",
+  "recipe": "wav-s24-mono",
+  "description": "s24 mono, 1,500 frames: a random walk at 24-bit scale",
+  "profile": "adaptive-pcm/v1",
+  "generator": {
+    "program": "tests/riemann-adaptive-pcm-golden.mjs",
+    "node": "v22.22.2",
+    "zstd": "1.5.7"
+  },
+  "selected_by": "forced",
+  "estimates": null,
+  "source_bytes": 4544,
+  "source_sha256": "89cf204b638137b171ea252e8412ccd3ac466b10f1803bb218b4f22c6f676384",
+  "candidate_index": 2,
+  "candidate_name": "delta",
+  "sampled_bytes": 4544,
+  "adapter_mode": "adapted",
+  "stream_bytes": 4563,
+  "stream_sha256": "d39e517ee6a3ec5d84332720500ecc33dd4632650e52a171e2c84cceb0da2e82",
+  "file_bytes": 4104,
+  "file_sha256": "32ab33746b34df0ee41a0f2e53fc1941aa03d0c4a756e35b2e02338c5e48115c"
+}

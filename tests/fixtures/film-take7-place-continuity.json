@@ -1,0 +1,1632 @@
+{
+ "source": {
+  "note": "Four Seasons take 7, read 2026-11-23 through the app's GET planning routes: the accepted versions only, trimmed to what the continuity check reads (slots 10-29: the jetty and the bridge).",
+  "shots": {
+   "version": 4,
+   "passVersion": "film-shots@14#request-guidance@2",
+   "status": "accepted"
+  },
+  "blocking": {
+   "version": 4,
+   "passVersion": "film-blocking@2#request-guidance@2",
+   "status": "accepted"
+  },
+  "presence": {
+   "passVersion": "film-design-presence@2#request-guidance@1"
+  },
+  "places": {
+   "stone-farmhouse": {
+    "version": 1,
+    "origin": "brain",
+    "passVersion": "film-design-place@5#request-guidance@1",
+    "listingInputs": []
+   },
+   "summer-lake-jetty": {
+    "version": 8,
+    "origin": "artist-edit",
+    "passVersion": "artist-edit",
+    "listingInputs": []
+   },
+   "maple-forest-bridge": {
+    "version": 3,
+    "origin": "artist-edit",
+    "passVersion": "artist-edit",
+    "listingInputs": []
+   },
+   "winter-cabin-vista": {
+    "version": 3,
+    "origin": "artist-edit",
+    "passVersion": "artist-edit",
+    "listingInputs": []
+   }
+  }
+ },
+ "placeFurniture": {
+  "stone-farmhouse": [
+   "wooden gate",
+   "straight stone path",
+   "weathered stone step",
+   "heavy wooden door",
+   "single iron lantern",
+   "wooden bench"
+  ],
+  "summer-lake-jetty": [
+   "foot of the path",
+   "weathered railing",
+   "fixed bench",
+   "wooden jetty",
+   "glass lanterns"
+  ],
+  "maple-forest-bridge": [
+   "foot of a path",
+   "mossy wooden railing",
+   "flat granite bench",
+   "near end of a bridge"
+  ],
+  "winter-cabin-vista": [
+   "stone pathway",
+   "foot of the path",
+   "heavy wooden door",
+   "timber steps",
+   "lit window"
+  ]
+ },
+ "people": [
+  {
+   "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+   "form": "a woman",
+   "pronoun": "she",
+   "relativeScale": "medium",
+   "wardrobe": null
+  }
+ ],
+ "names": {
+  "2374ec7a-a64a-4dd6-b656-3b426aaf4969": "Bandwidth"
+ },
+ "blocking": {
+  "sceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1",
+  "scenes": [
+   {
+    "axis": {
+     "a": "heavy wooden door",
+     "b": "wooden gate"
+    },
+    "cameraSide": "near",
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "entry": "heavy wooden door",
+      "exit": "straight stone path",
+      "path": [
+       {
+        "slot": 1,
+        "zone": "weathered stone step"
+       },
+       {
+        "slot": 3,
+        "zone": "wooden gate"
+       },
+       {
+        "slot": 4,
+        "zone": "wooden gate"
+       },
+       {
+        "slot": 6,
+        "zone": "straight stone path"
+       },
+       {
+        "slot": 8,
+        "zone": "straight stone path"
+       }
+      ]
+     }
+    ],
+    "directorSceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1-scene-1",
+    "firstSlot": 0,
+    "locationId": "0793d82d-14d6-4605-a226-0b7d065e493d",
+    "placeId": "stone-farmhouse",
+    "reading": {
+     "marks": [
+      {
+       "box": [
+        557,
+        523,
+        573,
+        692
+       ],
+       "furniture": "wooden gate"
+      },
+      {
+       "box": [
+        372,
+        692,
+        645,
+        998
+       ],
+       "furniture": "straight stone path"
+      },
+      {
+       "box": [
+        442,
+        620,
+        568,
+        717
+       ],
+       "furniture": "weathered stone step"
+      },
+      {
+       "box": [
+        465,
+        423,
+        547,
+        615
+       ],
+       "furniture": "heavy wooden door"
+      },
+      {
+       "box": [
+        574,
+        438,
+        589,
+        487
+       ],
+       "furniture": "single iron lantern"
+      },
+      {
+       "box": [
+        683,
+        586,
+        780,
+        665
+       ],
+       "furniture": "wooden bench"
+      }
+     ],
+     "pictureSha256": "cc0b09780bef7bca3023861d0e7a1f6ec106bae2aac9e9ac8786dc71346543ca",
+     "sha256": "7b36f7403146840beebec236bfe4a23cbd4db8031b329a623d911f7da96fc223"
+    },
+    "setups": [
+     {
+      "facetId": "masonry-and-path",
+      "from": null,
+      "id": "1A",
+      "kind": "wide",
+      "toward": "wooden gate"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "1B",
+      "kind": "closer",
+      "toward": "weathered stone step"
+     },
+     {
+      "facetId": "lantern-and-bench",
+      "from": "right",
+      "id": "1C",
+      "kind": "side",
+      "toward": "wooden bench"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "1D",
+      "kind": "closer",
+      "toward": "single iron lantern"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "1E",
+      "kind": "closer",
+      "toward": "heavy wooden door"
+     }
+    ],
+    "slotCount": 10,
+    "timeOfDay": "dawn",
+    "unseen": [],
+    "zones": [
+     {
+      "depth": 1,
+      "furniture": "wooden gate",
+      "x": 0
+     },
+     {
+      "depth": 0,
+      "furniture": "straight stone path",
+      "x": 0
+     },
+     {
+      "depth": 1,
+      "furniture": "weathered stone step",
+      "x": 0
+     },
+     {
+      "depth": 1,
+      "furniture": "heavy wooden door",
+      "x": 0
+     },
+     {
+      "depth": 2,
+      "furniture": "single iron lantern",
+      "x": 0
+     },
+     {
+      "depth": 1,
+      "furniture": "wooden bench",
+      "x": 1
+     }
+    ]
+   },
+   {
+    "axis": {
+     "a": "wooden jetty",
+     "b": "fixed bench"
+    },
+    "cameraSide": "near",
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "entry": "foot of the path",
+      "exit": "fixed bench",
+      "path": [
+       {
+        "slot": 11,
+        "zone": "wooden jetty"
+       },
+       {
+        "slot": 13,
+        "zone": "wooden jetty"
+       },
+       {
+        "slot": 14,
+        "zone": "fixed bench"
+       },
+       {
+        "slot": 17,
+        "zone": "fixed bench"
+       },
+       {
+        "slot": 18,
+        "zone": "fixed bench"
+       }
+      ]
+     }
+    ],
+    "directorSceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1-scene-2",
+    "firstSlot": 10,
+    "locationId": "a743e73c-860e-4ec4-9fe4-9956884878fe",
+    "placeId": "summer-lake-jetty",
+    "reading": {
+     "marks": [
+      {
+       "box": [
+        154,
+        888,
+        298,
+        998
+       ],
+       "furniture": "foot of the path"
+      },
+      {
+       "box": [
+        568,
+        367,
+        664,
+        385
+       ],
+       "furniture": "weathered railing"
+      },
+      {
+       "box": [
+        547,
+        375,
+        572,
+        385
+       ],
+       "furniture": "fixed bench"
+      },
+      {
+       "box": [
+        568,
+        367,
+        852,
+        472
+       ],
+       "furniture": "wooden jetty"
+      },
+      {
+       "box": [
+        190,
+        325,
+        255,
+        354
+       ],
+       "furniture": "glass lanterns"
+      }
+     ],
+     "pictureSha256": "0facb06abcf4ce72daddcc7f58a6e1b1652b25daecd5862abc85a792f2507d43",
+     "sha256": "e3c3c383b102134c02ee94b29af488585b987e5fcd2d706939ec84ad77510976"
+    },
+    "setups": [
+     {
+      "facetId": "water-reflection",
+      "from": null,
+      "id": "2A",
+      "kind": "wide",
+      "toward": "wooden jetty"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "2B",
+      "kind": "closer",
+      "toward": "weathered railing"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "2C",
+      "kind": "closer",
+      "toward": "fixed bench"
+     },
+     {
+      "facetId": null,
+      "from": "right",
+      "id": "2D",
+      "kind": "side",
+      "toward": "wooden jetty"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "2E",
+      "kind": "closer",
+      "toward": "glass lanterns"
+     }
+    ],
+    "slotCount": 10,
+    "timeOfDay": "dusk",
+    "unseen": [],
+    "zones": [
+     {
+      "depth": 0,
+      "furniture": "foot of the path",
+      "x": -1
+     },
+     {
+      "depth": 2,
+      "furniture": "weathered railing",
+      "x": 0
+     },
+     {
+      "depth": 2,
+      "furniture": "fixed bench",
+      "x": 0
+     },
+     {
+      "depth": 1,
+      "furniture": "wooden jetty",
+      "x": 1
+     },
+     {
+      "depth": 2,
+      "furniture": "glass lanterns",
+      "x": -1
+     }
+    ]
+   },
+   {
+    "axis": {
+     "a": "foot of a path",
+     "b": "flat granite bench"
+    },
+    "cameraSide": "near",
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "entry": "foot of a path",
+      "exit": "near end of a bridge",
+      "path": [
+       {
+        "slot": 21,
+        "zone": "near end of a bridge"
+       },
+       {
+        "slot": 23,
+        "zone": "near end of a bridge"
+       },
+       {
+        "slot": 24,
+        "zone": "near end of a bridge"
+       },
+       {
+        "slot": 27,
+        "zone": "near end of a bridge"
+       },
+       {
+        "slot": 28,
+        "zone": "flat granite bench"
+       }
+      ]
+     }
+    ],
+    "directorSceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1-scene-3",
+    "firstSlot": 20,
+    "locationId": "4920289c-885c-4718-b7b4-5605092963ae",
+    "placeId": "maple-forest-bridge",
+    "reading": {
+     "marks": [
+      {
+       "box": [
+        0,
+        562,
+        130,
+        602
+       ],
+       "furniture": "foot of a path"
+      },
+      {
+       "box": [
+        137,
+        415,
+        873,
+        552
+       ],
+       "furniture": "mossy wooden railing"
+      },
+      {
+       "box": [
+        120,
+        493,
+        205,
+        580
+       ],
+       "furniture": "flat granite bench"
+      },
+      {
+       "box": [
+        137,
+        415,
+        873,
+        745
+       ],
+       "furniture": "near end of a bridge"
+      }
+     ],
+     "pictureSha256": "e5d2a3ad6177b1a9722ab3561d9655aa6ad0f740c933b4cf82d6eb784e85586c",
+     "sha256": "4ddd38c110417c05315ea022da465a1932cc3dc3622ea9e1cfebd6d8ec7ee6c9"
+    },
+    "setups": [
+     {
+      "facetId": "bridge-structure",
+      "from": null,
+      "id": "3A",
+      "kind": "wide",
+      "toward": "near end of a bridge"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "3B",
+      "kind": "closer",
+      "toward": "mossy wooden railing"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "3C",
+      "kind": "closer",
+      "toward": "flat granite bench"
+     },
+     {
+      "facetId": null,
+      "from": "right",
+      "id": "3D",
+      "kind": "side",
+      "toward": "near end of a bridge"
+     }
+    ],
+    "slotCount": 10,
+    "timeOfDay": "overcast",
+    "unseen": [],
+    "zones": [
+     {
+      "depth": 1,
+      "furniture": "foot of a path",
+      "x": -2
+     },
+     {
+      "depth": 2,
+      "furniture": "mossy wooden railing",
+      "x": 0
+     },
+     {
+      "depth": 1,
+      "furniture": "flat granite bench",
+      "x": -2
+     },
+     {
+      "depth": 0,
+      "furniture": "near end of a bridge",
+      "x": 0
+     }
+    ]
+   },
+   {
+    "axis": {
+     "a": "foot of the path",
+     "b": "heavy wooden door"
+    },
+    "cameraSide": "near",
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "entry": "foot of the path",
+      "exit": "heavy wooden door",
+      "path": [
+       {
+        "slot": 31,
+        "zone": "stone pathway"
+       },
+       {
+        "slot": 33,
+        "zone": "stone pathway"
+       },
+       {
+        "slot": 34,
+        "zone": "timber steps"
+       },
+       {
+        "slot": 36,
+        "zone": "timber steps"
+       },
+       {
+        "slot": 37,
+        "zone": "heavy wooden door"
+       },
+       {
+        "slot": 38,
+        "zone": "heavy wooden door"
+       }
+      ]
+     }
+    ],
+    "directorSceneId": "scene-c7965b785e04c9f9ccc052f802887e00beca5eeef02a61ca864fc25b2de89619-1-scene-4",
+    "firstSlot": 30,
+    "locationId": "3753fbf2-bf3e-4627-bd1a-9667235b7c14",
+    "placeId": "winter-cabin-vista",
+    "reading": {
+     "marks": [
+      {
+       "box": [
+        447,
+        450,
+        520,
+        619
+       ],
+       "furniture": "stone pathway"
+      },
+      {
+       "box": [
+        175,
+        542,
+        662,
+        998
+       ],
+       "furniture": "foot of the path"
+      },
+      {
+       "box": [
+        519,
+        315,
+        553,
+        442
+       ],
+       "furniture": "heavy wooden door"
+      },
+      {
+       "box": [
+        447,
+        450,
+        520,
+        619
+       ],
+       "furniture": "timber steps"
+      },
+      {
+       "box": [
+        613,
+        327,
+        625,
+        392
+       ],
+       "furniture": "lit window"
+      }
+     ],
+     "pictureSha256": "39d6e098212c3b0f66a1f084e4a4230ff915cb6ef79c4850e61210d6735d82e5",
+     "sha256": "146f6e408d364150d81e1207d457c09d0c72456d87df233ddee18d70c16c5410"
+    },
+    "setups": [
+     {
+      "facetId": "cabin-facade",
+      "from": null,
+      "id": "4A",
+      "kind": "wide",
+      "toward": "timber steps"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "4B",
+      "kind": "closer",
+      "toward": "lit window"
+     },
+     {
+      "facetId": "vista-approach",
+      "from": "left",
+      "id": "4C",
+      "kind": "side",
+      "toward": "stone pathway"
+     },
+     {
+      "facetId": null,
+      "from": null,
+      "id": "4D",
+      "kind": "closer",
+      "toward": "heavy wooden door"
+     }
+    ],
+    "slotCount": 10,
+    "timeOfDay": "twilight",
+    "unseen": [],
+    "zones": [
+     {
+      "depth": 1,
+      "furniture": "stone pathway",
+      "x": 0
+     },
+     {
+      "depth": 0,
+      "furniture": "foot of the path",
+      "x": 0
+     },
+     {
+      "depth": 2,
+      "furniture": "heavy wooden door",
+      "x": 0
+     },
+     {
+      "depth": 1,
+      "furniture": "timber steps",
+      "x": 0
+     },
+     {
+      "depth": 2,
+      "furniture": "lit window",
+      "x": 0
+     }
+    ]
+   }
+  ],
+  "version": 2
+ },
+ "shots": [
+  {
+   "slot": 10,
+   "title": "Golden Wheat and Still Water",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "kind": "size",
+     "size": "wide"
+    },
+    "props": [],
+    "words": "She stands at the foot of the path, looking out toward the wooden jetty as the wind stirs the tall golden wheat stalks along the bank.",
+    "motion": {
+     "destination": "wooden jetty",
+     "envStems": [
+      "Tall golden wheat stalks sway gently in the summer heat."
+     ],
+     "move": "pull-back",
+     "subject": "She waits at the foot of the path."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "wooden jetty",
+       "facing": "wooden jetty",
+       "holding": null,
+       "zone": "foot of the path"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "wooden jetty",
+       "facing": "wooden jetty",
+       "holding": null,
+       "zone": "foot of the path"
+      }
+     }
+    ],
+    "cut": "scene-start",
+    "purpose": "establish",
+    "setupId": "2A"
+   }
+  },
+  {
+   "slot": 11,
+   "title": "Stepping Onto the Jetty",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "kind": "size",
+     "size": "medium"
+    },
+    "props": [],
+    "words": "She walks from the foot of the path onto the wooden jetty.",
+    "motion": {
+     "destination": "fixed bench",
+     "envStems": [
+      "Sunlight glints off the lake surface beside the wooden jetty."
+     ],
+     "move": "push-in",
+     "subject": "She walks from the foot of the path onto the wooden jetty."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "fixed bench",
+       "facing": "wooden jetty",
+       "holding": null,
+       "zone": "wooden jetty"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "wooden jetty",
+       "facing": "wooden jetty",
+       "holding": null,
+       "zone": "foot of the path"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "action",
+    "setupId": "2A"
+   }
+  },
+  {
+   "slot": 12,
+   "title": "Water Against the Planks",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "kind": "size",
+     "size": "close"
+    },
+    "props": [],
+    "words": "She stands at the wooden jetty, looking down at the water lapping against its edge.",
+    "motion": {
+     "destination": "wooden jetty",
+     "envStems": [
+      "Gentle ripples disturb the glassy lake surface against the wooden jetty.",
+      "Amber-tinted water reflects the fading sky."
+     ],
+     "move": "push-in",
+     "subject": null
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "wooden jetty"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "wooden jetty"
+      }
+     }
+    ],
+    "cut": "cut-in",
+    "purpose": "action",
+    "setupId": "2A"
+   }
+  },
+  {
+   "slot": 13,
+   "title": "Wide of the Jetty",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "kind": "size",
+     "size": "wide"
+    },
+    "props": [],
+    "words": "She stands at the far end of the wooden jetty, framed by the vast lake and swaying wheat field.",
+    "motion": {
+     "destination": "wooden jetty",
+     "envStems": [
+      "Golden wheat stalks ripple in the heat along the distant shore.",
+      "The lake surface holds a glassy stillness."
+     ],
+     "move": "pull-back",
+     "subject": null
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "wooden jetty"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "wooden jetty"
+      }
+     }
+    ],
+    "cut": "cut-out",
+    "purpose": "action",
+    "setupId": "2A"
+   }
+  },
+  {
+   "slot": 14,
+   "title": "Resting on the Bench",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "kind": "size",
+     "size": "medium"
+    },
+    "props": [],
+    "words": "She walks from the wooden jetty to the fixed bench and sits down, her posture relaxing as the dusk light settles.",
+    "motion": {
+     "destination": "fixed bench",
+     "envStems": [],
+     "move": "pull-back",
+     "subject": "She walks from the wooden jetty to the fixed bench and lowers herself onto it."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "fixed bench",
+       "facing": "fixed bench",
+       "holding": null,
+       "zone": "fixed bench"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "fixed bench",
+       "facing": "fixed bench",
+       "holding": null,
+       "zone": "wooden jetty"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "action",
+    "setupId": "2A"
+   }
+  },
+  {
+   "slot": 15,
+   "title": "Glass Lantern Detail",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "kind": "size",
+     "size": "detail"
+    },
+    "props": [
+     "shore-glass-lanterns"
+    ],
+    "words": "The glass lanterns cast a soft glow over the amber-tinted water, their reflections dancing across the still surface near the fixed bench.",
+    "motion": {
+     "destination": "glass lanterns",
+     "envStems": [
+      "Amber light glints off the lake, illuminating the grain of the timber and the subtle reflections dancing across the stillness.",
+      "The fading sunlight deepens the gold tones in the water."
+     ],
+     "move": "push-in",
+     "subject": null
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "fixed bench"
+      },
+      "inFrame": false,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "fixed bench"
+      }
+     }
+    ],
+    "cut": "cut-in",
+    "purpose": "insert",
+    "setupId": "2E"
+   }
+  },
+  {
+   "slot": 16,
+   "title": "Wheat Field Ripples",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "distance": "wide",
+     "kind": "open"
+    },
+    "props": [],
+    "words": "The wooden jetty stretches into the lake, flanked by tall golden wheat stalks swaying in the heat, capturing the environment's living texture.",
+    "motion": {
+     "destination": "wooden jetty",
+     "envStems": [
+      "Tall golden wheat stalks sway in the heat, rippling in waves of straw and gold.",
+      "Sunlight filters through the stalks, casting long, soft shadows across the dry grass."
+     ],
+     "move": "pull-back",
+     "subject": null
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "fixed bench"
+      },
+      "inFrame": false,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "fixed bench"
+      }
+     }
+    ],
+    "cut": "cut-in",
+    "purpose": "action",
+    "setupId": "2A"
+   }
+  },
+  {
+   "slot": 17,
+   "title": "Hands on Knees",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "kind": "size",
+     "size": "close"
+    },
+    "props": [],
+    "words": "She sits at the fixed bench, her hands resting quietly on her knees.",
+    "motion": {
+     "destination": "wooden jetty",
+     "envStems": [],
+     "move": "push-in",
+     "subject": "She rests her hands on her knees, maintaining a quiet pause as the evening breeze stirs her hair."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "wooden jetty",
+       "facing": "wooden jetty",
+       "holding": null,
+       "zone": "fixed bench"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "wooden jetty",
+       "facing": "wooden jetty",
+       "holding": null,
+       "zone": "fixed bench"
+      }
+     }
+    ],
+    "cut": "cut-in",
+    "purpose": "action",
+    "setupId": "2C"
+   }
+  },
+  {
+   "slot": 18,
+   "title": "Gazing at the Horizon",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "kind": "size",
+     "size": "medium"
+    },
+    "props": [],
+    "words": "She sits at the fixed bench, looking out toward the wooden jetty as the lake mirrors her stillness.",
+    "motion": {
+     "destination": "wooden jetty",
+     "envStems": [],
+     "move": "pull-back",
+     "subject": "She keeps her gaze fixed on the wooden jetty, her posture steady against the fading light."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "wooden jetty",
+       "facing": null,
+       "holding": null,
+       "zone": "fixed bench"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "wooden jetty",
+       "facing": null,
+       "holding": null,
+       "zone": "fixed bench"
+      }
+     }
+    ],
+    "cut": "cut-in",
+    "purpose": "reaction",
+    "setupId": "2C"
+   }
+  },
+  {
+   "slot": 19,
+   "title": "Empty Jetty at Dusk",
+   "visual": {
+    "placeId": "summer-lake-jetty",
+    "frame": {
+     "distance": "wide",
+     "kind": "open"
+    },
+    "props": [],
+    "words": "She sits at the fixed bench, looking out over the wooden jetty as dusk settles over the lake.",
+    "motion": {
+     "destination": "fixed bench",
+     "envStems": [
+      "Amber reflections on the water fade into the soft twilight glow.",
+      "The wooden jetty stretches into the glassy lake, holding the quiet space."
+     ],
+     "move": "pull-back",
+     "subject": "She remains at the fixed bench, her stillness holding the quiet space as the evening light deepens."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "fixed bench"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "wooden jetty",
+       "facing": "wooden jetty",
+       "holding": null,
+       "zone": "fixed bench"
+      }
+     }
+    ],
+    "cut": "cut-in",
+    "purpose": "establish",
+    "setupId": "2A"
+   }
+  },
+  {
+   "slot": 20,
+   "title": "Autumn Crossing Established",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "wide"
+    },
+    "props": [],
+    "words": "She stands at the foot of a path, looking out toward the near end of a bridge.",
+    "motion": {
+     "destination": "near end of a bridge",
+     "envStems": [],
+     "move": "push-in",
+     "subject": "She waits at the foot of a path as dry leaves drift down around her."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "near end of a bridge",
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "foot of a path"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "near end of a bridge",
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "foot of a path"
+      }
+     }
+    ],
+    "cut": "scene-start",
+    "purpose": "establish",
+    "setupId": "3A"
+   }
+  },
+  {
+   "slot": 21,
+   "title": "Stepping onto the Bridge",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "medium"
+    },
+    "props": [],
+    "words": "She steps from the foot of a path onto the mossy wooden railing, moving toward the near end of a bridge.",
+    "motion": {
+     "destination": "near end of a bridge",
+     "envStems": [],
+     "move": "pull-back",
+     "subject": "She walks across the damp forest floor, stepping carefully over the mossy wooden railing."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "near end of a bridge",
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "near end of a bridge"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "near end of a bridge",
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "foot of a path"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "action",
+    "setupId": "3D"
+   }
+  },
+  {
+   "slot": 22,
+   "title": "Damp Leaves on the Path",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "detail"
+    },
+    "props": [],
+    "words": "Damp leaves carpet the foot of a path, glistening with moisture.",
+    "motion": {
+     "destination": "flat granite bench",
+     "envStems": [
+      "A gentle breeze scatters a few crimson and ochre leaves across the damp ground."
+     ],
+     "move": "push-in",
+     "subject": null
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "near end of a bridge"
+      },
+      "inFrame": false,
+      "start": {
+       "eyeline": null,
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "near end of a bridge"
+      }
+     }
+    ],
+    "cut": "cut-in",
+    "purpose": "insert",
+    "setupId": "3C"
+   }
+  },
+  {
+   "slot": 23,
+   "title": "The Bridge Arch and Stream",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "wide"
+    },
+    "props": [],
+    "words": "She stands at the near end of a bridge, looking out over the stream.",
+    "motion": {
+     "destination": "near end of a bridge",
+     "envStems": [],
+     "move": "pull-back",
+     "subject": "She remains still at the near end of a bridge, watching the water flow beneath the stone arch."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "near end of a bridge",
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "near end of a bridge"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "near end of a bridge",
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "near end of a bridge"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "action",
+    "setupId": "3A"
+   }
+  },
+  {
+   "slot": 24,
+   "title": "Walking Amidst Falling Leaves",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "medium"
+    },
+    "props": [],
+    "words": "She walks along the near end of a bridge, pausing to observe the stream.",
+    "motion": {
+     "destination": "near end of a bridge",
+     "envStems": [],
+     "move": "pull-back",
+     "subject": "She walks slowly along the near end of a bridge as dry leaves drift down around her."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": "near end of a bridge",
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "near end of a bridge"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": "near end of a bridge",
+       "facing": "near end of a bridge",
+       "holding": null,
+       "zone": "near end of a bridge"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "action",
+    "setupId": "3D"
+   }
+  },
+  {
+   "slot": 25,
+   "title": "Detail of mossy railing and iron bracket",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "detail"
+    },
+    "props": [],
+    "words": "The frame holds the mossy wooden railing and the rusted iron bracket that secures it to the stone arch.",
+    "motion": {
+     "destination": "mossy wooden railing",
+     "envStems": [
+      "Dry leaves drift slowly from the branches and settle on the stone.",
+      "The stream flows steadily beneath the arch, carrying the quiet rhythm of the forest."
+     ],
+     "move": "push-in",
+     "subject": null
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "near end of a bridge"
+      },
+      "inFrame": false,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "near end of a bridge"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "insert",
+    "setupId": "3B"
+   }
+  },
+  {
+   "slot": 26,
+   "title": "Wide of the canopy filtering flat grey light",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "wide"
+    },
+    "props": [],
+    "words": "She stands at the near end of a bridge as the dense canopy of crimson and ochre leaves filters the flat grey light above her.",
+    "motion": {
+     "destination": "near end of a bridge",
+     "envStems": [
+      "A light breeze stirs the crimson leaves overhead, sending a few drifting down.",
+      "The flat grey light washes evenly across the damp walkway."
+     ],
+     "move": "pull-back",
+     "subject": null
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "near end of a bridge"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "near end of a bridge"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "establish",
+    "setupId": "3A"
+   }
+  },
+  {
+   "slot": 27,
+   "title": "Close of boots on wet stone",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "close"
+    },
+    "props": [],
+    "words": "She stands at the near end of a bridge, looking down at the damp stone path.",
+    "motion": {
+     "destination": "near end of a bridge",
+     "envStems": [
+      "A few damp leaves cling to the surface of the path.",
+      "The overcast light reflects softly off the moisture on the ground."
+     ],
+     "move": "push-in",
+     "subject": "She shifts her weight forward, steadying herself against the wind."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "near end of a bridge"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "near end of a bridge"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "action",
+    "setupId": "3D"
+   }
+  },
+  {
+   "slot": 28,
+   "title": "She pauses mid-crossing, observing the stream",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "medium"
+    },
+    "props": [],
+    "words": "She stands at the near end of a bridge, looking toward the stream.",
+    "motion": {
+     "destination": "flat granite bench",
+     "envStems": [
+      "The damp air hangs still around the stone slab.",
+      "Shadows from the canopy stretch across the path."
+     ],
+     "move": "pull-back",
+     "subject": "She walks toward the flat granite bench and pauses, resting her hands at her sides as she looks out over the stream."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "flat granite bench"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "near end of a bridge"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "action",
+    "setupId": "3A"
+   }
+  },
+  {
+   "slot": 29,
+   "title": "Wide of the path leading into the forest",
+   "visual": {
+    "placeId": "maple-forest-bridge",
+    "frame": {
+     "kind": "size",
+     "size": "wide"
+    },
+    "props": [],
+    "words": "She stands at the flat granite bench, looking toward the near end of a bridge.",
+    "motion": {
+     "destination": "near end of a bridge",
+     "envStems": [
+      "The path narrows toward the far bank, guiding her exit.",
+      "Canopy light filters down onto the damp walkway."
+     ],
+     "move": "pull-back",
+     "subject": "She turns away from the flat granite bench and walks toward the near end of a bridge, stepping onto the stone arch as she leaves the bench behind."
+    }
+   },
+   "continuity": {
+    "cast": [
+     {
+      "characterId": "2374ec7a-a64a-4dd6-b656-3b426aaf4969",
+      "end": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "near end of a bridge"
+      },
+      "inFrame": true,
+      "start": {
+       "eyeline": null,
+       "facing": null,
+       "holding": null,
+       "zone": "flat granite bench"
+      }
+     }
+    ],
+    "cut": "continuous",
+    "purpose": "action",
+    "setupId": "3A"
+   }
+  }
+ ],
+ "stills": {
+  "10": "naturalistic documentary photography. The woman is small in the frame, with the space around her filling most of the picture. The woman is at the left third of the frame, seen from behind. She stands at the foot of the path, looking out toward the wooden jetty as the wind stirs the tall golden wheat stalks along the bank.",
+  "11": "naturalistic documentary photography. The woman fills the frame from the waist up. The woman is at the left third of the frame, seen from behind. She walks from the foot of the path onto the wooden jetty.",
+  "12": "naturalistic documentary photography. The woman fills the frame from the shoulders up, seen from close range, the face large and the background soft behind. The woman is at the right third of the frame. She stands at the wooden jetty, looking down at the water lapping against its edge.",
+  "13": "naturalistic documentary photography. The woman is small in the frame, with the space around her filling most of the picture. The woman is at the right third of the frame. She stands at the far end of the wooden jetty, framed by the vast lake and swaying wheat field.",
+  "14": "naturalistic documentary photography. The woman fills the frame from the waist up. The woman is at the right third of the frame, seen from behind. She walks from the wooden jetty to the fixed bench and sits down, her posture relaxing as the dusk light settles.",
+  "15": "naturalistic documentary photography. The glass lanterns cast a soft glow over the amber-tinted water, their reflections dancing across the still surface near the fixed bench. Glass-sheltered lanterns.",
+  "16": "naturalistic documentary photography. A wide shot of The wooden jetty stretches into the lake, flanked by tall golden wheat stalks swaying in the heat, capturing the environment's living texture.",
+  "17": "naturalistic documentary photography. The woman fills the frame from the shoulders up, seen from close range, the face large and the background soft behind. She sits at the fixed bench, her hands resting quietly on her knees.",
+  "18": "naturalistic documentary photography. The woman fills the frame from the waist up, the face large enough to read clearly. She sits at the fixed bench, looking out toward the wooden jetty as the lake mirrors her stillness.",
+  "19": "naturalistic documentary photography. A wide shot of the woman. She sits at the fixed bench, looking out over the wooden jetty as dusk settles over the lake.",
+  "20": "naturalistic documentary photography. The woman is small in the frame, with the space around her filling most of the picture. The woman is at the left third of the frame. She stands at the foot of a path, looking out toward the near end of a bridge.",
+  "21": "naturalistic documentary photography. The woman fills the frame from the waist up, the face large enough to read clearly. She steps from the foot of a path onto the mossy wooden railing, moving toward the near end of a bridge.",
+  "22": "naturalistic documentary photography. Damp leaves carpet the foot of a path, glistening with moisture.",
+  "23": "naturalistic documentary photography. The woman is small in the frame, with the space around her filling most of the picture. The woman is seen from behind. She stands at the near end of a bridge, looking out over the stream.",
+  "24": "naturalistic documentary photography. The woman fills the frame from the waist up. The woman is at the left third of the frame, seen from behind. She walks along the near end of a bridge, pausing to observe the stream.",
+  "25": "naturalistic documentary photography. The frame holds the mossy wooden railing and the rusted iron bracket that secures it to the stone arch.",
+  "26": "naturalistic documentary photography. The woman is small in the frame, with the space around her filling most of the picture. She stands at the near end of a bridge as the dense canopy of crimson and ochre leaves filters the flat grey light above her.",
+  "27": "naturalistic documentary photography. The woman fills the frame from the shoulders up, seen from close range, the face large and the background soft behind. The woman is at the left third of the frame. She stands at the near end of a bridge, looking down at the damp stone path.",
+  "28": "naturalistic documentary photography. The woman fills the frame from the waist up. The woman is seen from behind. She stands at the near end of a bridge, looking toward the stream.",
+  "29": "naturalistic documentary photography. The woman is small in the frame, with the space around her filling most of the picture. The woman is at the left third of the frame. She stands at the flat granite bench, looking toward the near end of a bridge."
+ },
+ "recordedFindings": [
+  {
+   "code": "CONT-BACK-GAZE",
+   "match": "looking out toward",
+   "message": "Shot 11 shows Bandwidth from behind, toward \"wooden jetty\", but its still's words give her a gaze (\"looking out toward\"), which asks for the face the back view hides. In testing this drew her twice at one seed of two. If it does, say where the head turns instead, for example \"head turned toward wooden jetty\".",
+   "path": "shots[10].visual.words",
+   "severity": "report"
+  },
+  {
+   "code": "CONT-BACK-GAZE",
+   "match": "looking toward",
+   "message": "Shot 29 shows Bandwidth from behind, toward \"flat granite bench\", but its still's words give her a gaze (\"looking toward\"), which asks for the face the back view hides. In testing this drew her twice at one seed of two. If it does, say where the head turns instead, for example \"head turned toward flat granite bench\".",
+   "path": "shots[28].visual.words",
+   "severity": "report"
+  }
+ ]
+}

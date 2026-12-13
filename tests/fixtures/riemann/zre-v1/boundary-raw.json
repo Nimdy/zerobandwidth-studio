@@ -1,0 +1,58 @@
+{
+  "bytes_before_terminal": 601,
+  "chain": [
+    "8daf4dfeee07ffe2dd8a31e19506ba8488b8eee6bbc70eea93a4c5d683f29ff1",
+    "72609502ae8820727cbe1f82404452765e43e1b2c82689f7b9eeae4d638df1ec"
+  ],
+  "chunk_count": 2,
+  "chunk_target": 4,
+  "chunks": [
+    {
+      "chunk_header_hex": "5a52434b60000000000000000000000000000000000000000400000004000000054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+      "codec": 0,
+      "index": 0,
+      "raw_bytes": 4,
+      "raw_offset": 0,
+      "raw_sha256": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+      "stored_bytes": 4,
+      "stored_hex": "00010203",
+      "stored_sha256": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8"
+    },
+    {
+      "chunk_header_hex": "5a52434b60000000010000000000000004000000000000000100000001000000e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71",
+      "codec": 0,
+      "index": 1,
+      "raw_bytes": 1,
+      "raw_offset": 4,
+      "raw_sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71",
+      "stored_bytes": 1,
+      "stored_hex": "04",
+      "stored_sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71"
+    }
+  ],
+  "codec": "raw",
+  "encoder_name": "fixture",
+  "encoder_version": "1",
+  "file_sha256": "8c10a0c97ecd429a1474ea63d0b2ed5c18355f910769664f0b6fc96d8d12d19f",
+  "generator": {
+    "program": "scripts/riemann/reference/zre_reference.py",
+    "python": "3.12.3",
+    "zstd": null,
+    "zstd_level": null
+  },
+  "header_hex": "5a5245000d0a1a0a0100000000000000800000001401000004000000000000000500000000000000020000000000000008bb5e5d6eaac1049ede0893d30ed022b1a4d9b5b48db414871f51c9cb35283dbdd58fe5b5406d4848e1a46eb129b3ffb578e557def9731727ae4dc2992c57d900000000000000000000000000000000",
+  "manifest_bytes": 276,
+  "manifest_sha256": "bdd58fe5b5406d4848e1a46eb129b3ffb578e557def9731727ae4dc2992c57d9",
+  "manifest_text": "{\"encoder\":{\"name\":\"fixture\",\"version\":\"1\"},\"encoding\":{\"codec\":\"raw\",\"dictionary\":\"none\",\"preservation_scope\":\"whole_file\",\"transform\":\"none\"},\"original\":{\"byte_length\":5,\"sha256\":\"08bb5e5d6eaac1049ede0893d30ed022b1a4d9b5b48db414871f51c9cb35283d\"},\"schema\":\"zre.manifest.v1\"}",
+  "name": "boundary-raw",
+  "q0": "c59741cf3c8f1aa524749c0612a1aaf14ed23dc277e73bbb873a10c15f12d432",
+  "recipe": "05 \u00a79 recipe 3: bytes 00 01 02 03 04 RAW, C=4",
+  "schema": "zre-golden-vector/v1",
+  "source_bytes": 5,
+  "source_hex": "0001020304",
+  "source_sha256": "08bb5e5d6eaac1049ede0893d30ed022b1a4d9b5b48db414871f51c9cb35283d",
+  "stored_payload_bytes": 5,
+  "terminal_hex": "5a5245454e44000aa000000000000000020000000000000005000000000000000500000000000000590200000000000008bb5e5d6eaac1049ede0893d30ed022b1a4d9b5b48db414871f51c9cb35283d72609502ae8820727cbe1f82404452765e43e1b2c82689f7b9eeae4d638df1ec000000000000000000000000000000008b138161867365365c48b748d4551c99a6567da57758f8f557f1bb811d6d75a1",
+  "terminal_sha256": "8b138161867365365c48b748d4551c99a6567da57758f8f557f1bb811d6d75a1",
+  "total_bytes": 761
+}

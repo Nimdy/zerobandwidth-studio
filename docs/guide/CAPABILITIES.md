@@ -1,5 +1,9 @@
 # What ZeroBandwidth Studio can do
 
+This release supports the **NVIDIA DGX Spark on NVIDIA DGX OS** only ([HARDWARE.md](HARDWARE.md)). The statuses below
+describe an installation on a DGX Spark. "DGX Spark only" marks a capability that the host policy scopes to the Spark;
+on a supported installation it is offered.
+
 Each capability has one of these statuses:
 - **Available:** works through the ordinary, guarded product path and is covered by the project's automated checks.
 - **DGX Spark only:** available, but offered only on a DGX Spark.
@@ -17,7 +21,7 @@ your own renders. Every render's receipt records exactly what made it, so you ca
 | --- | --- | --- |
 | Projects with seven stages (Brief, Look, References, Board, Still, Motion, Edit) and export | Available | [Getting started](GETTING_STARTED.md) |
 | Artist still direction: preview the exact words and images, accept, then draw | Available | The queue adds no hidden prompt text. |
-| Stills: FLUX.2 klein on the DGX Spark; Z-Image and Qwen Image Edit on the RTX 5090 | Available | Engines are chosen per host. |
+| Stills: FLUX.2 klein 4B (klein and klein base) | Available | The DGX Spark's still engines. |
 | LTX 2.5 image-to-video clips (two-stage) | Available | Video models follow a requested direction more reliably than an exact amount. Precise camera control is not claimed. |
 | Generate all stills / Animate all | Available | Durable queue, one GPU job at a time |
 | Timeline review: takes, trims, holds, dissolves, beat alignment | Available | |
@@ -36,7 +40,7 @@ your own renders. Every render's receipt records exactly what made it, so you ca
 
 | Capability | Status | Notes |
 | --- | --- | --- |
-| Planning a Film from a story or a song: scenes, looks, cast, places, board | Available | Uses the large planner, which needs a DGX Spark. The RTX 5090 does not reconstruct Film planning. |
+| Planning a Film from a story or a song: scenes, looks, cast, places, board | Available | Uses the Director's large planner, installed by the `--ai` stage. |
 | Conversation that proposes changes; anything that writes is shown first and confirmed by you | Available | It never accepts, approves, renders or trains on its own. |
 | Director Brain (`/director`): every turn recorded, with replay and compare | Available | It observes and changes nothing. |
 | Answer quality | — | Answers can be wrong. The Director Brain shows what each answer was based on. |
@@ -87,6 +91,7 @@ your own renders. Every render's receipt records exactly what made it, so you ca
 | WAN motion and WAN lip-sync, pose transfer, SAM3, inpaint and outpaint, the old effect graphs | Removed |
 | Editing workflows inside the Studio | Removed: edit them in ComfyUI itself. |
 | Hosted or cloud operation, multi-user access, a login | Not provided: the Studio is local and single-operator ([SECURITY.md](../../SECURITY.md)). |
+| Running on an RTX 5090 or another GPU | Not covered by this release ([HARDWARE.md](HARDWARE.md)) |
 
 ## Not claimed
 
