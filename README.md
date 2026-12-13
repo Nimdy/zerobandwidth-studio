@@ -1,3 +1,9 @@
+
+
+https://github.com/user-attachments/assets/ddf68f87-4404-46c8-8256-7adcaeca3934
+
+
+
 # ZeroBandwidth Studio
 
 **A local AI filmmaking studio and research workshop. Your machine, your models, your work.**
