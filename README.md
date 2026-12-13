@@ -86,6 +86,24 @@ also explains how to report a vulnerability privately.
 
 ## Community
 
+### Help wanted: better pipelines, more hardware
+
+I have taken ZeroBandwidth Studio as far as I can on my own for this first public release. It runs on one machine, the
+NVIDIA DGX Spark. If you like it, please help me make it better. The goal is a studio that also runs well on more
+modest gear, and that is where help matters most:
+
+- **Lower-end hardware.** Try models, quantized weights and settings on the GPU you have. Share what fits, what breaks,
+  how long it takes and how much memory it needs. A configuration nobody has qualified is not supported yet; shared
+  results are how it gets there.
+- **Better pipelines.** Propose improvements to any stage (still, motion, edit, export): a workflow, a model, a
+  setting. Bring the evidence: your hardware, your settings, and before-and-after results.
+- **Research.** Bring R&D and scientific research ideas.
+
+Post them in [Discussions](https://github.com/Nimdy/zerobandwidth-studio/discussions). Good results shape the
+[roadmap](ROADMAP.md).
+
+### Where to go
+
 - [Discussions](https://github.com/Nimdy/zerobandwidth-studio/discussions): announcements, questions and support, ideas,
   showcase, R&D and scientific research, hardware and performance, developer discussions.
 - [Issues](https://github.com/Nimdy/zerobandwidth-studio/issues/new/choose): bug reports, feature requests and

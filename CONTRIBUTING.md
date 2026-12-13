@@ -28,7 +28,11 @@ Once contributions are open, a public contribution goes through four steps:
 ## How you can help now
 
 - Ask and answer questions in [Discussions](https://github.com/Nimdy/zerobandwidth-studio/discussions).
-- Propose ideas, including R&D and scientific research ideas, and share hardware and performance results.
+- Help the Studio run on lower-end hardware. Try models, quantized weights and settings on your GPU, and post the
+  results: the GPU and its memory, the settings, the time taken, what fit and what broke.
+- Propose pipeline improvements for any stage (still, motion, edit, export): a workflow, a model or a setting, with
+  the evidence that it helps.
+- Propose ideas, including R&D and scientific research ideas.
 - Give feedback on the [roadmap](ROADMAP.md) and the [documentation](docs/guide/README.md).
 - Report bugs and installation problems (below).
 
