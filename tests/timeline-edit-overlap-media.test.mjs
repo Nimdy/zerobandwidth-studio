@@ -76,7 +76,11 @@ test("real rational-rate pre-roll and holds match the shared preview frame map a
   const { timelineEditMix, planEditedTimeline, timelineEditDurationFrames } = await import("@/lib/projects/timeline-edit");
   const folder="timeline-rational-"+randomUUID(), exportId=randomUUID(),ref={filename:"rational.mp4",subfolder:folder,type:"output"};
   await fs.mkdir(path.dirname(refToPath(ref)),{recursive:true});
-  await exec(await resolveFfmpeg(),["-nostdin","-v","error","-y","-f","lavfi","-i","nullsrc=size=64x36:rate=24000/1001,geq=lum='40+2*N':cb=128:cr=128",
+  /* Six levels a frame, so one frame of slip (6) stands clear of the export's lossy noise. That noise is the crf
+   * export's own: within 1 level on the Spark (aarch64), -1..+4 on GitHub's x86_64 runner (Ubuntu FFmpeg 6.1.1,
+   * deterministic, measured 2026-12-13 at 2, 4, 5 and 6 levels a frame). At the earlier 2 a frame, a one-frame slip
+   * hid inside that noise. */
+  await exec(await resolveFfmpeg(),["-nostdin","-v","error","-y","-f","lavfi","-i","nullsrc=size=64x36:rate=24000/1001,geq=lum='16+6*N':cb=128:cr=128",
     "-f","lavfi","-i","sine=frequency=1000:sample_rate=48000","-frames:v","48","-c:v","libx264","-crf","0","-threads","1","-pix_fmt","yuv420p","-c:a","aac","-t","2.002",refToPath(ref)],{timeout:30000});
   const source=await probeTimelineEditSource(ref,null);
   assert.equal(source.fpsNumerator,24000);assert.equal(source.fpsDenominator,1001);
@@ -88,10 +92,12 @@ test("real rational-rate pre-roll and holds match the shared preview frame map a
   const result=await stitchProject({clips,exactFrameCut:true,audio:null,fps:24,aspect:"16:9",slug:folder,exportId,crossfade:0});
   const [actual,original]=await Promise.all([result.ref,ref].map(frameLevels));
   assert.equal(actual.length,52);assert.deepEqual(result.timeline.map(row=>[row.start,row.seconds]),[[0,25/24],[25/24,27/24]]);
+  const previewLevel=(frame,slip)=>timelineEditMix(plan,frame,"video").reduce((level,sample)=>level+original[Math.max(0,sample.sample.sourceFrame+slip)]*sample.weight,0);
   for(let frame=0;frame<actual.length;frame++){
-    const expected=timelineEditMix(plan,frame,"video").reduce((level,sample)=>level+original[sample.sample.sourceFrame]*sample.weight,0);
-    assert.ok(Math.abs(actual[frame]-expected)<4,`output ${frame}: ${actual[frame]} vs preview ${expected}`);
+    const expected=previewLevel(frame,0);
+    assert.ok(Math.abs(actual[frame]-expected)<5,`output ${frame}: ${actual[frame]} vs preview ${expected}`);
   }
+  assert.ok(actual.some((level,frame)=>Math.abs(level-previewLevel(frame,-1))>=5),"the comparison can tell a one-frame slip from the export's codec noise");
   const samples=await audioSamples(result.ref);
   assert.ok(tone(samples,1.5,1000)>.06,"rational conversion does not change audio pitch");
   assert.ok(tone(samples,2.12,1000)<.01,"explicit terminal hold does not repeat the source audio");
