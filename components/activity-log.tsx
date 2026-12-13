@@ -59,7 +59,7 @@ export function ActivityLog({ projectId }: { projectId: string }) {
         onClick={() => setOpen((v) => !v)}
         className="focusable mb-2 flex w-full items-center gap-2 text-left"
       >
-        
+
         <PanelTitle as="h2" className="flex-1">Activity</PanelTitle>
         {events.length > 0 && (
           <span className="text-meta text-muted">{events.length}</span>

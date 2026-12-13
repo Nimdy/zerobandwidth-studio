@@ -330,4 +330,3 @@ export function retriggerTrainingSetFromRequest(setId: string, body: unknown): {
   }
   return { set: copyTrainingSetWithTrigger(setId, { trigger, name: typedName || defaultName, caption, brief }), mode: "copy", changedCaptions };
 }
-

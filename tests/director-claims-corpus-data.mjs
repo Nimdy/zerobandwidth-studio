@@ -222,4 +222,3 @@ export const POST_LEGIT = [
   ["We see the lamp first, then her face.", "written"],
   ["The first boat is rendered as a silhouette against the mist.", "written"],
 ];
-

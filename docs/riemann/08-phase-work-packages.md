@@ -1411,4 +1411,3 @@ Document format compatibility, dependency update tests, regression corpus retent
 **Acceptance:** Routine maintenance cannot silently change codec identities, invalidate old decryptability, promote a research cipher or start an unattended campaign.
 
 **Required phase evidence:** implementation commits; actual gate commands and results; applicable fixture/corpus/provider identities; one explicit outcome per optional experiment; blockers with causes; next eligible work item.
-
