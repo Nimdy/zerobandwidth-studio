@@ -17,8 +17,9 @@ It is built on ComfyUI and LTX 2.5, with an AI Director that plans alongside you
 confirmation. Every heavy operation goes through one resource guardian, a durable job ledger and generation receipts.
 Nothing you make leaves your machine.
 
-> **Status: pre-release.** This is the project's official home. The first source release has not been published yet,
-> and its licence will be announced with it. The documentation below describes that release. Until then, join
+> **Status: first source release, [v0.1.0](docs/releases/v0.1.0.md)** (2026-12-13). The Studio's own code is
+> licensed under `AGPL-3.0-only`; some parts and the models keep their own terms ([LICENSING.md](LICENSING.md)).
+> Install a release tag, never an arbitrary commit. Join
 > [Discussions](https://github.com/Nimdy/zerobandwidth-studio/discussions) and follow the [roadmap](ROADMAP.md).
 
 ## What it does

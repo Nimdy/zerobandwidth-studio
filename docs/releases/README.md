@@ -1,5 +1,7 @@
 # Releases
 
+- [v0.1.0](v0.1.0.md) (2026-12-13): the first source release.
+
 ZeroBandwidth Studio is released as **versioned source releases** (`vMAJOR.MINOR.PATCH`, [Semantic
 Versioning](https://semver.org/)). Install a release tag, never an arbitrary commit.
 

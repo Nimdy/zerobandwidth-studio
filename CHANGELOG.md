@@ -6,7 +6,15 @@ Each release also has detailed notes in [docs/releases/](docs/releases/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
+The first source release ([release notes](docs/releases/v0.1.0.md)).
+
 ### Added
+- The source of ZeroBandwidth Studio under `AGPL-3.0-only`, with parts under their own licences
+  ([LICENSING.md](LICENSING.md)): the Studio, the AI Director and Director Brain, and the Generation, Forensics, Riemann
+  and Signal Labs, for the NVIDIA DGX Spark on DGX OS.
+- Help wanted: better pipelines and lower-end hardware (README, CONTRIBUTING).
 - The repository's community setup: README, roadmap, contribution guide, code of conduct, security policy, issue
   forms, discussions and project board.
 - User documentation for the first release:
