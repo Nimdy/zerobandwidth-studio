@@ -68,6 +68,9 @@ jobs:
         run: npm run ci:python
 
       - name: Type-check without emitting files
+        env:
+          # tsc peaks near 2.7 GB on this project; the default heap on the runner stops at about 2 GB.
+          NODE_OPTIONS: "--max-old-space-size=4096"
         run: npm run ci:typecheck
 
       - name: Run the complete CPU test suite
@@ -77,4 +80,6 @@ jobs:
         run: npm run ci:db-smoke
 
       - name: Build the Next production application
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
         run: npm run ci:build
