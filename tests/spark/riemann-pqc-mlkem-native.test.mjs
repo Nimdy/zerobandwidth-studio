@@ -40,11 +40,11 @@ import {
   keyGenInternal,
   MlKemInputError,
   PARAMETER_SETS,
-} from "../lib/riemann/research/pqc/mlkem.ts";
+} from "../../lib/riemann/research/pqc/mlkem.ts";
 
-const LOCK = JSON.parse(readFileSync(new URL("../scripts/riemann/dependency-lock.json", import.meta.url), "utf8"));
+const LOCK = JSON.parse(readFileSync(new URL("../../scripts/riemann/dependency-lock.json", import.meta.url), "utf8"));
 const MLKEM_LOCK = LOCK.providers.find((p) => p.id === "mlkem-native/v2.1.0");
-const DRIVER_SOURCE = new URL("../scripts/riemann/providers/mlkem-native-driver.c", import.meta.url);
+const DRIVER_SOURCE = new URL("../../scripts/riemann/providers/mlkem-native-driver.c", import.meta.url);
 const SETS = [["ML-KEM-512", 512], ["ML-KEM-768", 768], ["ML-KEM-1024", 1024]];
 const BACKENDS = ["aarch64-native", "c"];
 const SEEDS = 200;

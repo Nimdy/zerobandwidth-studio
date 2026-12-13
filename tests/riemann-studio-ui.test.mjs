@@ -2,7 +2,7 @@
  * RIEMANN × STUDIO, RENDERED (P11-T02/T07): the explicit "Archive with ZRE…" entry points on the Studio surfaces where
  * the artifacts live (a shot's still and clip, the exported master), and the Riemann Exports "Studio artifact" source
  * they open. Components run through tests/component-runtime.mjs with fetch intercepted; the routes themselves are
- * exercised in tests/riemann-studio-artifacts.test.mjs.
+ * exercised in tests/spark/riemann-studio-artifacts.test.mjs.
  *
  * Held here: an entry point is a plain link to the Exports workbench naming the artifact's Studio identity (rendering
  * it fetches and writes nothing); following it only READS (projects, the project's artifacts, the artifact's hash) and

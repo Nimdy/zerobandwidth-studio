@@ -66,11 +66,16 @@ export async function readDirectorMessages(
        WHERE project_id = ?
          AND kind IN ('project-chat-user','project-chat-director')
          AND evidence_json LIKE ?
-       ORDER BY updated_at DESC LIMIT ?`,
+       ORDER BY updated_at DESC, rowid DESC LIMIT ?`,
     ).all(projectId, `%${DIRECTOR_EVIDENCE_MARKER}%`, limit) as { action_json: string | null }[],
   ) ?? [];
   const out: DirectorConversationMessage[] = [];
-  for (const row of rows) {
+  /*
+   * Oldest first, so the stable sort below keeps the order in which turns were written when two share a millisecond
+   * (an artist's turn and the reply withheld at once). Read newest first, a tie came back reversed or in whatever order
+   * SQLite chose, and the Director's account of a withheld reply named the wrong artist message (official CPU CI, 2026-12-13).
+   */
+  for (const row of rows.reverse()) {
     try {
       const stored = JSON.parse(row.action_json ?? "null") as {
         schema?: unknown;

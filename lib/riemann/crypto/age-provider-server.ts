@@ -6,7 +6,7 @@
  *
  *  - RESOLUTION. Executables come ONLY from the configured provider root (`RIEMANN_PROVIDER_ROOT`, default
  *    `$HOME/.local/share/zerobandwidth/riemann-providers`) at the pinned relative paths of
- *    scripts/riemann/dependency-lock.json (`AGE_PROVIDER_PIN` restates them; tests/riemann-age-provider.test.mjs holds
+ *    scripts/riemann/dependency-lock.json (`AGE_PROVIDER_PIN` restates them; tests/spark/riemann-age-provider.test.mjs holds
  *    the two equal). Never PATH, never a fallback. Missing → PROVIDER_UNAVAILABLE; wrong size/hash/symlink →
  *    PROVIDER_DRIFT; both name the repair (scripts/riemann/providers/acquire-age.sh).
  *  - VERIFY BEFORE EVERY USE, ON THE BYTES THAT RUN. The executable is opened O_NOFOLLOW; its size and SHA-256 are

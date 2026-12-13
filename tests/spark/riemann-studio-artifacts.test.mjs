@@ -3,7 +3,7 @@
  *
  * Real project records (isolated tests/setup.mjs data), the real picker and resolve routes, real admission, the real
  * executor and storage, the real artifact download route; only the ZRE provider child is the in-process stub of
- * tests/riemann-forensics-wrapper.test.mjs (it encodes and decodes with the real container code and real Zstd).
+ * tests/spark/riemann-forensics-wrapper.test.mjs (it encodes and decodes with the real container code and real Zstd).
  *
  * Held here:
  *  - the picker reads only, through the owners (project store, receipts), and names every excluded kind with a reason;
@@ -34,7 +34,7 @@ const profiles = await import("@/lib/system/hardware/profiles");
 process.env.COCKPIT_HARDWARE_PROFILE = "dgx-spark";
 profiles.resetRuntimePolicyCache();
 
-const { mkProject, mkShot } = await import("./helpers.mjs");
+const { mkProject, mkShot } = await import("../helpers.mjs");
 const jobs = await import("@/lib/projects/gpu-job-store");
 const { cockpitDb } = await import("@/lib/server/sqlite");
 const store = await import("@/lib/riemann/store-server");
@@ -198,7 +198,7 @@ async function resolved(source) {
   return r.body;
 }
 
-// ── Riemann harness (tests/riemann-forensics-wrapper.test.mjs) ───────────────────────────────────────────────
+// ── Riemann harness (tests/spark/riemann-forensics-wrapper.test.mjs) ───────────────────────────────────────────────
 
 const A = await identities.createSyntheticIdentityForTests({ label: "P11 recovery" });
 const recipient = (await call(recipientsRoute.POST, jsonRequest("/api/riemann/recipients", { apiVersion: "riemann-api/v1", label: "P11 recovery", recipient: A.recipient }, { "idempotency-key": `recipient-${randomUUID()}` }))).body.recipient;

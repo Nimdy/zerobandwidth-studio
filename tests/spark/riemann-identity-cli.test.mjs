@@ -15,7 +15,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const CLI = fileURLToPath(new URL("../scripts/riemann/identity.mjs", import.meta.url));
+const CLI = fileURLToPath(new URL("../../scripts/riemann/identity.mjs", import.meta.url));
 const NODE_FLAGS = ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON"];
 const TMP = mkdtempSync(path.join(os.tmpdir(), "riemann-identity-cli-"));
 test.after(() => rmSync(TMP, { recursive: true, force: true }));

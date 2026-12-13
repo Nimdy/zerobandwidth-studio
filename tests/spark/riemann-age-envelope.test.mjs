@@ -31,17 +31,17 @@ import path from "node:path";
 import test from "node:test";
 import { inspect } from "node:util";
 
-import { encodeZreBytes } from "../lib/riemann/container/index.ts";
-import { pinnedAgeExecutablePath } from "../lib/riemann/crypto/age-provider-server.ts";
-import { decryptAndRestore, encryptZre } from "../lib/riemann/crypto/envelope-server.ts";
+import { encodeZreBytes } from "../../lib/riemann/container/index.ts";
+import { pinnedAgeExecutablePath } from "../../lib/riemann/crypto/age-provider-server.ts";
+import { decryptAndRestore, encryptZre } from "../../lib/riemann/crypto/envelope-server.ts";
 import {
   createSyntheticIdentityForTests,
   identityFilePathOf,
   issueIdentityHandle,
   registerIdentityFromFile,
   resolveIdentityHandle,
-} from "../lib/riemann/crypto/identities-server.ts";
-import { encodeBech32 } from "../lib/riemann/crypto/recipients.ts";
+} from "../../lib/riemann/crypto/identities-server.ts";
+import { encodeBech32 } from "../../lib/riemann/crypto/recipients.ts";
 
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const TMP = mkdtempSync(path.join(os.tmpdir(), "riemann-age-envelope-"));

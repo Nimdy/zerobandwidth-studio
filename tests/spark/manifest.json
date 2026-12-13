@@ -1,6 +1,6 @@
 {
   "schema": "zb-spark-qualification-lane/v1",
-  "about": "The mandatory Spark qualification lane (npm run test:spark, scripts/run-spark-suite.mjs): the tests that need the pinned Forensics geometry interpreter, pycolmap 3.13.0 from forensics-server/geometry-tool-lock.json (conda-forge linux-aarch64). A machine without it, such as the x86_64 public CI, cannot run them, and the suite forbids skips (scripts/scan-test-skips.mjs), so they live in tests/spark/, outside the portable npm test (the non-recursive glob tests/*.test.mjs), and this lane runs them under the same CPU fence, node options and loader. Every release qualification on a DGX Spark runs both: npm test and npm run test:spark. The lane refuses to start without the pinned interpreter; it never skips. tests/spark-lane-manifest.test.mjs (in npm test) holds the closed set: every tests/spark/*.test.mjs is listed here or in a sibling tests/spark/*.manifest.json, every listed file exists, and every test outside the lane that reads FORENSICS_TEST_PYTHON is listed under portable with the reason it runs on a plain python3.",
+  "about": "The mandatory Spark qualification lane (npm run test:spark, scripts/run-spark-suite.mjs): the tests that need the pinned Forensics geometry interpreter, pycolmap 3.13.0 from forensics-server/geometry-tool-lock.json (conda-forge linux-aarch64), or a provider the Spark installs for its own user: the Riemann Lab pinned age, PARI/GP and mlkem-native (scripts/riemann/providers/acquire-*.sh, linux-arm64 or built on the host), the Forensics tool capsule, and the QA interpreter with transformers (2026-12-13, after the official CPU CI on a clean x86_64 runner found them). A machine without them, such as the x86_64 public CI, cannot run them, and the suite forbids skips (scripts/scan-test-skips.mjs), so they live in tests/spark/, outside the portable npm test (the non-recursive glob tests/*.test.mjs), and this lane runs them under the same CPU fence, node options and loader. Every release qualification on a DGX Spark runs both: npm test and npm run test:spark. The lane refuses to start without the pinned interpreter; it never skips. tests/spark-lane-manifest.test.mjs (in npm test) holds the closed set: every tests/spark/*.test.mjs is listed here or in a sibling tests/spark/*.manifest.json, every listed file exists, and every test outside the lane that reads FORENSICS_TEST_PYTHON is listed under portable with the reason it runs on a plain python3.",
   "interpreter": {
     "env": "FORENSICS_TEST_PYTHON",
     "defaultRootEnv": "FORENSICS_GEOMETRY_DIR",
@@ -17,9 +17,34 @@
     {
       "file": "tests/spark/forensics-python-geometry.test.mjs",
       "needs": "The geometry share of forensics-server/tests (geometry-interpreter.json): the science modules that import pycolmap."
-    }
+    },
+    {
+      "file": "tests/spark/forensics-python-capsule.test.mjs",
+      "needs": "The capsule share of forensics-server/tests (capsule-modules.json): photo normalization runs the installed Forensics tool capsule (forensics-runtime-v1/tool-capsule.json: the pinned ExifTool and FFmpeg)."
+    },
+    {
+      "file": "tests/spark/word-pieces-tokenizer-script.test.mjs",
+      "needs": "lib/qa/trigger_tokens.py imports transformers, from the host's QA interpreter (COCKPIT_PYTHON, else ~/cockpit-audio-venv)."
+    },
+    { "file": "tests/spark/riemann-age-envelope.test.mjs", "needs": "The pinned age v1.3.2 provider (scripts/riemann/providers/acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-age-pq-profile.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-age-provider.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-classwalk-agreement.test.mjs", "needs": "The pinned PARI/GP 2.19.1 provider (acquire-pari.sh, built on the host)." },
+    { "file": "tests/spark/riemann-classwalk-engine.test.mjs", "needs": "The pinned PARI/GP 2.19.1 provider (acquire-pari.sh)." },
+    { "file": "tests/spark/riemann-crypto-qualification.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-envelope-export.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-forensics-wrapper.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-fuzz-envelope.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-identity-cli.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-maintenance-boundaries.test.mjs", "needs": "One test opens a frozen .zre.age with the pinned age v1.3.2 provider (acquire-age.sh, linux-arm64); the file's other pins (allowlists, profile lists, fixture digests) run with it." },
+    { "file": "tests/spark/riemann-pari-provider.test.mjs", "needs": "The pinned PARI/GP 2.19.1 provider (acquire-pari.sh)." },
+    { "file": "tests/spark/riemann-pq-envelope-export.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-pq-recipients-migration.test.mjs", "needs": "One test mints a recipient with the pinned age-keygen v1.3.2 (acquire-age.sh, linux-arm64); the migration's other test runs with it." },
+    { "file": "tests/spark/riemann-pqc-mlkem-native.test.mjs", "needs": "The mlkem-native v2.1.0 provider built on the host (acquire-mlkem-native.sh)." },
+    { "file": "tests/spark/riemann-studio-artifacts.test.mjs", "needs": "The pinned age v1.3.2 provider (acquire-age.sh, linux-arm64)." },
+    { "file": "tests/spark/riemann-zetakem-engine.test.mjs", "needs": "The pinned PARI/GP 2.19.1 provider (acquire-pari.sh)." }
   ],
-  "portableWhy": "Each portable entry reads FORENSICS_TEST_PYTHON to run its Python on the production interpreter when one is set, falls back to python3, and imports nothing beyond the standard library, NumPy and Pillow. Measured 2026-12-12: all of them pass in a public candidate under the x86_64 CI recipe (CPython with NumPy 2.4.4 and Pillow 12.3.0, FORENSICS_TEST_PYTHON unset).",
+  "portableWhy": "Each portable entry reads FORENSICS_TEST_PYTHON to run its Python on the production interpreter when one is set, falls back to python3, and imports nothing beyond the standard library, NumPy and Pillow. Measured 2026-12-12 in a public candidate under the CI recipe (CPython with NumPy 2.4.4 and Pillow 12.3.0, FORENSICS_TEST_PYTHON unset), but on the Spark (aarch64, with the development user installed providers visible), not on x86_64; the official CPU CI on a clean x86_64 runner (2026-12-13) is what found the capsule module and the providers above.",
   "portable": [
     { "file": "tests/da3-base-provider.test.mjs", "why": "forensics-server/providers/da3_base/test_da3_provider.py; asserts none skipped." },
     { "file": "tests/forensic-capacity-inputs-results.test.mjs", "why": "The capacity CPU script." },

@@ -13,15 +13,15 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { verifyPariProvider } from "../lib/riemann/research/numberfield/pari-server.ts";
-import { binBounds, binSlots, inertCount, isFundamentalNeg, kroneckerNeg, PRIMES_BELOW_100, worstCaseOrder } from "../lib/riemann/research/classwalk/disc.ts";
-import { dftGroup, dftGroupNaive } from "../lib/riemann/research/classwalk/fft.ts";
-import { analyseField, gpField } from "../lib/riemann/research/classwalk/field.ts";
-import { ClassGroup, SubgroupTracker } from "../lib/riemann/research/classwalk/group.ts";
-import { assertDisjointFromP0, developmentPanel, p0Slots } from "../lib/riemann/research/classwalk/panel.ts";
-import { CW_SEED } from "../lib/riemann/research/classwalk/protocol.ts";
-import { Walk } from "../lib/riemann/research/classwalk/walk.ts";
-import { Stream } from "../lib/riemann/research/zetakem/rng.ts";
+import { verifyPariProvider } from "../../lib/riemann/research/numberfield/pari-server.ts";
+import { binBounds, binSlots, inertCount, isFundamentalNeg, kroneckerNeg, PRIMES_BELOW_100, worstCaseOrder } from "../../lib/riemann/research/classwalk/disc.ts";
+import { dftGroup, dftGroupNaive } from "../../lib/riemann/research/classwalk/fft.ts";
+import { analyseField, gpField } from "../../lib/riemann/research/classwalk/field.ts";
+import { ClassGroup, SubgroupTracker } from "../../lib/riemann/research/classwalk/group.ts";
+import { assertDisjointFromP0, developmentPanel, p0Slots } from "../../lib/riemann/research/classwalk/panel.ts";
+import { CW_SEED } from "../../lib/riemann/research/classwalk/protocol.ts";
+import { Walk } from "../../lib/riemann/research/classwalk/walk.ts";
+import { Stream } from "../../lib/riemann/research/zetakem/rng.ts";
 
 await verifyPariProvider();
 

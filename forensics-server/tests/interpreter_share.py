@@ -16,21 +16,27 @@ Spark qualification lane (tests/spark/, npm run test:spark), and the science
 share, which needs NumPy and Pillow only, runs in the portable npm test on any
 machine (2026-12-12).
 
+The service modules that run the installed Forensics tool capsule (capsule-modules.json:
+the pinned ExifTool and FFmpeg, written by provision.py) form the capsule share. It runs on
+the service interpreter in the Spark qualification lane (2026-12-13), because the public CI
+has no Forensics runtime; the rest of the service share runs in the portable npm test.
+
 The frozen F5 research lane runs apart from the supported product (owner F5
 disposition, 2026-11-23). research-modules.json lists the modules that assert
 frozen F5 campaign state or need a research environment. They form the
 research-service and research-science shares, on the same two interpreters,
 and run from tests/research/ (npm run test:research), which compares every
-result with tests/research/EXPECTED_FAILURES.json. The service, science and
-geometry shares are the supported product's. The five shares cover every
+result with tests/research/EXPECTED_FAILURES.json. The service, capsule, science and
+geometry shares are the supported product's. The six shares cover every
 module once.
 
   python3 -B interpreter_share.py service
+  python3 -B interpreter_share.py capsule
   "$FORENSICS_TEST_PYTHON" -B interpreter_share.py science
   "$FORENSICS_TEST_PYTHON" -B interpreter_share.py geometry
   python3 -B interpreter_share.py research-service [--results PATH]
   "$FORENSICS_TEST_PYTHON" -B interpreter_share.py research-science [--results PATH]
-  python3 -B interpreter_share.py --list     (JSON: all, service, science, geometry, research-service, research-science)
+  python3 -B interpreter_share.py --list     (JSON: all, service, capsule, science, geometry, research-service, research-science)
 
 --results PATH also writes every test's and subtest's outcome as JSON
 (forensics-test-share-results/v1); the printed report and exit status are unchanged.
@@ -46,7 +52,7 @@ import unittest
 HERE = pathlib.Path(__file__).resolve().parent
 SCIENCE_PACKAGES = ('numpy', 'PIL')  # what the science share imports
 GEOMETRY_PACKAGES = SCIENCE_PACKAGES + ('pycolmap',)  # what the geometry share imports
-SHARES = ('service', 'science', 'geometry', 'research-service', 'research-science')
+SHARES = ('service', 'capsule', 'science', 'geometry', 'research-service', 'research-science')
 SCIENCE_SHARES = ('science', 'geometry', 'research-science')
 
 
@@ -63,12 +69,17 @@ def shares():
     science = listed('science-interpreter.json')
     geometry = listed('geometry-interpreter.json')
     research = listed('research-modules.json')
+    capsule = listed('capsule-modules.json')
+    crossed = sorted(set(capsule) & set(science))
+    if crossed:
+        raise SystemExit(f'capsule-modules.json names science modules; the capsule share runs on the service interpreter: {crossed}')
     outside = sorted(set(geometry) - set(science))
     if outside:
         raise SystemExit(f'geometry-interpreter.json names modules that are not in science-interpreter.json: {outside}')
     return {
         'all': every,
-        'service': [name for name in every if name not in science and name not in research],
+        'service': [name for name in every if name not in science and name not in research and name not in capsule],
+        'capsule': sorted(name for name in capsule if name not in research),
         'science': sorted(name for name in science if name not in research and name not in geometry),
         'geometry': sorted(name for name in geometry if name not in research),
         'research-service': [name for name in every if name in research and name not in science],

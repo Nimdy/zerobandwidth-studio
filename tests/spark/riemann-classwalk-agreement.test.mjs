@@ -11,10 +11,10 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { verifyPariProvider } from "../lib/riemann/research/numberfield/pari-server.ts";
-import { checkerAgreement, table, verdictA, verdictB, verdictD } from "../lib/riemann/research/classwalk/analysis.ts";
-import { analyseField, gpField } from "../lib/riemann/research/classwalk/field.ts";
-import { CW_PROTOCOL } from "../lib/riemann/research/classwalk/protocol.ts";
+import { verifyPariProvider } from "../../lib/riemann/research/numberfield/pari-server.ts";
+import { checkerAgreement, table, verdictA, verdictB, verdictD } from "../../lib/riemann/research/classwalk/analysis.ts";
+import { analyseField, gpField } from "../../lib/riemann/research/classwalk/field.ts";
+import { CW_PROTOCOL } from "../../lib/riemann/research/classwalk/protocol.ts";
 
 await verifyPariProvider();
 

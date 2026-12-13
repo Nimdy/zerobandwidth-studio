@@ -26,7 +26,7 @@ import path from "node:path";
 import test from "node:test";
 import { inspect } from "node:util";
 
-import { RiemannContractError } from "../lib/riemann/contracts.ts";
+import { RiemannContractError } from "../../lib/riemann/contracts.ts";
 import {
   AGE_PROVIDER_PIN,
   ageArgv,
@@ -38,7 +38,7 @@ import {
   inspectAgeHeader,
   pinnedAgeExecutablePath,
   verifyAgeProvider,
-} from "../lib/riemann/crypto/age-provider-server.ts";
+} from "../../lib/riemann/crypto/age-provider-server.ts";
 import {
   createSyntheticIdentityForTests,
   getIdentityRecord,
@@ -48,10 +48,10 @@ import {
   registerIdentityFromFile,
   resolveIdentityHandle,
   revokeIdentityHandle,
-} from "../lib/riemann/crypto/identities-server.ts";
-import { encodeBech32, normalizeRecipient } from "../lib/riemann/crypto/recipients.ts";
+} from "../../lib/riemann/crypto/identities-server.ts";
+import { encodeBech32, normalizeRecipient } from "../../lib/riemann/crypto/recipients.ts";
 
-const LOCK = JSON.parse(readFileSync(new URL("../scripts/riemann/dependency-lock.json", import.meta.url), "utf8"));
+const LOCK = JSON.parse(readFileSync(new URL("../../scripts/riemann/dependency-lock.json", import.meta.url), "utf8"));
 const AGE_LOCK = LOCK.providers.find((p) => p.id === "age/v1.3.2");
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const D1 = sha("input one");
@@ -322,10 +322,10 @@ test("handles: bound to identity, operation and input digest; expire; revoke; pr
 
   // One table per PROCESS: another instance of the module in this process (Next bundles route handlers and the
   // worker started by instrumentation into separate module graphs) resolves the same grant.
-  const sibling = await import(new URL("../lib/riemann/crypto/identities-server.ts?graph=2", import.meta.url).href);
+  const sibling = await import(new URL("../../lib/riemann/crypto/identities-server.ts?graph=2", import.meta.url).href);
   assert.equal((await sibling.resolveIdentityHandle(h, scope)).identityId, a.identityId);
   // A restart is a new process: its table is empty, and the persisted ID cannot renew authority.
-  const moduleUrl = new URL("../lib/riemann/crypto/identities-server.ts", import.meta.url).href;
+  const moduleUrl = new URL("../../lib/riemann/crypto/identities-server.ts", import.meta.url).href;
   const probe = `const m = await import(${JSON.stringify(moduleUrl)}); try { await m.resolveIdentityHandle(process.env.H, JSON.parse(process.env.S)); console.log("RESOLVED"); } catch (e) { console.log(e.code + ":" + e.details.reason); }`;
   const restarted = spawnSync(process.execPath, ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "--input-type=module", "-e", probe], {
     env: { PATH: process.env.PATH, H: h, S: JSON.stringify(scope) }, encoding: "utf8", timeout: 60_000,

@@ -118,7 +118,7 @@ function forensicState(fixture) {
   });
 }
 
-// ── Riemann harness (tests/riemann-envelope-export.test.mjs) ─────────────────────────────────────────────────────
+// ── Riemann harness (tests/spark/riemann-envelope-export.test.mjs) ─────────────────────────────────────────────────────
 
 const A = await identities.createSyntheticIdentityForTests({ label: "P12 recovery" });
 const recipient = (await call(recipientsRoute.POST, jsonRequest("/api/riemann/recipients", { apiVersion: "riemann-api/v1", label: "P12 recovery", recipient: A.recipient }, { "idempotency-key": `recipient-${randomUUID()}` }))).body.recipient;

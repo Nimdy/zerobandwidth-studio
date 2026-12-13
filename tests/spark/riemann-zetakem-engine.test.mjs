@@ -2,24 +2,24 @@
 // chi-square attack against PC-1 and NC-3, the NTRU attacks against PC-2 and NC-N, the estimators, the held-out guard.
 // Mutation proofs on the Spark (2026-12-02), reverted before commit: A2 never rejecting (chi2.ts `rejected = false`)
 // failed PC-1 and the NC-3/zero-error test; heldOutFields without its qualification check failed the guard test.
-// Needs the pinned PARI/GP provider (tests/riemann-pari-provider.test.mjs convention): on a host without it the first
+// Needs the pinned PARI/GP provider (tests/spark/riemann-pari-provider.test.mjs convention): on a host without it the first
 // statement throws PROVIDER_UNAVAILABLE and this file FAILS; nothing is skipped.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { verifyPariProvider } from "../lib/riemann/research/numberfield/pari-server.ts";
-import { solveLinear } from "../lib/riemann/research/zetakem/analysis.ts";
-import { chiSquareAttack, chiSquareLogSf } from "../lib/riemann/research/zetakem/chi2.ts";
-import { runNc3, runPc1 } from "../lib/riemann/research/zetakem/controls.ts";
-import { dualDeltaReq, fatigueRatio, primalDeltaReq, primalQForDelta, qForFatigueRatio } from "../lib/riemann/research/zetakem/estimators.ts";
-import { cyclotomic } from "../lib/riemann/research/zetakem/families.ts";
-import { geometryOf, instanceFeatures } from "../lib/riemann/research/zetakem/features.ts";
-import { classify, fieldInvariants, maxMinResidueDegree } from "../lib/riemann/research/zetakem/fields.ts";
-import { gridFor, runField } from "../lib/riemann/research/zetakem/instances.ts";
-import { invMod, mulMod } from "../lib/riemann/research/zetakem/poly.ts";
-import { HZK_PROTOCOL } from "../lib/riemann/research/zetakem/protocol.ts";
-import { stream } from "../lib/riemann/research/zetakem/rng.ts";
-import { coefficientSigma, continuousError, ntruKey, rmsSigma, sampleError } from "../lib/riemann/research/zetakem/samplers.ts";
+import { verifyPariProvider } from "../../lib/riemann/research/numberfield/pari-server.ts";
+import { solveLinear } from "../../lib/riemann/research/zetakem/analysis.ts";
+import { chiSquareAttack, chiSquareLogSf } from "../../lib/riemann/research/zetakem/chi2.ts";
+import { runNc3, runPc1 } from "../../lib/riemann/research/zetakem/controls.ts";
+import { dualDeltaReq, fatigueRatio, primalDeltaReq, primalQForDelta, qForFatigueRatio } from "../../lib/riemann/research/zetakem/estimators.ts";
+import { cyclotomic } from "../../lib/riemann/research/zetakem/families.ts";
+import { geometryOf, instanceFeatures } from "../../lib/riemann/research/zetakem/features.ts";
+import { classify, fieldInvariants, maxMinResidueDegree } from "../../lib/riemann/research/zetakem/fields.ts";
+import { gridFor, runField } from "../../lib/riemann/research/zetakem/instances.ts";
+import { invMod, mulMod } from "../../lib/riemann/research/zetakem/poly.ts";
+import { HZK_PROTOCOL } from "../../lib/riemann/research/zetakem/protocol.ts";
+import { stream } from "../../lib/riemann/research/zetakem/rng.ts";
+import { coefficientSigma, continuousError, ntruKey, rmsSigma, sampleError } from "../../lib/riemann/research/zetakem/samplers.ts";
 
 await verifyPariProvider();
 
@@ -172,7 +172,7 @@ test("estimators: the primal inverse, monotonicity, the fatigue point and the du
 });
 
 test("held-out independence (v2 §E): isomorphic pairs are found by nfisisom, distinct discriminants decide the rest, shared subfields are reported", async () => {
-  const { heldOutIndependence } = await import("../lib/riemann/research/zetakem/families.ts");
+  const { heldOutIndependence } = await import("../../lib/riemann/research/zetakem/families.ts");
   // x^4 - 4x^3 + 6x^2 - 4x + 2 = (x - 1)^4 + 1 generates Q(zeta_8), the same field as x^4 + 1 but another polynomial.
   const a = [spec("A-shift", "H", [2, -4, 6, -4, 1]), spec("A-x4m2", "H", X(4, [[0, -2]]))];
   const b = [spec("B-z8", "D", X(4, [[0, 1]])), spec("B-cubic", "D", X(3, [[1, -1], [0, -1]]))];
@@ -184,8 +184,8 @@ test("held-out independence (v2 §E): isomorphic pairs are found by nfisisom, di
 });
 
 test("a development build can neither generate held-out families nor carry a held-out instance", async () => {
-  const { heldOutFields } = await import("../lib/riemann/research/zetakem/families.ts");
-  const { assembleDataset } = await import("../lib/riemann/research/zetakem/build.ts");
+  const { heldOutFields } = await import("../../lib/riemann/research/zetakem/families.ts");
+  const { assembleDataset } = await import("../../lib/riemann/research/zetakem/build.ts");
   await assert.rejects(() => heldOutFields("R", [], { purpose: "development" }), /qualification run only/);
   await assert.rejects(() => heldOutFields("R", [], undefined), /qualification run only/);
   const rec = { instanceId: "x", study: "1R", split: "heldout", family: "H2", fieldId: "R-H2-16-00", errorModel: "compliant", splitClass: "mixed", q: 97, bin: 0, binAxis: "delta_primal", stream: "s", features: {}, labels: {}, attacks: {} };

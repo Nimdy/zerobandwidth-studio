@@ -24,13 +24,13 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { decodeZre, encodeZreBytes } from "../lib/riemann/container/index.ts";
-import { RiemannContractError } from "../lib/riemann/contracts.ts";
-import { pinnedAgeExecutablePath } from "../lib/riemann/crypto/age-provider-server.ts";
-import { decryptAndRestore } from "../lib/riemann/crypto/envelope-server.ts";
-import { createSyntheticIdentityForTests, issueIdentityHandle } from "../lib/riemann/crypto/identities-server.ts";
-import { FuzzTally, caseCount, caseRng, mutateBytes } from "../scripts/riemann/qualification/fuzz-kit.mjs";
-import { ZRE_FUZZ_PROFILES } from "./riemann-fuzz-zre-profiles.mjs";
+import { decodeZre, encodeZreBytes } from "../../lib/riemann/container/index.ts";
+import { RiemannContractError } from "../../lib/riemann/contracts.ts";
+import { pinnedAgeExecutablePath } from "../../lib/riemann/crypto/age-provider-server.ts";
+import { decryptAndRestore } from "../../lib/riemann/crypto/envelope-server.ts";
+import { createSyntheticIdentityForTests, issueIdentityHandle } from "../../lib/riemann/crypto/identities-server.ts";
+import { FuzzTally, caseCount, caseRng, mutateBytes } from "../../scripts/riemann/qualification/fuzz-kit.mjs";
+import { ZRE_FUZZ_PROFILES } from "../riemann-fuzz-zre-profiles.mjs";
 
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const TMP = mkdtempSync(path.join(os.tmpdir(), "riemann-fuzz-envelope-"));

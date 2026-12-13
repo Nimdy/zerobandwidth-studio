@@ -1,7 +1,7 @@
 /**
  * H-CRYPTO-2: THE PINNED PARI/GP 2.19.1 RESEARCH PROVIDER (lib/riemann/research/numberfield/pari-server.ts). Runs on the
  * DGX Spark, where scripts/riemann/providers/acquire-pari.sh verified, built and installed it. As for the age provider
- * (tests/riemann-age-provider.test.mjs), a host without the provider FAILS this file: the first statement verifies the
+ * (tests/spark/riemann-age-provider.test.mjs), a host without the provider FAILS this file: the first statement verifies the
  * install and throws PROVIDER_UNAVAILABLE with the repair instruction. Nothing here is skipped.
  *
  * Held here:
@@ -25,7 +25,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { RiemannContractError } from "../lib/riemann/contracts.ts";
+import { RiemannContractError } from "../../lib/riemann/contracts.ts";
 import {
   PARI_PROVIDER_PIN,
   checkPariScript,
@@ -33,9 +33,9 @@ import {
   pariProviderRoot,
   runPariScript,
   verifyPariProvider,
-} from "../lib/riemann/research/numberfield/pari-server.ts";
+} from "../../lib/riemann/research/numberfield/pari-server.ts";
 
-const LOCK = JSON.parse(readFileSync(new URL("../scripts/riemann/dependency-lock.json", import.meta.url), "utf8"));
+const LOCK = JSON.parse(readFileSync(new URL("../../scripts/riemann/dependency-lock.json", import.meta.url), "utf8"));
 const PARI_LOCK = LOCK.providers.find((p) => p.id === "pari/2.19.1");
 
 // The provider must be installed on this host: absent, this throws and the file fails.

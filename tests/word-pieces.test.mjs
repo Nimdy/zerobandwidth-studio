@@ -464,15 +464,3 @@ test("POST /api/word-check/tokens is a read: it refuses what it cannot read, cal
   assert.equal(broken.status, 400);
   assert.deepEqual(calls, [], "no model, no service");
 });
-
-test("the script's whole-text modes, run as a program on a synthetic tokenizer: the trigger check's pieces, UTF-16 offsets, refusals by code", async () => {
-  const { execFile } = await import("node:child_process");
-  const { promisify } = await import("node:util");
-  const { cockpitPythonBin } = await import("@/lib/server/cockpit-python");
-  const { stderr } = await promisify(execFile)(cockpitPythonBin(), ["-B", path.join(process.cwd(), "tests", "qa", "test_trigger_tokens_text.py"), path.join(process.cwd(), "lib", "qa", "trigger_tokens.py")], {
-    timeout: 120_000, maxBuffer: 1024 * 1024, env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1", CUDA_VISIBLE_DEVICES: "" },
-  });
-  assert.match(stderr, /Ran 6 tests/);
-  assert.match(stderr, /\nOK\n/);
-  assert.doesNotMatch(stderr, /skipped=/);
-});

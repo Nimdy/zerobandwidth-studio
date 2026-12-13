@@ -15,7 +15,7 @@ policy.
 
   A change in behaviour is a new versioned identity with its own contract, golden vectors and independent decoder.
   Readers for every older identity stay in the tree.
-  *Check:* `tests/riemann-maintenance-boundaries.test.mjs` pins the allowlist, the profile list and the SHA-256 of every
+  *Check:* `tests/spark/riemann-maintenance-boundaries.test.mjs` pins the allowlist, the profile list and the SHA-256 of every
   committed v1 container fixture and adaptive-pcm/v1 golden vector (`tests/fixtures/riemann/maintenance-digests.json`).
   Never edit an entry of that file; a new identity adds new files.
 - **Two independent readers must agree.** The TypeScript decoder and the Python reference
@@ -31,7 +31,7 @@ policy.
 - Every acquired artifact is pinned by exact version and SHA-256 in `scripts/riemann/dependency-lock.json`, unpacked
   into `~/.local/share/zerobandwidth/riemann-providers/<name>/<version>/`. Its upstream signature or transparency proof
   is verified at acquisition, where the project publishes one (age: sigsum). The executable's SHA-256 is re-verified at
-  every admission and spawn; drift gives `PROVIDER_DRIFT` and creates nothing (`tests/riemann-crypto-qualification.test.mjs`).
+  every admission and spawn; drift gives `PROVIDER_DRIFT` and creates nothing (`tests/spark/riemann-crypto-qualification.test.mjs`).
 - **A provider update is a new pin, not an overwrite.** Install the new version beside the old one, update the lock in
   a reviewed commit and run the frozen-ciphertext test below against the new pin before it serves.
 - The optional native sample kernel (`native:zbr_samples/abi1`) is an implementation of the reference pipeline, not a
@@ -48,7 +48,7 @@ policy.
   `tests/fixtures/riemann/age-mlkem768x25519-v1-frozen/zeros-4096-zstd.zre.age` (made 2026-12-03 with the same pinned
   age to the hybrid identity of the same public seed `0x01..0x20`; `fixture.json` records the recipient and digests,
   and no secret-key text), must restore byte-exactly through `decryptAndRestore`
-  (`tests/riemann-age-pq-profile.test.mjs`). Never regenerate it either.
+  (`tests/spark/riemann-age-pq-profile.test.mjs`). Never regenerate it either.
 - Recipient retirement only stops new selection. The key association that explains old exports is kept (doc 04 §6).
   Deleting a private identity is a separate, explicit operator act. No cleanup does it, and it may make old ciphertext
   unreadable; that is stated where the deletion is offered.

@@ -25,15 +25,15 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { PRODUCTION_CODEC_IDS, ZSTD_LEVELS, MANIFEST_CODEC_FOR, RiemannContractError } from "../lib/riemann/contracts.ts";
-import { AGE_PROFILE_ID, ageDecrypt } from "../lib/riemann/crypto/age-provider-server.ts";
-import { encodeBech32 } from "../lib/riemann/crypto/recipients.ts";
-import { decodeZre } from "../lib/riemann/container/index.ts";
-import { RESEARCH_TRANSFORM_IDS } from "../lib/riemann/benchmarks/transforms.ts";
-import { PROFILE_IDS } from "../lib/riemann/profiles/adaptive-pcm.ts";
-import { validateRunRequest } from "../lib/riemann/job-server.ts";
+import { PRODUCTION_CODEC_IDS, ZSTD_LEVELS, MANIFEST_CODEC_FOR, RiemannContractError } from "../../lib/riemann/contracts.ts";
+import { AGE_PROFILE_ID, ageDecrypt } from "../../lib/riemann/crypto/age-provider-server.ts";
+import { encodeBech32 } from "../../lib/riemann/crypto/recipients.ts";
+import { decodeZre } from "../../lib/riemann/container/index.ts";
+import { RESEARCH_TRANSFORM_IDS } from "../../lib/riemann/benchmarks/transforms.ts";
+import { PROFILE_IDS } from "../../lib/riemann/profiles/adaptive-pcm.ts";
+import { validateRunRequest } from "../../lib/riemann/job-server.ts";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const TMP = mkdtempSync(path.join(os.tmpdir(), "riemann-maint-"));
 test.after(() => rmSync(TMP, { recursive: true, force: true }));

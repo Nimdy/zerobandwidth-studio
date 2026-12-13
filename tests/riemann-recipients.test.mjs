@@ -11,7 +11,7 @@
  *    canonical string;
  *  - a set is refused on duplicates (also case-variant duplicates) unless merging is asked for, is bounded to 1–32,
  *    and comes back in canonical order whatever the input order. Nothing is ever added.
- * The live interoperability of these strings with the pinned age binary is held in tests/riemann-age-provider.test.mjs.
+ * The live interoperability of these strings with the pinned age binary is held in tests/spark/riemann-age-provider.test.mjs.
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";

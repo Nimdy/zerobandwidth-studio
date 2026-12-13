@@ -41,7 +41,7 @@ import path from "node:path";
 
 import { RiemannContractError } from "../../contracts.ts";
 
-/** Restates scripts/riemann/dependency-lock.json provider "pari/2.19.1" (held equal by tests/riemann-pari-provider.test.mjs). */
+/** Restates scripts/riemann/dependency-lock.json provider "pari/2.19.1" (held equal by tests/spark/riemann-pari-provider.test.mjs). */
 export const PARI_PROVIDER_PIN = {
   providerId: "pari/2.19.1",
   version: "2.19.1",

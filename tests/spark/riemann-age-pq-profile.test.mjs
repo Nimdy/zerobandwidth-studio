@@ -30,9 +30,9 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { loadScrubConfig, scanBytes } from "../scripts/release-scrub.mjs";
-import { RiemannContractError } from "../lib/riemann/contracts.ts";
-import { encodeZreBytes } from "../lib/riemann/container/index.ts";
+import { loadScrubConfig, scanBytes } from "../../scripts/release-scrub.mjs";
+import { RiemannContractError } from "../../lib/riemann/contracts.ts";
+import { encodeZreBytes } from "../../lib/riemann/container/index.ts";
 import {
   AGE_PQ_PROFILE_ID,
   AGE_PROFILE_ID,
@@ -45,8 +45,8 @@ import {
   inspectAgeHeader,
   inspectAgeHeaderProfile,
   pinnedAgeExecutablePath,
-} from "../lib/riemann/crypto/age-provider-server.ts";
-import { decryptAndRestore, encryptZre } from "../lib/riemann/crypto/envelope-server.ts";
+} from "../../lib/riemann/crypto/age-provider-server.ts";
+import { decryptAndRestore, encryptZre } from "../../lib/riemann/crypto/envelope-server.ts";
 import {
   createSyntheticIdentityForTests,
   getIdentityRecord,
@@ -55,7 +55,7 @@ import {
   issueIdentityHandle,
   registerIdentityFromFile,
   resolveIdentityHandle,
-} from "../lib/riemann/crypto/identities-server.ts";
+} from "../../lib/riemann/crypto/identities-server.ts";
 import {
   AGE_PQ_RECIPIENT_LENGTH,
   decodeBech32,
@@ -66,7 +66,7 @@ import {
   normalizeRecipient,
   normalizeRecipientSet,
   recipientFromPublicKey,
-} from "../lib/riemann/crypto/recipients.ts";
+} from "../../lib/riemann/crypto/recipients.ts";
 
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const TMP = mkdtempSync(path.join(os.tmpdir(), "riemann-age-pq-"));
@@ -435,7 +435,7 @@ test("a crafted mixed-stanza header is never labelled post-quantum: refused befo
 // ── The frozen post-quantum fixture ──────────────────────────────────────────────────────────────────────────────
 
 test("a post-quantum .zre.age made once on 2026-12-03 restores byte-exactly; its identity is the public test-only seed and nothing in it trips the release scrub", async () => {
-  const dir = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/riemann/age-mlkem768x25519-v1-frozen");
+  const dir = path.join(path.dirname(new URL(import.meta.url).pathname), "../fixtures/riemann/age-mlkem768x25519-v1-frozen");
   const manifest = JSON.parse(readFileSync(path.join(dir, "fixture.json"), "utf8"));
   const ciphertext = readFileSync(path.join(dir, manifest.ciphertext.file));
   assert.equal(sha(ciphertext), "b6eef8e43b65d26ce081e224ad55cc4bb823a3b40240cac458d117d57f282180", "the frozen ciphertext is never regenerated");
@@ -466,7 +466,7 @@ test("a post-quantum .zre.age made once on 2026-12-03 restores byte-exactly; its
   assert.equal(outcome.restoredBytes, "4096");
   assert.ok(readFileSync(outcome.restoredPath).equals(Buffer.alloc(4096)), "byte-exact: 4,096 zero bytes");
   // The release scrub finds nothing in either fixture file (so no exemption is needed).
-  const config = loadScrubConfig(JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "../docs/public-release-scrub.json"), "utf8")));
+  const config = loadScrubConfig(JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "../../docs/public-release-scrub.json"), "utf8")));
   for (const name of ["fixture.json", manifest.ciphertext.file]) {
     assert.deepEqual(scanBytes(`tests/fixtures/riemann/age-mlkem768x25519-v1-frozen/${name}`, readFileSync(path.join(dir, name)), config), [], name);
   }
@@ -475,7 +475,7 @@ test("a post-quantum .zre.age made once on 2026-12-03 restores byte-exactly; its
 // ── Old X25519 archives ──────────────────────────────────────────────────────────────────────────────────────────
 
 test("an X25519 archive made on 2026-12-01 restores unchanged through decryptAndRestore, labelled age-x25519/v1 from its header", async () => {
-  const frozen = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures/riemann/age-x25519-v1-frozen/zeros-4096-zstd.zre.age");
+  const frozen = path.join(path.dirname(new URL(import.meta.url).pathname), "../fixtures/riemann/age-x25519-v1-frozen/zeros-4096-zstd.zre.age");
   const ciphertext = readFileSync(frozen);
   assert.equal(sha(ciphertext), "716fff29f3a58895d814ea1f1b42c41a545cc2ba881c7a2856db7131c6d61172", "the frozen ciphertext is never regenerated");
   const root = path.join(TMP, "frozen-identities");

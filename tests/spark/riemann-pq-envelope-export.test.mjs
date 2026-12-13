@@ -6,9 +6,9 @@
  * derives; restoring it through the route is byte-exact. Runs on the DGX Spark with the pinned age v1.3.2 provider.
  * Synthetic identities only, in the test sandbox's RIEMANN_IDENTITY_ROOT (tests/setup.mjs).
  *
- * The ZRE provider child is the faithful in-process stub of tests/riemann-envelope-export.test.mjs; everything else is
+ * The ZRE provider child is the faithful in-process stub of tests/spark/riemann-envelope-export.test.mjs; everything else is
  * real: store, ledger, storage, the age child, decoding. The classical profile's own end-to-end behaviour stays held
- * by tests/riemann-envelope-export.test.mjs, unchanged.
+ * by tests/spark/riemann-envelope-export.test.mjs, unchanged.
  */
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";

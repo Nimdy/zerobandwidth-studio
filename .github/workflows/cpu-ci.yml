@@ -17,7 +17,8 @@ jobs:
   validate:
     name: CPU validation (no GPU or ComfyUI)
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # The full CPU suite needs about 90 minutes on a 2-core runner (measured on the first official run, 2026-12-13).
+    timeout-minutes: 120
     env:
       CI_GPU_AVAILABLE: "0"
       CI_COMFYUI_AVAILABLE: "0"
@@ -44,6 +45,12 @@ jobs:
 
       - name: Install pinned image and numerical CPU test dependencies
         run: python3 -m pip install --disable-pip-version-check Pillow==12.3.0 numpy==2.4.4
+
+      - name: Install FFmpeg, which the Studio uses for every video and audio operation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -hide_banner -version | head -1
 
       - name: Install exact npm runtime
         run: npm install --global npm@10.9.7
