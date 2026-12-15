@@ -12,6 +12,14 @@ https://github.com/user-attachments/assets/af5c9f86-d362-46d8-a8e5-4a1414a5f793
 
 **A local AI filmmaking studio and research workshop. Your machine, your models, your work.**
 
+[![Video: LTX 2.5](https://img.shields.io/badge/Video-LTX%202.5-6d28d9)](https://huggingface.co/Lightricks/LTX-2.5)
+[![Engine: ComfyUI](https://img.shields.io/badge/Engine-ComfyUI-2563eb)](https://github.com/Comfy-Org/ComfyUI)
+[![Stills: FLUX.2 klein](https://img.shields.io/badge/Stills-FLUX.2%20klein-0f766e)](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
+[![Sketches: Z-Image](https://img.shields.io/badge/Sketches-Z--Image-0f766e)](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo)
+[![Director: Qwen3](https://img.shields.io/badge/Director-Qwen3-b45309)](https://huggingface.co/Qwen)
+[![Runs on: DGX Spark](https://img.shields.io/badge/Runs%20on-DGX%20Spark-4d7c0f)](docs/guide/HARDWARE.md)
+[![Licence: AGPL-3.0-only](https://img.shields.io/badge/Licence-AGPL--3.0--only-374151)](LICENSING.md)
+
 ZeroBandwidth Studio takes a piece from **brief → board → still → motion → edit → export** on your own NVIDIA hardware.
 It is built on ComfyUI and LTX 2.5, with an AI Director that plans alongside you and never acts without your
 confirmation. Every heavy operation goes through one resource guardian, a durable job ledger and generation receipts.
@@ -37,6 +45,21 @@ Nothing you make leaves your machine.
 - **Signal Lab:** a small music engine with no samples and no GPU.
 
 What is available, experimental, optional or unavailable is listed in [Capabilities](docs/guide/CAPABILITIES.md).
+
+## Built with
+
+| Job | Tool |
+| --- | --- |
+| Video, and the experimental sound generated with it | [LTX 2.5](https://huggingface.co/Lightricks/LTX-2.5) by Lightricks |
+| Running the image and video models | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) |
+| Shot stills | [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) by Black Forest Labs |
+| Sketches, concept pictures and character portraits | [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) by Tongyi-MAI |
+| AI Director: chat, reading pictures and planning | [Qwen3, Qwen3-VL and Qwen3.6](https://huggingface.co/Qwen), run locally with [llama.cpp](https://github.com/ggml-org/llama.cpp) |
+| Editing and export | [FFmpeg](https://ffmpeg.org) |
+
+[Models](docs/guide/MODELS.md) lists every model, its source and where to read its terms. ZeroBandwidth Studio is an
+independent project. It is not affiliated with, sponsored by or endorsed by the makers of these tools; their names
+belong to their owners ([TRADEMARKS.md](TRADEMARKS.md)).
 
 ## Hardware
 
