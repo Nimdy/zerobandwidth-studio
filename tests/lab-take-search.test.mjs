@@ -22,8 +22,9 @@
  *   6. A thousand hostile strings never change the compiled SQL text.
  *   7. The legacy parameters give the same rows as listLabRuns.
  *   8–13. input:, same:, lineage:, ids, count=1, no database file, the index.
- *  14. A page asked for with gzip is gzipped (107 KB of tiles to ~15 KB); a
- *      plain request is answered plain.  Break: answer JSON plain always.
+ *  14. A browser that accepts gzip reads the list through Next's own sender.
+ *      Break: gzip the body in the route (Next 16.4.5 drops Content-Encoding,
+ *      and Runs showed "Unexpected token" on 2026-12-16).
  *  15. A bare whole number is also a seed (the owner types 424242, not
  *      seed:424242), and `since=0` is every match of a search that had none.
  *                                   Break: drop the seed piece of a word.
@@ -32,13 +33,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync } from "node:fs";
 import { randomUUID, createHash } from "node:crypto";
-import { gunzipSync } from "node:zlib";
-import { register } from "node:module";
+import { createServer } from "node:http";
+import { createRequire, register } from "node:module";
 import os from "node:os";
 import path from "node:path";
 
 register(`data:text/javascript,${encodeURIComponent('export function resolve(specifier, context, nextResolve) { return nextResolve(specifier === "next/server" ? "next/server.js" : specifier, context); }')}`, import.meta.url);
 
+const require = createRequire(import.meta.url);
 /* A database path that does not exist yet: the first test reads it before anything creates it. */
 const dir = mkdtempSync(path.join(os.tmpdir(), "lab-take-search-"));
 process.env.COCKPIT_DB_PATH = path.join(dir, "cockpit.db");
@@ -368,28 +370,29 @@ test("13. the keyset index exists and a page uses it", async () => {
   assert.match(plan, /idx_lab_runs_created_run/, plan);
 });
 
-test("14. a page asked for with gzip comes gzipped (a 120-tile page within 80 KB on the wire); a plain request stays plain", async () => {
+test("14. a browser that accepts gzip can read the list through Next's own sender, and the list is plain JSON", async () => {
   clear();
   for (let index = 0; index < 150; index += 1) add({ prompt: `take ${index}: the seam down the concrete begins to glow white, light pours out of the gap, and a ring of fog rolls outward across the flat` });
-  const url = new URL("http://cockpit.test/api/lab/runs?fields=tile&takes=1&limit=120&tz=UTC");
-  const browser = await route.GET({ nextUrl: url, headers: new Headers({ "accept-encoding": "gzip, deflate, br, zstd" }) });
-  assert.equal(browser.headers.get("content-encoding"), "gzip");
-  assert.equal(browser.headers.get("vary"), "accept-encoding");
-  const wire = Buffer.from(await browser.arrayBuffer());
-  const plainResponse = await route.GET({ nextUrl: url, headers: new Headers() });
-  assert.equal(plainResponse.headers.get("content-encoding"), null, "no Accept-Encoding, no gzip: a script's request is answered as before");
-  const plain = await plainResponse.text();
-  assert.equal(gunzipSync(wire).toString("utf8"), plain, "the same JSON, byte for byte");
-  assert.equal(JSON.parse(plain).runs.length, 120);
-  assert.ok(wire.length <= 80 * 1024, `${wire.length} bytes on the wire`);
-  assert.ok(wire.length < plain.length / 3, `${wire.length} of ${plain.length}`);
-  const refused = await route.GET({ nextUrl: url, headers: new Headers({ "accept-encoding": "gzip;q=0, identity" }) });
-  assert.equal(refused.headers.get("content-encoding"), null, "gzip;q=0 is a refusal");
-  const small = await route.GET({ nextUrl: new URL("http://cockpit.test/api/lab/runs?fields=tile&limit=1"), headers: new Headers({ "accept-encoding": "gzip" }) });
-  assert.equal(small.headers.get("content-encoding"), null, "a small body stays plain");
   const facetsRoute = await import("@/app/api/lab/runs/facets/route");
-  const facets = await facetsRoute.GET({ nextUrl: new URL("http://cockpit.test/api/lab/runs/facets?takes=1&tz=UTC"), headers: new Headers({ "accept-encoding": "gzip" }) });
-  const facetsBody = Buffer.from(await facets.arrayBuffer());
-  const facetsJson = JSON.parse(facets.headers.get("content-encoding") === "gzip" ? gunzipSync(facetsBody).toString("utf8") : facetsBody.toString("utf8"));
-  assert.equal(facetsJson.total, 150, "the facets decode the same way");
+  const routes = { "/api/lab/runs": route, "/api/lab/runs/facets": facetsRoute };
+  const { sendResponse } = require("next/dist/server/send-response.js");
+  const { NodeNextRequest, NodeNextResponse } = require("next/dist/server/base-http/node.js");
+  const server = createServer(async (incoming, outgoing) => {
+    const url = new URL(incoming.url, "http://cockpit.test");
+    const answer = await routes[url.pathname].GET({ nextUrl: url, headers: new Headers({ "accept-encoding": incoming.headers["accept-encoding"] ?? "" }) });
+    await sendResponse(new NodeNextRequest(incoming), new NodeNextResponse(outgoing), answer);
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const read = async (url) => {
+      const response = await fetch(`http://127.0.0.1:${server.address().port}${url}`, { headers: { "accept-encoding": "gzip, deflate, br, zstd" } });
+      assert.equal(response.status, 200);
+      assert.match(response.headers.get("content-type"), /^application\/json/);
+      return response.json();
+    };
+    assert.equal((await read("/api/lab/runs?fields=tile&takes=1&limit=120&tz=UTC")).runs.length, 120);
+    assert.equal((await read("/api/lab/runs/facets?takes=1&tz=UTC")).total, 150);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });

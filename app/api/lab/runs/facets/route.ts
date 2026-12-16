@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   try {
     const body = labTakeFacets(labTakeSearchInputFromParams(request.nextUrl.searchParams));
-    return labTakeJson(request.headers?.get("accept-encoding"), body);
+    return labTakeJson(body);
   } catch (error) {
     if (error instanceof LabTakeQueryError) return NextResponse.json(error.body(), { status: 400, headers: { "cache-control": "no-store" } });
     throw error;

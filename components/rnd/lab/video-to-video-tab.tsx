@@ -4,6 +4,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { LAB_MODES } from "@/lib/lab/lab-modes";
 import { randomLabSeed, sha256HexOfText, utf8ByteLength } from "@/lib/lab/lab-view";
+import { labEvenLatent, labLatentPositions, labWindowing } from "@/lib/lab/lab-windows";
+import { clipEffectSizeNote, clipEffectSizeOption, clipEffectTimeText } from "@/lib/projects/clip-effect-windows";
 import type { LabModeOffer } from "@/lib/lab/lab-package-bindings";
 import type { LabChainView } from "@/lib/lab/lab-chain-contract";
 import type { LabV2vPlan } from "@/lib/lab/lab-v2v-server";
@@ -170,6 +172,8 @@ export function LabVideoToVideoTab({
   /* Rolled per mount, and null until hydrated: the server's roll is never printed (use-rolled-seed.ts). */
   const [seed, setSeed] = useRolledSeed(() => randomLabSeed());
   const [plan, setPlan] = useState<LabV2vPlan | null>(null);
+  /* The request the shown plan answers, so Render names the plan's size only while that plan is the form's own. */
+  const [planned, setPlanned] = useState<string | null>(null);
   const [planError, setPlanError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -190,7 +194,8 @@ export function LabVideoToVideoTab({
   const definition = definitions.find((engine) => engine.id === engineId) ?? null;
   const engineOffer = offer.engines.find((engine) => engine.id === engineId) ?? null;
   const sizes = definition?.slotChoices?.shortSide ?? [];
-  const size = shortSide !== null && sizes.includes(shortSide) ? shortSide : sizes[0] ?? null;
+  /* The artist's size, or null: the plan then starts at the clip's own, or the closest this machine can hold (clipEffectDefaultSize). */
+  const chosenSize = shortSide !== null && sizes.includes(shortSide) ? shortSide : null;
 
   useEffect(() => {
     if (!promptHandoff) return;
@@ -230,8 +235,8 @@ export function LabVideoToVideoTab({
 
   /* While the ceiling is unmeasured only its one watched window runs (lib/lab/lab-windows.ts); the box is offered, and sent, only then. */
   const unmeasured = LAB_MODES.v2v.latentCeiling?.status === "unmeasured";
-  const request = source && size !== null && seed !== null
-    ? { source: source.descriptor, engineId, prompt, shortSide: size, loraStrength: strength, seed, ...(unmeasured ? { firstWindowOnly } : {}) }
+  const request = source && sizes.length > 0 && seed !== null
+    ? { source: source.descriptor, engineId, prompt, shortSide: chosenSize, loraStrength: strength, seed, ...(unmeasured ? { firstWindowOnly } : {}) }
     : null;
 
   useEffect(() => {
@@ -246,12 +251,28 @@ export function LabVideoToVideoTab({
         .then(async (response) => {
           if (!response.ok) throw new Error(await readError(response));
           const body = (await response.json()) as { plan: LabV2vPlan };
-          if (!cancelled) { setPlan(body.plan); setPlanError(null); }
+          if (!cancelled) { setPlan(body.plan); setPlanned(JSON.stringify(request)); setPlanError(null); }
         })
         .catch((cause) => { if (!cancelled) { setPlan(null); setPlanError(cause instanceof Error ? cause.message : String(cause)); } });
     }, 250);
     return () => { cancelled = true; clearTimeout(timer); };
   }, [request ? JSON.stringify(request) : null]);
+
+  const current = plan && request && planned === JSON.stringify(request) ? plan : null;
+  const plannedSize = current?.slotValues?.shortSide ?? null;
+  const size = chosenSize ?? plannedSize;
+  const sizeNote = current?.outputSize && !current.refusal ? clipEffectSizeNote(current.source.facts, current.outputSize) : null;
+  /* What each size costs this clip: the passes the plan would cut it into, or null where it cannot run. */
+  const ceiling = LAB_MODES.v2v.latentCeiling;
+  const clipFacts = current && current.source.facts.frames !== null ? { width: current.source.facts.width, height: current.source.facts.height, frames: current.source.facts.frames } : null;
+  const passesAt = (value: number): readonly number[] | null => {
+    if (!clipFacts || !ceiling || (definition?.evenLatent && !labEvenLatent(clipFacts, value))) return null;
+    const cut = labWindowing(clipFacts, value, ceiling);
+    return cut.refusal || !cut.plan ? null : cut.plan.map((entry) => labLatentPositions({ ...clipFacts, frames: entry.frames }, value));
+  };
+  const planTime = current && clipFacts && plannedSize !== null && current.windows.length > 0
+    ? clipEffectTimeText(current.windows.map((entry) => labLatentPositions({ ...clipFacts, frames: entry.frames }, plannedSize))) : null;
+  const clipOwnSize = current?.defaultShortSide ?? null;
 
   const render = async () => {
     if (!request || !plan?.planSha256) return;
@@ -261,7 +282,7 @@ export function LabVideoToVideoTab({
       const response = await fetch("/api/lab/v2v", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...request, planSha256: plan.planSha256 }),
+        body: JSON.stringify({ ...request, shortSide: size, planSha256: plan.planSha256 }),
       });
       if (!response.ok) throw new Error(await readError(response));
       const body = (await response.json()) as { chain: LabChainView };
@@ -282,7 +303,7 @@ export function LabVideoToVideoTab({
     <>
       Save, generation size, effect strength, seed and the encoder. Now:{" "}
       <span className="text-fg/80">{save === "crf12" ? "CRF 12 save" : "House save"}</span>
-      {size !== null ? <> · <span className="font-mono">{`${size}px`}</span></> : null}
+      {" · "}<span className={size === null ? undefined : "font-mono"}>{size === null ? "the clip's own size" : `${size}px`}</span>
       {" · "}<span className="font-mono">{`strength ${strength}`}</span>
       {" · "}<span className="font-mono">{seed === null ? "a seed rolled once the page has loaded" : `seed ${seed}`}</span>
     </>
@@ -354,8 +375,9 @@ export function LabVideoToVideoTab({
             <div className="flex flex-wrap items-end gap-3">
               <div className="space-y-1">
                 <label htmlFor="lab-v2v-size" className={SECTION_LABEL}>Size</label>
-                <Select id="lab-v2v-size" value={size ?? ""} onChange={(event) => setShortSide(Number(event.target.value))} inline>
-                  {sizes.map((value) => <option key={value} value={value}>{value}px</option>)}
+                <Select id="lab-v2v-size" value={chosenSize ?? ""} onChange={(event) => setShortSide(event.target.value === "" ? null : Number(event.target.value))} inline>
+                  <option value="">{clipOwnSize === null ? "Match the clip" : `Match the clip (${clipOwnSize}px)`}</option>
+                  {sizes.map((value) => <option key={value} value={value} disabled={clipFacts !== null && passesAt(value) === null}>{clipEffectSizeOption(clipFacts, value, passesAt(value))}</option>)}
                 </Select>
               </div>
               <div className="space-y-1">
@@ -370,7 +392,7 @@ export function LabVideoToVideoTab({
                 </div>
               </div>
             </div>
-            <p className="text-2xs leading-relaxed text-muted">Size is the short side the effect generates at (its trained sizes only); <span className="font-mono">shortSide</span>. Strength is how hard the effect pushes, 1 as trained; <span className="font-mono">loraStrength</span>. Every window binds the one seed.</p>
+            <p className="text-2xs leading-relaxed text-muted">Size is the short side the effect generates at, and the size the result comes back at. It starts at the clip&apos;s own, or the closest the effect offers that this machine can hold; <span className="font-mono">shortSide</span>. Strength is how hard the effect pushes, 1 as trained; <span className="font-mono">loraStrength</span>. Every window binds the one seed.</p>
             {definition && <p className="text-2xs leading-relaxed text-muted/90">The encoder: {definition.encoderDisclosure}</p>}
             {unmeasured && (
               <label className="flex items-start gap-2 text-meta text-fg/90">
@@ -387,6 +409,13 @@ export function LabVideoToVideoTab({
               {plan.windows.length === 1 ? "one window, one Run" : `${plan.windows.length} windows of ${plan.windowFrames} frames, crossfaded, one Run each`}.
               <span className="block font-mono text-2xs text-muted">largest window {plan.largestWindowPositions.toLocaleString("en-US")} of {plan.ceiling.positions.toLocaleString("en-US")} latent positions{" "}
                 <span className={cn(plan.ceiling.status === "measured" ? "text-good" : "text-warm")}>({plan.ceiling.status})</span></span>
+              {sizeNote && (
+                <span data-clip-effect-size-note="" className={cn("block", sizeNote.softer && "text-warm")}>{sizeNote.text}{planTime ? ` It takes ${planTime} once it starts; a larger size takes longer.` : ""}
+                  {sizeNote.softer && chosenSize !== null && clipOwnSize !== null && clipOwnSize > chosenSize && (
+                    <>{" "}<button type="button" onClick={() => setShortSide(null)} className="focusable rounded underline underline-offset-2 hover:text-fg">Use {clipOwnSize}px</button></>
+                  )}
+                </span>
+              )}
               {plan.silentSource && <span className="block text-warm">No audio in this clip: a silent track is derived for the graph (video by stream copy); the result stays silent.</span>}
             </p>
           )}

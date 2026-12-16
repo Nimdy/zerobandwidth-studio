@@ -1,5 +1,4 @@
 import "server-only";
-import { gzipSync } from "node:zlib";
 
 import { readExistingCockpitDb, type ReadOnlySqliteDatabase } from "@/lib/server/sqlite-read-only";
 import {
@@ -653,30 +652,12 @@ function parseIds(text: string): string[] {
 
 /** `GET /api/lab/runs`: a page, a `since`, an `ids` refresh or a legacy listing. Throws LabTakeQueryError for a 400. */
 /**
- * The listing's JSON, gzipped when the request accepts it (spec §9: a 120-row
- * tile page within 80 KB). Next compresses its pages but not a route
- * handler's JSON, so a page of 120 tiles crossed the tunnel as 107 KB; gzip
- * brings it to about 15 KB. Only a caller that asks for gzip gets it: a
- * script's plain request is answered as before. Small bodies stay plain.
+ * The listing's JSON, plain. It was gzipped here until 2026-12-16: Next 16.4.5 removes a route handler's
+ * Content-Encoding (next/dist/server/send-response.js), so the browser was handed gzip bytes it read as text and Runs
+ * showed an error. A 120-tile page is about 110 KB, on this machine or through the tunnel.
  */
-export const LAB_TAKE_GZIP_MIN_BYTES = 2048;
-/** True when an Accept-Encoding header names gzip with a weight above zero. */
-export function labAcceptsGzip(header: string | null | undefined): boolean {
-  for (const part of (header ?? "").split(",")) {
-    const [name = "", ...params] = part.split(";").map((entry) => entry.trim().toLowerCase());
-    if (name !== "gzip") continue;
-    const weight = params.find((entry) => entry.startsWith("q="));
-    return weight === undefined || Number(weight.slice(2)) > 0;
-  }
-  return false;
-}
-export function labTakeJson(acceptEncoding: string | null | undefined, body: unknown, status = 200): Response {
-  const text = JSON.stringify(body);
-  const headers = { "content-type": "application/json", "cache-control": "no-store", vary: "accept-encoding" };
-  if (text.length >= LAB_TAKE_GZIP_MIN_BYTES && labAcceptsGzip(acceptEncoding)) {
-    return new Response(new Uint8Array(gzipSync(text, { level: 6 })), { status, headers: { ...headers, "content-encoding": "gzip" } });
-  }
-  return new Response(text, { status, headers });
+export function labTakeJson(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
 
 export function searchLabTakes(input: LabTakeSearchInput, now: Date = new Date()): LabTakeSearchResponse {

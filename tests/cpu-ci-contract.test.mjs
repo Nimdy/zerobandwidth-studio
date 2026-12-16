@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -29,6 +29,83 @@ test("package exposes every public-alpha CPU validation gate explicitly", async 
       `ci:cpu must include ${name}`,
     );
   }
+  // The workflow runs the suite in shards; locally ci:cpu still runs all of it through ci:test.
+  assert.equal(packageJson.scripts["ci:test:shard"], "node scripts/ci-test-shard.mjs");
+});
+
+test("a test shard runs npm test's own command with the shard flag before its one file list", async () => {
+  const { composeShardCommand, parseShard } = await import("../scripts/ci-test-shard.mjs");
+  const packageJson = JSON.parse(await readFile("package.json", "utf8"));
+  const sharded = composeShardCommand(packageJson.scripts.test, "2/4");
+  assert.equal(sharded, packageJson.scripts.test.replace(" --test tests/", " --test-shard=2/4 --test tests/"));
+
+  assert.deepEqual(parseShard("3/4"), { index: 3, total: 4 });
+  for (const bad of ["", "0/4", "5/4", "1-4", "a/b", "1/0", "/4", undefined]) {
+    assert.equal(parseShard(bad), null, `${JSON.stringify(bad)} is not a shard`);
+    assert.throws(() => composeShardCommand(packageJson.scripts.test, bad), /CI_TEST_SHARD/);
+  }
+  assert.throws(() => composeShardCommand("node --test a.mjs && node --test b.mjs", "1/2"), /exactly one "--test"/);
+  assert.throws(() => composeShardCommand("node a.mjs", "1/2"), /exactly one "--test"/);
+
+  const refused = spawnSync(process.execPath, ["scripts/ci-test-shard.mjs"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    env: { ...process.env, CI_TEST_SHARD: "0/4" },
+  });
+  assert.equal(refused.status, 2, refused.stdout + refused.stderr);
+  assert.match(refused.stderr, /CI_TEST_SHARD must be/);
+});
+
+test("the shards together run every test file exactly once", async () => {
+  const { composeShardCommand } = await import("../scripts/ci-test-shard.mjs");
+  const sandbox = mkdtempSync(path.join(os.tmpdir(), "zb-ci-shard-coverage-"));
+  const marks = path.join(sandbox, "marks");
+  try {
+    mkdirSync(marks);
+    const files = Array.from({ length: 11 }, (_, index) => `f${String(index).padStart(2, "0")}.test.mjs`);
+    for (const file of files) {
+      writeFileSync(
+        path.join(sandbox, file),
+        `import { appendFileSync } from "node:fs";\nimport { test } from "node:test";\n` +
+          `test("mark", () => appendFileSync(${JSON.stringify(path.join(marks, file))}, "x"));\n`,
+      );
+    }
+    const total = 3;
+    for (let index = 1; index <= total; index += 1) {
+      const command = composeShardCommand(`"${process.execPath}" --test *.test.mjs`, `${index}/${total}`);
+      const { NODE_TEST_CONTEXT: _child, ...env } = process.env; // a top-level runner, as in CI
+      const run = spawnSync(command, { cwd: sandbox, shell: true, encoding: "utf8", env });
+      assert.equal(run.status, 0, `shard ${index}/${total}\n${run.stdout}\n${run.stderr}`);
+    }
+    for (const file of files) {
+      const mark = path.join(marks, file);
+      assert.ok(existsSync(mark), `${file} ran in no shard`);
+      assert.equal(readFileSync(mark, "utf8"), "x", `${file} ran in more than one shard`);
+    }
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true });
+  }
+});
+
+test("the workflow's test shards are 1..N of N and one result check requires the checks and every shard", async () => {
+  const workflow = await readFile(".github/workflows/cpu-ci.yml", "utf8");
+  const shards = /^\s*shard:\s*\[([^\]]*)\]/m.exec(workflow);
+  assert.ok(shards, "the tests job declares a shard matrix");
+  const indices = shards[1].split(",").map((item) => Number(item.trim()));
+  const declared = /CI_TEST_SHARD:\s*\$\{\{\s*matrix\.shard\s*\}\}\/(\d+)/.exec(workflow);
+  assert.ok(declared, "each shard job names its shard as matrix.shard/total");
+  const total = Number(declared[1]);
+  assert.deepEqual(indices, Array.from({ length: total }, (_, index) => index + 1));
+  assert.match(workflow, /name:\s*CPU tests, shard \$\{\{ matrix\.shard \}\} of (\d+)/);
+  assert.equal(/of (\d+) \(no GPU/.exec(workflow)?.[1], String(total), "the job name states the same total");
+  assert.match(workflow, /fail-fast:\s*false/);
+  assert.match(workflow, /npm run ci:test:shard/);
+
+  const result = workflow.slice(workflow.indexOf("\n  result:"));
+  assert.match(result, /needs:\s*\[checks, tests\]/);
+  assert.match(result, /if:\s*always\(\)/);
+  assert.match(result, /test "\$CHECKS_RESULT" = success/);
+  assert.match(result, /test "\$TESTS_RESULT" = success/);
 });
 
 test("empty-database smoke always ignores inherited database paths", () => {
@@ -146,7 +223,7 @@ test("GitHub Actions defines the complete CPU-only public-alpha gate with immuta
     "npm run ci:shell",
     "npm run ci:python",
     "npm run ci:typecheck",
-    "npm run ci:test",
+    "npm run ci:test:shard",
     "npm run ci:db-smoke",
     "npm run ci:build",
   ]) {

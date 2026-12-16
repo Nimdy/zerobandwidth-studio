@@ -6,6 +6,7 @@ import { currentRuntimePolicy } from "@/lib/system/hardware/profiles";
 import { LAB_MAX_SEED, LAB_MODES, LAB_PROMPT_MAX_CHARS, resolveLabSlotValues, type LabLatentCeiling } from "@/lib/lab/lab-modes";
 import { labModeOffers, labPackageBinding } from "@/lib/lab/lab-package-bindings";
 import { labMasterContainer } from "@/lib/lab/lab-master";
+import { clipEffectDefaultSize } from "@/lib/projects/clip-effect-windows";
 import { labEvenLatent, labGenerationSize, labWindowing } from "@/lib/lab/lab-windows";
 import { probeLabImage, probeLabVideo } from "@/lib/lab/lab-media-server";
 import {
@@ -121,6 +122,8 @@ export interface LabV2vPlan {
   readonly prompt: { readonly bytes: number; readonly sha256: string };
   readonly slotValues: Readonly<Record<string, number>> | null;
   readonly outputSize: { readonly width: number; readonly height: number } | null;
+  /** The size this clip starts at when none is chosen: its own, or the closest the ceiling can hold. Not part of the digest, which names the size rendered. */
+  readonly defaultShortSide: number | null;
   readonly windows: readonly { readonly index: number; readonly startFrame: number; readonly frames: number }[];
   readonly windowFrames: number;
   readonly largestWindowPositions: number;
@@ -168,6 +171,7 @@ function planFor(request: LabV2vRequest, resolved: LabResolvedSource, facts: Lab
   let engine: LabV2vPlan["engine"] = null;
   let slotValues: Readonly<Record<string, number>> | null = null;
   let outputSize: LabV2vPlan["outputSize"] = null;
+  let defaultShortSide: number | null = null;
   let windows: LabV2vPlan["windows"] = [];
   let windowFrames = 0;
   let largestWindowPositions = 0;
@@ -180,8 +184,17 @@ function planFor(request: LabV2vRequest, resolved: LabResolvedSource, facts: Lab
   if (!refusal && definition && offer) {
     const packageId = offer.packages[1]?.packageId ?? null;
     const bound = packageId ? labPackageBinding("v2v", packageId) : null;
+    /* No size chosen: the clip's own, or the closest this ceiling can hold (owner, 2026-12-16). */
+    const clip = { width: facts.width, height: facts.height, frames: facts.frames! };
+    defaultShortSide = clipEffectDefaultSize({
+      sizes: definition.slotChoices?.shortSide ?? [],
+      clip,
+      doubles: definition.evenLatent,
+      fits: (size) => (!definition.evenLatent || labEvenLatent(clip, size)) && labWindowing(clip, size, ceiling).refusal === null,
+    });
+    const chosenShortSide = request.shortSide ?? defaultShortSide;
     const slots = resolveLabSlotValues("v2v", {
-      ...(request.shortSide !== null ? { shortSide: request.shortSide } : {}),
+      ...(chosenShortSide !== null ? { shortSide: chosenShortSide } : {}),
       ...(request.loraStrength !== null ? { loraStrength: request.loraStrength } : {}),
     }, { engineId: definition.id });
     if (!bound || "refusal" in bound) refusal = bound && "refusal" in bound ? bound.refusal : `${definition.label} has no graph for one clip.`;
@@ -226,6 +239,7 @@ function planFor(request: LabV2vRequest, resolved: LabResolvedSource, facts: Lab
     prompt,
     slotValues,
     outputSize,
+    defaultShortSide,
     windows,
     windowFrames,
     largestWindowPositions,

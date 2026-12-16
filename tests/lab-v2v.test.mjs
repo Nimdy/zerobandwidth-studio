@@ -213,3 +213,15 @@ test("the pre-render plan counts windows and latent positions against the ceilin
   const tight = await v2v.planLabV2v({ source, engineId: "pixel-upscaler-x2", prompt: "sharp", shortSide: 1088, loraStrength: 1, seed: 3 }, { ceiling: () => ({ ...MEASURED, positions: 8236 }) });
   assert.match(tight.refusal, /At 1088px one pass holds only 25 frames under the 8,236-position ceiling, too short to cut into 49-frame windows/);
 });
+
+test("with no size chosen the plan starts at the clip's own size, and the digest is the one that size names", async () => {
+  const { source } = await upload({ frames: 25, width: 1216, height: 704 });
+  const request = { source, engineId: "day-to-night", prompt: "change from day to night", shortSide: null, loraStrength: 1, seed: 3 };
+  const plan = await v2v.planLabV2v(request, AS_MEASURED);
+  assert.equal(plan.refusal, null);
+  assert.deepEqual([plan.slotValues.shortSide, plan.defaultShortSide, plan.outputSize], [704, 704, { width: 1216, height: 704 }]);
+  const named = await v2v.planLabV2v({ ...request, shortSide: 704 }, AS_MEASURED);
+  assert.equal(named.planSha256, plan.planSha256, "the page sends the size the plan showed and the plan still matches");
+  const chosen = await v2v.planLabV2v({ ...request, shortSide: 448 }, AS_MEASURED);
+  assert.deepEqual([chosen.slotValues.shortSide, chosen.defaultShortSide, chosen.outputSize], [448, 704, { width: 768, height: 448 }], "the artist's own size wins");
+});

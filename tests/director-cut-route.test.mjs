@@ -156,7 +156,9 @@ test("one explicit conversational provisional export is playable, honestly attri
   assert.equal(inferenceOrGeneration, 0);
 });
 
-test("a reconnect during one pending export cannot publish a failure over its eventual successful movie", { timeout: 30000 }, async context => {
+/* The timeout is a hang guard, not a speed claim: the real export takes about 6 s on the Spark and took 31.9 s on
+ * GitHub's shared 4-core runner while two other test files ran beside it (official main, 2026-12-14). */
+test("a reconnect during one pending export cannot publish a failure over its eventual successful movie", { timeout: 120000 }, async context => {
   context.mock.method(globalThis, "fetch", async url => {
     if (String(url).endsWith("/queue")) return Response.json({ queue_running: [], queue_pending: [] });
     throw new Error("A pending export reconnect cannot invoke an external model or GPU service");

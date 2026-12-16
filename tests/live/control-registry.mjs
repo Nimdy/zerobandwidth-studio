@@ -4121,10 +4121,15 @@ export const CONTROLS = {
     label: "Video → Video instruction",
     why: "Draft field. Its bytes, untrimmed, are what Render sends and what every window binds; the trained word is never added to it. The byte count and SHA-256 under it are computed locally.",
   },
-  "components/rnd/lab/video-to-video-tab.tsx#a37e08c1a9c2": {
+  "components/rnd/lab/video-to-video-tab.tsx#a07f1d4db590": {
     bucket: "LOCAL",
     label: "Video → Video size",
-    why: "Draft field limited to the effect's trained sizes. Render sends it.",
+    why: "Draft field limited to the sizes the effect offers; empty matches the clip's own size, which the plan resolves. Render sends the size shown.",
+  },
+  "components/rnd/lab/video-to-video-tab.tsx#7606be4a32e4": {
+    bucket: "LOCAL",
+    label: "Video → Video use the clip's size",
+    why: "Shown only when the size chosen comes back smaller than the clip's own. Clears the choice, so the draft matches the clip again; Render sends it.",
   },
   "components/rnd/lab/video-to-video-tab.tsx#e70623606e8c": {
     bucket: "LOCAL",
@@ -5077,10 +5082,10 @@ export const CONTROLS = {
     label: "Effect generation size (select element)",
     why: "The chosen effect's own size list; the onChange below keeps only a listed size. Sent by Run; admission refuses any size the effect does not offer.",
   },
-  "components/shot-clip-effects.tsx#cbe604ccdc5a": {
+  "components/shot-clip-effects.tsx#31727963c99d": {
     bucket: "LOCAL",
     label: "Effect generation size (chosen)",
-    why: "Draft-only setShortSide for a size from the effect's list; sent by Run.",
+    why: "Draft-only setChosenSize for a size from the effect's list; until one is chosen the clip's own size stands. Sent by Run.",
   },
   "components/shot-clip-effects.tsx#75162e6912c9": {
     bucket: "LOCAL",

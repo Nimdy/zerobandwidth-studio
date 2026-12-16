@@ -54,8 +54,11 @@ test("every documented pre-Next runtime check loads the repository-local environ
 
 test("the outside-Next environment loader is a direct, version-matched dependency", async () => {
   const packageJson = JSON.parse(await readFile("package.json", "utf8"));
-  assert.equal(packageJson.dependencies["@next/env"], "16.4.3");
-  assert.equal(packageJson.dependencies.next, "16.4.3");
+  assert.match(packageJson.dependencies.next, /^\d+\.\d+\.\d+$/, "next is pinned exactly");
+  assert.equal(packageJson.dependencies["@next/env"], packageJson.dependencies.next);
+  const lock = JSON.parse(await readFile("package-lock.json", "utf8"));
+  assert.equal(lock.packages["node_modules/next"].version, packageJson.dependencies.next);
+  assert.equal(lock.packages["node_modules/@next/env"].version, packageJson.dependencies.next);
 });
 
 test("the orchestrator derives its launcher from COMFY_DIR unless COMFY_START is explicit", async () => {

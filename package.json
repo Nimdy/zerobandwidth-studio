@@ -30,6 +30,7 @@
     "test:research": "node scripts/run-research-suite.mjs",
     "test:spark": "node scripts/run-spark-suite.mjs",
     "ci:test": "npm test",
+    "ci:test:shard": "node scripts/ci-test-shard.mjs",
     "test:live": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --conditions react-server --import ./tests/live/setup.mjs --test-concurrency=1 --test tests/live/*.test.mjs",
     "test:live:gpu": "ZB_LIVE_GPU=1 node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --conditions react-server --import ./tests/live/setup.mjs --test-concurrency=1 --test tests/live/governed-render.test.mjs",
     "ci:typecheck": "tsc --noEmit",
@@ -44,13 +45,13 @@
     "doctor:fast": "node scripts/doctor.mjs --fast"
   },
   "dependencies": {
-    "@next/env": "16.4.3",
-    "next": "16.4.3",
+    "@next/env": "16.4.5",
+    "@sparkjsdev/spark": "2.3.1",
+    "next": "16.4.5",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "server-only": "^0.0.1",
     "sharp": "^0.35.5",
-    "@sparkjsdev/spark": "2.3.1",
     "three": "0.180.0"
   },
   "devDependencies": {
@@ -58,9 +59,9 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.180.0",
     "knip": "^6.32.2",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "@types/three": "0.180.0"
+    "typescript": "^5"
   }
 }

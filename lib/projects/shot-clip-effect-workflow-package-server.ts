@@ -23,6 +23,7 @@ import {
   type IngredientsRender,
 } from "@/lib/projects/ingredients-store";
 import { identifyLocalArtifact } from "@/lib/projects/local-artifact-identity";
+import { readDecodedClipInfo } from "@/lib/qa/decoded-clip-info";
 import { getProject, useClipCandidateAsShotClip } from "@/lib/projects/store";
 import { ensureGpuJobWorker } from "@/lib/projects/render-job-server";
 import {
@@ -63,6 +64,7 @@ import {
   CLIP_EFFECT_MIN_WINDOW_FRAMES,
   CLIP_EFFECT_WINDOW_OVERLAP_FRAMES,
   planClipEffectWindows,
+  type ClipEffectClipSize,
   type ClipEffectWindowPlanEntry,
 } from "@/lib/projects/clip-effect-windows";
 import {
@@ -125,6 +127,8 @@ export interface ShotClipEffectsProjection {
   /** The Shot's own words an instruction draft starts from. */
   readonly scene: string;
   readonly hasClip: boolean;
+  /** The clip's own pixels, which the panel starts an effect's size at, and its length at the shot's frame rate, which the time is estimated from; null when they could not be read. */
+  readonly clipSize: (ClipEffectClipSize & { readonly frames: number }) | null;
   readonly candidates: readonly ShotClipEffectCandidateView[];
   readonly running: boolean;
 }
@@ -160,6 +164,7 @@ export interface ShotClipEffectDependencies {
   useCandidate: typeof useClipCandidateAsShotClip;
   requestStop: typeof requestStopJob;
   countFrames: typeof probeTimelineEditSource;
+  clipSize(ref: ComfyRef): Promise<ClipEffectClipSize & { readonly seconds: number }>;
   createWindowed: typeof createLtxClipCandidateWindowedRender;
   failWindowed: typeof failLtxClipCandidateWindowed;
   requestStopWindows: typeof requestStopLtxClipCandidateWindows;
@@ -197,6 +202,8 @@ const DEPENDENCIES: ShotClipEffectDependencies = {
   useCandidate: useClipCandidateAsShotClip,
   requestStop: requestStopJob,
   countFrames: probeTimelineEditSource,
+  /* Decoded once per content and remembered: the panel polls this projection while an effect runs. */
+  clipSize: async (ref) => readDecodedClipInfo(ref, await identifyLocalArtifact(ref)),
   createWindowed: createLtxClipCandidateWindowedRender,
   failWindowed: failLtxClipCandidateWindowed,
   requestStopWindows: requestStopLtxClipCandidateWindows,
@@ -399,10 +406,13 @@ export async function projectShotClipEffects(
     ? await dependencies.listCandidates({ projectId: input.projectId, shotId: input.shotId, candidateKind: SHOT_CLIP_EFFECT_CANDIDATE_KIND })
     : [];
   const candidates = renders.map((render) => candidateView(render, found.shot, dependencies));
+  const measured = effects.length > 0 && found.shot.clip ? await dependencies.clipSize(found.shot.clip).catch(() => null) : null;
+  const clipSize = measured ? { width: measured.width, height: measured.height, frames: Math.max(1, Math.round(measured.seconds * found.shot.fps)) } : null;
   return {
     effects,
     scene: clipEffectScene(found.shot),
     hasClip: Boolean(found.shot.clip),
+    clipSize,
     candidates,
     running: candidates.some((candidate) => candidate.state === "queued" || candidate.state === "rendering"),
   };

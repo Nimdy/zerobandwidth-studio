@@ -316,7 +316,7 @@ test("Video → Video for a new user: one sentence, three steps, the next step u
     for (const id of ["lab-v2v-save", "lab-v2v-size", "lab-v2v-strength", "lab-v2v-seed"]) {
       assert.equal(renderedNodes(advancedArea(tree, "v2v"), (entry) => entry.props?.id === id).length, 1, `${id} waits in the closed area, mounted`);
     }
-    assert.match(words(tree), /Now: House save · 544px · strength 1 · seed \d+/);
+    assert.match(words(tree), /Now: House save · the clip's own size · strength 1 · seed \d+/);
 
     /* The clip bin (2026-12-10): its Shots tab, then the shot's tile; the same choice the dropdown's option made. */
     await clickRendered(node(draw(), (entry) => entry.type === "button" && entry.props["data-source-tab"] === "shots", "the bin's Shots tab"));
