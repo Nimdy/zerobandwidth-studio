@@ -7,6 +7,7 @@ import { ShotExtendTake } from "@/components/shot-extend-take";
 import { changeShotClipEffect, fetchClipEffectsOnThisMachine, fetchShotClipEffects, fetchStoryboardBoard, patchShot, renderAllShots, runShotClipEffect, viewUrl } from "@/lib/api-client";
 import { LTX_PACKAGE_LABELS } from "@/lib/comfy/ltx-package-selection";
 import { CLIP_EFFECT_DEFAULT_STRENGTH, CLIP_EFFECT_DRAFT_BLANK, CLIP_EFFECT_MAX_STRENGTH, CLIP_EFFECT_MIN_STRENGTH, clipEffect, isClipEffectId, type ClipEffectId } from "@/lib/projects/clip-effects";
+import { clipEffectResultSize, clipEffectSizeNote, clipEffectSizeOption, clipEffectTimeText, shotClipEffectDefaultSize, shotClipEffectPasses } from "@/lib/projects/clip-effect-windows";
 import {
   EDIT_AI_UNAVAILABLE, EDIT_UPSCALE_LIMIT, editAiIncoming, editBridgeReading, editEffectsReading, editHoldCommands, editLandingAdvisories, editLandingDraft,
   editLandingFormNote, editNewTakeReading, editNewTakeRequests, editQualityPlan, editQualityRequests, editSlowMotionReading, editShotNumber,
@@ -348,7 +349,8 @@ function EffectsBody({ context, project, onProjectUpdated, instanceId }: BodyPro
   const [projection, setProjection] = useState<ShotClipEffectsProjection | null>(null);
   const [effectId, setEffectId] = useState<ClipEffectId | null>(null);
   const [instruction, setInstruction] = useState("");
-  const [shortSide, setShortSide] = useState<number | null>(null);
+  /* Null until the artist picks one: the size then follows the take's own (clipEffectDefaultSize). */
+  const [chosenSize, setChosenSize] = useState<number | null>(null);
   const [strength, setStrength] = useState(String(CLIP_EFFECT_DEFAULT_STRENGTH));
   const reading = editEffectsReading(context, instanceId, here);
   const shot = reading.shot;
@@ -362,6 +364,10 @@ function EffectsBody({ context, project, onProjectUpdated, instanceId }: BodyPro
     return () => { live = false; };
   }, [project.id, shot?.id]);
   const effect = clipEffect(effectId);
+  const clipSize = projection?.clipSize ?? null;
+  const shortSide = chosenSize ?? (effect ? shotClipEffectDefaultSize(effect, clipSize) : null);
+  const passes = effect && clipSize && shortSide !== null ? shotClipEffectPasses(effect, clipSize, shortSide) : null;
+  const sizeNote = clipSize && shortSide !== null ? clipEffectSizeNote(clipSize, clipEffectResultSize(clipSize, shortSide)) : null;
   const blank = instruction.includes(CLIP_EFFECT_DRAFT_BLANK);
   const strengthValue = Number(strength), seedValue = Number(seed);
   const valid = !!effect && shortSide !== null && instruction.trim().length > 0 && !blank
@@ -376,7 +382,7 @@ function EffectsBody({ context, project, onProjectUpdated, instanceId }: BodyPro
   function choose(next: ClipEffectId) {
     const entry = clipEffect(next);
     if (!entry) return;
-    setEffectId(next); setShortSide(entry.sizes[0]); setInstruction(entry.draft(reading.scene));
+    setEffectId(next); setChosenSize(null); setInstruction(entry.draft(reading.scene));
   }
   return <div className="space-y-4" data-aiop-effects="">
     <p className="text-muted">An effect regenerates the shot’s take with the take itself as its guide, so what is in it and how it moves stay while one quality changes. The result is a candidate beside the shot: it becomes the shot’s take only when you use it.</p>
@@ -390,11 +396,15 @@ function EffectsBody({ context, project, onProjectUpdated, instanceId }: BodyPro
             {reading.offered.map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
           </Select></label>
         {effect && <label className="space-y-1"><span className="text-2xs text-muted">Size (shorter side)</span>
-          <Select aria-label="Clip effect size for this take" value={String(shortSide ?? "")} onChange={(event) => { const next = Number(event.target.value); if (effect.sizes.includes(next)) setShortSide(next); }}>
-            {effect.sizes.map((size) => <option key={size} value={size}>{size}px</option>)}
+          <Select aria-label="Clip effect size for this take" value={String(shortSide ?? "")} onChange={(event) => { const next = Number(event.target.value); if (effect.sizes.includes(next)) setChosenSize(next); }}>
+            {effect.sizes.map((size) => {
+                    const passes = clipSize ? shotClipEffectPasses(effect, clipSize, size) : null;
+                    return <option key={size} value={size} disabled={clipSize !== null && !passes}>{clipEffectSizeOption(clipSize, size, passes)}</option>;
+                  })}
           </Select></label>}
       </div>
       {effect && <>
+        {sizeNote && <p data-clip-effect-size-note="" className={cn("text-2xs", sizeNote.softer ? "text-warm" : "text-fg/80")}>{sizeNote.text}{passes ? ` It takes ${clipEffectTimeText(passes)} once it starts; a larger size takes longer.` : ""}</p>}
         <p className="text-2xs text-muted">{effect.hint} {effect.sizeHint}</p>
         {effect.id === "pixel-upscaler-x2" && <p data-aiop-upscale-limit="" className="rounded-md border border-warm/40 bg-warm/5 px-2.5 py-2 text-warm">{EDIT_UPSCALE_LIMIT}</p>}
         <label className="block space-y-1"><span className="text-2xs text-muted">Instruction (sent exactly as written; drafted from the model card and the shot’s words)</span>

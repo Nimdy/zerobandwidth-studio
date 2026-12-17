@@ -356,3 +356,14 @@ test("stopping an effect asks only its own active Run to stop", async () => {
   assert.equal(getJob(runId).stopRequested, true, "the real ledger records the stop for the worker");
   await assert.rejects(SERVER.stopShotClipEffect({ projectId: fixture.projectId, shotId: "another-shot", candidateId: runId }), /does not belong to this shot/);
 });
+
+test("the projection carries the clip's own pixels on the Spark, and none when they cannot be read", async () => {
+  const fixture = await shotWithClip();
+  const read = await SERVER.projectShotClipEffects(fixture, { hardwareProfileId: () => "dgx-spark", clipSize: async () => ({ seconds: 2.7, width: 1216, height: 704 }) });
+  const fps = (await store.getProject(fixture.projectId)).shots[0].fps;
+  assert.deepEqual(read.clipSize, { width: 1216, height: 704, frames: Math.round(2.7 * fps) });
+  const unread = await SERVER.projectShotClipEffects(fixture, { hardwareProfileId: () => "dgx-spark" });
+  assert.equal(unread.clipSize, null, "the fixture's bytes are not a video: the panel still opens");
+  const elsewhere = await SERVER.projectShotClipEffects(fixture, { hardwareProfileId: () => "rtx5090", clipSize: noRead("clipSize") });
+  assert.equal(elsewhere.clipSize, null);
+});

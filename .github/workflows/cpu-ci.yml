@@ -13,19 +13,85 @@ concurrency:
   group: cpu-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-jobs:
-  validate:
-    name: CPU validation (no GPU or ComfyUI)
-    runs-on: ubuntu-24.04
-    # The full CPU suite needs about 90 minutes on a 2-core runner (measured on the first official run, 2026-12-13).
-    timeout-minutes: 120
-    env:
-      CI_GPU_AVAILABLE: "0"
-      CI_COMFYUI_AVAILABLE: "0"
-      NEXT_TELEMETRY_DISABLED: "1"
-      START_BRAIN: "0"
-      TRAINING_AUDIT_TEST_PYTHON: "python3"
+# Every job runs without a GPU or ComfyUI and declares it; tests that need either log what they did not run.
+env:
+  CI_GPU_AVAILABLE: "0"
+  CI_COMFYUI_AVAILABLE: "0"
+  NEXT_TELEMETRY_DISABLED: "1"
+  START_BRAIN: "0"
+  TRAINING_AUDIT_TEST_PYTHON: "python3"
 
+# One job ran everything in 78 to 115 minutes on 2-core runners and 38 on a 4-core runner (official runs,
+# 2026-12-13/14). The checks and four test shards now run side by side; the shards split the test files with Node's
+# --test-shard (scripts/ci-test-shard.mjs), so every file runs in exactly one shard.
+jobs:
+  checks:
+    name: CPU checks, type-check and build (no GPU or ComfyUI)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Install qualified Node runtime
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.22.2"
+          cache: npm
+
+      - name: Install Python for CPU checks
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12.3"
+
+      - name: Install exact npm runtime
+        run: npm install --global npm@10.9.7
+
+      - name: Verify qualified JavaScript toolchain
+        run: |
+          node --version
+          npm --version
+
+      - name: Install locked JavaScript dependencies
+        run: npm ci
+
+      - name: Reject whitespace errors in this change
+        env:
+          CI_DIFF_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: npm run ci:whitespace
+
+      - name: Validate shipped shell syntax
+        run: npm run ci:shell
+
+      - name: Compile shipped Python syntax
+        run: npm run ci:python
+
+      - name: Type-check without emitting files
+        env:
+          # tsc peaks near 2.7 GB on this project; the default heap on the runner stops at about 2 GB.
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: npm run ci:typecheck
+
+      - name: Migrate a disposable empty database
+        run: npm run ci:db-smoke
+
+      - name: Build the Next production application
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: npm run ci:build
+
+  tests:
+    name: CPU tests, shard ${{ matrix.shard }} of 4 (no GPU or ComfyUI)
+    runs-on: ubuntu-24.04
+    # A whole suite took up to 115 minutes on a 2-core runner, so a quarter should take about 30.
+    timeout-minutes: 90
+    strategy:
+      # Every shard reports, so one failure does not hide another.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - name: Check out exact revision
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -63,30 +129,24 @@ jobs:
       - name: Install locked JavaScript dependencies
         run: npm ci
 
-      - name: Reject whitespace errors in this change
+      - name: Run this shard of the CPU test suite
         env:
-          CI_DIFF_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: npm run ci:whitespace
+          CI_TEST_SHARD: ${{ matrix.shard }}/4
+        run: npm run ci:test:shard
 
-      - name: Validate shipped shell syntax
-        run: npm run ci:shell
-
-      - name: Compile shipped Python syntax
-        run: npm run ci:python
-
-      - name: Type-check without emitting files
+  result:
+    # One check that passes only when the checks and every shard passed, for a branch rule to require.
+    name: CPU CI result
+    needs: [checks, tests]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require the checks and every test shard
         env:
-          # tsc peaks near 2.7 GB on this project; the default heap on the runner stops at about 2 GB.
-          NODE_OPTIONS: "--max-old-space-size=4096"
-        run: npm run ci:typecheck
-
-      - name: Run the complete CPU test suite
-        run: npm run ci:test
-
-      - name: Migrate a disposable empty database
-        run: npm run ci:db-smoke
-
-      - name: Build the Next production application
-        env:
-          NODE_OPTIONS: "--max-old-space-size=4096"
-        run: npm run ci:build
+          CHECKS_RESULT: ${{ needs.checks.result }}
+          TESTS_RESULT: ${{ needs.tests.result }}
+        run: |
+          echo "checks: $CHECKS_RESULT, tests: $TESTS_RESULT"
+          test "$CHECKS_RESULT" = success
+          test "$TESTS_RESULT" = success

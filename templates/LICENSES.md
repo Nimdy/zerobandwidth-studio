@@ -1,6 +1,6 @@
 # Workflow template licences
 
-Generated at release time from `docs/public-release-provenance.json` for source commit `866675b18fd082134cc6eed29825a9d555d9f94d`. Do not edit; change the provenance source instead.
+Generated at release time from `docs/public-release-provenance.json` for source commit `e9692a9291e9e81320987ec6ff93ca758854cda7`. Do not edit; change the provenance source instead.
 
 Workflow templates are hash-pinned, so they carry no in-file notice. This file is that notice: each template's licence, its upstream, and the statement that it was modified. Licence texts are in `third-party-licenses/`.
 

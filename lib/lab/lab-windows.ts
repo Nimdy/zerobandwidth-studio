@@ -2,6 +2,8 @@ import {
   CLIP_EFFECT_MIN_WINDOW_FRAMES,
   CLIP_EFFECT_WINDOW_OVERLAP_FRAMES,
   SHOT_CLIP_EFFECT_MAX_LATENT_POSITIONS,
+  clipEffectEvenLatent,
+  clipEffectResultSize,
   planClipEffectWindows,
   shotClipEffectLatentPositions,
   type ClipEffectWindowPlanEntry,
@@ -152,24 +154,9 @@ export function labMaxWindowFrames(clip: LabClipDimensions, shortSide: number, c
   return latentFrames < 1 ? 0 : (latentFrames - 1) * 8 + 1;
 }
 
-/** The shorter side of a clip generated at `shortSide`, and its longer side as the graph's resize floors it. */
-export function labGenerationSize(clip: LabClipDimensions, shortSide: number): { readonly width: number; readonly height: number } {
-  const landscape = clip.width >= clip.height;
-  const scaledLong = Math.round((landscape ? clip.width : clip.height) * shortSide / (landscape ? clip.height : clip.width));
-  const long = Math.floor(scaledLong / 32) * 32;
-  const short = Math.floor(shortSide / 32) * 32;
-  return landscape ? { width: long, height: short } : { width: short, height: long };
-}
-
-/**
- * THE x2 REARRANGE NEEDS BOTH LATENT SIDES EVEN (measured 2026-09-21: 544
- * crashes with "rearrange-reduction pattern ... [1, 1024, 2, 17, 30]"). True
- * when a clip generated at `shortSide` gives an even latent on both sides.
- */
-export function labEvenLatent(clip: LabClipDimensions, shortSide: number): boolean {
-  const size = labGenerationSize(clip, shortSide);
-  return (size.width / 32) % 2 === 0 && (size.height / 32) % 2 === 0;
-}
+/** The size a clip is generated at and whether the x2 rearrange can take it: the production effects' own arithmetic. */
+export const labGenerationSize = clipEffectResultSize;
+export const labEvenLatent = clipEffectEvenLatent;
 
 export type LabUpscaleTarget = "2x" | "4k";
 

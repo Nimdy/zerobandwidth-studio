@@ -79,7 +79,7 @@ test("the Creative Lab panel drafts from the model card, runs the exact accepted
    */
   const deblurEffect = CLIP_EFFECTS.find((effect) => effect.id === "deblur");
   assert.equal(draft, deblurEffect.draft("a figure walks the neon walkway"));
-  assert.equal(byLabel(tree, "Effect generation size").props.value, "544", "the model card's trained size first");
+  assert.equal(byLabel(tree, "Effect generation size").props.value, "544", "the clip could not be read here: the model card's trained size");
   const edited = `${draft} The walkway lights stay exactly as they are.`;
   await byLabel(tree, "Effect instruction").props.onChange({ target: { value: edited } });
   tree = client.draw();
@@ -141,4 +141,27 @@ test("a windowed result shows its progress, and a stalled one offers Resume thro
   assert.deepEqual(client.requests.at(-1), { url: "/api/projects/p/shots/s1/clip-effects/c3", method: "POST", body: { op: "resume" } });
   tree = client.draw();
   assert.equal(renderedNodes(tree, (node) => node.type === "button" && renderedText(node).trim() === "Resume").length, 0, "no Resume once something drives it");
+});
+
+test("an effect starts at the clip's own size, says what comes back, and keeps the artist's own choice", async (context) => {
+  const client = await panel(context, (call) => {
+    if (call.url === "/api/clip-effects") return Response.json({ effects: ["deblur", "day-to-night"] });
+    if (call.method === "GET") return Response.json(projection({ effects: ["deblur", "day-to-night"], clipSize: { width: 1216, height: 704, frames: 65 } }));
+    throw new Error(`unexpected ${call.method} ${call.url}`);
+  });
+  let tree = await client.settle();
+  await clickRendered(renderedNodes(tree, (node) => node.type === "button" && node.props["aria-expanded"] === false)[0]);
+  tree = await client.settle();
+  const note = (drawn) => renderedText(renderedNodes(drawn, (node) => node.props["data-clip-effect-size-note"] !== undefined)[0]);
+  await byLabel(tree, "Clip effect").props.onChange({ target: { value: "day-to-night" } });
+  tree = client.draw();
+  assert.equal(byLabel(tree, "Effect generation size").props.value, "704");
+  assert.match(note(tree), /1216x704/);
+  assert.match(note(tree), /about 2 to 5 min/);
+  await byLabel(tree, "Effect generation size").props.onChange({ target: { value: "448" } });
+  tree = client.draw();
+  assert.equal(byLabel(tree, "Effect generation size").props.value, "448", "the artist's choice stands");
+  assert.match(note(tree), /768x448.*softer/);
+  await byLabel(tree, "Clip effect").props.onChange({ target: { value: "deblur" } });
+  assert.equal(byLabel(client.draw(), "Effect generation size").props.value, "704", "another effect starts at the clip's size again");
 });

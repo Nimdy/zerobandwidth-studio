@@ -19,6 +19,7 @@ import {
   isClipEffectId,
   type ClipEffectId,
 } from "@/lib/projects/clip-effects";
+import { clipEffectResultSize, clipEffectSizeNote, clipEffectSizeOption, clipEffectTimeText, shotClipEffectDefaultSize, shotClipEffectPasses } from "@/lib/projects/clip-effect-windows";
 import type { ShotClipEffectsProjection } from "@/lib/projects/shot-clip-effect-workflow-package-server";
 import type { Shot } from "@/lib/projects/types";
 import { cn } from "@/lib/utils";
@@ -56,7 +57,8 @@ export function ShotClipEffects({
   const [projection, setProjection] = useState<ShotClipEffectsProjection | null>(null);
   const [effectId, setEffectId] = useState<ClipEffectId | null>(null);
   const [instruction, setInstruction] = useState("");
-  const [shortSide, setShortSide] = useState<number | null>(null);
+  /* Null until the artist picks one: the size then follows the clip's own (clipEffectDefaultSize). */
+  const [chosenSize, setChosenSize] = useState<number | null>(null);
   const [strength, setStrength] = useState(String(CLIP_EFFECT_DEFAULT_STRENGTH));
   const [seed, setSeed] = useState(String(shot.seed ?? 42));
   const [busy, setBusy] = useState<string | null>(null);
@@ -92,12 +94,16 @@ export function ShotClipEffects({
 
   const offered = CLIP_EFFECTS.filter((entry) => effects.includes(entry.id));
   const effect = clipEffect(effectId);
+  const clipSize = projection?.clipSize ?? null;
+  const shortSide = chosenSize ?? (effect ? shotClipEffectDefaultSize(effect, clipSize) : null);
+  const passes = effect && clipSize && shortSide !== null ? shotClipEffectPasses(effect, clipSize, shortSide) : null;
+  const sizeNote = clipSize && shortSide !== null ? clipEffectSizeNote(clipSize, clipEffectResultSize(clipSize, shortSide)) : null;
 
   function choose(next: ClipEffectId) {
     const entry = clipEffect(next);
     if (!entry) return;
     setEffectId(next);
-    setShortSide(entry.sizes[0]);
+    setChosenSize(null);
     setInstruction(entry.draft(projection?.scene ?? ""));
   }
 
@@ -157,9 +163,13 @@ export function ShotClipEffects({
               <label className="space-y-1 text-meta">
                 <span className="text-2xs font-semibold uppercase tracking-wider text-muted">Generation size (shorter side)</span>
                 <Select aria-label="Effect generation size" disabled={locked} value={String(shortSide ?? "")}
-                  onChange={(event) => { const next = Number(event.target.value); if (effect.sizes.includes(next)) setShortSide(next); }}>
-                  {effect.sizes.map((size) => <option key={size} value={size}>{size}px</option>)}
+                  onChange={(event) => { const next = Number(event.target.value); if (effect.sizes.includes(next)) setChosenSize(next); }}>
+                  {effect.sizes.map((size) => {
+                    const passes = clipSize ? shotClipEffectPasses(effect, clipSize, size) : null;
+                    return <option key={size} value={size} disabled={clipSize !== null && !passes}>{clipEffectSizeOption(clipSize, size, passes)}</option>;
+                  })}
                 </Select>
+                {sizeNote && <span data-clip-effect-size-note="" className={cn("block", sizeNote.softer ? "text-warm" : "text-fg/80")}>{sizeNote.text}{passes ? ` It takes ${clipEffectTimeText(passes)} once it starts; a larger size takes longer.` : ""}</span>}
                 <span className="block text-muted">{effect.sizeHint}</span>
               </label>
             )}

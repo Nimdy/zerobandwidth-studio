@@ -97,3 +97,14 @@ test('picking a kind is one press on its card: the card is chosen, the canvas ta
  assert.equal(bodies[0].kind,'music-video','the chosen kind is the kind created');
  assert.equal(bodies[0].name,'Night Drive');
 });
+
+/* The size a film is made at, said where it starts (owner, 2026-12-16: "I didn't see a size in which people are wanting their film"). */
+test('the first page says the size every shot renders at and the size the film exports at',async t=>{
+ const h=await setup(t);
+ const {LTX_RENDER_BUDGETS,LTX_DEFAULT_RENDER_BUDGET_ID}=await import('../lib/projects/ltx-render-budget.ts');
+ const {EDIT_ASPECTS}=await import('../lib/projects/edit-export.ts');
+ const line=renderedText(renderedNodes(h.render(),n=>n.props['data-new-piece-size']!==undefined)[0]);
+ const wide=EDIT_ASPECTS.find(row=>row.id==='16:9');
+ assert.ok(line.includes(LTX_RENDER_BUDGETS[LTX_DEFAULT_RENDER_BUDGET_ID].example),line);
+ assert.ok(line.includes(`${wide.width} x ${wide.height}`),line);
+});

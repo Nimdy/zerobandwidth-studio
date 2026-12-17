@@ -19,6 +19,10 @@ import {
 import { CAST_POLICY_LIMIT, type CastPolicy } from "@/lib/projects/cast-policy";
 import { listCharacters } from "@/lib/api-client";
 import type { AspectId } from "@/lib/projects/types";
+import { useMeasuredRenderTimes } from "@/components/production/render-cost-chip";
+import { LTX_RENDER_BUDGETS } from "@/lib/projects/ltx-render-budget";
+import { aboutTime } from "@/lib/projects/render-cost";
+import { EDIT_ASPECTS } from "@/lib/projects/edit-export";
 import type { StudioCapability } from "@/lib/studio/kernel/capability";
 import { STYLE_CATALOG, styleCatalogEntry } from "@/lib/projects/style-catalog";
 import { SetupConversation } from "@/components/studio/setup-conversation";
@@ -122,8 +126,17 @@ export function NewPiece({ capability, modelWeightsOffered = false }: {
    * and the reason Basic used to let a producer through having chosen nothing.
    */
   const outstanding = outstandingSetupDecisions(draft, settled);
+  /* What the finished film is, for the shape chosen: every clip renders at the one default size and the cut exports at this canvas. */
+  const delivery = EDIT_ASPECTS.find((row) => row.id === aspect) ?? EDIT_ASPECTS[0];
   const kind = pieceKind(kindId);
   const shots = pieceShotsFor(kindId, targetSeconds);
+  /* How long that size takes: this machine's own median for a shot's clip, or said to be unmeasured; nothing until it is read. */
+  const measuredTimes = useMeasuredRenderTimes();
+  const clipSeconds = measuredTimes?.clip?.seconds ?? null;
+  const filmSeconds = clipSeconds === null ? 0 : clipSeconds * shots;
+  const sizeTime = measuredTimes === undefined ? "" : clipSeconds === null
+    ? "No shot has been rendered on this machine yet, so there is no time to go by."
+    : `One shot's clip takes ${aboutTime(clipSeconds)} on this machine, so ${shots} shots is ${filmSeconds < 5_400 ? aboutTime(filmSeconds) : `about ${Math.round(filmSeconds / 3_600)} hours`} of rendering.`;
 
   function pickKind(id: PieceKindId) {
     setKindId(id);
@@ -308,6 +321,10 @@ export function NewPiece({ capability, modelWeightsOffered = false }: {
                 {nameProblem && name.length === 0 ? "Give it a name to start." : nameProblem ? nameProblem.message : "Creates the piece and opens it. Nothing is generated until you press Run or Draft."}
               </span>
               </div>
+              {/* THE SIZE, SAID WHERE THE PIECE STARTS (owner, 2026-12-16: "I didn't see a size"): stated, not asked, because films have one that is right. */}
+              <p data-new-piece-size="" className="mt-4 max-w-3xl border-t border-line/60 pt-3 text-meta leading-relaxed text-muted">
+                <span className="font-medium text-fg">Video size: Full HD.</span> Every shot renders at {capability.geometry.exampleLabel} and the finished film exports at {`${delivery.width} x ${delivery.height}`}. {sizeTime} Nothing to set here; a project can draft at {LTX_RENDER_BUDGETS.native.example} later, faster but softer, under Video size and weights in its Advanced view.
+              </p>
             </section>
           </div>
           <WhatHappensNext kindId={kindId} capability={capability} />

@@ -11,7 +11,7 @@
  * Where that venv exists they ALWAYS run, and a failure is a failure. Where it
  * does not, they FAIL, naming what is missing, on every host but one: a host
  * that declares `CI_COMFYUI_AVAILABLE=0`, which is what the CPU CI workflow
- * declares (.github/workflows/cpu-ci.yml, "CPU validation (no GPU or
+ * declares (.github/workflows/cpu-ci.yml, every job "(no GPU or
  * ComfyUI)", pinned by tests/cpu-ci-contract.test.mjs). There the absence is a
  * host fact and not a defect in this repo, so the test logs that it was not
  * run and returns, the way the audio-venv self-tests do

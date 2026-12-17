@@ -6,6 +6,22 @@ Each release also has detailed notes in [docs/releases/](docs/releases/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-16
+
+A maintenance release ([release notes](docs/releases/v0.1.1.md)).
+
+### Changed
+- Clip effects (Creative Lab, the editor and the Lab's Video → Video) start at the clip's own size and say the size
+  that comes back, when it will be softer, and about how long a size takes.
+- New Project says the size a film is made at.
+- The CPU checks on GitHub run as parallel jobs.
+
+### Fixed
+- A clip effect could come back blurry, because it started at the effect's small training size and not the clip's own.
+
+### Security
+- Next.js 16.4.3 → 16.4.5, which fixes seven moderate advisories, and semver 7.8.6.
+
 ## [0.1.0] - 2026-12-13
 
 The first source release ([release notes](docs/releases/v0.1.0.md)).

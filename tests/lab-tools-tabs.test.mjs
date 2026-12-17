@@ -261,6 +261,7 @@ test("Render sends the typed instruction byte for byte, with no trained word add
     if (unmeasured) assert.equal(posted.body.firstWindowOnly, true, "checked by default: the one watched window");
     assert.equal(posted.body.engineId, "deblur", "House is the default save");
     assert.equal(posted.body.seed, 77);
+    assert.equal(requests.find((request) => request.url === "/api/lab/v2v/plan").body.shortSide, null, "no size chosen: the plan is asked for the clip's own");
     assert.equal(posted.body.shortSide, 544);
     assert.equal(posted.body.planSha256, "d".repeat(64));
   } finally {

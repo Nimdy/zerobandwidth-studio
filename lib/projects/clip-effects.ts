@@ -37,8 +37,10 @@ export interface ClipEffect {
   /** What it is for and what it is not, from the model card. */
   readonly hint: string;
   readonly packageId: string;
-  /** Generation sizes (the shorter side, in pixels) this effect offers; the first is its model card's trained or recommended size. */
+  /** Generation sizes (the shorter side, in pixels) this effect offers; the first is its model card's trained or recommended size. A panel starts at the clip's own size, not at the first (clipEffectDefaultSize, clip-effect-windows.ts). */
   readonly sizes: readonly number[];
+  /** The result is twice the clip it reads (Upscale x2), so its starting size aims at twice the clip and both latent sides must be even. */
+  readonly doubles?: boolean;
   readonly sizeHint: string;
   /** The model card's trained instruction convention, with the scene filled from the Shot. */
   draft(scene: string): string;
@@ -159,6 +161,7 @@ export const CLIP_EFFECTS: readonly ClipEffect[] = Object.freeze([
      * the latent; this constraint belongs to the x2 upscaler alone.
      */
     sizes: [1088, 704],
+    doubles: true,
     sizeHint: "The size is the OUTPUT; the clip is read at half of it. Draft small, then upscale. 544 is not offered here: the x2 rearrange needs an even latent and 544/32 is 17.",
     draft: (scene) => `${sceneWords(scene)}.`,
   },

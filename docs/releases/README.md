@@ -1,5 +1,6 @@
 # Releases
 
+- [v0.1.1](v0.1.1.md) (2026-12-16): security update for Next.js, and clip effects at the clip's own size.
 - [v0.1.0](v0.1.0.md) (2026-12-13): the first source release.
 
 ZeroBandwidth Studio is released as **versioned source releases** (`vMAJOR.MINOR.PATCH`, [Semantic
